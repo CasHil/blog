@@ -5,7 +5,8 @@
 //   post.md       frontmatter (title, summary, date, draft, series, tags) and the article in Markdown.
 //                 series is optional and must be a key of "series" in site.json.
 //                 Cite with [@key] or [@a; @b]; keys are in sources.yaml.
-//   sources.yaml  key -> { author, title, url | where, published, accessed, via, note }
+//   sources.yaml  key -> { author, title, category, url | where, published, accessed, via, note }
+//                 category is a key of categories.sources in site.json.
 //   slides.md     optional Slidev deck (theme ../../../slidev-brand/theme), with components/.
 //
 // A post can show a deck visual (a .vue in its components/) as an interactive figure:
@@ -132,6 +133,7 @@ export function checkPost(post) {
     if (!used.has(k) && !Object.values(post.sources).some((o) => o?.via === k)) errors.push(`${at}: never cited`)
     if (!s?.author || !s?.title) errors.push(`${at}: needs author and title`)
     if (!s?.url && !s?.where) errors.push(`${at}: needs url or where`)
+    if (!config.categories?.sources?.[s?.category]) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.sources ?? {}).join(', ')}`)
     if (s?.url && !/^https:\/\//.test(s.url)) errors.push(`${at}: url must start with https://`)
     if (s?.url && !s?.accessed) errors.push(`${at}: needs accessed (the date the claim was checked)`)
     if (s?.via && !post.sources[s.via]) errors.push(`${at}: via ${s.via} is not a source of this post`)
@@ -145,6 +147,7 @@ export function checkReadingList(list) {
     const at = `reading-list.yaml item ${i + 1}${r?.title ? ` (${r.title})` : ''}`
     for (const k of ['title', 'author', 'url', 'added']) if (!r?.[k]) errors.push(`${at}: needs ${k}`)
     if (r?.url && !/^https:\/\//.test(r.url)) errors.push(`${at}: url must start with https://`)
+    if (!config.categories?.reading?.[r?.category]) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.reading ?? {}).join(', ')}`)
   })
   return errors
 }

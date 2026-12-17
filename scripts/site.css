@@ -73,9 +73,6 @@ main { padding-bottom: 48px; }
 .list .name { font: 800 21px/1.2 var(--display); color: var(--indigo); }
 .list .sub { color: var(--body); }
 .list .when { font-size: 15px; color: var(--muted); }
-.rl-tags { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; }
-.rl-tag { font-size: 14px; font-weight: 600; color: var(--muted); }
-.rl-tag::before { content: '#'; opacity: 0.6; }
 
 /* A post reads like an essay: a serif column of about 68 characters, the contents beside it
    from 1200px (sticky), figures a little wider than the text, pull quotes in the display face. */
@@ -126,11 +123,23 @@ main { padding-bottom: 48px; }
 :target { scroll-margin-top: 24px; }
 .post .cite a:target, .sources li:target { background: rgb(242 183 5 / 0.35); border-radius: 4px; }
 
-.sources { border-top: 1px solid var(--rule); margin-top: 48px; font-size: 16px; }
-.sources ol, .sources ul { padding-left: 1.6em; }
-.sources li { margin-bottom: 12px; padding: 2px 4px; }
-.sources li::marker { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
-.sources p { margin: 0; }
-.sources .src-extra { color: var(--muted); font-size: 15px; }
+.sources { border-top: 1px solid var(--rule); margin-top: 56px; font-size: 16px; }
+.sources h2 { margin-bottom: 8px; }
+.src-lead { margin: 0 0 16px; color: var(--muted); font-size: 16px; }
+/* The kinds as a row of jump links with counts, the same on the reading list. */
+.src-index { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 8px; font-size: 15px; }
+.src-index a { font-weight: 600; text-decoration: none; color: var(--indigo); }
+.src-index a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
+.src-index .count { margin-left: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* A group: a small label over a hairline, then the sources with their number in a hanging column. */
+.src-group { margin-top: 36px; scroll-margin-top: 24px; }
+.src-group h3 { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font: 700 13px/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.src-list { list-style: none; margin: 0; padding: 0; }
+.src-list li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); padding: 12px 4px 12px 0; border-bottom: 1px solid var(--rule); }
+.src-n { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sources p { margin: 0; line-height: 1.5; }
+.sources .src-extra { margin-top: 4px; color: var(--muted); font-size: 15px; }
 .sources .back { text-decoration: none; color: var(--muted); }
 .sources cite { font-style: normal; color: var(--indigo); }
+.rl-index { margin: -24px 0 40px; }
+.rl-group { scroll-margin-top: 24px; }

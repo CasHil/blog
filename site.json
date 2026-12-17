@@ -13,6 +13,21 @@
       "description": "What I learn about building software with AI agents, mostly from talks I give, with the slides."
     }
   },
+  "categories": {
+    "sources": {
+      "research": "Studies and data",
+      "article": "Articles and essays",
+      "talk": "Talks and podcasts",
+      "book": "Books and courses",
+      "docs": "Documentation and changelogs",
+      "post": "Posts and code"
+    },
+    "reading": {
+      "harness": "Harnesses and tools",
+      "code": "Code and design",
+      "teams": "Teams and the work"
+    }
+  },
   "cloudflare": {
     "project": "blog"
   }

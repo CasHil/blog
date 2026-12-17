@@ -137,7 +137,7 @@ function cite(post, text) {
   return { body, order, uses }
 }
 
-function sourceItem(post, k, uses) {
+function sourceItem(post, k, uses, n) {
   const s = post.sources[k]
   const title = s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>` : `<cite>${esc(s.title)}</cite>`
   const bits = [`${esc(s.author)}, ${title}`]
@@ -145,11 +145,41 @@ function sourceItem(post, k, uses) {
   else if (s.where) bits.push(esc(s.where))
   else if (s.published) bits.push(longDate(s.published))
   const extra = []
-  if (s.via) extra.push(`Quoted via ${esc(post.sources[s.via].author)}, ${esc(post.sources[s.via].title)}.`)
+  if (s.via) {
+    const v = post.sources[s.via]
+    const vt = v.url ? `<a href="${esc(v.url)}" rel="noopener">${esc(v.title)}</a>` : esc(v.title)
+    extra.push(`Quoted via ${esc(v.author)}, ${vt}.`)
+  }
   if (s.note) extra.push(esc(s.note))
   if (s.accessed) extra.push(`Checked ${longDate(s.accessed)}.`)
   const back = Array.from({ length: uses.get(k) ?? 0 }, (_, i) => `<a class="back" href="#cite-${k}-${i + 1}" aria-label="Back to citation ${i + 1}">↩</a>`).join(' ')
-  return `<li id="src-${k}"><p>${bits.join('. ')}. ${back}</p>${extra.length ? `<p class="src-extra">${extra.join(' ')}</p>` : ''}</li>`
+  // The number is the one the citations in the text show. Sources only reached through another
+  // source's "via" have no number.
+  const num = n ? `<span class="src-n">${n}</span>` : '<span class="src-n" aria-label="Not cited directly">·</span>'
+  return `<li id="src-${k}">${num}<div><p>${bits.join('. ')}. ${back}</p>${extra.length ? `<p class="src-extra">${extra.join(' ')}</p>` : ''}</div></li>`
+}
+
+// The sources of a post, grouped by category (categories.sources in site.json, in that order).
+// Within a group they keep their citation numbers, in number order.
+function sourcesSection(post, order, uses, viaOnly) {
+  const cats = config.categories.sources
+  const groups = Object.keys(cats).map((c) => ({
+    c,
+    keys: [...order, ...viaOnly].filter((k) => post.sources[k].category === c),
+  })).filter((g) => g.keys.length)
+  const total = order.length + viaOnly.length
+  const index = groups.map((g) => `<a href="#sources-${g.c}">${esc(cats[g.c])}</a><span class="count">${g.keys.length}</span>`).join('')
+  return `<section class="sources" id="sources">
+<h2>Sources</h2>
+<p class="src-lead">${total} sources, grouped by kind. The numbers match the citations in the text.</p>
+<nav class="src-index" aria-label="Kinds of source">${index}</nav>
+${groups.map((g) => `<section class="src-group" id="sources-${g.c}" aria-labelledby="sources-${g.c}-h">
+<h3 id="sources-${g.c}-h">${esc(cats[g.c])}</h3>
+<ol class="src-list">
+${g.keys.map((k) => sourceItem(post, k, uses, order.includes(k) ? order.indexOf(k) + 1 : 0)).join('\n')}
+</ol>
+</section>`).join('\n')}
+</section>`
 }
 
 function postPage(post, vis) {
@@ -193,13 +223,7 @@ ${toc}
 ${html}
 </article>
 ${deck}
-<section class="sources" id="sources">
-<h2>Sources</h2>
-<ol>
-${order.map((k) => sourceItem(post, k, uses)).join('\n')}
-</ol>
-${viaOnly.length ? `<h3>Quoted through</h3>\n<ul>\n${viaOnly.map((k) => sourceItem(post, k, uses)).join('\n')}\n</ul>` : ''}
-</section>
+${sourcesSection(post, order, uses, viaOnly)}
 </div>
 </div>
 ${spy}`,
@@ -212,8 +236,8 @@ const postRow = (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc
 
 function readingRow(r) {
   const meta = [esc(r.author), r.published ? longDate(r.published) : ''].filter(Boolean).join(', ')
-  const tags = (r.tags ?? []).map((t) => `<span class="rl-tag">${esc(t)}</span>`).join('')
-  return `<li><a href="${esc(r.url)}" rel="noopener"><span class="name">${esc(r.title)}</span><span class="when">${meta}</span>${r.note ? `<span class="sub">${esc(r.note)}</span>` : ''}${tags ? `<span class="rl-tags">${tags}</span>` : ''}</a></li>`
+  // The category heading does the grouping, so the tags stay in the YAML and off the page.
+  return `<li><a href="${esc(r.url)}" rel="noopener"><span class="name">${esc(r.title)}</span><span class="when">${meta}</span>${r.note ? `<span class="sub">${esc(r.note)}</span>` : ''}</a></li>`
 }
 
 function home() {
@@ -239,6 +263,20 @@ ${list.slice(0, 5).map(readingRow).join('\n')}
   }))
 }
 
+// The reading list grouped by category (categories.reading in site.json, in that order),
+// newest first within each group.
+function readingGroups() {
+  const cats = config.categories.reading
+  const groups = Object.keys(cats).map((c) => ({ c, items: list.filter((r) => r.category === c) })).filter((g) => g.items.length)
+  return `<nav class="src-index rl-index" aria-label="Topics">${groups.map((g) => `<a href="#${g.c}">${esc(cats[g.c])}</a><span class="count">${g.items.length}</span>`).join('')}</nav>
+${groups.map((g) => `<section class="block rl-group" id="${g.c}">
+<h2>${esc(cats[g.c])}</h2>
+<ul class="list reading">
+${g.items.map(readingRow).join('\n')}
+</ul>
+</section>`).join('\n')}`
+}
+
 function reading() {
   write('/reading/', page({
     title: `Reading list · ${config.title}`,
@@ -246,11 +284,9 @@ function reading() {
     path: '/reading/',
     content: `<section class="intro-panel">
 <h1>Reading list</h1>
-<p class="lead">Articles and talks I found worth reading, mostly about building software with AI agents, newest first.</p>
+<p class="lead">Articles and talks I found worth reading, mostly about building software with AI agents, grouped by topic and newest first.</p>
 </section>
-<ul class="list reading">
-${list.map(readingRow).join('\n')}
-</ul>`,
+${readingGroups()}`,
   }))
 }
 
