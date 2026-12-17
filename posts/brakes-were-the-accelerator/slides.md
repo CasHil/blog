@@ -198,16 +198,16 @@ clicks: 3
 <!--
 BUT waiting is only one cost. Kristen Maevyn ("The Decoherence Trap", 14 October 2026) names a worse one: decoherence, "the accumulation of locally valid but mutually incompatible or redundant models within a system, such that the cost of change is dominated by translating among those models and preventing unintended side-effects." She calls it "by far, the worst form of tech debt."
 
-Walk through it with our own state migration, one click each:
-1. One model. Every screen reads its payments from the Redux store. Easy to reason about: you know where the data lives.
-2. Half migrated. The list and the overview already read from TanStack Query; the detail screen still reads from Redux. The same payment now exists twice. Which copy is right? Harder to reason about, and only someone who knows both systems can answer. Her words: it "requires far more expertise and skill than working with either system alone".
-3. One change, "mark a payment as paid", now has to happen in both places: dispatch for the saga, invalidate the query, and translate between Immutable and plain objects. Miss one and a screen shows old data. That's the cost of change "dominated by translating", plus the side effects.
+Walk through it with a made-up frontend halfway through a state migration, one click each:
+1. One model. Every screen reads its orders from one store. Easy to reason about: you know where the data lives.
+2. Half migrated. The list and the overview already read from a new query cache; the detail screen still reads from the old store. The same order now exists twice. Which copy is right? Harder to reason about, and only someone who knows both systems can answer. Her words: it "requires far more expertise and skill than working with either system alone".
+3. One change, "mark as shipped", now has to happen in both places: update the old store, invalidate the query, and translate between the two data shapes. Miss one and a screen shows old data. That's the cost of change "dominated by translating", plus the side effects.
 
 Why it matters with agents: "Decoherence grows or shrinks only when changes are made to the system." Agents make changes fast, so they can grow it fast, and an agent copies whichever of the two ways it reads first. Under pressure it gets worse: experts "just stop earlier and do something they're pretty sure will work", which makes the next change harder still.
 
 Her way out, which comes back at the end of the talk: finish the transition ("you would really want to complete the process"), or back out. Don't start the next one first.
 
-The picture is an illustration of our situation, not a measurement.
+The picture is an illustration, not a measurement.
 -->
 
 ---
@@ -218,13 +218,13 @@ The picture is an illustration of our situation, not a measurement.
 <li><span>Fetching</span> Two HTTP clients</li>
 <li><span>State</span> Old store and new cache</li>
 <li><span>Styling</span> Two CSS systems</li>
-<li><span>Types</span> TypeScript, half migrated</li>
+<li><span>Tests</span> Two test runners</li>
 </ul>
 
 <!--
 Say: built up over years, and agents copy whichever they read first.
 
-Our own decoherence. Each choice made sense when it was made. State is the clearest case: our migration plan moves Redux, redux-saga and Immutable to TanStack Query and React context, and until it's done every change has to know both. Together, every change has to know both ways, and an agent copies whichever one it happens to read first.
+Generic cases, common in any codebase a few years old. Each choice made sense when it was made. Until a migration is finished, every change has to know both ways, and an agent copies whichever one it happens to read first.
 
 Data from CMU (He et al., MSR 2026, 806 projects that adopted Cursor): commits up 55% in the first month, gone after two months. Code complexity up 42%, and it stayed. That complexity was a main cause of the later slowdown.
 
@@ -300,14 +300,14 @@ clicks: 2
 
 # Put each rule where nobody has to remember it
 
-<LayerLadder :stop="1" label="the rule from the review comment" stuck="Often still at the bottom: migrations run by hand" />
+<LayerLadder :stop="1" label="the rule from the review comment" stuck="Often still at the bottom: “update the changelog”" />
 
 <!--
 Lauren Tan's ladder, strongest first. A fix in a higher layer doesn't depend on anyone remembering it, human or agent. Prose is the weakest layer: her /no-prose turns every claim in AGENTS.md into a type, test or lint, and deletes the prose.
 
 Dex Horthy on why prose fails: frontier models "could only follow about 150 to 200 instructions" (MLOps Community, March 2026). Every line in AGENTS.md spends that budget.
 
-On the last click, the hollow dot shows what we still keep at the bottom: database migrations someone runs by hand on every environment. We know; it's on the list for when we make time. No need to dwell on it.
+On the last click, the hollow dot shows a rule many teams still keep at the bottom: "update the changelog", which only works when someone remembers.
 
 Our comment stops at the lint layer, one below types, and that is where the dot stops: a rule against new comments that don't carry information. Matt Pocock in office hours: "Code comments are a smell… lint against new comments and ratchet the rest down."
 -->
@@ -694,7 +694,7 @@ Kristen Maevyn, who wrote the decoherence essay: agents can't repair it either. 
 <!--
 The strongest counterargument, from the decoherence essay. If we let systems grow until only agents can maintain them, and the agents can't do the repair work, we're "locked into a development model that slowly degrades our systems no matter how much effort we put into fixing them". She calls it Decoherence Collapse, and she's more afraid of it than of superintelligence.
 
-Her way out: "Decoherence only ever changes when the systems themselves change", so we can always stop and back out. But "if we improve it just enough to go back to our old patterns, we'll only be restarting the cycle." For us: finish the TypeScript migration before starting the next one.
+Her way out: "Decoherence only ever changes when the systems themselves change", so we can always stop and back out. But "if we improve it just enough to go back to our old patterns, we'll only be restarting the cycle." For a team: finish one migration before starting the next.
 
 She's skeptical of AI in general ("we don't want the machine driving us, we want to be driving the machine"). Worth saying out loud: the brakes are how we stay the ones driving.
 -->
