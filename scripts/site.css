@@ -143,3 +143,13 @@ main { padding-bottom: 48px; }
 .sources cite { font-style: normal; color: var(--indigo); }
 .rl-index { margin: -24px 0 40px; }
 .rl-group { scroll-margin-top: 24px; }
+
+/* AI label (0rwx.com) */
+.ai-badge { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; text-decoration: none; align-self: center; }
+.ai-badge svg { width: 36px; height: 36px; flex: none; }
+.ai-badge:hover span { text-decoration: underline; }
+.ai-levels { list-style: none; padding: 0; margin: 32px 0; display: grid; gap: 24px; max-width: 40em; }
+.ai-levels li { display: flex; gap: 20px; align-items: center; }
+.ai-levels svg { width: 64px; height: 64px; flex: none; }
+.ai-levels .name { font-weight: 700; margin: 0 0 4px; }
+.ai-levels p { margin: 0; }
