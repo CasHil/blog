@@ -23,7 +23,7 @@ const out = join(root, 'dist', 'site')
 const cacheFile = join(root, 'dist', 'deck-cache.json')
 const theme = resolve(root, '..', 'slidev-brand', 'theme')
 // Bump when the deck build or its post-processing changes, so cached decks are rebuilt.
-const DECK_VERSION = 1
+const DECK_VERSION = 2
 
 const args = process.argv.slice(2)
 const withDrafts = args.includes('--drafts')
@@ -51,7 +51,13 @@ const posts = allPosts.filter((p) => withDrafts || !p.draft)
 
 const CSS_VERSION = createHash('sha256').update(readFileSync(join(root, 'scripts', 'site.css'))).digest('hex').slice(0, 8)
 
-function page({ title, content, description = '', path = '/', head = '' }) {
+// Every page shows which section it belongs to (NN/g: "where am I?"): posts and series pages
+// under Posts, the reading list under Reading list.
+const section = (path) => (path.startsWith('/reading/') ? '/reading/' : path === '/' || path.startsWith('/posts/') || path.startsWith('/series/') ? '/' : '')
+const navLink = (href, label, path) => `<a href="${href}"${section(path) === href ? ' aria-current="page"' : ''}>${label}</a>`
+
+function page({ title, content, description = '', path = '/', head = '', band = '' }) {
+  const header = `<header class="top"><a class="brand" href="/">${esc(config.title)}<span class="brand-sub">Blog</span></a><nav class="top-nav" aria-label="Site">${navLink('/', 'Posts', path)}${navLink('/reading/', 'Reading list', path)}<a href="${config.portfolio}">Portfolio<span class="ext" aria-hidden="true">↗</span></a></nav></header>`
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -64,7 +70,7 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 <link rel="stylesheet" href="/site.css?v=${CSS_VERSION}">
 ${head}</head>
 <body>
-<header class="top"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>${esc(config.title)}</a><nav class="top-nav" aria-label="Site"><a href="/">Posts</a><a href="/reading/">Reading list</a><a class="wide-only" href="${config.portfolio}">Portfolio</a></nav></header>
+${band ? `<div class="band">\n${header}\n${band}\n</div>` : header}
 <main>
 ${content}
 </main>
@@ -199,8 +205,10 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 </nav>` : ''
   const deck = post.deck ? `<section class="slides" id="slides">
 <h2>The slides</h2>
-<p>The talk this post comes from. Click into the slides and use the arrow keys, or <a href="/slides/${post.slug}/">open them full screen</a>.</p>
+<p>The talk this post comes from. Step through it here, or open it full screen. Presenter view shows the next slide and a timer, for when you give the talk yourself.</p>
 <div class="deck-frame"><iframe src="/slides/${post.slug}/" title="Slides: ${esc(post.title)}" loading="lazy" allowfullscreen></iframe></div>
+<div class="deck-bar"><div class="deck-step"><button type="button" data-key="ArrowLeft" aria-label="Previous step">←</button><span class="deck-at" aria-live="polite">1</span><button type="button" data-key="ArrowRight" aria-label="Next step">→</button></div><div class="deck-links"><a class="button fill" href="/slides/${post.slug}/">Full screen</a><a class="button line" href="/slides/${post.slug}/#/presenter/1">Presenter view</a></div></div>
+<script>${DECK_BAR}</script>
 </section>` : ''
   // Marks the section in view in the contents.
   const spy = toc ? `<script>(()=>{const l=new Map([...document.querySelectorAll('.toc a')].map((a)=>[a.hash.slice(1),a]));const s=[...l.keys()].map((id)=>document.getElementById(id)).filter(Boolean);let c;const f=()=>{let x=s[0];for(const e of s){if(e.getBoundingClientRect().top<innerHeight*0.3)x=e}if(x&&x!==c){c=x;l.forEach((a,id)=>id===x.id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}};addEventListener('scroll',f,{passive:true});f()})()</script>` : ''
@@ -264,20 +272,37 @@ function readingRow(r) {
 }
 
 function home() {
+  const [latest, ...older] = posts
+  const featured = latest ? `<section class="featured" aria-labelledby="latest">
+<p class="kicker">Latest post · <time datetime="${latest.date}">${longDate(latest.date)}</time></p>
+<h2 id="latest"><a href="/posts/${latest.slug}/">${esc(latest.title)}</a></h2>
+<p class="sub">${esc(latest.summary)}</p>
+<div class="actions"><a class="button fill" href="/posts/${latest.slug}/">Read the post</a>${latest.deck ? `<a class="button line" href="/slides/${latest.slug}/">Slides</a>` : ''}</div>
+<p class="when">${latest.series ? `Series: <a href="/series/${latest.series}/">${esc(config.series[latest.series].title)}</a> · ` : ''}<a href="/ai/">${esc(aiLevels[latest.ai].label)}</a></p>
+</section>` : '<p class="under">The first post is on its way.</p>'
   write('/', page({
     title: config.title,
     description: 'Posts by Casper Hildebrand, with a source for every claim and slides where a post comes from a talk.',
-    content: `<section class="intro-panel hero">
-<h1>Things I learn, with sources</h1>
-<p class="lead">I write here about what I'm learning, mostly about building software with AI agents. Every claim links to where it came from, and posts from a talk come with the slides.</p>
+    band: `<section class="hero">
+<div class="hero-text">
+<p class="hero-kicker"><img src="/me.jpg" alt="" width="40" height="40">Casper Hildebrand, software engineer</p>
+<h1>${esc(config.hero.title)}</h1>
+<p class="lead">${esc(config.hero.lead)}</p>
+${latest ? `<div class="actions"><a class="button fill" href="/posts/${latest.slug}/">Read the latest post</a><a class="button line" href="/reading/">Reading list</a></div>` : ''}
+</div>
+<figure class="gate-fig" aria-labelledby="gate-cap">
+<div class="gate-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>
+<canvas aria-hidden="true"></canvas>
+<p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>
+<figcaption id="gate-cap">AI agents open pull requests faster than anyone can read them. If every one waits for a human, they pile up and bugs still slip through. Put automated checks first, and the bad ones bounce while the rest merge. That's the idea behind <a href="${latest ? `/posts/${latest.slug}/` : '/'}">my latest post</a>.</figcaption>
+</figure>
 </section>
+<script>${readFileSync(join(root, 'scripts', 'hero.js'), 'utf8')}</script>`,
+    content: `${featured}
+${older.length ? `<section class="block">\n<h2>Earlier posts</h2>\n<ul class="list">\n${older.map(postRow).join('\n')}\n</ul>\n</section>` : ''}
+${seriesKeys().length > 1 ? `<section class="block">\n<h2>Series</h2>\n<ul class="list">\n${seriesKeys().map(seriesRow).join('\n')}\n</ul>\n</section>` : ''}
 <section class="block">
-<h2>Posts</h2>
-${posts.length ? `<ul class="list">\n${posts.map(postRow).join('\n')}\n</ul>` : '<p class="under">The first post is on its way.</p>'}
-</section>
-${seriesKeys().length ? `<section class="block">\n<h2>Series</h2>\n<ul class="list">\n${seriesKeys().map(seriesRow).join('\n')}\n</ul>\n</section>` : ''}
-<section class="block">
-<h2>Recently on my reading list</h2>
+<h2>From my reading list</h2>
 <ul class="list">
 ${list.slice(0, 5).map(readingRow).join('\n')}
 </ul>
@@ -367,6 +392,7 @@ function assets() {
     const [weight, style = 'normal'] = String(w).split('-')
     return `@font-face{font-family:"${family}";font-weight:${weight};font-style:${style};font-display:swap;src:url(/fonts/${name}) format("woff2")}`
   })
+  copyFileSync(join(root, 'assets', 'me.jpg'), join(out, 'me.jpg'))
   writeFileSync(join(out, 'site.css'), `${faces.join('\n')}\n${readFileSync(join(root, 'scripts', 'site.css'), 'utf8')}`)
   writeFileSync(join(out, '_headers'), '/slides/*/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
   writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${config.domain}/sitemap.xml\n`)
@@ -394,6 +420,13 @@ function publicSlides(post) {
   return `${text.trimEnd()}\n\n---\nlayout: statement\n---\n\n# Every claim on these slides has a source\n\nThe post lists them all, at ${config.domain.replace(/^https:\/\//, '')}\n`
 }
 
+const DECK_CONTROLS = '.slidev-slide-container>.absolute.bottom-0.left-0{opacity:.85!important}.slidev-slide-container>.absolute.bottom-0.left-0:hover,.slidev-slide-container>.absolute.bottom-0.left-0:focus-within{opacity:1!important}'
+
+// The controls under an embedded deck. The deck is on the same site, so the buttons send it the
+// arrow keys (that keeps Slidev's clicks), Slidev's own bar is hidden inside the frame, and the
+// counter follows the deck's address. Full screen and presenter view open the deck itself.
+const DECK_BAR = `(()=>{const f=document.querySelector('.deck-frame iframe'),at=document.querySelector('.deck-at');if(!f)return;let total='';const show=()=>{try{const w=f.contentWindow,m=w.location.hash.match(/^#\\/(\\d+)/);if(!total){const t=w.document.querySelector('nav')?.textContent.match(/\\/\\s*(\\d+)/);if(t)total=t[1]}at.textContent=(m?m[1]:'1')+(total?' / '+total:'')}catch(e){}};f.addEventListener('load',()=>{const d=f.contentDocument,st=d.createElement('style');st.textContent='.slidev-slide-container>.absolute.bottom-0.left-0{display:none!important}';d.head.append(st);f.contentWindow.addEventListener('hashchange',show);setTimeout(show,400)});document.querySelectorAll('.deck-step button').forEach((b)=>b.addEventListener('click',()=>{const w=f.contentWindow;for(const t of['keydown','keyup'])w.dispatchEvent(new w.KeyboardEvent(t,{key:b.dataset.key,code:b.dataset.key,bubbles:true}));setTimeout(show,150)}))})()`
+
 function buildDeck(post) {
   const tmp = join(post.map, '.site-slides.md')
   writeFileSync(tmp, publicSlides(post))
@@ -406,7 +439,13 @@ function buildDeck(post) {
     p.stderr.on('data', (d) => { log += d })
     p.on('close', (status) => {
       rmSync(tmp, { force: true })
-      if (status === 0) rmSync(join(target, '_redirects'), { force: true })
+      if (status === 0) {
+        rmSync(join(target, '_redirects'), { force: true })
+        // Slidev hides its controls until the pointer is over them, so on a phone or in the
+        // embed nobody finds them. Keep them on screen, a little quieter until used.
+        const index = join(target, 'index.html')
+        writeFileSync(index, readFileSync(index, 'utf8').replace('</head>', `<style>${DECK_CONTROLS}</style>\n</head>`))
+      }
       done({ ok: status === 0, log })
     })
   })

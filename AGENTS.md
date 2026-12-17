@@ -11,7 +11,8 @@ My public blog at blog.cashil.dev (chosen on 17 December 2026 over agentic.cashi
 | `posts/<slug>/sources.yaml` | Every source the post cites, by key (fields in the file's header) |
 | `posts/<slug>/slides.md`, `components/`, `visuals.ts`, `style.css` | Optional Slidev deck in my brand (`../slidev-brand/theme`) |
 | `reading-list.yaml` | The reading list, newest first, each item with a `category` (fields in the file's header) |
-| `site.json` | Title, domain, author, licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), the source and reading-list categories, Cloudflare project `blog` |
+| `assets/me.jpg` | My photo on the home page (the same one as on cashil.dev, 320px) |
+| `site.json` | Title, domain, author, the home page hook (`hero`: the headline and the line under it), licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), the source and reading-list categories, Cloudflare project `blog` |
 | `scripts/posts.mjs` | Reads posts, sources and the reading list, and holds the source rules |
 | `scripts/check.mjs` | `pnpm run check`: the source rules only |
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
