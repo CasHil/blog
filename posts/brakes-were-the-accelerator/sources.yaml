@@ -1,5 +1,6 @@
 # Every source this post cites. The post refers to a source as [@key].
-# Fields: author, title, url (or where, for sources without a public link), published,
+# Fields: author, title, category (a key of categories.sources in site.json: the sources list
+# is grouped by it), url (or where, for sources without a public link), published,
 # accessed (when the claim was checked against the source), via (a secondary quote: the key
 # of the page that quoted it), note (a caveat shown under the source).
 # Research for the talk this post is based on was done on 15 and 16 December 2026.
@@ -7,6 +8,7 @@
 pocock-timeline:
   author: Matt Pocock
   title: A month-by-month timeline of AI coding, November 2025 to November 2026
+  category: post
   where: Post on X, December 2026
   published: 2026-12
   accessed: 2026-12-16
@@ -15,6 +17,7 @@ pocock-timeline:
 willison-lenny:
   author: Simon Willison
   title: Lenny's Podcast
+  category: talk
   url: https://simonwillison.net/2026/Nov/29/lennys-podcast/
   published: 2026-11-29
   accessed: 2026-12-15
@@ -22,6 +25,7 @@ willison-lenny:
 octoverse:
   author: GitHub
   title: Octoverse 2026
+  category: research
   url: https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
   published: 2026-10-28
   accessed: 2026-12-15
@@ -29,6 +33,7 @@ octoverse:
 cherny-x:
   author: Boris Cherny
   title: Posts on X about code review at Anthropic
+  category: post
   url: https://x.com/bcherny/status/2031089411820228645
   published: 2026-03-10
   accessed: 2026-12-16
@@ -37,6 +42,7 @@ cherny-x:
 osmani-factories:
   author: Addy Osmani
   title: Software Factories, Light and Dark
+  category: article
   url: https://addyosmani.com/blog/software-factories/
   published: 2026-07-20
   accessed: 2026-12-16
@@ -44,6 +50,7 @@ osmani-factories:
 beck-trust:
   author: Kent Beck
   title: Trust is the binding constraint
+  category: article
   url: https://newsletter.kentbeck.com/p/trust-is-the-binding-constraint
   published: 2026-10-30
   accessed: 2026-12-15
@@ -51,6 +58,7 @@ beck-trust:
 chen-stratton:
   author: Fiona Chen and James Stratton
   title: Artificial Intelligence in the Firm
+  category: research
   url: https://fion.ac/jellyfish.pdf
   published: 2026-11-19
   accessed: 2026-12-16
@@ -59,6 +67,7 @@ chen-stratton:
 pocock-apr:
   author: Matt Pocock
   title: Talk, April 2026
+  category: talk
   url: https://youtu.be/-QFHIoCo-Ko
   published: 2026-04-24
   accessed: 2026-12-16
@@ -66,7 +75,8 @@ pocock-apr:
 bonnet:
   author: Bryan Bonnet
   title: Why Agentic Coding Feels More Draining Than Manual Coding
-  where: PDF, 3 December 2026
+  category: research
+  url: https://research.google/pubs/why-agentic-coding-feels-more-draining-than-manual-coding/
   published: 2026-12-03
   accessed: 2026-12-16
   note: The author calls it a hypothesis built on research, not a study of engineers using agents.
@@ -74,6 +84,7 @@ bonnet:
 metr:
   author: Joel Becker et al. (METR)
   title: Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity
+  category: research
   url: https://arxiv.org/abs/2507.09089
   published: 2025-07
   accessed: 2026-12-16
@@ -81,15 +92,17 @@ metr:
 
 faros:
   author: Faros AI
-  title: The AI Productivity Paradox
-  where: Report, July 2025
-  published: 2025-07
-  accessed: 2026-12-16
+  title: The AI Productivity Paradox Report 2025
+  category: research
+  url: https://www.faros.ai/blog/ai-productivity-paradox-report-2025
+  published: 2025-07-23
+  accessed: 2026-12-17
   via: bonnet
 
 anthropic-ci:
   author: Anthropic
   title: Agentic coding is straining CI. Here's how we scaled test impact analysis at Anthropic
+  category: article
   url: https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic
   published: 2026-09
   accessed: 2026-12-15
@@ -97,6 +110,7 @@ anthropic-ci:
 orosz-openai:
   author: Gergely Orosz
   title: Inside OpenAI's agentic software factory
+  category: article
   url: https://newsletter.pragmaticengineer.com/p/openai-software-factory
   published: 2026-09-15
   accessed: 2026-12-15
@@ -104,6 +118,7 @@ orosz-openai:
 maevyn:
   author: Kristen Maevyn
   title: The Decoherence Trap
+  category: article
   url: https://maevyn.codes/decoherence
   published: 2026-10-14
   accessed: 2026-12-16
@@ -111,6 +126,7 @@ maevyn:
 he-cursor:
   author: Hao He et al. (Carnegie Mellon University)
   title: Does AI-assisted coding deliver? A study of Cursor adoption (MSR 2026)
+  category: research
   url: https://arxiv.org/abs/2511.04427
   published: 2025-11
   accessed: 2026-12-16
@@ -118,6 +134,7 @@ he-cursor:
 liu-commits:
   author: Yue Liu et al.
   title: Quality issues in AI-authored commits
+  category: research
   url: https://arxiv.org/abs/2603.28592
   published: 2026-03
   accessed: 2026-12-16
@@ -125,6 +142,7 @@ liu-commits:
 karpathy:
   author: Andrej Karpathy
   title: Talk at AI Engineer, May 2026
+  category: talk
   url: https://www.youtube.com/watch?v=96jN2OCOfLs
   published: 2026-05-02
   accessed: 2026-12-16
@@ -132,6 +150,7 @@ karpathy:
 pocock-course:
   author: Matt Pocock
   title: Software Factories for Real Engineers (cohort 005)
+  category: book
   url: https://www.aihero.dev
   published: 2026-11
   accessed: 2026-12-15
@@ -140,6 +159,7 @@ pocock-course:
 tan-trust:
   author: Lauren Tan
   title: Trust before parallel
+  category: article
   url: https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/
   published: 2026
   accessed: 2026-12-15
@@ -148,6 +168,7 @@ tan-trust:
 tan-noprose:
   author: Lauren Tan
   title: "/no-prose in pstack (cursor/plugins pull request #1422)"
+  category: post
   url: https://github.com/cursor/plugins/pull/1422
   published: 2026-12-04
   accessed: 2026-12-15
@@ -155,6 +176,7 @@ tan-noprose:
 tan-slop:
   author: Lauren Tan
   title: All Code Is Slop (Except Mine), AI Engineer
+  category: talk
   url: https://sozai.app/transcript/all-code-is-slop-lauren-tan-spacexsi/
   published: 2026-11
   accessed: 2026-12-16
@@ -163,12 +185,16 @@ tan-slop:
 pragprog:
   author: Andy Hunt and Dave Thomas
   title: The Pragmatic Programmer
+  category: book
+  url: https://www.oreilly.com/library/view/the-pragmatic-programmer/020161622X/
   where: Book, Addison-Wesley, 1999
   published: 1999
+  accessed: 2026-12-17
 
 horthy-mlops:
   author: Dex Horthy
   title: Talk at MLOps Community
+  category: talk
   url: https://youtu.be/YwZR6tc7qYg
   published: 2026-03-24
   accessed: 2026-12-16
@@ -176,6 +202,7 @@ horthy-mlops:
 horthy-pe:
   author: Dex Horthy
   title: Context engineering with Dex Horthy (The Pragmatic Engineer)
+  category: talk
   url: https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy
   published: 2026-07-15
   accessed: 2026-12-15
@@ -183,6 +210,7 @@ horthy-pe:
 cherny-pe:
   author: Boris Cherny
   title: The Pragmatic Engineer podcast, March 2026 (from 41:08)
+  category: talk
   url: https://youtu.be/julbw1JuAz0?t=2468
   published: 2026-03
   accessed: 2026-12-16
@@ -190,6 +218,7 @@ cherny-pe:
 pocock-pr:
   author: Matt Pocock
   title: Fixing the PR bottleneck, AI Engineer Paris
+  category: talk
   url: https://ai.engineer/talks/LlgiOCmFG_w-fixing-pr-bottleneck
   published: 2026
   accessed: 2026-12-15
@@ -197,6 +226,7 @@ pocock-pr:
 pocock-skills:
   author: Matt Pocock
   title: mattpocock/skills
+  category: post
   url: https://github.com/mattpocock/skills
   published: 2026
   accessed: 2026-12-15
@@ -204,12 +234,14 @@ pocock-skills:
 gh-cheatsheet:
   author: GitHub Docs
   title: Copilot customization cheat sheet
+  category: docs
   url: https://docs.github.com/en/copilot/reference/customization-cheat-sheet
   accessed: 2026-12-15
 
 osmani-audit:
   author: Addy Osmani
   title: Audit your agent files
+  category: article
   url: https://addyosmani.com/blog/audit-your-agent-files/
   published: 2026-08-27
   accessed: 2026-12-15
@@ -217,6 +249,7 @@ osmani-audit:
 osmani-outer:
   author: Addy Osmani
   title: Own the outer loop
+  category: article
   url: https://www.oreilly.com/radar/own-the-outer-loop/
   published: 2026-09-09
   accessed: 2026-12-15
@@ -224,6 +257,7 @@ osmani-outer:
 willison-review:
   author: Simon Willison
   title: More than just code review
+  category: article
   url: https://simonwillison.net/2026/Aug/22/more-than-just-code-review/
   published: 2026-08-22
   accessed: 2026-12-15
@@ -231,6 +265,7 @@ willison-review:
 willison-video:
   author: Simon Willison
   title: shot-scraper video
+  category: article
   url: https://simonwillison.net/2026/Dec/13/shot-scraper-video/
   published: 2026-12-13
   accessed: 2026-12-15
@@ -238,6 +273,7 @@ willison-video:
 ball-105:
   author: Thorsten Ball
   title: "Joy & Curiosity #105"
+  category: article
   url: https://registerspill.thorstenball.com/p/joy-and-curiosity-105
   published: 2026-11-08
   accessed: 2026-12-15
@@ -245,12 +281,14 @@ ball-105:
 gh-code-review:
   author: GitHub Docs
   title: Using Copilot code review
+  category: docs
   url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review
   accessed: 2026-12-15
 
 gh-cr-dec15:
   author: GitHub Changelog
   title: Copilot code review Max, Adaptive, security scans and holiday discount
+  category: docs
   url: https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/
   published: 2026-12-15
   accessed: 2026-12-15
@@ -258,6 +296,7 @@ gh-cr-dec15:
 gh-cloud-security:
   author: GitHub Changelog
   title: Copilot coding agent now automatically validates code security and quality
+  category: docs
   url: https://github.blog/changelog/2025-10-28-copilot-coding-agent-now-automatically-validates-code-security-and-quality/
   published: 2025-10-28
   accessed: 2026-12-15
@@ -265,6 +304,7 @@ gh-cloud-security:
 steinberger-loops:
   author: Peter Steinberger
   title: Post on X about loops
+  category: post
   where: Post on X, June 2026
   published: 2026-06
   accessed: 2026-12-15
@@ -273,6 +313,7 @@ steinberger-loops:
 osmani-loop:
   author: Addy Osmani
   title: Loop Engineering
+  category: article
   url: https://addyosmani.com/blog/loop-engineering/
   published: 2026-06-07
   accessed: 2026-12-15
@@ -280,6 +321,7 @@ osmani-loop:
 osmani-practical:
   author: Addy Osmani
   title: Practical loop engineering
+  category: article
   url: https://www.oreilly.com/radar/practical-loop-engineering/
   published: 2026-11-02
   accessed: 2026-12-15
@@ -287,6 +329,7 @@ osmani-practical:
 loops-debate:
   author: Dex Horthy and Geoffrey Huntley
   title: The great loops debate, AI Engineer
+  category: talk
   url: https://ai.engineer/talks/c35YoMdnI78-great-loops-debate
   published: 2026
   accessed: 2026-12-15
@@ -294,6 +337,7 @@ loops-debate:
 latent-space:
   author: Latent Space
   title: AI Engineer World's Fair trends
+  category: article
   url: https://latent.space/p/aiewf26trends
   published: 2026-07-14
   accessed: 2026-12-15
@@ -301,18 +345,21 @@ latent-space:
 gh-automations:
   author: GitHub Docs
   title: About Copilot Automations
+  category: docs
   url: https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations
   accessed: 2026-12-15
 
 gh-aw:
   author: GitHub Docs
   title: About GitHub Agentic Workflows
+  category: docs
   url: https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows
   accessed: 2026-12-15
 
 gh-agent-merge:
   author: GitHub Changelog
   title: Agent Merge in the cloud adds review fixes and easier rollout at scale
+  category: docs
   url: https://github.blog/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/
   published: 2026-12-15
   accessed: 2026-12-15
@@ -320,6 +367,7 @@ gh-agent-merge:
 gh-billing:
   author: GitHub Changelog
   title: Updates to GitHub Copilot billing and plans
+  category: docs
   url: https://github.blog/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/
   published: 2026-06-01
   accessed: 2026-12-15
@@ -327,6 +375,7 @@ gh-billing:
 amp:
   author: StartupHub
   title: Quinn Slack, Amp killed mandatory code review
+  category: article
   url: https://www.startuphub.ai/ai-news/technology/2026/quinn-slack-amp-killed-mandatory-code-review
   published: 2026
   accessed: 2026-12-15

@@ -9,8 +9,8 @@ My public blog at blog.cashil.dev (chosen on 17 December 2026 over agentic.cashi
 | `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `tags` |
 | `posts/<slug>/sources.yaml` | Every source the post cites, by key (fields in the file's header) |
 | `posts/<slug>/slides.md`, `components/`, `visuals.ts`, `style.css` | Optional Slidev deck in my brand (`../slidev-brand/theme`) |
-| `reading-list.yaml` | The reading list, newest first (fields in the file's header) |
-| `site.json` | Title, domain, author, licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), Cloudflare project `blog` |
+| `reading-list.yaml` | The reading list, newest first, each item with a `category` (fields in the file's header) |
+| `site.json` | Title, domain, author, licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), the source and reading-list categories, Cloudflare project `blog` |
 | `scripts/posts.mjs` | Reads posts, sources and the reading list, and holds the source rules |
 | `scripts/check.mjs` | `pnpm run check`: the source rules only |
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
@@ -24,9 +24,10 @@ The point of this blog is that a reader can check everything. `pnpm run check` (
 
 - a post cites `[@key]` that isn't in its `sources.yaml`, or a source is never cited;
 - a source has no author and title, no `url` or `where`, or a `url` without `accessed` (the date someone checked the claim against the source);
+- a source or reading-list item has no `category`, or one that isn't in `site.json` (`categories.sources`: studies, articles, talks, books, docs, posts; `categories.reading`: topics). The post's sources are grouped by kind and keep their citation numbers; the reading list is grouped by topic, newest first in each group;
 - a paragraph or list in a post states a number or a quote without citing anything. A block that is my own example or experience starts with `<!-- own -->` on its own line.
 
-Cite with `[@key]`, or `[@a; @b]` for several. A quote that reached us through another page gets `via: <key of that page>`, and the site says "Quoted via". Say in `note:` when a source is weak (a preprint, a transcript, a write-up by someone else). Never cite my private notes or files: readers don't have them.
+Give every source a `url` when one exists, even for a book or a report: readers should be able to click through. Cite with `[@key]`, or `[@a; @b]` for several. A quote that reached us through another page gets `via: <key of that page>`, and the site says "Quoted via". Say in `note:` when a source is weak (a preprint, a transcript, a write-up by someone else). Never cite my private notes or files: readers don't have them.
 
 Slides aren't checked by the script. Every number or quote on a slide must also be in the post with its source; the site adds a last slide that points readers to the post's sources.
 
