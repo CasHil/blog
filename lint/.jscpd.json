@@ -1,0 +1,10 @@
+{
+  "minLines": 6,
+  "minTokens": 60,
+  "format": ["javascript", "typescript", "vue"],
+  "ignore": ["**/node_modules/**", "**/dist/**", "**/.slidev/**"],
+  "reporters": ["json"],
+  "output": "node_modules/.cache/jscpd",
+  "silent": true,
+  "gitignore": true
+}

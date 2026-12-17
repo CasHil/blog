@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+// Lint ratchet for the code in tooling/projects: Oxlint (correctness, suspicious,
+// complexity caps) and jscpd (copy-paste), counted per file and rule against
+// baseline.json. A file may never gain findings; when it loses some, lower the baseline.
+//   pnpm run ratchet             check
+//   pnpm run ratchet -- --update write baseline.json (only ever to lower it)
+//   pnpm run ratchet -- --base <ref>  also fail when baseline.json is higher than at <ref> (CI)
+// Same idea as cashil.dev's scripts/lint-ratchet.mjs.
+import { spawnSync } from 'node:child_process'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const repo = resolve(here, '../..')
+const TARGETS = ['tooling/projects/blog', 'tooling/projects/informatica']
+const BASELINE = join(here, 'baseline.json')
+const update = process.argv.includes('--update')
+const baseRef = process.argv.includes('--base') ? process.argv[process.argv.indexOf('--base') + 1] : null
+const bin = (name) => join(here, 'node_modules/.bin', name)
+
+function lint() {
+  const run = spawnSync(bin('oxlint'), ['-c', join(here, '.oxlintrc.json'), '-f', 'json', ...TARGETS], {
+    cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+  })
+  if (!run.stdout) { console.error(run.stderr || 'oxlint printed nothing'); process.exit(2) }
+  return JSON.parse(run.stdout).diagnostics.map((d) => ({
+    file: d.filename, code: d.code, line: d.labels?.[0]?.span?.line, message: d.message, help: d.help,
+  }))
+}
+
+function duplicates(target) {
+  const report = join(here, 'node_modules/.cache/jscpd', target, 'jscpd-report.json')
+  const run = spawnSync(bin('jscpd'), ['--config', join(here, '.jscpd.json'), '--output', dirname(report), '.'], {
+    cwd: join(repo, target), encoding: 'utf8',
+  })
+  if (run.status !== 0 || !existsSync(report)) { console.error(run.stderr || 'jscpd wrote no report'); process.exit(2) }
+  const help = 'A copy drifts from its original and the next fix lands in only one of them: extract the shared part and call it from both places.'
+  const path = (name) => join(target, name)
+  return JSON.parse(readFileSync(report, 'utf8')).duplicates.flatMap(({ firstFile: a, secondFile: b, lines }) =>
+    [[a, b], [b, a]].map(([x, y]) => ({
+      file: path(x.name), code: 'jscpd(duplicate)', line: x.start,
+      message: `${lines} lines duplicated in ${path(y.name)}:${y.start}`, help,
+    })))
+}
+
+const findings = [...lint(), ...TARGETS.flatMap(duplicates)]
+const counts = {}
+for (const f of findings) counts[`${f.file} ${f.code}`] = (counts[`${f.file} ${f.code}`] ?? 0) + 1
+const sorted = Object.fromEntries(Object.entries(counts).sort(([a], [b]) => a.localeCompare(b)))
+
+if (update) {
+  writeFileSync(BASELINE, `${JSON.stringify(sorted, null, 2)}\n`)
+  console.log(`Wrote tooling/lint/baseline.json: ${findings.length} known findings.`)
+  process.exit(0)
+}
+
+const baseline = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8')) : {}
+
+if (baseRef) {
+  const old = spawnSync('git', ['show', `${baseRef}:tooling/lint/baseline.json`], { cwd: repo, encoding: 'utf8' })
+  const before = old.status === 0 ? JSON.parse(old.stdout) : {}
+  const raised = Object.keys(baseline).filter((k) => baseline[k] > (before[k] ?? 0))
+  if (old.status === 0 && raised.length) {
+    console.error('Lint ratchet: baseline.json went up. It may only go down: fix the findings instead.\n')
+    for (const k of raised) console.error(`${k}  ${before[k] ?? 0} -> ${baseline[k]}`)
+    process.exit(1)
+  }
+}
+const keys = new Set([...Object.keys(baseline), ...Object.keys(sorted)])
+const grew = [...keys].filter((k) => (sorted[k] ?? 0) > (baseline[k] ?? 0))
+const shrank = [...keys].filter((k) => (sorted[k] ?? 0) < (baseline[k] ?? 0))
+
+if (grew.length) {
+  console.error('Lint ratchet: this change adds findings. Fix them; never raise the baseline to make them pass.\n')
+  for (const key of grew) {
+    console.error(`${key}  ${baseline[key] ?? 0} -> ${sorted[key]}`)
+    for (const f of findings.filter((x) => `${x.file} ${x.code}` === key)) {
+      console.error(`  line ${f.line ?? '?'}: ${f.message}${f.help ? `\n    ${f.help}` : ''}`)
+    }
+  }
+  process.exit(1)
+}
+if (shrank.length) {
+  console.error('Lint ratchet: findings went down. Lock that in with `pnpm run ratchet -- --update` in tooling/lint and commit baseline.json.\n')
+  for (const key of shrank) console.error(`${key}  ${baseline[key]} -> ${sorted[key] ?? 0}`)
+  process.exit(1)
+}
+console.log(`Lint ratchet: no new findings (${findings.length} known, tracked in tooling/lint/baseline.json).`)

@@ -1,0 +1,14 @@
+{
+  "name": "home-lint",
+  "private": true,
+  "type": "module",
+  "description": "Oxlint and jscpd ratchet for the code in tooling/projects (blog, informatica). See README.md.",
+  "scripts": {
+    "ratchet": "node ratchet.mjs"
+  },
+  "devDependencies": {
+    "jscpd": "5.4.3",
+    "oxlint": "1.98.0"
+  },
+  "packageManager": "pnpm@12.11.2"
+}
