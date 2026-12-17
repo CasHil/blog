@@ -1,0 +1,156 @@
+// Read posts, their sources and the reading list; check the source rules.
+// Used by check.mjs (the rules only) and site.mjs (the rules, then the pages).
+//
+// A post is a folder posts/<slug>/ with:
+//   post.md       frontmatter (title, summary, date, draft, series, tags) and the article in Markdown.
+//                 series is optional and must be a key of "series" in site.json.
+//                 Cite with [@key] or [@a; @b]; keys are in sources.yaml.
+//   sources.yaml  key -> { author, title, url | where, published, accessed, via, note }
+//   slides.md     optional Slidev deck (theme ../../../slidev-brand/theme), with components/.
+//
+// A post can show a deck visual (a .vue in its components/) as an interactive figure:
+//   ::: vis Decoherence 3          component name, then the number of steps (its slide's clicks)
+//   props: {"stop": 1}             optional: the props the slide passes, as JSON
+//   step: One model.               optional: one line per step, shown under the figure
+//   caption: What it shows. [@maevyn]
+//   :::
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const require = createRequire(join(root, 'package.json'))
+const yaml = require('js-yaml')
+
+export const CITE = /\[@([\w-]+(?:\s*;\s*@[\w-]+)*)\]/g
+export const VIS = /^::: vis (\w+)(?: (\d+))?\n([\s\S]*?)^:::$/gm
+
+// The fields of a ::: vis block: { name, steps, props, labels, caption }.
+export function parseVis(name, steps, inner) {
+  const vis = { name, steps: Number(steps ?? 0), props: {}, labels: [], caption: '' }
+  for (const line of inner.split('\n')) {
+    const m = line.match(/^(props|step|caption):\s*(.*)$/)
+    if (!m) continue
+    if (m[1] === 'props') vis.props = JSON.parse(m[2])
+    else if (m[1] === 'step') vis.labels.push(m[2])
+    else vis.caption = m[2]
+  }
+  return vis
+}
+const keysIn = (group) => group.split(';').map((k) => k.trim().replace(/^@/, ''))
+
+function splitFrontmatter(text, file) {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
+  if (!m) throw new Error(`${file}: no frontmatter`)
+  return { meta: yaml.load(m[1]) ?? {}, body: m[2], offset: m[1].split('\n').length + 2 }
+}
+
+const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ''))
+
+export function readPosts() {
+  const dir = join(root, 'posts')
+  return readdirSync(dir)
+    .filter((slug) => statSync(join(dir, slug)).isDirectory() && existsSync(join(dir, slug, 'post.md')))
+    .map((slug) => {
+      const map = join(dir, slug)
+      const file = join(map, 'post.md')
+      const { meta, body, offset } = splitFrontmatter(readFileSync(file, 'utf8'), file)
+      const sourcesFile = join(map, 'sources.yaml')
+      const sources = existsSync(sourcesFile) ? yaml.load(readFileSync(sourcesFile, 'utf8')) ?? {} : {}
+      for (const s of Object.values(sources)) for (const k of ['published', 'accessed']) if (s?.[k] != null) s[k] = isoDate(s[k])
+      return {
+        slug, map, file, body, offset, sources,
+        title: meta.title, summary: meta.summary, date: isoDate(meta.date),
+        draft: meta.draft === true, series: meta.series ?? null, tags: meta.tags ?? [],
+        deck: existsSync(join(map, 'slides.md')),
+      }
+    })
+    .sort((a, b) => b.date.localeCompare(a.date))
+}
+
+export function readReadingList() {
+  const list = yaml.load(readFileSync(join(root, 'reading-list.yaml'), 'utf8')) ?? []
+  for (const r of list) for (const k of ['published', 'added']) if (r[k] != null) r[k] = isoDate(r[k])
+  return list
+}
+
+// Blocks of Markdown separated by blank lines, outside code fences, with their first line number.
+function blocks(body) {
+  const out = []
+  let cur = null
+  let fence = false
+  body.split('\n').forEach((line, i) => {
+    if (/^\s*```/.test(line)) fence = !fence
+    if (fence || /^\s*```/.test(line)) { cur = null; return }
+    if (!line.trim()) { cur = null; return }
+    if (!cur) { cur = { line: i + 1, text: '' }; out.push(cur) }
+    cur.text += `${line}\n`
+  })
+  return out
+}
+
+// The claim rule: a paragraph or list that states a number or quotes someone must cite a
+// source. A block that starts with <!-- own --> is the author's own example or experience.
+const NEEDS_SOURCE = /\d|“|”|"/
+
+const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
+
+export function checkPost(post) {
+  const errors = []
+  const where = (line) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
+  if (post.series && !config.series?.[post.series]) errors.push(`${where()}: series ${post.series} is not in site.json`)
+  for (const k of ['title', 'summary', 'date']) if (!post[k]) errors.push(`${where()}: frontmatter needs ${k}`)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) errors.push(`${where()}: date must be YYYY-MM-DD`)
+
+  const used = new Set()
+  for (const b of blocks(post.body)) {
+    const text = b.text.replace(/`[^`]*`/g, '')
+    const cites = [...text.matchAll(CITE)].flatMap((m) => keysIn(m[1]))
+    cites.forEach((k) => used.add(k))
+    for (const k of cites) if (!post.sources[k]) errors.push(`${where(b.line)}: unknown source [@${k}]`)
+    if (/^#/.test(text)) continue
+    if (/^(<!-- own -->\n)?::: vis/.test(text)) {
+      const [, name, steps, inner] = [...text.matchAll(VIS)][0] ?? []
+      if (!name) { errors.push(`${where(b.line)}: a ::: vis block needs a name and a closing ::: line`); continue }
+      if (!existsSync(join(post.map, 'components', `${name}.vue`))) errors.push(`${where(b.line)}: no components/${name}.vue`)
+      try {
+        const vis = parseVis(name, steps, inner)
+        if (!vis.caption) errors.push(`${where(b.line)}: figure ${name} needs a caption`)
+        if (vis.labels.length && vis.labels.length !== vis.steps) errors.push(`${where(b.line)}: figure ${name} has ${vis.steps} steps but ${vis.labels.length} step lines`)
+      } catch { errors.push(`${where(b.line)}: figure ${name}: props is not valid JSON`) }
+    }
+    if (/^<!-- own -->/.test(text)) continue
+    const bare = text.replace(CITE, '').replace(/^\s*\d+\.\s/gm, '').replace(/^(::: vis .*|props: .*)$/gm, '')
+    if (!cites.length && NEEDS_SOURCE.test(bare)) {
+      errors.push(`${where(b.line)}: states a number or a quote without a source: "${text.trim().slice(0, 70)}…"`)
+    }
+  }
+
+  for (const [k, s] of Object.entries(post.sources)) {
+    const at = `posts/${post.slug}/sources.yaml: ${k}`
+    if (!used.has(k) && !Object.values(post.sources).some((o) => o?.via === k)) errors.push(`${at}: never cited`)
+    if (!s?.author || !s?.title) errors.push(`${at}: needs author and title`)
+    if (!s?.url && !s?.where) errors.push(`${at}: needs url or where`)
+    if (s?.url && !/^https:\/\//.test(s.url)) errors.push(`${at}: url must start with https://`)
+    if (s?.url && !s?.accessed) errors.push(`${at}: needs accessed (the date the claim was checked)`)
+    if (s?.via && !post.sources[s.via]) errors.push(`${at}: via ${s.via} is not a source of this post`)
+  }
+  return errors
+}
+
+export function checkReadingList(list) {
+  const errors = []
+  list.forEach((r, i) => {
+    const at = `reading-list.yaml item ${i + 1}${r?.title ? ` (${r.title})` : ''}`
+    for (const k of ['title', 'author', 'url', 'added']) if (!r?.[k]) errors.push(`${at}: needs ${k}`)
+    if (r?.url && !/^https:\/\//.test(r.url)) errors.push(`${at}: url must start with https://`)
+  })
+  return errors
+}
+
+export function checkAll() {
+  const posts = readPosts()
+  const list = readReadingList()
+  return { posts, list, errors: [...posts.flatMap(checkPost), ...checkReadingList(list)] }
+}

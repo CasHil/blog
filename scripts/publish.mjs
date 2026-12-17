@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+// Build the site from main and deploy it to Cloudflare Pages.
+//   pnpm run deploy                     checks that you are on an up-to-date, clean main, builds
+//                                       dist/site/ without drafts and deploys it to production
+//   pnpm run deploy --preview            builds with drafts and deploys to a preview URL
+//                                       (<hash>.<project>.pages.dev); any branch is allowed
+//   pnpm run deploy --dry               build and check only, no upload
+// Needs `pnpm exec wrangler login` once on the machine (wrangler is a dev dependency). The Pages project name comes from site.json;
+// the script creates the project when it doesn't exist yet. Builds run locally, never in
+// GitHub Actions or a Cloudflare build: the repo is private and the free minutes are scarce.
+import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { root } from './posts.mjs'
+
+const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
+const args = process.argv.slice(2)
+const preview = args.includes('--preview')
+const dry = args.includes('--dry')
+const win = process.platform === 'win32'
+
+function run(cmd, cmdArgs, options = {}) {
+  // Windows can only start pnpm.cmd through a shell.
+  const r = spawnSync(win && cmd === 'pnpm' ? 'pnpm.cmd' : cmd, cmdArgs, { cwd: root, encoding: 'utf8', shell: win && cmd === 'pnpm', ...options })
+  if (r.error) throw r.error
+  return r
+}
+const git = (...a) => run('git', a).stdout.trim()
+function stop(message) {
+  console.error(message)
+  process.exit(1)
+}
+
+const branch = git('rev-parse', '--abbrev-ref', 'HEAD')
+const dirty = git('status', '--porcelain', '--', '.', '../slidev-brand')
+if (!preview && !dry) {
+  if (branch !== 'main') stop(`publish only from main (now: ${branch}); use --preview for a preview`)
+  if (dirty) stop(`uncommitted changes in the blog or the theme:\n${dirty}`)
+  run('git', ['fetch', '--quiet', 'origin', 'main'], { stdio: 'inherit' })
+  if (git('rev-parse', 'HEAD') !== git('rev-parse', 'origin/main')) stop('main is not level with origin/main: git pull first')
+}
+
+const build = run(process.execPath, [join(root, 'scripts', 'site.mjs'), ...(preview ? ['--drafts'] : [])], { stdio: 'inherit' })
+if (build.status !== 0) stop('build failed; nothing was published')
+if (dry) process.exit(0)
+
+const project = config.cloudflare.project
+const list = run('pnpm', ['exec', 'wrangler', 'pages', 'project', 'list'])
+if (list.status !== 0) stop(`wrangler doesn't work (first: pnpm exec wrangler login):\n${list.stderr}`)
+if (!list.stdout.split(/\r?\n/).some((line) => line.split(/[\s│|]+/).includes(project))) {
+  console.log(`Pages project ${project} doesn't exist yet; creating it`)
+  // --force: newer wrangler versions otherwise offer to make a Workers project instead.
+  const make = run('pnpm', ['exec', 'wrangler', 'pages', 'project', 'create', project, '--production-branch', 'main', '--force'], { stdio: 'inherit' })
+  if (make.status !== 0) stop('creating the project failed')
+}
+const sha = git('rev-parse', 'HEAD')
+const deploy = run('pnpm', ['exec', 'wrangler', 'pages', 'deploy', join(root, 'dist', 'site'),
+  '--project-name', project, '--branch', preview ? 'preview' : 'main',
+  '--commit-hash', sha, '--commit-message', `blog ${sha.slice(0, 7)}`, '--commit-dirty', String(Boolean(dirty))], { stdio: 'inherit' })
+process.exit(deploy.status ?? 1)

@@ -1,0 +1,24 @@
+/* Deck-only layout helpers for the story visuals. Brand styles live in the theme. */
+.stat-pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 72px;
+}
+.slidev-layout .factory-caption {
+  margin-top: 40px;
+}
+.slidev-layout.default > h1 + div,
+.slidev-layout.default > h1 + .trust-gap {
+  margin-top: 6px;
+}
+.slidev-layout ul.rows.wide > li > span:first-child { flex-basis: 230px; }
+
+/* This deck only: blue slides fill the whole screen instead of the brand's rounded panel
+   on the cream canvas (the theme default, which other decks keep). */
+.slidev-page .slidev-layout.is-dark {
+  background: var(--c-indigo);
+}
+.slidev-page .slidev-layout.is-dark::before {
+  inset: 0;
+  border-radius: 0;
+}

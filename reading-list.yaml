@@ -1,0 +1,87 @@
+# The reading list on blog.cashil.dev: articles Casper found interesting.
+# Newest first. Fields: title, author, url, published (YYYY-MM-DD or YYYY-MM), added (when it
+# went on the list), tags, note (one or two sentences: what it says, or why it's worth reading).
+# The first entries came from the research for the December 2026 talk: read and liked,
+# but they didn't make it into the talk.
+
+- title: A Language For Nobody
+  author: Armin Ronacher
+  url: https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/
+  published: 2026-12-13
+  added: 2026-12-17
+  tags: [languages]
+
+- title: The case for AI systems engineering
+  author: swyx
+  url: https://latent.space/p/aisys
+  published: 2026-12-06
+  added: 2026-12-17
+  tags: [practice]
+
+- title: Bob's Company
+  author: Armin Ronacher
+  url: https://lucumr.pocoo.org/2026/11/28/bob/
+  published: 2026-11-28
+  added: 2026-12-17
+  tags: [practice]
+
+- title: Macro trends in the tech industry, November 2026
+  author: Chris Ford (Thoughtworks)
+  url: https://www.thoughtworks.com/insights/blog/technology-strategy/macro-trends-tech-industry-november-2026
+  published: 2026-11
+  added: 2026-12-17
+  tags: [harness]
+  note: "A cheaper model with a good harness will outperform an expensive model with a bad one."
+
+- title: The Decoherence Trap
+  author: Kristen Maevyn
+  url: https://maevyn.codes/decoherence
+  published: 2026-10-14
+  added: 2026-12-17
+  tags: [decoherence, essay]
+  note: Names the tech debt agents grow fastest, two ways of doing the same thing that don't fit together, and how to get out of it.
+
+- title: Codemode
+  author: Armin Ronacher
+  url: https://lucumr.pocoo.org/2026/10/6/codemode/
+  published: 2026-10-06
+  added: 2026-12-17
+  tags: [tools]
+
+- title: The Counting House
+  author: Steve Yegge
+  url: https://yegge.ai/essays/the-counting-house/
+  published: 2026-10
+  added: 2026-12-17
+  tags: [essay]
+
+- title: Fences, not sandboxes
+  author: Steve Yegge
+  url: https://yegge.ai/essays/fences-not-sandboxes/
+  published: 2026-08
+  added: 2026-12-17
+  tags: [security]
+
+- title: Software Factories, Light and Dark
+  author: Addy Osmani
+  url: https://addyosmani.com/blog/software-factories/
+  published: 2026-07-20
+  added: 2026-12-17
+  tags: [loops, review]
+  note: Every loop in a software factory has its own switch between lit and dark, and deciding where to put each one is the skilled part.
+
+- title: '"It''s hard to eval" is a product smell'
+  author: Hamel Husain
+  url: https://hamel.dev/blog/posts/eval-smell
+  published: 2026-06
+  added: 2026-12-17
+  tags: [evals]
+  note: Look at your data before you write evals.
+
+- title: Harness engineering
+  author: Birgitta Böckeler
+  url: https://martinfowler.com/articles/harness-engineering.html
+  published: 2026-04
+  added: 2026-12-17
+  tags: [harness]
+  note: Guides and sensors around a coding agent.

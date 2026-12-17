@@ -1,0 +1,223 @@
+# Every source this post cites. The post refers to a source as [@key].
+# Fields: author, title, category (a key of categories.sources in site.json: the sources list
+# is grouped by it), url (or where, for sources without a public link), published,
+# accessed (when the claim was checked against the source), via (a secondary quote: the key
+# of the page that quoted it), note (a caveat shown under the source), weak (true when it isn't
+# the primary source or wasn't checked against it: it may then not be the only source of a number).
+# Research for the talk this post is based on was done on 15 and 16 December 2026.
+
+octoverse:
+  author: GitHub
+  title: Octoverse 2026
+  category: research
+  url: https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/
+  published: 2026-10-28
+  accessed: 2026-12-15
+
+anthropic-code-review:
+  author: Anthropic
+  title: Bringing Code Review to Claude Code
+  category: article
+  url: https://claude.com/blog/code-review
+  published: 2026-03-09
+  accessed: 2026-12-20
+
+osmani-factories:
+  author: Addy Osmani
+  title: Software Factories, Light and Dark
+  category: article
+  url: https://addyosmani.com/blog/software-factories/
+  published: 2026-07-20
+  accessed: 2026-12-16
+
+beck-trust:
+  author: Kent Beck
+  title: Trust is the binding constraint
+  category: article
+  url: https://newsletter.kentbeck.com/p/trust-is-the-binding-constraint
+  published: 2026-10-30
+  accessed: 2026-12-15
+
+chen-stratton:
+  author: Fiona Chen and James Stratton
+  title: Artificial Intelligence in the Firm
+  category: research
+  url: https://fion.ac/jellyfish.pdf
+  published: 2026-11-19
+  accessed: 2026-12-16
+  note: Job-market paper, not peer reviewed. Older drafts quoted online use other numbers (718 firms, 49%).
+
+anthropic-ci:
+  author: Anthropic
+  title: Agentic coding is straining CI. Here's how we scaled test impact analysis at Anthropic
+  category: article
+  url: https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic
+  published: 2026-09
+  accessed: 2026-12-15
+
+maevyn:
+  author: Kristen Maevyn
+  title: The Decoherence Trap
+  category: article
+  url: https://maevyn.codes/decoherence
+  published: 2026-10-14
+  accessed: 2026-12-16
+
+he-cursor:
+  author: Hao He et al. (Carnegie Mellon University)
+  title: Does AI-assisted coding deliver? A study of Cursor adoption (MSR 2026)
+  category: research
+  url: https://arxiv.org/abs/2511.04427
+  published: 2025-11
+  accessed: 2026-12-16
+
+tan-slop:
+  author: Lauren Tan
+  title: All Code Is Slop (Except Mine), AI Engineer
+  category: talk
+  url: https://sozai.app/transcript/all-code-is-slop-lauren-tan-spacexsi/
+  published: 2026-11
+  accessed: 2026-12-20
+  weak: true
+  note: Quoted from an automatic transcript of the talk. She doesn't define the inner and outer loop exactly.
+
+horthy-mlops:
+  author: Dex Horthy
+  title: Talk at MLOps Community
+  category: talk
+  url: https://youtu.be/YwZR6tc7qYg
+  published: 2026-03-24
+  accessed: 2026-12-16
+
+horthy-pe:
+  author: Dex Horthy
+  title: Context engineering with Dex Horthy (The Pragmatic Engineer)
+  category: talk
+  url: https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy
+  published: 2026-07-15
+  accessed: 2026-12-15
+
+cherny-pe:
+  author: Boris Cherny
+  title: The Pragmatic Engineer podcast, March 2026 (from 41:08)
+  category: talk
+  url: https://youtu.be/julbw1JuAz0?t=2468
+  published: 2026-03
+  accessed: 2026-12-16
+
+pocock-pr:
+  author: Matt Pocock
+  title: Fixing the PR bottleneck, AI Engineer Paris
+  category: talk
+  url: https://ai.engineer/talks/LlgiOCmFG_w-fixing-pr-bottleneck
+  published: 2026
+  accessed: 2026-12-15
+
+pocock-skills:
+  author: Matt Pocock
+  title: mattpocock/skills
+  category: post
+  url: https://github.com/mattpocock/skills
+  published: 2026
+  accessed: 2026-12-15
+
+pocock-retro:
+  author: Matt Pocock
+  title: "The /retro skill, in mattpocock/skills"
+  category: docs
+  url: https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/docs/engineering/retro.md
+  accessed: 2026-12-23
+
+pocock-ratchet:
+  author: Matt Pocock
+  title: "Migrating to a stricter automated check, in mattpocock/skills"
+  category: docs
+  url: https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/in-progress/software-factory/EXAMPLE-TASKS.md
+  accessed: 2026-12-23
+  note: From a skill the repo still lists as in progress.
+
+stryker-incremental:
+  author: Stryker
+  title: Incremental mode, StrykerJS documentation
+  category: docs
+  url: https://stryker-mutator.io/docs/stryker-js/incremental/
+  accessed: 2026-12-23
+
+willison-review:
+  author: Simon Willison
+  title: More than just code review
+  category: article
+  url: https://simonwillison.net/2026/Aug/22/more-than-just-code-review/
+  published: 2026-08-22
+  accessed: 2026-12-15
+
+willison-video:
+  author: Simon Willison
+  title: shot-scraper video
+  category: article
+  url: https://simonwillison.net/2026/Dec/13/shot-scraper-video/
+  published: 2026-12-13
+  accessed: 2026-12-15
+
+ball-105:
+  author: Thorsten Ball
+  title: "Joy & Curiosity #105"
+  category: article
+  url: https://registerspill.thorstenball.com/p/joy-and-curiosity-105
+  published: 2026-11-08
+  accessed: 2026-12-15
+
+osmani-practical:
+  author: Addy Osmani
+  title: Practical loop engineering
+  category: article
+  url: https://www.oreilly.com/radar/practical-loop-engineering/
+  published: 2026-11-02
+  accessed: 2026-12-15
+
+amp:
+  author: Quinn Slack and Thorsten Ball (Amp)
+  title: "The Company of the Future, Raising an Agent (season 2, episode 6)"
+  category: talk
+  url: https://ampcode.com/podcast/season-02/episode-06
+  published: 2026-10-20
+  accessed: 2026-12-20
+  note: Amp's own podcast. The page has the full transcript.
+
+calypso-lint:
+  author: Automattic
+  title: The lint config of the WordPress.com dashboard (wp-calypso, client/dashboard/eslint.config.mjs)
+  category: post
+  url: https://github.com/Automattic/wp-calypso/blob/9c7f60aeba943693c0223a01c17ef3e5ede1b6e1/client/dashboard/eslint.config.mjs#L199-L200
+  accessed: 2026-12-20
+  note: The no-restricted-imports rule, lines 199 and 200. Both libraries are in client/package.json at the same commit.
+
+pnpm-11:
+  author: pnpm
+  title: pnpm 11.0
+  category: docs
+  url: https://pnpm.io/blog/releases/11.0
+  accessed: 2026-12-18
+
+pnpm-supply-chain:
+  author: pnpm
+  title: Mitigating supply chain attacks
+  category: docs
+  url: https://pnpm.io/supply-chain-security
+  accessed: 2026-12-18
+
+cashil-dev-proof:
+  author: Casper Hildebrand
+  title: The criteria check in cashil.dev (proof/record.ts)
+  category: post
+  url: https://github.com/CasHil/cashil.dev/blob/e988cbcc0bc8b58f246a93a13cfe891261436389/proof/record.ts
+  accessed: 2026-12-18
+  note: My own code, commit e988cbc. The rule is in the function failIfAlreadyOnMain.
+
+olaf-rs:
+  author: Casper Hildebrand
+  title: olaf-rs, a Rust port of Olaf
+  category: post
+  url: https://github.com/CasHil/olaf-rs
+  accessed: 2026-12-18
+  note: My own repo. Measured with cargo-mutants 27.1.0 on commit c79b6db, 18 December 2026. To rerun it, run `cargo mutants --in-place --file src/main.rs --file src/processor.rs` in the repo's rust/olaf folder.
