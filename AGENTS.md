@@ -46,6 +46,8 @@ caption: Decoherence in a half-finished migration. An illustration [@maevyn].
 
 The number is the slide's `clicks`; `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match.
 
+Before adding or changing a figure or a data slide, run the checklist in [prompts/storytelling-with-data.md](../../../prompts/storytelling-with-data.md#checklist-for-my-blog-figures-and-slides): one message as the caption, finished state visible before Start, numbers on the marks, illustrations marked as such.
+
 ## Writing a post
 
 1. Follow [me/voice.md](../../../me/voice.md): it's published under my name. British spelling, colons not dashes, no semicolons, no "I think" or "probably".
