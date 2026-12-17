@@ -1,10 +1,12 @@
 /* Stylesheet of blog.cashil.dev. scripts/site.mjs puts the @font-face rules above it.
-   Same brand as cashil.dev and informatica.cashil.dev: cream page, indigo text and panels,
-   one sunflower for the filled button and markers; Bricolage Grotesque 800 for headings and
-   Figtree for text; full pills, 32px panel corners, hairline lists. Posts read in one column. */
+   Same brand as cashil.dev and informatica.cashil.dev: cream page, indigo text, one sunflower
+   for the filled button and markers; Bricolage Grotesque 800 for headings and Figtree for
+   text; full pills for buttons, hairline lists. Posts read in one serif column. No boxes:
+   type, whitespace and hairlines carry the structure. Casper called the indigo panels and
+   rounded frames a cop-out (December 2026), as on cashil.dev (its PR 78). */
 :root {
   --cream: #fbf7ec; --indigo: #1f1d52; --sunflower: #f2b705; --body: #383664;
-  --muted: #5f5d84; --rule: #e6dec9; --track: #f3eddd; --lavender: #d6d3e8;
+  --muted: #5f5d84; --rule: #e6dec9; --track: #f3eddd;
   --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -24,7 +26,7 @@ h1 { font-size: 40px; margin: 0; }
 h2 { font-size: 28px; margin: 48px 0 12px; }
 h3 { font-size: 21px; margin: 28px 0 8px; }
 code { font-family: var(--mono); font-size: 0.86em; background: var(--track); padding: 0.08em 0.3em; border-radius: 4px; color: var(--indigo); }
-pre { background: var(--indigo); color: var(--cream); padding: 16px 18px; border-radius: 16px; overflow-x: auto; }
+pre { background: var(--indigo); color: var(--cream); padding: 16px 18px; border-radius: 8px; overflow-x: auto; }
 pre code { background: none; color: inherit; padding: 0; }
 blockquote { margin: 20px 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--sunflower); color: var(--indigo); }
 
@@ -43,19 +45,20 @@ main { padding-bottom: 48px; }
 .foot { border-top: 1px solid var(--rule); padding-top: 20px; padding-bottom: 48px; font-size: 15px; color: var(--muted); }
 .foot a { color: var(--muted); }
 
-/* The indigo panel that opens every page. */
-.intro-panel { background: var(--indigo); color: var(--cream); border-radius: 32px; padding: 28px 32px 32px; margin-bottom: 40px; }
-.intro-panel h1 { color: var(--cream); max-width: 18em; }
-.intro-panel .lead { font-size: 20px; max-width: 34em; margin: 14px 0 0; }
-.intro-panel .meta { margin: 0 0 12px; font-size: 16px; color: var(--lavender); }
-.hero h1 { font-size: 48px; max-width: 12em; }
-@media (max-width: 639px) { .intro-panel { padding: 22px 20px 24px; border-radius: 24px; } h1, .hero h1 { font-size: 32px; } }
+/* The opening of every page: the title in big type straight on the page, no box around it. */
+.intro-panel { padding: 24px 0 0; margin-bottom: 56px; }
+.intro-panel h1 { font-size: 52px; line-height: 1.04; max-width: 18em; }
+.intro-panel .lead { font-size: 20px; line-height: 1.45; max-width: 34em; margin: 16px 0 0; color: var(--body); }
+.intro-panel .meta { margin: 0 0 14px; font-size: 16px; color: var(--muted); }
+.intro-panel .meta a { color: var(--muted); }
+.hero h1 { font-size: 60px; max-width: 12em; }
+@media (max-width: 639px) { .intro-panel { padding-top: 8px; margin-bottom: 40px; } .intro-panel h1, .hero h1 { font-size: 36px; } }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .button { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; transition: opacity 150ms var(--soft), background-color 150ms var(--soft); }
 .button.fill { background: var(--sunflower); color: var(--indigo); }
 .button.fill:hover { opacity: 0.9; }
-.button.line { border: 1px solid rgb(251 247 236 / 0.45); color: var(--cream); }
-.button.line:hover { background: rgb(251 247 236 / 0.1); }
+.button.line { border: 1px solid rgb(31 29 82 / 0.6); color: var(--indigo); }
+.button.line:hover { background: rgb(31 29 82 / 0.05); }
 .draft { display: inline-block; margin: 0 0 16px; padding: 6px 14px; border-radius: 999px; background: var(--sunflower); color: var(--indigo); font-weight: 700; font-size: 15px; }
 
 .block { margin-bottom: 48px; }
@@ -65,13 +68,14 @@ main { padding-bottom: 48px; }
 /* Hairline lists: posts and reading. */
 .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .list li { border-bottom: 1px solid var(--rule); }
-.list a { display: grid; gap: 2px; padding: 16px 8px; border-radius: 12px; text-decoration: none; color: var(--body); transition: background-color 150ms var(--soft); }
-@media (hover: hover) { .list a:hover { background: var(--track); } .list a:hover .name { text-decoration: underline; text-decoration-color: var(--sunflower); text-decoration-thickness: 2px; text-underline-offset: 3px; } }
+.list a { display: grid; gap: 2px; padding: 18px 0; text-decoration: none; color: var(--body); }
+@media (hover: hover) { .list a:hover .name { text-decoration: underline; text-decoration-color: var(--sunflower); text-decoration-thickness: 2px; text-underline-offset: 3px; } }
 .list .name { font: 800 21px/1.2 var(--display); color: var(--indigo); }
 .list .sub { color: var(--body); }
 .list .when { font-size: 15px; color: var(--muted); }
-.rl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.rl-tag { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--track); color: var(--muted); }
+.rl-tags { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; }
+.rl-tag { font-size: 14px; font-weight: 600; color: var(--muted); }
+.rl-tag::before { content: '#'; opacity: 0.6; }
 
 /* A post reads like an essay: a serif column of about 68 characters, the contents beside it
    from 1200px (sticky), figures a little wider than the text, pull quotes in the display face. */
@@ -104,16 +108,16 @@ main { padding-bottom: 48px; }
 .post .pull .cite { font-family: var(--sans); }
 @media (max-width: 639px) { .post { font-size: 18px; } .post .pull { font-size: 23px; } }
 
-/* Interactive figures: on a white sheet so the slide visuals sit on their own canvas. */
-.post figure.vis { margin: 36px 0 40px; padding: 20px 20px 16px; background: #fffdf7; border-radius: 24px; box-shadow: 0 0 0 1px var(--rule); }
-@media (min-width: 900px) { .post figure.vis { margin-left: -40px; margin-right: -40px; padding: 24px 28px 20px; } }
+/* Interactive figures: straight on the page, a little wider than the text, between two hairlines. */
+.post figure.vis { margin: 40px 0 44px; padding: 20px 0 0; border-top: 1px solid var(--rule); }
+@media (min-width: 900px) { .post figure.vis { margin-left: -40px; margin-right: -40px; } }
 .post figure.vis figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font: 400 15px/1.5 var(--sans); color: var(--muted); }
 .vis-mount noscript { font: 400 15px/1.5 var(--sans); color: var(--muted); }
 
 /* The deck, 16:9, after the article. */
 .slides h2 { margin-top: 56px; }
 .slides p { color: var(--muted); font-size: 16px; }
-.deck-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: var(--indigo); box-shadow: 0 0 0 1px var(--rule); }
+.deck-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--indigo); }
 .deck-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .cite { font-size: 0.68em; line-height: 0; margin-left: 1px; color: var(--muted); font-variant-numeric: tabular-nums; }
