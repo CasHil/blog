@@ -4,6 +4,15 @@
 # The first entries came from the research for the December 2026 talk: read and liked,
 # but they didn't make it into the talk.
 
+- title: Staying state machine pilled in our LLM future
+  author: Devin Fitzsimons
+  url: https://www.fitzsimons.dev/blog/banning-use-state/
+  published: 2026-12-13
+  added: 2026-12-17
+  tags: [practice]
+  # note: Claude's summary of the article (checked against it 2026-12-17), not Casper's words.
+  note: LLM-written React piles up useState flags that nobody can follow. He bans useState with a lint rule so the agent writes explicit state machines (useReducer, then XState) instead.
+
 - title: A Language For Nobody
   author: Armin Ronacher
   url: https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/
