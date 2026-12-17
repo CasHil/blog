@@ -18,7 +18,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, with Back and Next for its clicks (`@slidev/client` is swapped for `article/slidev-client.ts`) |
 | `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
-| `scripts/publish.mjs` | `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `../../lint/site-check.mjs`) and deploy to Cloudflare Pages (not `pnpm publish`, which is pnpm's own npm-publish command) |
+| `scripts/publish.mjs` | `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `../../lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
 
 ## Sources
 
@@ -67,7 +67,8 @@ pnpm run check
 pnpm run site --drafts       # preview build with drafts; --no-decks for a quick look
 pnpm dlx serve dist/site     # or any static server
 pnpm run deploy --preview    # deploy a preview (needs pnpm exec wrangler login once)
-pnpm run deploy              # production, only from a clean main level with origin
+pnpm run deploy              # staging + before/after list, only from a clean main level with origin
+pnpm run deploy -- --promote # the staged build goes live, after checking dist/changes/index.html
 ```
 
 Builds run on my machine, never in GitHub Actions or a Cloudflare build (the repo is private and the free minutes are spent). Decks are cached in `dist/deck-cache.json` and only rebuilt when the post folder, the theme or the lock file changed. Each deck is built with hash routing and one JavaScript bundle (`site-deck.mjs`, same as informatica), so a deck is about ten files.
