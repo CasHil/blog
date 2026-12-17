@@ -1,11 +1,13 @@
 # The reading list on blog.cashil.dev: articles Casper found interesting.
-# Newest first. Fields: title, author, url, published (YYYY-MM-DD or YYYY-MM), added (when it
+# Newest first. Fields: title, author, category (a key of categories.reading in site.json: the
+# page groups the list by it), url, published (YYYY-MM-DD or YYYY-MM), added (when it
 # went on the list), tags, note (one or two sentences: what it says, or why it's worth reading).
 # The first entries came from the research for the December 2026 talk: read and liked,
 # but they didn't make it into the talk.
 
 - title: Staying state machine pilled in our LLM future
   author: Devin Fitzsimons
+  category: code
   url: https://www.fitzsimons.dev/blog/banning-use-state/
   published: 2026-12-13
   added: 2026-12-17
@@ -15,6 +17,7 @@
 
 - title: A Language For Nobody
   author: Armin Ronacher
+  category: code
   url: https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/
   published: 2026-12-13
   added: 2026-12-17
@@ -22,6 +25,7 @@
 
 - title: The case for AI systems engineering
   author: swyx
+  category: teams
   url: https://latent.space/p/aisys
   published: 2026-12-06
   added: 2026-12-17
@@ -29,6 +33,7 @@
 
 - title: Bob's Company
   author: Armin Ronacher
+  category: teams
   url: https://lucumr.pocoo.org/2026/11/28/bob/
   published: 2026-11-28
   added: 2026-12-17
@@ -36,6 +41,7 @@
 
 - title: Macro trends in the tech industry, November 2026
   author: Chris Ford (Thoughtworks)
+  category: harness
   url: https://www.thoughtworks.com/insights/blog/technology-strategy/macro-trends-tech-industry-november-2026
   published: 2026-11
   added: 2026-12-17
@@ -44,6 +50,7 @@
 
 - title: The Decoherence Trap
   author: Kristen Maevyn
+  category: code
   url: https://maevyn.codes/decoherence
   published: 2026-10-14
   added: 2026-12-17
@@ -52,6 +59,7 @@
 
 - title: Codemode
   author: Armin Ronacher
+  category: harness
   url: https://lucumr.pocoo.org/2026/10/6/codemode/
   published: 2026-10-06
   added: 2026-12-17
@@ -59,6 +67,7 @@
 
 - title: The Counting House
   author: Steve Yegge
+  category: teams
   url: https://yegge.ai/essays/the-counting-house/
   published: 2026-10
   added: 2026-12-17
@@ -66,6 +75,7 @@
 
 - title: Fences, not sandboxes
   author: Steve Yegge
+  category: harness
   url: https://yegge.ai/essays/fences-not-sandboxes/
   published: 2026-08
   added: 2026-12-17
@@ -73,6 +83,7 @@
 
 - title: Software Factories, Light and Dark
   author: Addy Osmani
+  category: teams
   url: https://addyosmani.com/blog/software-factories/
   published: 2026-07-20
   added: 2026-12-17
@@ -81,6 +92,7 @@
 
 - title: '"It''s hard to eval" is a product smell'
   author: Hamel Husain
+  category: harness
   url: https://hamel.dev/blog/posts/eval-smell
   published: 2026-06
   added: 2026-12-17
@@ -89,6 +101,7 @@
 
 - title: Harness engineering
   author: Birgitta Böckeler
+  category: harness
   url: https://martinfowler.com/articles/harness-engineering.html
   published: 2026-04
   added: 2026-12-17
