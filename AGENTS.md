@@ -18,7 +18,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, with Back and Next for its clicks (`@slidev/client` is swapped for `article/slidev-client.ts`) |
 | `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
-| `scripts/publish.mjs` | `pnpm run deploy`: build from main and deploy to Cloudflare Pages (not `pnpm publish`, which is pnpm's own npm-publish command) |
+| `scripts/publish.mjs` | `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `../../lint/site-check.mjs`) and deploy to Cloudflare Pages (not `pnpm publish`, which is pnpm's own npm-publish command) |
 
 ## Sources
 
