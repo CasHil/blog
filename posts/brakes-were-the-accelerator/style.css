@@ -13,12 +13,3 @@
 }
 .slidev-layout ul.rows.wide > li > span:first-child { flex-basis: 230px; }
 
-/* This deck only: blue slides fill the whole screen instead of the brand's rounded panel
-   on the cream canvas (the theme default, which other decks keep). */
-.slidev-page .slidev-layout.is-dark {
-  background: var(--c-indigo);
-}
-.slidev-page .slidev-layout.is-dark::before {
-  inset: 0;
-  border-radius: 0;
-}
