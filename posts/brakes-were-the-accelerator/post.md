@@ -104,7 +104,7 @@ caption: Broken windows, after The Pragmatic Programmer [@pragprog]. The spreadi
 Lauren Tan ranks the places a correction can live from strongest to weakest: architecture and types, then lint rules and tests, then agent instructions, and last a human remembering it [@tan-trust]. Her `/no-prose` command turns every claim in an AGENTS.md file into a type, a test or a lint rule, and deletes the prose [@tan-noprose]. Prose is weak for a good reason: Dex Horthy says frontier models can only follow about 150 to 200 instructions [@horthy-mlops], and every line in your instructions file spends that budget.
 
 ::: vis LayerLadder 2
-props: {"stop": 1, "label": "the rule from the review comment", "stuck": "Often still at the bottom: migrations run by hand"}
+props: {"stop": 1, "label": "the rule from the review comment", "stuck": "Often still at the bottom: \u201cupdate the changelog\u201d"}
 step: A rule starts as something a person has to remember.
 step: As a lint rule, CI enforces it and nobody has to remember it.
 caption: Where a correction can live, strongest first, after Lauren Tan [@tan-trust].
