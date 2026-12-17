@@ -9,7 +9,9 @@
   "devDependencies": {
     "jscpd": "5.4.3",
     "oxlint": "1.98.0",
-    "playwright-core": "1.65.0"
+    "pixelmatch": "7.2.0",
+    "playwright-core": "1.65.0",
+    "pngjs": "7.0.0"
   },
   "packageManager": "pnpm@12.11.2"
 }
