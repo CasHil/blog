@@ -13,6 +13,27 @@
       "description": "What I learn about building software with AI agents, mostly from talks I give, with the slides."
     }
   },
+  "ai": {
+    "about": "https://0rwx.com",
+    "levels": {
+      "0": {
+        "label": "Hand made",
+        "means": "No AI read or wrote any of it."
+      },
+      "R": {
+        "label": "AI inspired",
+        "means": "AI could read it and gave ideas or feedback, but I wrote every word."
+      },
+      "W": {
+        "label": "AI collaboration",
+        "means": "AI wrote some or all of the text, and I read, checked and edited all of it."
+      },
+      "X": {
+        "label": "AI made",
+        "means": "AI wrote it, and I chose what to publish without checking every part."
+      }
+    }
+  },
   "categories": {
     "sources": {
       "research": "Studies and data",
