@@ -1,0 +1,19 @@
+{
+  "title": "Casper Hildebrand",
+  "domain": "https://blog.cashil.dev",
+  "author": "Casper Hildebrand",
+  "portfolio": "https://cashil.dev",
+  "licence": {
+    "name": "CC BY-NC-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "series": {
+    "agentic": {
+      "title": "Agentic engineering",
+      "description": "What I learn about building software with AI agents, mostly from talks I give, with the slides."
+    }
+  },
+  "cloudflare": {
+    "project": "blog"
+  }
+}
