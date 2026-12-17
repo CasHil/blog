@@ -8,7 +8,8 @@
   },
   "devDependencies": {
     "jscpd": "5.4.3",
-    "oxlint": "1.98.0"
+    "oxlint": "1.98.0",
+    "playwright-core": "1.65.0"
   },
   "packageManager": "pnpm@12.11.2"
 }

@@ -172,6 +172,9 @@ importers:
       oxlint:
         specifier: 1.98.0
         version: 1.98.0
+      playwright-core:
+        specifier: 1.65.0
+        version: 1.65.0
 
 packages:
 
@@ -359,6 +362,11 @@ packages:
       vite-plus:
         optional: true
 
+  playwright-core@1.65.0:
+    resolution: {integrity: sha512-vNSKgH6YqtN7cdT/L334zo0a+YwkrpicyrHJlWWPIm/Q+Nn2SWInil01oT0mbu96U4GgoRtCYQD9CzJQgju+lA==}
+    engines: {node: '>=20'}
+    hasBin: true
+
 snapshots:
 
   '@oxlint/binding-android-arm-eabi@1.98.0':
@@ -474,3 +482,5 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.98.0
       '@oxlint/binding-win32-ia32-msvc': 1.98.0
       '@oxlint/binding-win32-x64-msvc': 1.98.0
+
+  playwright-core@1.65.0: {}
