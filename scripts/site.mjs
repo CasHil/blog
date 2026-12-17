@@ -6,7 +6,7 @@
 //   node scripts/site.mjs --fresh     ignore the deck cache
 // Pages: / (posts and the latest reading), /posts/<slug>/ (the article, its deck and its
 // numbered sources), /slides/<slug>/ (the deck), /series/<key>/ (the posts of one series in
-// site.json), /reading/ (the reading list), /feed.xml.
+// site.json), /reading/ (the reading list), /ai/ (the AI labels, after 0rwx.com), /feed.xml.
 // The source rules (posts.mjs) run first; the build stops when one fails.
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -69,7 +69,7 @@ ${head}</head>
 ${content}
 </main>
 <footer class="foot">
-<p>Written by <a href="${config.portfolio}">${esc(config.author)}</a>. Every claim links to its source. Text and slides are licensed <a href="${config.licence.url}" rel="license">${esc(config.licence.name)}</a>; quotes belong to the people quoted. <a href="/feed.xml">Feed</a>.</p>
+<p>Written by <a href="${config.portfolio}">${esc(config.author)}</a>. Every claim links to its source, and every post says <a href="/ai/">how much AI</a> went into it. Text and slides are licensed <a href="${config.licence.url}" rel="license">${esc(config.licence.name)}</a>; quotes belong to the people quoted. <a href="/feed.xml">Feed</a>.</p>
 </footer>
 </body>
 </html>
@@ -214,7 +214,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 <p class="meta"><time datetime="${post.date}">${longDate(post.date)}</time>${post.series ? ` · <a href="/series/${post.series}/">${esc(config.series[post.series].title)}</a>` : ''}</p>
 <h1>${esc(post.title)}</h1>
 <p class="lead">${esc(post.summary)}</p>
-<div class="actions">${post.deck ? `<a class="button fill" href="/slides/${post.slug}/">Slides</a>` : ''}<a class="button line" href="#sources">${order.length + viaOnly.length} sources</a></div>
+<div class="actions">${post.deck ? `<a class="button fill" href="/slides/${post.slug}/">Slides</a>` : ''}<a class="button line" href="#sources">${order.length + viaOnly.length} sources</a>${aiBadge(post.ai)}</div>
 </section>
 <div class="post-grid">
 ${toc}
@@ -230,9 +230,32 @@ ${spy}`,
   }))
 }
 
+// ---------- AI labels (0rwx.com, badges public domain) ----------
+
+const aiLevels = config.ai.levels
+// The badge SVG uses currentColor, so it's inlined to follow the text colour (light and dark).
+const aiSvg = (level) => readFileSync(join(root, 'ai-badges', `AI-${level}.svg`), 'utf8')
+  .replace(/<svg /, '<svg aria-hidden="true" focusable="false" ').replace(/ width="\d+" height="\d+"/, '')
+const aiBadge = (level) => `<a class="ai-badge" href="/ai/" title="${esc(aiLevels[level].means)}">${aiSvg(level)}<span>${esc(aiLevels[level].label)}</span></a>`
+
+function aiPage() {
+  write('/ai/', page({
+    title: `How much AI · ${config.title}`,
+    description: 'What the AI label on each post means.',
+    path: '/ai/',
+    content: `<section class="intro-panel">
+<h1>How much AI</h1>
+<p class="lead">Every post carries a label that says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>, which names them after unix file permissions: can the AI read the work, write it, or does it run the whole thing.</p>
+</section>
+<ul class="ai-levels">
+${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name">${esc(aiLevels[k].label)}</p><p>${esc(aiLevels[k].means)}</p></div></li>`).join('\n')}
+</ul>`,
+  }))
+}
+
 // ---------- home, reading list, feed ----------
 
-const postRow = (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${p.series ? ` · ${esc(config.series[p.series].title)}` : ''}${p.deck ? ' · slides' : ''}${p.draft ? ' · draft' : ''}</span></a></li>`
+const postRow = (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${p.series ? ` · ${esc(config.series[p.series].title)}` : ''}${p.deck ? ' · slides' : ''} · ${esc(aiLevels[p.ai].label)}${p.draft ? ' · draft' : ''}</span></a></li>`
 
 function readingRow(r) {
   const meta = [esc(r.author), r.published ? longDate(r.published) : ''].filter(Boolean).join(', ')
@@ -347,7 +370,7 @@ function assets() {
   writeFileSync(join(out, 'site.css'), `${faces.join('\n')}\n${readFileSync(join(root, 'scripts', 'site.css'), 'utf8')}`)
   writeFileSync(join(out, '_headers'), '/slides/*/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
   writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${config.domain}/sitemap.xml\n`)
-  const urls = ['/', '/reading/', ...seriesKeys().map((k) => `/series/${k}/`), ...posts.map((p) => `/posts/${p.slug}/`)]
+  const urls = ['/', '/reading/', '/ai/', ...seriesKeys().map((k) => `/series/${k}/`), ...posts.map((p) => `/posts/${p.slug}/`)]
   writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${config.domain}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
 }
 
@@ -438,6 +461,7 @@ if (existsSync(join(out, 'slides'))) {
 assets()
 home()
 reading()
+aiPage()
 const vis = await buildArticleVis(posts, join(out, 'vis'))
 for (const p of posts) postPage(p, vis)
 seriesPages()

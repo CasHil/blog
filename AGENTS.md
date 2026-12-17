@@ -6,7 +6,8 @@ My public blog at blog.cashil.dev (chosen on 17 December 2026 over agentic.cashi
 
 | Path | What |
 | --- | --- |
-| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `tags` |
+| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags` |
+| `ai-badges/` | The four [0rwx.com](https://0rwx.com) badges (public domain, CC0), inlined so they follow the text colour |
 | `posts/<slug>/sources.yaml` | Every source the post cites, by key (fields in the file's header) |
 | `posts/<slug>/slides.md`, `components/`, `visuals.ts`, `style.css` | Optional Slidev deck in my brand (`../slidev-brand/theme`) |
 | `reading-list.yaml` | The reading list, newest first, each item with a `category` (fields in the file's header) |
@@ -30,6 +31,10 @@ The point of this blog is that a reader can check everything. `pnpm run check` (
 Give every source a `url` when one exists, even for a book or a report: readers should be able to click through. Cite with `[@key]`, or `[@a; @b]` for several. A quote that reached us through another page gets `via: <key of that page>`, and the site says "Quoted via". Say in `note:` when a source is weak (a preprint, a transcript, a write-up by someone else). Never cite my private notes or files: readers don't have them.
 
 Slides aren't checked by the script. Every number or quote on a slide must also be in the post with its source; the site adds a last slide that points readers to the post's sources.
+
+## AI labels
+
+Every post says how much AI went into it, with the [0rwx.com](https://0rwx.com) levels (chosen by Casper on 17 December 2026): `0` hand made, `R` AI inspired, `W` AI collaboration, `X` AI made. The plain-words meaning of each is in `site.json` (`ai.levels`) and on the site's `/ai/` page. The check fails when a post has no `ai` or an unknown one. Pick honestly: a post an agent drafted and I edited is `W`, never `0` or `R`. The badge links to `/ai/`, and the post list shows the label.
 
 ## How a post looks
 

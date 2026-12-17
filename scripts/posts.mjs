@@ -2,8 +2,10 @@
 // Used by check.mjs (the rules only) and site.mjs (the rules, then the pages).
 //
 // A post is a folder posts/<slug>/ with:
-//   post.md       frontmatter (title, summary, date, draft, series, tags) and the article in Markdown.
+//   post.md       frontmatter (title, summary, date, draft, series, ai, tags) and the article in Markdown.
 //                 series is optional and must be a key of "series" in site.json.
+//                 ai is required: how much AI was involved, one of the 0rwx.com levels
+//                 in site.json "ai.levels" (0 hand made, R AI inspired, W AI collaboration, X AI made).
 //                 Cite with [@key] or [@a; @b]; keys are in sources.yaml.
 //   sources.yaml  key -> { author, title, category, url | where, published, accessed, via, note }
 //                 category is a key of categories.sources in site.json.
@@ -64,6 +66,7 @@ export function readPosts() {
         slug, map, file, body, offset, sources,
         title: meta.title, summary: meta.summary, date: isoDate(meta.date),
         draft: meta.draft === true, series: meta.series ?? null, tags: meta.tags ?? [],
+        ai: meta.ai == null ? null : String(meta.ai).toUpperCase(),
         deck: existsSync(join(map, 'slides.md')),
       }
     })
@@ -102,6 +105,8 @@ export function checkPost(post) {
   const where = (line) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
   if (post.series && !config.series?.[post.series]) errors.push(`${where()}: series ${post.series} is not in site.json`)
   for (const k of ['title', 'summary', 'date']) if (!post[k]) errors.push(`${where()}: frontmatter needs ${k}`)
+  const levels = Object.keys(config.ai?.levels ?? {})
+  if (!levels.includes(post.ai)) errors.push(`${where()}: frontmatter needs ai, one of ${levels.join(', ')} (see site.json ai.levels)`)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) errors.push(`${where()}: date must be YYYY-MM-DD`)
 
   const used = new Set()
