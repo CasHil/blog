@@ -1,0 +1,13 @@
+/* The figures in an article. The visuals were drawn for a 980px slide, so the stage keeps
+   that width and scales down to the column. Theme tokens (colours, fonts) come from tokens.css. */
+.vis-outer { position: relative; overflow: hidden; }
+.vis-stage { width: 980px; padding: 8px 0; transform-origin: top left; color: var(--c-indigo); font-family: var(--f-sans); }
+.vis-controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.vis-step { flex: 1; margin: 0; font: 400 16px/1.4 var(--f-sans); color: var(--c-indigo); }
+.vis-count { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--c-slate); margin-right: 6px; }
+.vis-btn { min-height: 44px; min-width: 72px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--c-border, #e6dec9); background: transparent; color: var(--c-indigo); font: 700 15px/1 var(--f-sans); cursor: pointer; transition: background-color 150ms, opacity 150ms; }
+.vis-btn:hover:not(:disabled) { background: #f3eddd; }
+.vis-btn.fill { background: var(--c-sunflower); border-color: var(--c-sunflower); }
+.vis-btn.fill:hover:not(:disabled) { opacity: 0.9; background: var(--c-sunflower); }
+.vis-btn:disabled { opacity: 0.4; cursor: default; }
+.vis-btn:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: 2px; }
