@@ -59,7 +59,13 @@ const baseline = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8'
 
 if (baseRef) {
   const old = spawnSync('git', ['show', `${baseRef}:lint/baseline.json`], { cwd: repo, encoding: 'utf8' })
-  const before = old.status === 0 ? JSON.parse(old.stdout) : {}
+  // Before the split this site lived at tooling/projects/blog/ in CasHil/home, next to
+  // other sites in one baseline. Keep this site's keys, without the prefix.
+  const HOME_PREFIX = 'tooling/projects/blog/'
+  const rekey = (counts) => Object.fromEntries(Object.entries(counts)
+    .filter(([k]) => !k.startsWith('tooling/') || k.startsWith(HOME_PREFIX))
+    .map(([k, v]) => [k.startsWith(HOME_PREFIX) ? k.slice(HOME_PREFIX.length) : k, v]))
+  const before = old.status === 0 ? rekey(JSON.parse(old.stdout)) : {}
   const raised = Object.keys(baseline).filter((k) => baseline[k] > (before[k] ?? 0))
   if (old.status === 0 && raised.length) {
     console.error('Lint ratchet: baseline.json went up. It may only go down: fix the findings instead.\n')
