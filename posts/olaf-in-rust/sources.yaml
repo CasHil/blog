@@ -1,0 +1,76 @@
+# Every source this post cites. The post refers to a source as [@key].
+# Fields: author, title, category (a key of categories.sources in site.json: the sources list
+# is grouped by it), url (or where, for sources without a public link), published,
+# accessed (when the claim was checked against the source), via (a secondary quote: the key
+# of the page that quoted it), note (a caveat shown under the source).
+
+thesis:
+  author: Casper Hildebrand
+  title: Analysing the performance of the OLAF framework in the context of identifying music in movies
+  category: research
+  url: https://repository.tudelft.nl/record/uuid:ea13cb1d-6498-45f4-a58c-060578709ee7
+  published: 2021-07-02
+  accessed: 2026-12-18
+  note: My bachelor thesis (TU Delft, CSE3000 Research Project), supervised by Cynthia Liem and Jaehun Kim.
+
+olaf:
+  author: Joren Six
+  title: "Olaf: Overly Lightweight Acoustic Fingerprinting"
+  category: post
+  url: https://github.com/JorenSix/Olaf
+  accessed: 2026-12-18
+
+olaf-joss:
+  author: Joren Six
+  title: "Olaf: a lightweight, portable audio search system"
+  category: research
+  url: https://joss.theoj.org/papers/10.21105/joss.05459
+  published: 2023-07-03
+  accessed: 2026-12-18
+
+rust-anything:
+  author: erkamyaman (GitHub)
+  title: Rust Anything, README
+  category: docs
+  url: https://github.com/erkamyaman/rust-anything
+  accessed: 2026-12-18
+
+rust-lang:
+  author: The Rust Project
+  title: Rust homepage, "Why Rust?"
+  category: docs
+  url: https://www.rust-lang.org/
+  accessed: 2026-12-18
+
+olaf-rs:
+  author: Casper Hildebrand
+  title: olaf-rs, a Rust port of Olaf
+  category: post
+  url: https://github.com/CasHil/olaf-rs
+  accessed: 2026-12-18
+  note: My own repo. The README has the first benchmark (16 recordings, 20 runs each, a 4-core VM) and how the speed got there.
+
+olaf-rs-parity:
+  author: Casper Hildebrand
+  title: olaf-rs, parity with upstream Olaf
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/master/rust/PARITY.md
+  accessed: 2026-12-18
+  note: My own repo. Every part of Olaf that was ported and how it's compared with the original.
+
+olaf-rs-bench:
+  author: Casper Hildebrand
+  title: Olaf in Rust against the original, full benchmark
+  category: post
+  url: https://github.com/CasHil/olaf-rs/tree/master/rust/bench/results-full/report
+  published: 2026-12-18
+  accessed: 2026-12-18
+  note: My own repo, commit 9008d45. One 4-core Intel Xeon VM, median wall time, outputs compared before every timing.
+
+olaf-rs-ci:
+  author: Casper Hildebrand
+  title: olaf-rs, Rust CI workflow
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/master/.github/workflows/rust.yml
+  accessed: 2026-12-18
+  note: My own repo.
