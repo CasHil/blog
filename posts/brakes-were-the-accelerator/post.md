@@ -24,7 +24,7 @@ Fiona Chen and James Stratton looked at 655 companies and found that coding agen
 
 ::: vis MergeBars 1
 step: With coding agents, the wait from pull request to merge is 56% longer.
-caption: Time from pull request to merge, without and with coding agents, at 655 companies [@chen-stratton].
+caption: With coding agents, pull requests wait 56% longer to merge. Time from pull request to merge at 655 companies [@chen-stratton].
 :::
 
 Waiting isn't the worst of it. Kristen Maevyn calls decoherence "by far, the worst form of tech debt": "the accumulation of locally valid but mutually incompatible or redundant models within a system" [@maevyn]. Think of a frontend halfway through moving its state from one library to another. Some screens read from the old store and some from the new cache, so the same data exists twice and every change has to happen in both places. That example is mine, but the warning is hers: "Decoherence grows or shrinks only when changes are made to the system" [@maevyn]. Agents make changes fast, and an agent copies whichever of the two ways it reads first.
@@ -33,7 +33,7 @@ Waiting isn't the worst of it. Kristen Maevyn calls decoherence "by far, the wor
 step: One model: every screen reads from one store, so you know where an order lives.
 step: Half migrated: some screens read from a new cache. The same order exists twice. Which copy is right?
 step: One change, "mark as shipped", now has to happen in both places and be translated between them. Miss one and a screen shows old data.
-caption: Decoherence in a half-finished state migration, the way Kristen Maevyn defines it. An illustration, not a measurement [@maevyn].
+caption: Half a migration means two copies of the truth, and every change has to land in both. Kristen Maevyn's decoherence as an illustration, not a measurement [@maevyn].
 :::
 
 Researchers at Carnegie Mellon saw the same thing in 806 projects that adopted Cursor: commits went up 55% in the first month and the gain was gone after two months, while code complexity went up 42% and stayed there [@he-cursor].
@@ -57,7 +57,7 @@ props: {"showAct": true}
 step: "Remove this comment": a machine can check this one.
 step: "Why is this file in this PR?": only a person can decide this one.
 step: "Do we really need this test?": CI can show the answer.
-caption: The same three comments, again and again, and the brake that answers each one.
+caption: Each of the three comments needs a different brake: a check, a person or CI.
 :::
 
 ## A rule you repeat becomes a check
@@ -70,7 +70,7 @@ Lauren Tan ranks the places a correction can live from strongest to weakest: arc
 props: {"stop": 1, "label": "the rule from the review comment", "stuck": "Often still at the bottom: \u201cupdate the changelog\u201d"}
 step: A rule starts as something a person has to remember.
 step: As a lint rule, CI enforces it and nobody has to remember it.
-caption: Where a correction can live, strongest first, after Lauren Tan [@tan-trust].
+caption: Move a rule up until a machine enforces it, and nobody has to remember it. Where a correction can live, strongest first, after Lauren Tan [@tan-trust].
 :::
 
 Boris Cherny kept every review comment in a spreadsheet, and when a row had "more than three or four instances" he wrote a lint rule for it [@cherny-pe]. Pocock calls it "never write the same comment twice", and in his course every rule in the coding standards file became a check or got deleted, which took the file from about 420 lines to 111 [@pocock-pr; @pocock-course].
@@ -90,7 +90,7 @@ Review works best in layers, cheapest first: automated checks cost CPU, an AI re
 step: Checks catch what a machine can.
 step: An AI reviewer catches more, for tokens.
 step: A person only sees what's left.
-caption: Review layers, cheapest first, after Matt Pocock [@pocock-pr]. The dots are an illustration.
+caption: The cheap layers filter first, so a person only reviews what's left. After Matt Pocock [@pocock-pr]. The dots are an illustration.
 :::
 
 None of this is permission to stop reading. Horthy: "Please please read the code. We tried not reading the code for like six months. Uh, it did not end well" [@horthy-mlops].
@@ -110,7 +110,7 @@ props: {"check": "Checks pass?"}
 step: The agent acts and adjusts, in a circle.
 step: A check it can't fake sits inside the loop.
 step: The way out: done, or a round limit reached.
-caption: A loop that's safe to leave alone [@osmani-practical].
+caption: A loop is safe to leave alone when a check it can't fake decides when it's done [@osmani-practical].
 :::
 
 Addy Osmani argues each loop can only run unwatched when its check is cheap, runs often and is hard to fake, and it should stay with a person when a wrong answer is expensive [@osmani-factories]. A good first loop is Pocock's ratchet: a lint rule blocks new violations, and a daily job opens a small pull request that fixes one old one, so the count only goes down [@pocock-course].
