@@ -21,6 +21,7 @@ const MarkdownIt = require('markdown-it')
 const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 const out = join(root, 'dist', 'site')
 const cacheFile = join(root, 'dist', 'deck-cache.json')
+const theme = THEME
 // Bump when the deck build or its post-processing changes, so cached decks are rebuilt.
 const DECK_VERSION = 2
 
@@ -410,7 +411,7 @@ function hashDir(dir, h) {
   }
   return h
 }
-const shared = hashDir(THEME, createHash('sha256')).update(readFileSync(join(root, 'pnpm-lock.yaml'))).update(String(DECK_VERSION)).digest('hex')
+const shared = hashDir(theme, createHash('sha256')).update(readFileSync(join(root, 'pnpm-lock.yaml'))).update(String(DECK_VERSION)).digest('hex')
 
 // The public deck: speaker notes left out (they were written for the room, the post is the
 // written version), and a last slide that points to the post's sources.
