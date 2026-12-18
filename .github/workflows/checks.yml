@@ -1,0 +1,66 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            lint/pnpm-lock.yaml
+
+      - name: No tool attribution
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 lint/check_attribution.py "origin/${{ github.base_ref }}" HEAD
+
+      # Every claim is cited, every source has author, url and accessed date, every
+      # post has an AI label, every figure is valid.
+      - name: Sources, labels and figures
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run check
+
+      # Oxlint and jscpd: a file may never gain findings over lint/baseline.json.
+      - name: Lint ratchet
+        working-directory: lint
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run ratchet ${BASE:+-- --base "$BASE"}
+
+      # StrykerJS breaks each changed line in scripts/ and a test must fail for every mutant.
+      - name: Tests and mutation testing
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node --test "test/**/*.test.mjs"
+          (cd lint && node --test "test/**/*.test.mjs")
+          if [ -n "$BASE" ]; then (cd lint && pnpm run mutate -- --base "$BASE"); fi
+
+      - name: Scan for secrets
+        env:
+          GITLEAKS_VERSION: 8.30.0
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git . -c .gitleaks.toml --no-banner

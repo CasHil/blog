@@ -1,0 +1,3 @@
+[submodule "slidev-brand"]
+	path = slidev-brand
+	url = https://github.com/CasHil/slidev-brand
