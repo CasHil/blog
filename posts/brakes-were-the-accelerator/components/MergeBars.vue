@@ -15,8 +15,8 @@ useClickTimeline(root, ({ tl, step, q }) => {
 
 <template>
   <div ref="root" class="bars">
-    <div class="row"><div class="bar b0" style="width: 160px" /><span class="lab"><b class="val">1×</b> without agents</span></div>
-    <div class="row"><div class="bar b1" style="width: 250px" /><span class="lab"><b class="val">1.56×</b> with agents</span></div>
+    <div class="row"><div class="bar b0" style="width: 144px" /><span class="lab"><b class="val">1×</b> without agents</span></div>
+    <div class="row"><div class="bar b1" style="width: 225px" /><span class="lab"><b class="val">1.56×</b> with agents</span></div>
   </div>
 </template>
 
