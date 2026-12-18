@@ -2,7 +2,7 @@
  * Shared helpers for this deck's story visuals. Motion comes from the brand theme, so every
  * visual is click-synced and lands on the same state when you step back or jump to a slide.
  */
-export { enter, pop, countTo, useClickTimeline, EASE } from '../../../slidev-brand/theme/composables/motion'
+export { enter, pop, countTo, useClickTimeline, EASE } from '../../slidev-brand/theme/composables/motion'
 
 type Tl = gsap.core.Timeline
 

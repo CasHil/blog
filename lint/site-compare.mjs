@@ -4,7 +4,7 @@
 // live (before) next to staging (after). The blog's and informatica's deploy scripts run
 // it after uploading to staging; production waits for --promote, after someone checked
 // that every page on the list was meant to change.
-//   node tooling/lint/site-compare.mjs <dist-dir> <staging-url> <live-url> [--out dir] [--skip /slides/]
+//   node lint/site-compare.mjs <dist-dir> <staging-url> <live-url> [--out dir] [--skip /slides/]
 // Pages are the .html files in <dist-dir>; --skip leaves out a path prefix (the decks,
 // which site-check.mjs already checks slide by slide). Default --out: <dist-dir>/../changes.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'

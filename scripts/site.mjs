@@ -21,7 +21,7 @@ const MarkdownIt = require('markdown-it')
 const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 const out = join(root, 'dist', 'site')
 const cacheFile = join(root, 'dist', 'deck-cache.json')
-const theme = resolve(root, '..', 'slidev-brand', 'theme')
+const theme = resolve(root, 'slidev-brand', 'theme')
 // Bump when the deck build or its post-processing changes, so cached decks are rebuilt.
 const DECK_VERSION = 2
 
