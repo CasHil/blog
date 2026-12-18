@@ -1,6 +1,6 @@
 # Blog
 
-My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are about building software with AI agents, grouped in the series "Agentic engineering". Every claim links to its source, posts that come from a talk have the slides, and a reading list collects articles I found worth reading. It's modelled on informatica.cashil.dev (`../informatica`). Everything is in English.
+My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are about building software with AI agents, grouped in the series "Agentic engineering". Every claim links to its source, posts that come from a talk have the slides, and a reading list collects articles I found worth reading. It's modelled on informatica.cashil.dev ([CasHil/informatica](https://github.com/CasHil/informatica)). Everything is in English.
 
 ## Layout
 
@@ -9,7 +9,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags` |
 | `ai-badges/` | The four [0rwx.com](https://0rwx.com) badges (public domain, CC0), inlined so they follow the text colour |
 | `posts/<slug>/sources.yaml` | Every source the post cites, by key (fields in the file's header) |
-| `posts/<slug>/slides.md`, `components/`, `visuals.ts`, `style.css` | Optional Slidev deck in my brand (`../slidev-brand/theme`) |
+| `posts/<slug>/slides.md`, `components/`, `visuals.ts`, `style.css` | Optional Slidev deck in my brand (`slidev-brand/theme`; `slidev-brand` is a submodule of [CasHil/slidev-brand](https://github.com/CasHil/slidev-brand)) |
 | `reading-list.yaml` | The reading list, newest first, each item with a `category` (fields in the file's header) |
 | `assets/me.jpg` | My photo on the home page (the same one as on cashil.dev, 320px) |
 | `site.json` | Title, domain, author, the home page hook (`hero`: the headline and the line under it), licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), the source and reading-list categories, Cloudflare project `blog` |
@@ -18,7 +18,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, with Back and Next for its clicks (`@slidev/client` is swapped for `article/slidev-client.ts`) |
 | `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
-| `scripts/publish.mjs` | `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `../../lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
+| `scripts/publish.mjs` | `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
 
 ## Sources
 
@@ -55,14 +55,14 @@ Before adding or changing a figure or a data slide, run the checklist in [prompt
 2. Write `post.md` and `sources.yaml` together. Prefer the original source over a write-up of it; when only a write-up is reachable, add `via`.
 3. Keep `draft: true` until I've read it or asked for it to go live. Drafts are left out of the production build and get a banner in previews.
 4. A deck from a talk: copy it into the post folder and make it public. The speaker notes are stripped at build time, but the slides themselves must not show anything about my employer, our codebase or our team. The first post did this for [../agentic-engineering-talk](../agentic-engineering-talk/AGENTS.md): "our" became general, the two-of-everything slide lists generic cases, and the decoherence diagram uses orders instead of payments.
-5. Check the slides: `node ../slidev-brand/scripts/slide-budget.mjs posts/<slug>/slides.md`.
+5. Check the slides: `node slidev-brand/scripts/slide-budget.mjs posts/<slug>/slides.md`.
 
 ## Building and publishing
 
 ```bash
-cd tooling/projects/blog
+git clone --recurse-submodules https://github.com/CasHil/blog && cd blog
 pnpm install                                           # once
-pnpm --dir ../slidev-brand/theme install --no-lockfile # once, for gsap
+pnpm --dir slidev-brand/theme install --no-lockfile # once, for gsap
 pnpm run check
 pnpm run site --drafts       # preview build with drafts; --no-decks for a quick look
 pnpm dlx serve dist/site     # or any static server
@@ -71,7 +71,7 @@ pnpm run deploy              # staging + before/after list, only from a clean ma
 pnpm run deploy -- --promote # the staged build goes live, after checking dist/changes/index.html
 ```
 
-Builds run on my machine, never in GitHub Actions or a Cloudflare build (the repo is private and the free minutes are spent). Decks are cached in `dist/deck-cache.json` and only rebuilt when the post folder, the theme or the lock file changed. Each deck is built with hash routing and one JavaScript bundle (`site-deck.mjs`, same as informatica), so a deck is about ten files.
+Every PR gets the cashil.dev proof in GitHub Actions (`.github/workflows/proof.yml`, the shared workflow in CasHil/cashil.dev): a preview on the Pages project as `pr-<n>`, a comment with the views that changed (main next to the PR) and a clip per criterion in the PR description. The repo is public, so Actions minutes are free. `.github/workflows/checks.yml` runs the checks, the lint ratchet, the tests, mutation testing and the secret scan on every PR. Going live stays on my machine (`pnpm run deploy`). Decks are cached in `dist/deck-cache.json` and only rebuilt when the post folder, the theme or the lock file changed. Each deck is built with hash routing and one JavaScript bundle (`site-deck.mjs`, same as informatica), so a deck is about ten files.
 
 The project uses pnpm (Casper, 17 December 2026), never npm: `pnpm-lock.yaml` is the lockfile, and `pnpm-workspace.yaml` allows the build scripts of esbuild and workerd (wrangler).
 

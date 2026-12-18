@@ -12,8 +12,8 @@ import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { dirname, join, relative, resolve, sep } from 'node:path'
-import { CITE, VIS, checkAll, parseVis, root } from './posts.mjs'
+import { dirname, join, relative, sep } from 'node:path'
+import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
 import { buildArticleVis } from './article-build.mjs'
 
 const require = createRequire(join(root, 'package.json'))
@@ -21,7 +21,7 @@ const MarkdownIt = require('markdown-it')
 const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 const out = join(root, 'dist', 'site')
 const cacheFile = join(root, 'dist', 'deck-cache.json')
-const theme = resolve(root, '..', 'slidev-brand', 'theme')
+const theme = THEME
 // Bump when the deck build or its post-processing changes, so cached decks are rebuilt.
 const DECK_VERSION = 2
 

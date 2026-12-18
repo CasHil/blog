@@ -2,7 +2,7 @@
 // Check a built static site before it goes live: no dead links and no slide that
 // overflows its box. Used by the blog's and informatica's deploy scripts, so nothing
 // with a dead link or a clipped slide gets published.
-//   node tooling/lint/site-check.mjs <dist-dir> [--decks /slides/] [--known known.json] [--offline]
+//   node lint/site-check.mjs <dist-dir> [--decks /slides/] [--known known.json] [--offline]
 // - Links: crawls every page from /, every internal link must resolve, every external
 //   link must answer (2xx/3xx; 401/403/429/999 mean bot blocking, not a dead page).
 //   A link to a host in BOT_BLOCKED (external-links.mjs) that fails is printed as a

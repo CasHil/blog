@@ -9,15 +9,15 @@
 //   pnpm run deploy --preview            builds with drafts and deploys to a preview URL
 //                                       (<hash>.<project>.pages.dev); any branch is allowed
 //   pnpm run deploy --dry               build and check only, no upload
-// Every build is checked before upload: no dead links and no slide overflow (tooling/lint/site-check.mjs).
+// Every build is checked before upload: no dead links and no slide overflow (lint/site-check.mjs).
 // Needs `pnpm exec wrangler login` once on the machine (wrangler is a dev dependency). The Pages project name comes from site.json;
-// the script creates the project when it doesn't exist yet. Builds run locally, never in
-// GitHub Actions or a Cloudflare build: the repo is private and the free minutes are scarce.
+// the script creates the project when it doesn't exist yet. Publishing runs locally; CI only
+// deploys PR previews for the proof.
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { promote, stage } from '../../../lint/staging.mjs'
-import { root } from './posts.mjs'
+import { promote, stage } from '../lint/staging.mjs'
+import { LINT, root, uncommitted } from './posts.mjs'
 
 const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 const args = process.argv.slice(2)
@@ -39,7 +39,7 @@ function stop(message) {
 }
 
 const branch = git('rev-parse', '--abbrev-ref', 'HEAD')
-const dirty = git('status', '--porcelain', '--', '.', '../slidev-brand')
+const dirty = uncommitted()
 if (!preview && !dry) {
   if (branch !== 'main') stop(`publish only from main (now: ${branch}); use --preview for a preview`)
   if (dirty) stop(`uncommitted changes in the blog or the theme:\n${dirty}`)
@@ -59,8 +59,8 @@ if (promoting) {
 
 const build = run(process.execPath, [join(root, 'scripts', 'site.mjs'), ...(preview ? ['--drafts'] : [])], { stdio: 'inherit' })
 if (build.status !== 0) stop('build failed; nothing was published')
-// Gate: no dead link and no overflowing slide goes live (tooling/lint/site-check.mjs).
-const lint = join(root, '..', '..', 'lint')
+// Gate: no dead link and no overflowing slide goes live (lint/site-check.mjs).
+const lint = LINT
 if (run('pnpm', ['install', '--frozen-lockfile', '--silent'], { cwd: lint, stdio: 'inherit' }).status !== 0) stop('installing tooling/lint failed')
 const check = run(process.execPath, [join(lint, 'site-check.mjs'), join(root, 'dist', 'site'), '--decks', '/slides/'], { stdio: 'inherit' })
 if (check.status !== 0) stop('site check failed; nothing was published')
