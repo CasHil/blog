@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url'
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const THEME = join(root, 'slidev-brand', 'theme')
 export const LINT = join(root, 'lint')
-export const uncommitted = () => spawnSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).stdout.trim()
+export const uncommitted = (dir = root) => spawnSync('git', ['status', '--porcelain'], { cwd: dir, encoding: 'utf8' }).stdout.trim()
 const require = createRequire(join(root, 'package.json'))
 const yaml = require('js-yaml')
 
