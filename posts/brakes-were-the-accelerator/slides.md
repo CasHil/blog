@@ -6,46 +6,16 @@ name: Casper Hildebrand
 date: December 2026
 ---
 
-# What's hot in <Marker>agentic</Marker> engineering
+# How to go <Marker>faster</Marker> with coding agents
 
-How the fastest teams build software with AI agents like Copilot.
-
-<!--
-STORY. The whole talk is one story about us: agents write our first draft, and three kinds of review comment keep coming back. No numbers behind that: it's what we recognise, so ask the room rather than claim it. It follows the PO's three topics (determinism, review, CI) and ends on the five-second moment: the brakes were the accelerator. Don't give that away here. The subtitle says what agentic engineering is and sets up the expectation, speed, that the talk turns around.
-
-Promise (Stanton, "make me care"): in 35 minutes you'll know what the frontier is arguing about, and we'll leave with three experiments for our own process.
-
-Sources: about twenty people between June and December 2026, Matt Pocock's Software Factories course and the claude-code-best-practice collection. Links in sources.md.
--->
-
----
-
-# Nobody types code anymore. Now what?
-
-<ul class="rows">
-<li><span>Nov '25</span> Models handle most coding</li>
-<li><span>Feb</span> Developers feel drained</li>
-<li><span>Jul</span> Everyone builds “software factories”</li>
-<li><span>Oct</span> The promised speed hasn't come</li>
-</ul>
-
-<p class="caption">Abridged from Matt Pocock, who teaches AI coding</p>
+What the teams that went fastest built first.
 
 <!--
-For everyone who doesn't follow the AI news: the year in one slide. Matt Pocock posted a month-by-month timeline in December 2026 (X post); this is the short version. Read it top to bottom, a few words each.
+STORY. One story any team that reviews agent PRs will recognise: agents write the first draft, and the same three review comments keep coming back. No numbers behind that: ask the room rather than claim it. Three acts (checks, review, CI), ending on the five-second moment: the brakes were the accelerator. Don't give that away here. The title sets up the expectation, speed, that the talk turns around.
 
-What he lists, in plain words:
-- November 2025: a new generation of models (Claude Opus 4.5) arrives; by December most people agree models can handle about 95% of coding tasks.
-- January: "Ralph loops" get popular: run the agent in a loop until the work is done. First attempts at orchestrating many agents.
-- February: everyone feels worn out. Too many decisions, and worry about cognitive debt: code nobody understands. (The Bonnet slide comes back to this.)
-- March: skills take off: processes packaged so anyone can share them.
-- April: the best developers haven't written a line of code by hand in months.
-- May to July: richer ways to review (HTML pages instead of diffs), hype about loops, and every conference talk becomes "here's my software factory".
-- September: long-running "manager" agents that keep context and hand out work.
-- October: the promised speed gains haven't shown up, and fully unattended "dark factories" still feel far away.
-- November: a "no-slop" manifesto; reading the code still looks essential.
+Big idea: checks that stop bad work before a person looks are what let agents go fast unattended.
 
-His TL;DR: no one is writing code anymore, and we're still figuring out what that means. Say it out loud; the headline is the short version. It sets up the talk: we went looking for speed, and the speed hasn't come by itself.
+Promise (Stanton, "make me care"): in 35 minutes you'll know what the teams that went fastest did first, and you'll leave with three experiments for your own process. The talk works with any coding agent: nothing here depends on one tool.
 -->
 
 ---
@@ -55,9 +25,7 @@ layout: statement
 # Agent code looks right more often than it is right
 
 <!--
-WHAT IS. Copilot writes most of our first draft now. It compiles, it reads well, the tests are green. And then we review it.
-
-We noticed this ourselves already: in feedback this year, one of us wrote that with AI it's easy to produce a lot of work quickly, and that we as a team review too little. (Paraphrase it, no name.)
+WHAT IS. Agents write most of the first draft now. It compiles, it reads well, the tests are green. And then someone has to review it.
 
 Simon Willison (Lenny's Podcast, November 2026): "The only one that's sort of fading away is the ability to sit down and type out the code." Typing went away. Checking did not.
 -->
@@ -74,10 +42,10 @@ clicks: 3
 WHAT IS, made concrete. These are examples, not a measured top three: we have no numbers on how often each comes up. Ask the room before clicking: which comment do you type most? Then show these, one per click.
 
 1. A comment that explains nothing and can't run. Lauren Tan's pstack even ships a "comment-sicko" agent that hunts them down.
-2. A file changed that the PR had nothing to do with. The README rewritten in a feature PR is one example; config, lockfiles and unrelated refactors are others.
+2. A new dependency nobody asked for: the agent needed to format a date and pulled in a second date library. It compiles and the tests pass, and now there are two ways to do it: decoherence, the slide after next. The same goes for a refactor or a config change nobody asked for.
 3. A test nobody needs: it repeats another test, checks a constant, or only checks the mock. Agents write a lot of tests, and more tests isn't better tests.
 
-These three are the thread of the talk, as examples. Each one opens an act. They show up in web, iOS and Android reviews alike, and QA sees the third one most.
+These three are the thread of the talk, as examples. Each one opens an act. They show up in every stack: web, mobile, backend.
 -->
 
 ---
@@ -228,7 +196,7 @@ Generic cases, common in any codebase a few years old. Each choice made sense wh
 
 Data from CMU (He et al., MSR 2026, 806 projects that adopted Cursor): commits up 55% in the first month, gone after two months. Code complexity up 42%, and it stayed. That complexity was a main cause of the later slowdown.
 
-And an analysis of 302,579 AI-authored commits (Liu et al., 2026): 9.1% introduced a quality issue, and 22.7% of those are still in the code. Copilot had the lowest rate of the five assistants, 7.5%, so this isn't "our tool is bad". It's "every tool adds some".
+And an analysis of 302,579 AI-authored commits (Liu et al., 2026): 9.1% introduced a quality issue, and 22.7% of those are still in the code. It differed per assistant, but every one of the five added some: this isn't about picking the right tool.
 -->
 
 ---
@@ -253,7 +221,7 @@ THEREFORE. Matt Pocock's Software Factories course (November 2026) starts with b
 
 Lauren Tan: trust one agent before you run ten.
 
-Three brakes follow, one for each of our comments, and they match the three topics our PO asked about.
+Three brakes follow, one for each comment: a check, a decision made earlier, and CI.
 -->
 
 ---
@@ -265,7 +233,7 @@ clicks: 3
 <CommentCards show-act />
 
 <!--
-The map of the talk. The comment you can check by machine goes to determinism. The comment no machine can check goes to review. The test we doubt we need goes to CI, which can show whether it catches anything.
+The map of the talk. The comment a machine can check becomes a lint rule. The comment no machine can check needs a decision, made earlier, in a plan. The test we doubt we need goes to CI: mutation tests show whether it catches anything.
 -->
 
 ---
@@ -335,42 +303,38 @@ Keep the pre-commit hook under three seconds, so nobody, human or agent, skips i
 clicks: 3
 ---
 
-# Rules that stay text go where Copilot reads them
+# Rules that can't be checks go in agent files
 
 <Stagger>
 
-- `AGENTS.md`: instructions Copilot always reads
-- `.github/skills`: how-tos, like “write a migration”
-- `.github/agents`: helper agents, like a test writer
+- `AGENTS.md`: instructions every agent reads
+- Skills: how-tos, like “write a migration”
+- Subagents: helpers, like a test writer
 
 </Stagger>
 
 <!--
-All three are standard GitHub Copilot features.
+AGENTS.md is read by most coding agents today; skills (a SKILL.md per how-to) and subagents exist in most of them under slightly different names. Pocock's grill skills work as they are.
 
-For us in Copilot: it reads AGENTS.md, .github/copilot-instructions.md and path-specific .github/instructions/*.instructions.md. Skills (SKILL.md) load when relevant; Pocock's grill skills work as they are. Custom agents can be shared org-wide from a .github repo.
-
-But these files are the weakest layer. Keep them short and move every rule that can be a check into a check. Prompt files (.prompt.md) only work in the IDEs.
-
-Source: docs.github.com customization cheat sheet.
+But these files are the weakest layer. Keep them short and move every rule that can be a check into a check.
 -->
 
 ---
 layout: divider
 ---
 
-# 2. Review what no check can catch
+# 2. Decide early, so review is cheap
 
-The comment: “Why is this file in this PR?”
+The comment: “Why a second date library?”
 
 ---
 
 # No check can tell if a change was wanted
 
-That is a decision, and decisions need a human. So we make the human's part cheap and early.
+So a person decides before the agent starts. Then a check can hold the agent to that decision.
 
 <!--
-BUT some comments can't move up a layer. A lint rule can't tell a wanted change from an unwanted one, whether it's the README, a config file or a refactor nobody asked for. That's a decision, and decisions need a human. THEREFORE we make the human's part cheap and early.
+BUT some comments can't move up a layer. A lint rule can't tell whether a new library, a config change or a refactor was wanted. That's a decision, and decisions need a human. THEREFORE the human decides early, on a plan, and machines enforce it from then on: package.json in CODEOWNERS so a new dependency needs a person, and a lint rule that refuses the library we chose against.
 -->
 
 ---
@@ -380,7 +344,7 @@ layout: statement
 # Building got cheap. Deciding <Marker>what and why</Marker> is our job
 
 <!--
-The human part moves to the start. Agents build fast, so the expensive mistake is no longer slow code: it's the wrong thing, built well. A wrong README change is a small version of that.
+The human part moves to the start. Agents build fast, so the expensive mistake is no longer slow code: it's the wrong thing, built well. A second date library is a small version of that.
 
 So we align on intent before the agent builds: what we want, why, and what must stay as it is. Then we stay critical of what actually got built, not only whether it works.
 
@@ -400,7 +364,7 @@ clicks: 2
 <!--
 Agree before the agent builds. Long sessions drift: Horthy's "dumb zone", where quality drops as the context fills. A session that starts saying "you're right to push back" is poisoned; start a new one.
 
-Pocock's pipeline: grill, then a spec file, then tickets, each in a fresh session. A human reviews the spec, which is much shorter than the diff. The plan says which files may change. If the README isn't in it, the agent has no reason to touch it, and an unexpected file in the diff stands out.
+Pocock's pipeline: grill, then a spec file, then tickets, each in a fresh session. A human reviews the spec, which is much shorter than the diff. The plan says what the change may add. If a new library isn't in it, the agent has no reason to add one, and a new line in package.json stands out.
 
 This is also our answer to unclear tickets (the agent builds the wrong thing well) and big PRs (a spec cut into vertical-slice tickets gives small PRs, which get reviewed sooner).
 -->
@@ -420,7 +384,7 @@ clicks: 3
 </Stagger>
 
 <!--
-Say: we ask for this in our instructions, and Copilot does it.
+Say: ask for this in the agent's instructions; every current coding agent can run the app and take screenshots.
 
 Simon Willison (August 2026): "Eyeballing every line of code has never been the most effective way to validate a change." Thorsten Ball (Amp): ask agents for "irrefutable proof". Lauren Tan: a passing build isn't proof.
 
@@ -436,7 +400,7 @@ clicks: 3
 <ReviewLayers />
 
 <!--
-The example has twelve problems. The AI reviewer is Copilot code review.
+The example has twelve problems. Any AI code reviewer fits the middle layer.
 
 Pocock's three review layers: CPU, then tokens, then your brain. Quality goes up at every layer, so a human never reviews code the checks could have rejected.
 
@@ -453,13 +417,15 @@ Anthropic's stopping rule: an early review loop ran more than 50 rounds overnigh
 
 <ul class="lead">
 <li class="check">Hard to undo: data, security, breaking changes</li>
-<li class="check">Files we own, like the README</li>
+<li class="check">Files we own, like package.json</li>
 </ul>
 
 <!--
 Changes we can't undo are called one-way doors. Each PR says whether it's a one-way door (hard to revert) or a two-way door. Humans read every one-way door closely.
 
-Some files are ours to decide: the README, other docs, shared config. Make that mechanical: put them in CODEOWNERS, so a change to them needs our approval. The comment turns into a required reviewer.
+Some files are ours to decide: package.json, the README, shared config. Package managers add a brake here too: since pnpm 11, a version less than a day old isn't installed by default, because malware on the registry is usually caught within hours (pnpm docs, in the post's sources).
+
+Some files are ours to decide: package.json, the README, shared config. Make that mechanical: put them in CODEOWNERS, so a change to them needs our approval. The comment turns into a required reviewer.
 
 This is not "stop reading the rest". Dex Horthy (March 2026): "Please please read the code. We tried not reading the code for like six months. Uh, it did not end well." Read everything, but read the one-way doors first and hardest.
 -->
@@ -468,22 +434,20 @@ This is not "stop reading the rest". Dex Horthy (March 2026): "Please please rea
 clicks: 3
 ---
 
-# Copilot code review can be our AI reviewer
+# The AI reviewer gets its own rules file
 
 <Stagger>
 
-- It reads its own rules file, `REVIEW.md`
-- It reviews every PR automatically
-- It applies its fixes in one click
+- Its own standards file, like `REVIEW.md`
+- It reviews every PR before a person
+- It fixes what's clear, flags the rest
 
 </Stagger>
 
 <!--
-The middle layer, the one that costs tokens. Copilot code review reads AGENTS.md, CLAUDE.md and REVIEW.md from the PR's head branch, so the reviewer gets its own standards file, separate from the implementer.
+The middle layer, the one that costs tokens. Give the reviewer its own standards file, separate from the implementer's instructions, so it judges against the standard instead of repeating the coder's assumptions. Boris Cherny on why a second agent helps: uncorrelated context windows catch what one misses.
 
-Turn on automatic review in a ruleset. "Fix with Copilot" hands a comment to the cloud agent.
-
-New on 15 December: Adaptive and Max effort. The changelog lists prices per review of roughly $0.25, $1.50 and $10, but it was a holiday-discount post, so check current pricing before we budget.
+Run it automatically on every PR, and budget for it: AI review is billed per review or per token, whichever tool you use.
 -->
 
 ---
@@ -493,20 +457,20 @@ New on 15 December: Adaptive and Max effort. The changelog lists prices per revi
 <ul class="rows">
 <li><span>Repeated</span> Becomes a lint rule</li>
 <li><span>Nitpicks</span> REVIEW.md says: skip</li>
-<li><span>Clear fixes</span> Copilot fixes, not us</li>
+<li><span>Clear fixes</span> The reviewer fixes, not us</li>
 <li><span>Doubts</span> Only these reach us</li>
 </ul>
 
 <!--
-The honest objection: reading whatever Copilot decides to comment this time is tiring too. Bonnet (the Google paper) says it directly: AI review bots can take over mechanical checks, but noisy comments trade reading code for triaging alerts. And every comment lands as an interruption we didn't choose.
+The honest objection: reading whatever the AI reviewer decides to comment this time is tiring too. Bonnet (the Google paper) says it directly: AI review bots can take over mechanical checks, but noisy comments trade reading code for triaging alerts. And every comment lands as an interruption we didn't choose.
 
 So treat the reviewer's comments as a cost, and push them down:
 - A comment it makes again and again is a rule. Make it a lint rule (act 1) and it never shows up again. Pocock: never write, or read, the same comment twice.
 - Say in REVIEW.md what it should not comment on: style the formatter owns, naming preferences, "consider adding a test" on test-only changes. Fewer, better comments.
-- Pocock's rule for automated review: it should fix what it finds, not leave comments, and only pass up what it's unsure about. In Copilot: "Fix with Copilot", and Agent Merge can work through review comments on its own.
+- Pocock's rule for automated review: it should fix what it finds, not leave comments, and only pass up what it's unsure about.
 - What's left for us are the doubts: comments a human has to decide.
 
-Also: Copilot doesn't give the same comments on every run, so treat them as suggestions. Resolving one without a reply is fine. And read them at a fixed moment, not as they come in (Bonnet: review in batches).
+Also: an AI reviewer doesn't give the same comments on every run, so treat them as suggestions. Resolving one without a reply is fine. And read them at a fixed moment, not as they come in (Bonnet: review in batches).
 -->
 
 ---
@@ -529,6 +493,8 @@ BUT CI is green. Agents add tests generously: one that repeats another, one that
 THEREFORE mutation testing: a tool (Stryker for JS/TS, PIT for Java) flips a condition or removes a line and reruns the tests. A surviving mutant means no test noticed. That turns "do we need this test?" from an opinion into evidence: a test that never kills a mutant the others miss isn't earning its place. Pocock's course uses it to audit agent-written tests.
 
 Full mutation runs are slow, so run them only on the changed files in the PR.
+
+My own example: olaf-rs, a Rust port of Olaf that must print the same bytes as the C original. 63 recorded cases plus unit tests, all green. cargo-mutants on main.rs and processor.rs: 29 of 127 compiling mutants survived, eleven of them on the one line that decides whether to run in parallel.
 -->
 
 ---
@@ -547,8 +513,6 @@ My takeaway, not theirs: slow checks get skipped, by people and by agents. Keep 
 Flaky tests belong here too: a test that fails at random teaches everyone, people and agents, to press re-run instead of read. Quarantine it or fix it, never retry it silently.
 
 The 48 and 6 are an illustration.
-
-If someone asks about CI and Copilot's own PRs: A brake GitHub built in. The Copilot cloud agent (renamed from "coding agent" on 1 April 2026) checks its work with CodeQL, the Advisory Database and secret scanning. Our Actions workflows only run on its PRs after someone with write access clicks "Approve and run workflows". GitHub advises against turning that off.
 -->
 
 ---
@@ -635,24 +599,20 @@ This is where the brakes become the accelerator: the lint rule from act 1 is a c
 clicks: 3
 ---
 
-# GitHub has features that could run this loop
+# Any scheduler can run this loop
 
 <Stagger>
 
-- Automations: Copilot on a schedule
-- Agentic workflows: an agent inside Actions
-- Agent Merge: fixes what blocks a PR
+- A nightly CI job starts the agent
+- The agent fixes one old violation
+- The baseline shows the count went down
 
 </Stagger>
 
 <!--
-Say: we could switch these on. They cost AI credits, so budget first.
+Say: no special product needed. A scheduled CI job that starts a coding agent headless is enough, and most agents and CI platforms now offer that out of the box.
 
-- Copilot Automations: the cloud agent runs on a schedule or event, with spend caps. They live outside the repo, so they aren't versioned.
-- GitHub Agentic Workflows (gh aw): a Markdown file compiles to an Actions workflow, and the agent can only write through declared "safe outputs". The versioned option, a natural home for the ratchet. I've only seen its GA announcement in search results, so check its status for our org.
-- Agent Merge (15 December): watches a PR and fixes failing Actions, conflicts and review comments. Not a merge queue.
-
-Cost: Copilot bills AI Credits per token since 1 June, and these also use Actions minutes. Set budgets first.
+Keep the loop in the repo, so it's versioned and reviewed like any other code. Give the agent only the permissions it needs to open a PR. Set a spend cap first: agent runs cost tokens and CI minutes.
 -->
 
 ---
@@ -725,8 +685,8 @@ And for us as people (Bonnet): every rule a check enforces is one thing our atte
 <!--
 WHAT COULD BE, made practical. One per act. Each gets an owner today and a look back in two weeks (Pocock: propose a small experiment, not a new process).
 
-1. Determinism: a lint rule that blocks new non-executable comments, plus a ratchet for the old ones (later as an agentic workflow). AGENTS.md in the repos that don't have one yet. Also start a tally of repeated review comments, Boris-style.
-2. Review: we already have automatic Copilot review and CODEOWNERS, so tighten them: a REVIEW.md with our standards for the reviewer, and the README, docs and shared config added to CODEOWNERS.
+1. Checks: a lint rule that blocks new non-executable comments, plus a ratchet for the old ones (later as a scheduled agent job). AGENTS.md in the repos that don't have one yet. Also start a tally of repeated review comments, Boris-style.
+2. Review: automatic AI review with its own REVIEW.md of standards, and package.json, docs and shared config added to CODEOWNERS.
 3. CI: mutation tests on the changed files of a PR, starting on one module. Measure CI time first, so we know what we can afford.
 -->
 
@@ -739,10 +699,10 @@ layout: statement
 <!--
 Discussion, about 20 minutes. Prompts:
 
-1. What's our fourth comment? Which review comment did we write this week that a check could have written? Mobile and QA: what's yours?
-2. Which CI step is slow or flaky enough that we skip it?
-3. What should an agent prove before we look at its PR?
-4. Which of our "two of everything" do we finish first?
+1. What's your fourth comment? Which review comment did you write this week that a check could have written?
+2. Which CI step is slow or flaky enough that people skip it?
+3. What should an agent prove before anyone looks at its PR?
+4. Which of your "two of everything" would you finish first?
 
 End by picking owners for the three experiments.
 -->
