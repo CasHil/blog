@@ -200,3 +200,11 @@ cashil-dev-proof:
   url: https://github.com/CasHil/cashil.dev/blob/main/proof/record.mjs
   accessed: 2026-12-18
   note: My own code. The rule is in the function failIfAlreadyOnMain.
+
+olaf-rs:
+  author: Casper Hildebrand
+  title: olaf-rs, a Rust port of Olaf
+  category: post
+  url: https://github.com/CasHil/olaf-rs
+  accessed: 2026-12-18
+  note: My own repo. Measured with cargo-mutants 27.1.0 on commit c79b6db, 18 December 2026; rerun with `cargo mutants --in-place --file src/main.rs --file src/processor.rs` in rust/olaf.

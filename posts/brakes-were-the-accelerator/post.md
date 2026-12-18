@@ -96,6 +96,8 @@ None of this means you stop reading. Horthy: "Please please read the code. We tr
 
 Agents write a lot of tests, and a test that catches nothing still turns CI green. Mutation testing turns "do we need this test?" from an opinion into a fact: a tool such as StrykerJS changes the code on purpose, flipping a condition or deleting a line, and reruns the tests. A change that no test notices points at a missing test. A test that never catches a change the other tests miss is one you can delete. Pocock runs it only on the diff, because full runs are slow [@pocock-course].
 
+A green suite can hide a lot. My Rust port of Joren Six's audio fingerprinting tool Olaf has to print exactly the same bytes as the C original, and every pull request replays 63 cases recorded from the C version, plus the unit tests. All of it passes. When cargo-mutants broke `main.rs` and `processor.rs` in 127 small ways that still compiled, 29 went unnoticed, among them eleven variants of the one line that decides whether to run in parallel [@olaf-rs].
+
 Every check costs CI time, and slow checks get skipped, by people and by agents. Anthropic's CI jobs went up 25 times in six months, and their answer was test impact analysis: use the history of every run to pick the tests a pull request needs. They rebuilt it three times before it held [@anthropic-ci].
 
 ## Then the accelerator
