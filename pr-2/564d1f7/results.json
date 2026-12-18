@@ -1,0 +1,47 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The second review comment is about a new library",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"Why a second date library?\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    },
+    {
+      "n": 2,
+      "title": "The deck no longer leans on one tool or a dated title",
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "Then see \"How to go faster with coding agents\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "2.gif"
+    },
+    {
+      "n": 3,
+      "title": "The new sources are listed",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"25 sources\"",
+        "Then see \"Mitigating supply chain attacks\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "3.gif"
+    }
+  ]
+}
