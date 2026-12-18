@@ -5,7 +5,8 @@
 //   node tooling/lint/site-check.mjs <dist-dir> [--decks /slides/] [--known known.json] [--offline]
 // - Links: crawls every page from /, every internal link must resolve, every external
 //   link must answer (2xx/3xx; 401/403/429/999 mean bot blocking, not a dead page).
-//   --offline skips the external ones.
+//   A link to a host in BOT_BLOCKED (external-links.mjs) that fails is printed as a
+//   warning and doesn't fail the run. --offline skips the external ones.
 // - Slides: every page under --decks that is a Slidev deck is opened slide by slide at
 //   its last click; an element that sticks out of the 16:9 slide box by more than
 //   2 px is reported with its text. --known names a JSON file of slides that already
@@ -15,6 +16,7 @@ import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
+import { checkExternal } from './external-links.mjs'
 
 const [distArg, ...rest] = process.argv.slice(2)
 if (!distArg) { console.error('usage: node site-check.mjs <dist-dir> [--decks /slides/] [--offline]'); process.exit(2) }
@@ -22,7 +24,6 @@ const dist = resolve(distArg)
 const deckPrefix = rest.includes('--decks') ? rest[rest.indexOf('--decks') + 1] : null
 const offline = rest.includes('--offline')
 const known = rest.includes('--known') ? JSON.parse(readFileSync(rest[rest.indexOf('--known') + 1], 'utf8')) : {}
-const OK_EXTERNAL = new Set([401, 403, 429, 999])
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' }
 
 function fileFor(urlPath) {
@@ -67,33 +68,6 @@ async function crawl() {
     }
   }
   return { pages: [...seen], external, dead }
-}
-
-async function answers(url) {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const signal = AbortSignal.timeout(15000)
-      let r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal })
-      if (r.status === 405 || r.status === 404) r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(15000) })
-      if (r.ok || OK_EXTERNAL.has(r.status)) return null
-      if (r.status < 500) return `HTTP ${r.status}`
-    } catch (e) {
-      if (attempt === 2) return e.cause?.code ?? e.name
-    }
-    await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)))
-  }
-  return 'HTTP 5xx'
-}
-
-async function checkExternal(external) {
-  const dead = []
-  const urls = [...external.keys()]
-  for (let i = 0; i < urls.length; i += 8) {
-    const batch = urls.slice(i, i + 8)
-    const results = await Promise.all(batch.map(answers))
-    batch.forEach((url, j) => { if (results[j]) dead.push(`${external.get(url).slice(origin.length)} -> ${url} (${results[j]})`) })
-  }
-  return dead
 }
 
 function measureSlide(n) {
@@ -141,10 +115,12 @@ async function checkDecks(pages) {
 }
 
 const { pages, external, dead } = await crawl()
-const deadExternal = offline ? [] : await checkExternal(external)
+const pageOf = new Map([...external].map(([url, page]) => [url, page.slice(origin.length)]))
+const { dead: deadExternal, warnings } = offline ? { dead: [], warnings: [] } : await checkExternal(pageOf)
 const overflow = await checkDecks(pages)
 server.close()
 
+if (warnings.length) console.warn(`Site check warnings (${warnings.length}), bot-blocked hosts that didn't answer; check them in a browser:\n${warnings.map((w) => `bot-blocked link: ${w}`).join('\n')}`)
 const report = [
   ...dead.map((d) => `dead link: ${d}`),
   ...deadExternal.map((d) => `dead link: ${d}`),
