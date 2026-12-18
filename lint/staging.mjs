@@ -7,16 +7,21 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { retrySyncOnce } from './retry.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const markerFor = (dist) => join(dist, '..', 'staged.json')
 
+// One retry: an upload of 10,000 files sometimes drops its connection (EPIPE); files that
+// already arrived are skipped the second time.
 function deploy({ wrangler, dist, project, sha, label, branch }) {
-  const r = wrangler(['pages', 'deploy', dist, '--project-name', project, '--branch', branch,
-    '--commit-hash', sha, '--commit-message', `${label} ${sha.slice(0, 7)}`, '--commit-dirty', 'false'])
-  process.stdout.write(r.stdout ?? '')
-  process.stderr.write(r.stderr ?? '')
-  return r
+  return retrySyncOnce(() => {
+    const r = wrangler(['pages', 'deploy', dist, '--project-name', project, '--branch', branch,
+      '--commit-hash', sha, '--commit-message', `${label} ${sha.slice(0, 7)}`, '--commit-dirty', 'false'])
+    process.stdout.write(r.stdout ?? '')
+    process.stderr.write(r.stderr ?? '')
+    return r
+  }, `uploading to ${branch}`)
 }
 
 export function stage({ wrangler, dist, project, sha, label, live, skip }) {
