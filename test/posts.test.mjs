@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { checkPost, parseVis } from '../scripts/posts.mjs'
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { LINT, THEME, checkPost, parseVis, uncommitted } from '../scripts/posts.mjs'
 
 test('a ::: vis block gives its props, step labels and caption', () => {
   const vis = parseVis('Ladder', '3', 'props: {"rungs": 4}\nstep: first\nstep: second\ncaption: The ladder\nignored line')
@@ -41,4 +45,24 @@ test('checkPost needs an https url with an accessed date', () => {
     'posts/demo/sources.yaml: paper: url must start with https://',
     'posts/demo/sources.yaml: paper: needs accessed (the date the claim was checked)',
   ])
+})
+
+test('the deck theme is the slidev-brand submodule', () => {
+  assert.ok(existsSync(join(THEME, 'package.json')))
+  assert.ok(existsSync(join(THEME, 'layouts')))
+})
+
+test('the site checks come from this repo\'s lint folder', () => {
+  assert.ok(existsSync(join(LINT, 'site-check.mjs')))
+})
+
+test('uncommitted lists a new file in porcelain form', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'blog-'))
+  try {
+    spawnSync('git', ['init', '--quiet'], { cwd: dir })
+    writeFileSync(join(dir, 'new.txt'), 'x')
+    assert.equal(uncommitted(dir), '?? new.txt')
+  } finally {
+    rmSync(dir, { recursive: true })
+  }
 })
