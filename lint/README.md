@@ -12,3 +12,7 @@ pnpm run ratchet -- --update   # after fixing findings: lower baseline.json and 
 ```
 
 A finding names its fix. Never raise the baseline to get green; the config files and `ratchet.mjs` are doors in `tooling/scripts/merge_gate.py`, so Casper merges changes to them.
+
+## Site check before a deploy
+
+`site-check.mjs` checks a built site for dead links and slide overflow before the blog or informatica goes to staging. A few hosts put every automated request behind a bot challenge, so a link to them fails at random even though the page opens fine in a browser. Those hosts are in `BOT_BLOCKED` in `external-links.mjs`, one line each with the reason and the date: their links are still tried, and a failure is printed as a warning instead of failing the deploy. Add a host only after opening the page in a browser. Tests: `node --test "test/**/*.test.mjs"` in this folder.
