@@ -423,6 +423,8 @@ Anthropic's stopping rule: an early review loop ran more than 50 rounds overnigh
 <!--
 Changes we can't undo are called one-way doors. Each PR says whether it's a one-way door (hard to revert) or a two-way door. Humans read every one-way door closely.
 
+Some files are ours to decide: package.json, the README, shared config. Package managers add a brake here too: since pnpm 11, a version less than a day old isn't installed by default, because malware on the registry is usually caught within hours (pnpm docs, in the post's sources).
+
 Some files are ours to decide: package.json, the README, shared config. Make that mechanical: put them in CODEOWNERS, so a change to them needs our approval. The comment turns into a required reviewer.
 
 This is not "stop reading the rest". Dex Horthy (March 2026): "Please please read the code. We tried not reading the code for like six months. Uh, it did not end well." Read everything, but read the one-way doors first and hardest.
