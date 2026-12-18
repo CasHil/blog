@@ -15,6 +15,7 @@ import { createRequire } from 'node:module'
 import { dirname, join, relative, sep } from 'node:path'
 import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
 import { buildArticleVis } from './article-build.mjs'
+import { attr, esc, longDate, postLinks, sourcesSection } from './sources-list.mjs'
 
 const require = createRequire(join(root, 'package.json'))
 const MarkdownIt = require('markdown-it')
@@ -30,15 +31,7 @@ const withDrafts = args.includes('--drafts')
 const noDecks = args.includes('--no-decks')
 const fresh = args.includes('--fresh')
 
-const esc = (s) => String(s ?? '')
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const posix = (p) => p.split(sep).join('/')
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-function longDate(d) {
-  const [y, m, day] = String(d).split('-')
-  if (!m) return y
-  return day ? `${Number(day)} ${MONTHS[m - 1]} ${y}` : `${MONTHS[m - 1]} ${y}`
-}
 
 const { posts: allPosts, list, errors } = checkAll()
 if (errors.length) {
@@ -115,7 +108,6 @@ function visFigures(post, body) {
     count += 1
     const v = parseVis(name, steps, inner)
     const labels = v.labels.map((l) => l.replace(CITE, '').trim())
-    const attr = (o) => esc(JSON.stringify(o))
     return `<figure class="vis" data-vis="${post.slug}/${v.name}" data-steps="${v.steps}" data-props="${attr(v.props)}" data-labels="${attr(['', ...labels])}">
 <div class="vis-mount"><noscript>This figure needs JavaScript.</noscript></div>
 <figcaption>${esc(v.caption)}</figcaption>
@@ -143,56 +135,9 @@ function cite(post, text) {
   return { body, order, uses }
 }
 
-function sourceItem(post, k, uses, n) {
-  const s = post.sources[k]
-  const title = s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>` : `<cite>${esc(s.title)}</cite>`
-  const bits = [`${esc(s.author)}, ${title}`]
-  if (s.where && s.url) bits.push(esc(s.where))
-  else if (s.where) bits.push(esc(s.where))
-  else if (s.published) bits.push(longDate(s.published))
-  const extra = []
-  if (s.via) {
-    const v = post.sources[s.via]
-    const vt = v.url ? `<a href="${esc(v.url)}" rel="noopener">${esc(v.title)}</a>` : esc(v.title)
-    extra.push(`Quoted via ${esc(v.author)}, ${vt}.`)
-  }
-  if (s.note) extra.push(esc(s.note))
-  if (s.accessed) extra.push(`Checked ${longDate(s.accessed)}.`)
-  const back = Array.from({ length: uses.get(k) ?? 0 }, (_, i) => `<a class="back" href="#cite-${k}-${i + 1}" aria-label="Back to citation ${i + 1}">↩</a>`).join(' ')
-  // The number is the one the citations in the text show. Sources only reached through another
-  // source's "via" have no number.
-  const num = n ? `<span class="src-n">${n}</span>` : '<span class="src-n" aria-label="Not cited directly">·</span>'
-  return `<li id="src-${k}">${num}<div><p>${bits.join('. ')}. ${back}</p>${extra.length ? `<p class="src-extra">${extra.join(' ')}</p>` : ''}</div></li>`
-}
-
-// The sources of a post, grouped by category (categories.sources in site.json, in that order).
-// Within a group they keep their citation numbers, in number order.
-function sourcesSection(post, order, uses, viaOnly) {
-  const cats = config.categories.sources
-  const groups = Object.keys(cats).map((c) => ({
-    c,
-    keys: [...order, ...viaOnly].filter((k) => post.sources[k].category === c),
-  })).filter((g) => g.keys.length)
-  const total = order.length + viaOnly.length
-  const index = groups.map((g) => `<a href="#sources-${g.c}">${esc(cats[g.c])}</a><span class="count">${g.keys.length}</span>`).join('')
-  return `<section class="sources" id="sources">
-<h2>Sources</h2>
-<p class="src-lead">${total} sources, grouped by kind. The numbers match the citations in the text.</p>
-<nav class="src-index" aria-label="Kinds of source">${index}</nav>
-${groups.map((g) => `<section class="src-group" id="sources-${g.c}" aria-labelledby="sources-${g.c}-h">
-<h3 id="sources-${g.c}-h">${esc(cats[g.c])}</h3>
-<ol class="src-list">
-${g.keys.map((k) => sourceItem(post, k, uses, order.includes(k) ? order.indexOf(k) + 1 : 0)).join('\n')}
-</ol>
-</section>`).join('\n')}
-</section>`
-}
-
 function postPage(post, vis) {
   const figs = visFigures(post, post.body)
   const { body, order, uses } = cite(post, figs.body)
-  // Sources only reached through another source's "via" still get listed, after the cited ones.
-  const viaOnly = Object.keys(post.sources).filter((k) => !order.includes(k))
   const env = { toc: [] }
   const html = md.render(body, env)
   const toc = env.toc.length > 2 ? `<nav class="toc" aria-label="Contents">
@@ -205,7 +150,6 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 </nav>` : ''
   const deck = post.deck ? `<section class="slides" id="slides">
 <h2>The slides</h2>
-<p>The talk this post comes from. Step through it here, or open it full screen. Presenter view shows the next slide and a timer, for when you give the talk yourself.</p>
 <div class="deck-frame"><iframe src="/slides/${post.slug}/" title="Slides: ${esc(post.title)}" loading="lazy" allowfullscreen></iframe></div>
 <div class="deck-bar"><div class="deck-step"><button type="button" data-key="ArrowLeft" aria-label="Previous step">←</button><span class="deck-at" aria-live="polite">1</span><button type="button" data-key="ArrowRight" aria-label="Next step">→</button></div><div class="deck-links"><a class="button fill" href="/slides/${post.slug}/">Full screen</a><a class="button line" href="/slides/${post.slug}/#/presenter/1">Presenter view</a></div></div>
 <script>${DECK_BAR}</script>
@@ -222,7 +166,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 <p class="meta"><time datetime="${post.date}">${longDate(post.date)}</time>${post.series ? ` · <a href="/series/${post.series}/">${esc(config.series[post.series].title)}</a>` : ''}</p>
 <h1>${esc(post.title)}</h1>
 <p class="lead">${esc(post.summary)}</p>
-<div class="actions">${post.deck ? `<a class="button fill" href="/slides/${post.slug}/">Slides</a>` : ''}<a class="button line" href="#sources">${order.length + viaOnly.length} sources</a>${aiBadge(post.ai)}</div>
+${postLinks(post, order.length, aiBadge(post.ai))}
 </section>
 <div class="post-grid">
 ${toc}
@@ -231,7 +175,7 @@ ${toc}
 ${html}
 </article>
 ${deck}
-${sourcesSection(post, order, uses, viaOnly)}
+${sourcesSection(post, order, uses)}
 </div>
 </div>
 ${spy}`,

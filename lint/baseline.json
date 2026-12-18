@@ -1,6 +1,5 @@
 {
   "posts/brakes-were-the-accelerator/components/BrokenWindows.vue typescript(no-non-null-assertion)": 2,
-  "posts/brakes-were-the-accelerator/components/CommentCards.vue unicorn(no-array-reverse)": 1,
   "posts/brakes-were-the-accelerator/visuals.ts eslint(max-params)": 1,
   "scripts/article/main.ts import(no-unassigned-import)": 2,
   "scripts/article/main.ts typescript(ban-ts-comment)": 1,
@@ -11,7 +10,6 @@
   "scripts/posts.mjs eslint(max-depth)": 2,
   "scripts/posts.mjs unicorn(no-array-sort)": 1,
   "scripts/posts.mjs unicorn(prefer-string-starts-ends-with)": 4,
-  "scripts/site.mjs eslint(complexity)": 1,
   "scripts/site.mjs eslint(max-depth)": 1,
   "scripts/site.mjs eslint(max-params)": 3,
   "scripts/site.mjs eslint(no-shadow)": 1,
