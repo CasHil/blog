@@ -1,0 +1,75 @@
+# Gitleaks config for this repo: the default secret rules (API keys, tokens,
+# private keys) plus rules for the personal numbers README.md rule 2 bans.
+# Used by the pre-commit hook and the "Checks" CI job.
+# See docs/secret-scanning.md for setup and how to handle a false positive.
+
+title = "home repo"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "nl-iban"
+description = "Dutch IBAN (NLkk BANK 0000 0000 00)"
+regex = '''\bNL\d{2} ?[A-Z]{4}(?: ?\d{2}){5}\b'''
+keywords = ["nl"]
+tags = ["pii", "bank"]
+
+[[rules]]
+id = "iban"
+description = "Any IBAN written after the word IBAN"
+regex = '''(?i:iban)\W{0,5}[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,4})?\b'''
+keywords = ["iban"]
+tags = ["pii", "bank"]
+
+[[rules]]
+id = "nl-bsn"
+description = "BSN (burgerservicenummer) written after its name"
+regex = '''(?i:\b(?:bsn|burgerservicenummer|sofi-?nummer|citizen service number))\D{0,30}\b\d{4}[. ]?\d{2}[. ]?\d{3}\b'''
+keywords = ["bsn", "burgerservicenummer", "sofinummer", "sofi-nummer", "citizen service number"]
+tags = ["pii", "id"]
+
+[[rules]]
+id = "nl-document-number"
+description = "Dutch passport or ID card number (2 letters, 6 letters or digits, 1 digit; no letter O)"
+regex = '''\b[A-NP-Z]{2}[A-NP-Z0-9]{6}[0-9]\b'''
+tags = ["pii", "id"]
+
+# TU Delft course codes such as DSAIT4000 have the same shape.
+[[rules.allowlists]]
+regexes = ['''^DSAIT[0-9]{4}$''']
+
+# Conference codes inside DOIs, such as 10.1109/ICSE-SEET52601.2021.00029.
+[[rules.allowlists]]
+regexTarget = "line"
+regexes = ['''\b10\.[0-9]{4,9}/[A-Z]+-[A-Z0-9]{9}\.''']
+
+[[rules]]
+id = "id-document-number"
+description = "Passport, ID card or driving licence number written after its name"
+regex = '''(?i:passport|paspoort|id[- ]?(?:card|kaart)|identiteitskaart|identity card|document ?(?:number|nummer|no\.?)|rijbewijs(?:nummer)?|driver.?s licen[cs]e(?: number)?)[^\n]{0,30}?\b[A-Z0-9]{7,10}\b'''
+keywords = ["passport", "paspoort", "id-card", "id card", "idcard", "id-kaart", "id kaart", "idkaart", "identiteitskaart", "identity card", "document", "rijbewijs", "licence", "license"]
+tags = ["pii", "id"]
+
+[[rules]]
+id = "payment-card-number"
+description = "Payment card number (16 digits, optionally grouped by 4)"
+# Not directly after a digit or a decimal point, so the tail of a float such
+# as Python's 10 / 3 result is not read as a card number.
+regex = '''(?:^|[^.\d])\b([2-6]\d{3}(?:[ -]?\d{4}){3})\b'''
+secretGroup = 1
+tags = ["pii", "bank"]
+
+[[rules]]
+id = "imei"
+description = "IMEI (15 digits) written after its name: README.md rule 5, no serial numbers"
+regex = '''(?i:\bimei\d?\b)\D{0,10}\b\d{15}\b'''
+keywords = ["imei"]
+tags = ["pii", "device"]
+
+[[rules]]
+id = "serial-number"
+description = "Serial number written after its name: README.md rule 5, no serial numbers"
+regex = '''(?i:\b(?:serial(?:\s*(?:number|no\.?|nr\.?))?|serienummer|s/n)\b)\s*[:=#-]?\s*\b[A-Za-z0-9]*\d[A-Za-z0-9]{5,}\b'''
+keywords = ["serial", "serienummer", "s/n"]
+tags = ["pii", "device"]

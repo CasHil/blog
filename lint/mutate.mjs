@@ -14,8 +14,8 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const repo = resolve(here, '../..')
-const TARGETS = ['tooling/projects/blog', 'tooling/projects/informatica']
+const repo = resolve(here, '..')
+const TARGETS = ['.']
 const SOURCE = /^scripts\/(?!vis\/|article\/)[^/]+\.m?js$/
 const base = process.argv.includes('--base') ? process.argv[process.argv.indexOf('--base') + 1] : 'origin/main'
 
@@ -26,7 +26,7 @@ function changedRanges(target) {
   let file = null
   for (const line of diff.stdout.split('\n')) {
     const name = line.match(/^\+\+\+ b\/(.+)$/)?.[1]
-    if (name !== undefined) { file = name.slice(target.length + 1); continue }
+    if (name !== undefined) { file = target === '.' ? name : name.slice(target.length + 1); continue }
     const hunk = line.match(/^@@ -\S+ \+(\d+)(?:,(\d+))? @@/)
     if (!hunk || !file || !SOURCE.test(file)) continue
     const [start, count] = [Number(hunk[1]), Number(hunk[2] ?? 1)]
