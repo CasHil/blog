@@ -17,12 +17,16 @@
 //   step: One model.               optional: one line per step, shown under the figure
 //   caption: What it shows. [@maevyn]
 //   :::
+import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+export const THEME = join(root, 'slidev-brand', 'theme')
+export const LINT = join(root, 'lint')
+export const uncommitted = () => spawnSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).stdout.trim()
 const require = createRequire(join(root, 'package.json'))
 const yaml = require('js-yaml')
 
