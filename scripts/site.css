@@ -46,9 +46,16 @@ blockquote { margin: 20px 0; padding: 2px 0 2px 18px; border-left: 3px solid var
 /* Phones: the navigation gets its own row under the name, so every item stays visible
    (NN/g: show four or five top-level items instead of hiding them). */
 @media (max-width: 639px) {
-  .top { flex-wrap: wrap; padding-top: 12px; row-gap: 4px; }
+  .top { flex-wrap: wrap; padding-top: 14px; row-gap: 0; }
   .brand { font-size: 19px; }
-  .top-nav { width: 100%; margin-left: -14px; }
+  /* Plain links lined up with the name; the current one is underlined in sunflower instead of
+     a pill, which stuck out past the page edge on a narrow screen. */
+  .top-nav { width: 100%; gap: 22px; border-bottom: 1px solid var(--rule); }
+  .top-nav a, .top-nav a:last-child { padding: 0; margin: 0; border-radius: 0; font-size: 15px; }
+  .top-nav a:hover { background: none; }
+  .top-nav a[aria-current] { background: none; box-shadow: inset 0 -3px 0 var(--sunflower); }
+  .band .top-nav { border-color: rgb(251 247 236 / 0.2); }
+  .band .top-nav a[aria-current] { background: none; color: var(--cream); }
 }
 main { padding-bottom: 48px; }
 .foot { border-top: 1px solid var(--rule); padding-top: 20px; padding-bottom: 48px; font-size: 15px; color: var(--muted); }
@@ -60,6 +67,9 @@ main { padding-bottom: 48px; }
 .intro-panel .lead { font-size: 20px; line-height: 1.45; max-width: 34em; margin: 16px 0 0; color: var(--body); }
 .intro-panel .meta { margin: 0 0 14px; font-size: 16px; color: var(--muted); }
 .intro-panel .meta a { color: var(--muted); }
+/* Under a post's title: the AI label, the slides and the sources as one quiet row of links. */
+.post-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 20px 0 0; font-size: 16px; }
+.post-links > a:not(.ai-badge) { font-weight: 600; }
 /* The home opening: a full-width indigo band (the dark theme of cashil.dev and the slides)
    with the header, the hook, and a live figure of the merge gate. It has to earn the first ten
    seconds: NN/g finds people leave a page in 10 to 20 seconds unless it shows its value. */
@@ -183,23 +193,21 @@ main { padding-bottom: 48px; }
 .post .cite a:target, .sources li:target { background: rgb(242 183 5 / 0.35); border-radius: 4px; }
 
 .sources { border-top: 1px solid var(--rule); margin-top: 56px; font-size: 16px; }
-.sources h2 { margin-bottom: 8px; }
-.src-lead { margin: 0 0 16px; color: var(--muted); font-size: 16px; }
-/* The kinds as a row of jump links with counts, the same on the reading list. */
-.src-index { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 8px; font-size: 15px; }
-.src-index a { font-weight: 600; text-decoration: none; color: var(--indigo); }
-.src-index a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
-.src-index .count { margin-left: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
-/* A group: a small label over a hairline, then the sources with their number in a hanging column. */
-.src-group { margin-top: 36px; scroll-margin-top: 24px; }
-.src-group h3 { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font: 700 13px/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sources h2 { margin-bottom: 16px; }
+.sources .src-list { border-top: 1px solid var(--rule); }
 .src-list { list-style: none; margin: 0; padding: 0; }
 .src-list li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); padding: 12px 4px 12px 0; border-bottom: 1px solid var(--rule); }
 .src-n { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .sources p { margin: 0; line-height: 1.5; }
 .sources .src-extra { margin-top: 4px; color: var(--muted); font-size: 15px; }
-.sources .back { text-decoration: none; color: var(--muted); }
+.sources .back { text-decoration: none; color: var(--muted); padding: 0 3px; }
+/* The arrows back to the text stay on one line together. */
+.sources .backs { white-space: nowrap; }
 .sources cite { font-style: normal; color: var(--indigo); }
+.src-index { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 8px; font-size: 15px; }
+.src-index a { font-weight: 600; text-decoration: none; color: var(--indigo); }
+.src-index a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
+.src-index .count { margin-left: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .rl-index { margin: -24px 0 40px; }
 .rl-group { scroll-margin-top: 24px; }
 
