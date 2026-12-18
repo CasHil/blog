@@ -71,14 +71,6 @@ he-cursor:
   published: 2025-11
   accessed: 2026-12-16
 
-karpathy:
-  author: Andrej Karpathy
-  title: Talk at AI Engineer, May 2026
-  category: talk
-  url: https://www.youtube.com/watch?v=96jN2OCOfLs
-  published: 2026-05-02
-  accessed: 2026-12-16
-
 pocock-course:
   author: Matt Pocock
   title: Software Factories for Real Engineers (cohort 005)
@@ -170,23 +162,6 @@ ball-105:
   published: 2026-11-08
   accessed: 2026-12-15
 
-steinberger-loops:
-  author: Peter Steinberger
-  title: Post on X about loops
-  category: post
-  where: Post on X, June 2026
-  published: 2026-06
-  accessed: 2026-12-15
-  via: osmani-loop
-
-osmani-loop:
-  author: Addy Osmani
-  title: Loop Engineering
-  category: article
-  url: https://addyosmani.com/blog/loop-engineering/
-  published: 2026-06-07
-  accessed: 2026-12-15
-
 osmani-practical:
   author: Addy Osmani
   title: Practical loop engineering
@@ -203,3 +178,25 @@ amp:
   published: 2026
   accessed: 2026-12-15
   note: A news write-up, not Amp's own words.
+
+pnpm-11:
+  author: pnpm
+  title: pnpm 11.0
+  category: docs
+  url: https://pnpm.io/blog/releases/11.0
+  accessed: 2026-12-18
+
+pnpm-supply-chain:
+  author: pnpm
+  title: Mitigating supply chain attacks
+  category: docs
+  url: https://pnpm.io/supply-chain-security
+  accessed: 2026-12-18
+
+cashil-dev-proof:
+  author: Casper Hildebrand
+  title: The criteria check in cashil.dev (proof/record.mjs)
+  category: post
+  url: https://github.com/CasHil/cashil.dev/blob/main/proof/record.mjs
+  accessed: 2026-12-18
+  note: My own code. The rule is in the function failIfAlreadyOnMain.

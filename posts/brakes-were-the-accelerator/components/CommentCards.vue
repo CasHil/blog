@@ -3,23 +3,25 @@ import { ref } from 'vue'
 import { enter, useClickTimeline } from '../visuals'
 
 /**
- * Three review comments we recognise from agent PRs (examples, not a count), each a stack of identical cards: the same words, again.
- * `only` shows one comment (the one an act starts from). Without it, one stack per click from `at`.
+ * Three review comments from agent PRs (examples, not a count). Each card shows the line the
+ * comment is on and the comment itself. The cards behind it are drawn with box-shadow, so the
+ * "again and again" is only visual: the words are in the page once.
+ * `only` shows one comment (the one an act starts from). Without it, one card per click from `at`.
+ * `showAct` adds the brake each comment needs.
  */
 const all = [
-  { id: 'comments', on: 'on a code comment', text: 'Remove this comment, it doesn’t do anything.', act: 'a lint rule' },
-  { id: 'readme', on: 'on a file the agent changed unasked', text: 'Why is this file in this PR?', act: 'a human' },
-  { id: 'tests', on: 'on a test the agent added', text: 'Do we really need this test?', act: 'better CI' },
+  { id: 'comments', file: 'users.ts', code: '// loop over the users', text: 'Remove this comment, it doesn’t do anything.', act: 'a lint rule' },
+  { id: 'library', file: 'package.json', code: '+ "moment": "^2.30.1"', text: 'Why a second date library?', act: 'a plan' },
+  { id: 'tests', file: 'retry.test.ts', code: 'expect(MAX_RETRIES).toBe(3)', text: 'Do we really need this test?', act: 'mutation tests' },
 ]
 const props = withDefaults(defineProps<{ only?: string; at?: number; showAct?: boolean }>(), { at: 1, showAct: false })
 const items = props.only ? all.filter(c => c.id === props.only) : all
 
 const root = ref<HTMLElement | null>(null)
 useClickTimeline(root, ({ tl, step, q }) => {
-  q('.stack').forEach(stack => step(t => {
-    const cards = [...stack.querySelectorAll('.card')].reverse() as HTMLElement[]
-    enter(tl, cards, t, { y: -16, stagger: 0.12, duration: 0.3 })
-    const act = stack.querySelector('.act') as HTMLElement | null
+  q('.row').forEach(row => step(t => {
+    enter(tl, row.querySelector('.card') as HTMLElement, t, { y: -16, duration: 0.35 })
+    const act = row.querySelector('.act') as HTMLElement | null
     if (act) enter(tl, act, t + 0.3, { y: 0, x: -10 })
   }))
 }, { from: props.at })
@@ -27,12 +29,10 @@ useClickTimeline(root, ({ tl, step, q }) => {
 
 <template>
   <div ref="root" class="comments" :class="{ single: only }">
-    <div v-for="c in items" :key="c.id" class="stack">
-      <div class="pile">
-        <div v-for="n in 3" :key="n" class="card" :class="`c${n}`">
-          <span class="who">a review comment {{ c.on }}</span>
-          <span class="text">{{ c.text }}</span>
-        </div>
+    <div v-for="c in items" :key="c.id" class="row">
+      <div class="card">
+        <div class="code"><span class="file">{{ c.file }}</span><code>{{ c.code }}</code></div>
+        <p class="text">{{ c.text }}</p>
       </div>
       <div v-if="showAct" class="act">{{ c.act }}</div>
     </div>
@@ -40,19 +40,24 @@ useClickTimeline(root, ({ tl, step, q }) => {
 </template>
 
 <style scoped>
-.comments { display: flex; flex-direction: column; gap: 14px; }
-.stack { display: flex; align-items: center; gap: 28px; }
-.pile { position: relative; width: 640px; height: 84px; }
-.single .pile { width: 640px; height: 96px; }
-.card { position: absolute; left: 0; right: 0; top: 0; height: 66px; padding: 10px 22px; border-radius: var(--r-md);
-  background: #fff; border: 1.5px solid var(--c-border); display: flex; flex-direction: column; justify-content: center; }
-.single .card { height: 84px; }
-.c2 { top: 7px; left: 9px; right: -9px; }
-.c3 { top: 14px; left: 18px; right: -18px; }
-.c1 { z-index: 3; } .c2 { z-index: 2; } .c3 { z-index: 1; }
-.c2, .c3 { background: var(--c-track); }
-.who { font-size: 18px; color: var(--c-slate); line-height: 1.1; }
-.text { font-size: 23px; line-height: 1.25; color: var(--c-indigo); }
-.single .text { font-size: 27px; }
-.act { font-family: var(--f-display); font-weight: 800; font-size: 24px; padding: 4px 16px; border-radius: var(--r-pill); background: var(--c-sunflower); }
+.comments { display: flex; flex-direction: column; gap: 22px; padding: 0 18px 18px 0; }
+.row { display: flex; align-items: center; gap: 36px; }
+.card { width: 600px; flex: none; padding: 12px 20px 14px; border-radius: var(--r-md); background: #fff; border: 1.5px solid var(--c-border);
+  box-shadow: 7px 7px 0 -1.5px var(--c-track), 7px 7px 0 0 var(--c-border), 14px 14px 0 -1.5px var(--c-track), 14px 14px 0 0 var(--c-border); }
+.code { display: flex; align-items: baseline; gap: 14px; margin-bottom: 4px; font-size: 17px; color: var(--c-slate); }
+.file { white-space: nowrap; }
+.code code { font-family: var(--f-mono); font-size: 17px; color: var(--c-indigo); background: var(--c-track); padding: 1px 8px; border-radius: var(--r-sm); white-space: nowrap; }
+.text { margin: 0; font-size: 24px; line-height: 1.25; color: var(--c-indigo); font-weight: 600; }
+.single .text { font-size: 28px; }
+.act { font-family: var(--f-display); font-weight: 800; font-size: 24px; padding: 4px 18px; border-radius: var(--r-pill); background: var(--c-sunflower); white-space: nowrap; }
+/* In an article on a phone (VisFigure's narrow stage, 440px): the card fills the width and the
+   brake sits under it. */
+</style>
+
+<!-- The phone layout: VisFigure puts .vis-narrow on a 440px stage. Unscoped, because Vue's :global() drops the rest of the selector. -->
+<style>
+.vis-stage.vis-narrow .comments .row { flex-direction: column; align-items: flex-start; gap: 12px; }
+.vis-stage.vis-narrow .comments .card { width: 100%; }
+.vis-stage.vis-narrow .comments .code { flex-direction: column; gap: 4px; }
+.vis-stage.vis-narrow .comments { gap: 30px; }
 </style>
