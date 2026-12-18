@@ -491,6 +491,8 @@ BUT CI is green. Agents add tests generously: one that repeats another, one that
 THEREFORE mutation testing: a tool (Stryker for JS/TS, PIT for Java) flips a condition or removes a line and reruns the tests. A surviving mutant means no test noticed. That turns "do we need this test?" from an opinion into evidence: a test that never kills a mutant the others miss isn't earning its place. Pocock's course uses it to audit agent-written tests.
 
 Full mutation runs are slow, so run them only on the changed files in the PR.
+
+My own example: olaf-rs, a Rust port of Olaf that must print the same bytes as the C original. 63 recorded cases plus unit tests, all green. cargo-mutants on main.rs and processor.rs: 29 of 127 compiling mutants survived, eleven of them on the one line that decides whether to run in parallel.
 -->
 
 ---
