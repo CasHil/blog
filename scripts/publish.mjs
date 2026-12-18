@@ -60,8 +60,9 @@ if (promoting) {
 const build = run(process.execPath, [join(root, 'scripts', 'site.mjs'), ...(preview ? ['--drafts'] : [])], { stdio: 'inherit' })
 if (build.status !== 0) stop('build failed; nothing was published')
 // Gate: no dead link and no overflowing slide goes live (lint/site-check.mjs).
-if (run('pnpm', ['install', '--frozen-lockfile', '--silent'], { cwd: LINT, stdio: 'inherit' }).status !== 0) stop('installing lint failed')
-const check = run(process.execPath, [join(LINT, 'site-check.mjs'), join(root, 'dist', 'site'), '--decks', '/slides/'], { stdio: 'inherit' })
+const lint = LINT
+if (run('pnpm', ['install', '--frozen-lockfile', '--silent'], { cwd: lint, stdio: 'inherit' }).status !== 0) stop('installing tooling/lint failed')
+const check = run(process.execPath, [join(lint, 'site-check.mjs'), join(root, 'dist', 'site'), '--decks', '/slides/'], { stdio: 'inherit' })
 if (check.status !== 0) stop('site check failed; nothing was published')
 if (dry) process.exit(0)
 
