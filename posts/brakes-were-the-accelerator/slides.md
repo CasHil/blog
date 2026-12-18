@@ -1,5 +1,5 @@
 ---
-theme: ../../../slidev-brand/theme
+theme: ../../slidev-brand/theme
 title: The brakes were the accelerator
 layout: cover
 name: Casper Hildebrand

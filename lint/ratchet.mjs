@@ -12,15 +12,15 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const repo = resolve(here, '../..')
-const TARGETS = ['tooling/projects/blog', 'tooling/projects/informatica']
+const repo = resolve(here, '..')
+const TARGETS = ['.']
 const BASELINE = join(here, 'baseline.json')
 const update = process.argv.includes('--update')
 const baseRef = process.argv.includes('--base') ? process.argv[process.argv.indexOf('--base') + 1] : null
 const bin = (name) => join(here, 'node_modules/.bin', name)
 
 function lint() {
-  const run = spawnSync(bin('oxlint'), ['-c', join(here, '.oxlintrc.json'), '-f', 'json', ...TARGETS], {
+  const run = spawnSync(bin('oxlint'), ['-c', join(here, '.oxlintrc.json'), '-f', 'json', '--ignore-pattern', 'lint/**', '--ignore-pattern', 'slidev-brand/**', ...TARGETS], {
     cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
   })
   if (!run.stdout) { console.error(run.stderr || 'oxlint printed nothing'); process.exit(2) }
@@ -51,15 +51,21 @@ const sorted = Object.fromEntries(Object.entries(counts).sort(([a], [b]) => a.lo
 
 if (update) {
   writeFileSync(BASELINE, `${JSON.stringify(sorted, null, 2)}\n`)
-  console.log(`Wrote tooling/lint/baseline.json: ${findings.length} known findings.`)
+  console.log(`Wrote lint/baseline.json: ${findings.length} known findings.`)
   process.exit(0)
 }
 
 const baseline = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8')) : {}
 
 if (baseRef) {
-  const old = spawnSync('git', ['show', `${baseRef}:tooling/lint/baseline.json`], { cwd: repo, encoding: 'utf8' })
-  const before = old.status === 0 ? JSON.parse(old.stdout) : {}
+  const old = spawnSync('git', ['show', `${baseRef}:lint/baseline.json`], { cwd: repo, encoding: 'utf8' })
+  // Before the split this site lived at tooling/projects/blog/ in CasHil/home, next to
+  // other sites in one baseline. Keep this site's keys, without the prefix.
+  const HOME_PREFIX = 'tooling/projects/blog/'
+  const rekey = (counts) => Object.fromEntries(Object.entries(counts)
+    .filter(([k]) => !k.startsWith('tooling/') || k.startsWith(HOME_PREFIX))
+    .map(([k, v]) => [k.startsWith(HOME_PREFIX) ? k.slice(HOME_PREFIX.length) : k, v]))
+  const before = old.status === 0 ? rekey(JSON.parse(old.stdout)) : {}
   const raised = Object.keys(baseline).filter((k) => baseline[k] > (before[k] ?? 0))
   if (old.status === 0 && raised.length) {
     console.error('Lint ratchet: baseline.json went up. It may only go down: fix the findings instead.\n')
@@ -86,4 +92,4 @@ if (shrank.length) {
   for (const key of shrank) console.error(`${key}  ${baseline[key]} -> ${sorted[key] ?? 0}`)
   process.exit(1)
 }
-console.log(`Lint ratchet: no new findings (${findings.length} known, tracked in tooling/lint/baseline.json).`)
+console.log(`Lint ratchet: no new findings (${findings.length} known, tracked in lint/baseline.json).`)
