@@ -17,6 +17,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import { checkExternal } from './external-links.mjs'
+import { retryOnce } from './retry.mjs'
 
 const [distArg, ...rest] = process.argv.slice(2)
 if (!distArg) { console.error('usage: node site-check.mjs <dist-dir> [--decks /slides/] [--offline]'); process.exit(2) }
@@ -91,7 +92,7 @@ function measureSlide(n) {
 async function checkDeck(tab, deck) {
   const problems = []
   for (let n = 1; n < 300; n++) {
-    await tab.goto(`${deck}#/${n}?clicks=999`, { waitUntil: 'load' })
+    await retryOnce(() => tab.goto(`${deck}#/${n}?clicks=999`, { waitUntil: 'load' }), `loading ${new URL(deck).pathname}#/${n}`)
     const result = await tab.waitForSelector(`.slidev-page-${n}`, { timeout: 4000 }).then(() => tab.waitForTimeout(400)).then(() => tab.evaluate(measureSlide, n), () => null)
     if (result === null) return problems
     const slide = `${new URL(deck).pathname}#/${n}`
@@ -109,7 +110,8 @@ async function checkDecks(pages) {
     const tab = await browser.newPage({ viewport: { width: 1280, height: 720 } })
     for (let deck = decks.shift(); deck; deck = decks.shift()) problems.push(...await checkDeck(tab, deck))
   }
-  await Promise.all(Array.from({ length: 6 }, worker))
+  // 4 decks at a time, not 6: with 6 a slide sometimes took over 30 s to load (18 December 2026).
+  await Promise.all(Array.from({ length: 4 }, worker))
   await browser.close()
   return problems.sort()
 }

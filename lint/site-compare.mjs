@@ -5,12 +5,17 @@
 // it after uploading to staging; production waits for --promote, after someone checked
 // that every page on the list was meant to change.
 //   node lint/site-compare.mjs <dist-dir> <staging-url> <live-url> [--out dir] [--skip /slides/]
+// A page whose HTML and files are identical on both is skipped without a screenshot
+// (same-page.mjs). A screenshot that fails twice puts the page under "Not compared" in
+// the report instead of stopping the run (retry.mjs).
 // Pages are the .html files in <dist-dir>; --skip leaves out a path prefix (the decks,
 // which site-check.mjs already checks slide by slide). Default --out: <dist-dir>/../changes.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import pixelmatch from 'pixelmatch'
+import { retryOnce } from './retry.mjs'
+import { samePage } from './same-page.mjs'
 import { PNG } from 'pngjs'
 
 const VIEWPORT = { width: 1280, height: 900 }
@@ -31,9 +36,15 @@ function changedShare(before, after) {
   return differing / (before.width * before.height)
 }
 
-async function comparePage(tab, path, built, live, out) {
-  const after = await shoot(tab, built + path)
-  const before = await shoot(tab, live + path)
+async function comparePage(tab, path, built, live, out, cache) {
+  if (await samePage({ path, built, live, cache })) return null
+  let after, before
+  try {
+    after = await retryOnce(() => shoot(tab, built + path), `screenshot of ${path} on staging`)
+    before = await retryOnce(() => shoot(tab, live + path), `screenshot of ${path} live`)
+  } catch (e) {
+    return { path, notCompared: `${e.name}: ${e.message.split('\n')[0]}` }
+  }
   if (!after) return null
   if (before && changedShare(before, after) < MIN_CHANGED) return null
   const name = path.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'home'
@@ -43,12 +54,13 @@ async function comparePage(tab, path, built, live, out) {
 }
 
 function reportHtml(live, changes) {
-  const rows = changes.map(({ path, name, isNew }) => `<h2><a href="${live}${path}">${path}</a>${isNew ? ' (new page)' : ''}</h2>
+  const missed = changes.filter((c) => c.notCompared)
+  const rows = changes.filter((c) => !c.notCompared).map(({ path, name, isNew }) => `<h2><a href="${live}${path}">${path}</a>${isNew ? ' (new page)' : ''}</h2>
 <div class="pair">${isNew ? '<p>not on the live site</p>' : `<img src="${name}-before.png" alt="live">`}<img src="${name}-after.png" alt="build"></div>`)
   return `<!doctype html><meta charset="utf-8"><title>Changed pages</title>
 <style>body{font:14px system-ui;margin:2rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}img{width:100%;border:1px solid #ccc}</style>
-<h1>${changes.length} page(s) differ from ${live}</h1><p>Left: live now. Right: this build.</p>
-${rows.join('\n')}`
+<h1>${rows.length} page(s) differ from ${live}</h1><p>Left: live now. Right: this build.</p>
+${missed.length ? `<h2>Not compared (${missed.length}): open these yourself</h2><ul>${missed.map((c) => `<li><a href="${live}${c.path}">${c.path}</a>: ${c.notCompared}</li>`).join('')}</ul>\n` : ''}${rows.join('\n')}`
 }
 
 async function comparePages({ browser, pages, built, live, out }) {
@@ -57,10 +69,11 @@ async function comparePages({ browser, pages, built, live, out }) {
   const queue = [...pages]
   const total = queue.length
   const changes = []
+  const cache = new Map()
   const worker = async () => {
     const tab = await browser.newPage({ viewport: VIEWPORT, reducedMotion: 'reduce' })
     for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
-      const change = await comparePage(tab, path, built, live, out)
+      const change = await comparePage(tab, path, built, live, out, cache)
       if (change) changes.push(change)
     }
     await tab.close()
@@ -88,6 +101,9 @@ const [built, live] = [stagingArg, liveArg].map((u) => u.replace(/\/$/, ''))
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 const { total, changes } = await comparePages({ browser, pages: pagesIn(dist, option('--skip')), built, live, out })
 await browser.close()
-console.log(`Before/after: ${changes.length} of ${total} pages on ${built} look different from ${live}.`)
-for (const { path, isNew } of changes) console.log(`  ${path}${isNew ? ' (new page)' : ''}`)
+const missed = changes.filter((c) => c.notCompared)
+const differ = changes.filter((c) => !c.notCompared)
+console.log(`Before/after: ${differ.length} of ${total} pages on ${built} look different from ${live}.`)
+for (const { path, isNew } of differ) console.log(`  ${path}${isNew ? ' (new page)' : ''}`)
+if (missed.length) console.log(`Not compared (${missed.length}), the screenshot failed twice; open these yourself:\n${missed.map((c) => `  ${c.path} (${c.notCompared})`).join('\n')}`)
 if (changes.length) console.log(`Side by side: ${join(out, 'index.html')}`)
