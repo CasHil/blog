@@ -5,7 +5,9 @@ import { computed, onBeforeUnmount, onMounted, provide, ref, type Component } fr
 import { STEP } from './slidev-client'
 
 const props = defineProps<{ comp: Component; attrs: Record<string, unknown>; steps: number; labels: string[] }>()
-const step = ref(0)
+// Open on the last step, so the figure reads finished before anyone clicks (and in the feed, in
+// print, for skimmers). The buttons replay how it builds.
+const step = ref(props.steps)
 provide(STEP, step)
 
 const outer = ref<HTMLElement | null>(null)
@@ -24,10 +26,17 @@ onMounted(() => {
   if (stage.value) ro.observe(stage.value)
   fit()
 })
-onBeforeUnmount(() => ro?.disconnect())
+onBeforeUnmount(() => { ro?.disconnect(); clearTimeout(replayTimer) })
 
 const label = computed(() => props.labels[step.value] ?? '')
 const go = (d: number) => { step.value = Math.max(0, Math.min(props.steps, step.value + d)) }
+let replayTimer: ReturnType<typeof setTimeout> | undefined
+function forward() {
+  if (step.value < props.steps) return go(1)
+  step.value = 0
+  clearTimeout(replayTimer)
+  replayTimer = setTimeout(() => { step.value = 1 }, 450)
+}
 </script>
 
 <template>
@@ -40,7 +49,7 @@ const go = (d: number) => { step.value = Math.max(0, Math.min(props.steps, step.
     <div v-if="steps > 0" class="vis-controls">
       <button type="button" class="vis-btn" :disabled="step === 0" @click="go(-1)">Back</button>
       <p class="vis-step" aria-live="polite"><span class="vis-count">{{ step }}/{{ steps }}</span> {{ label }}</p>
-      <button type="button" class="vis-btn fill" :disabled="step === steps" @click="go(1)">{{ step === 0 ? 'Start' : 'Next' }}</button>
+      <button type="button" class="vis-btn fill" @click="forward">{{ step === steps ? 'Replay' : 'Next' }}</button>
     </div>
   </div>
 </template>
