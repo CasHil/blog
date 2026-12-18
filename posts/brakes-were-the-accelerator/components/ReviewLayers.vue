@@ -50,4 +50,14 @@ useClickTimeline(root, ({ tl, step, q }) => {
 .cost { font-size: 20px; color: var(--c-slate); }
 .you .cost { color: var(--c-haze); }
 .arrow { font-size: 30px; color: var(--c-slate); }
+/* Phones: the three panels stack, cheapest on top, each a row of dots beside its words. */
+</style>
+
+<!-- The phone layout: VisFigure puts .vis-narrow on a 440px stage. Unscoped, because Vue's :global() drops the rest of the selector. -->
+<style>
+.vis-stage.vis-narrow .layers { flex-direction: column; align-items: stretch; gap: 6px; }
+.vis-stage.vis-narrow .layers .panel { width: auto; display: grid; grid-template-columns: auto 1fr; column-gap: 22px; padding: 18px 20px; }
+.vis-stage.vis-narrow .layers .dots { grid-row: span 3; margin: 0; grid-template-columns: repeat(4, 22px); gap: 9px; }
+.vis-stage.vis-narrow .layers .d { width: 22px; height: 22px; }
+.vis-stage.vis-narrow .layers .arrow { transform: rotate(90deg); align-self: center; line-height: 1; font-size: 26px; }
 </style>
