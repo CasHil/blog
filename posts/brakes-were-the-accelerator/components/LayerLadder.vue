@@ -7,7 +7,7 @@ import { enter, useClickTimeline } from '../visuals'
  * something a human has to remember and climbs one layer per click.
  */
 const props = withDefaults(defineProps<{ label?: string; stuck?: string; stop?: number }>(), { label: 'a review comment', stop: 0 })
-const layers = ['Types: the compiler refuses it', 'Lint rules and tests: CI refuses it', 'AGENTS.md: notes for the agent', 'A human has to remember it']
+const layers = ['Architecture, types: build fails', 'Lint rules and tests: CI refuses it', 'AGENTS.md: notes for the agent', 'A human has to remember it']
 const ROW = 66
 const root = ref<HTMLElement | null>(null)
 useClickTimeline(root, ({ tl, step, q }) => {
@@ -68,7 +68,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 .vis-stage.vis-narrow .ladder { flex-wrap: wrap; row-gap: 18px; }
 .vis-stage.vis-narrow .ladder .axis { display: none; }
 .vis-stage.vis-narrow .ladder .rows { width: 380px; }
-.vis-stage.vis-narrow .ladder .layer { font-size: 21px; padding: 0 16px; }
+.vis-stage.vis-narrow .ladder .layer { font-size: 20px; padding: 0 14px; }
 .vis-stage.vis-narrow .ladder .dot { right: -40px; }
 .vis-stage.vis-narrow .ladder .dot-label, .vis-stage.vis-narrow .ladder .strong, .vis-stage.vis-narrow .ladder .stuck { display: none; }
 .vis-stage.vis-narrow .ladder .legend { display: grid; gap: 10px; width: 100%; font-size: 20px; line-height: 1.25; color: var(--c-slate); }

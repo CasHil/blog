@@ -20,13 +20,12 @@ I didn't start there. Before a talk to my team I read what the people at the fro
 By September 2026, more than 40% of pull requests on GitHub started as an agent's draft, up from 17% in March [@octoverse]. All that code goes to review. Anthropic says code output per engineer there grew 200% in a year, and that "code review has become a bottleneck" [@anthropic-code-review]. Fiona Chen and James Stratton looked at 655 companies and found that coding agents raised lines of code by 44%, while the effect on finished work was small and only borderline significant, and the time from pull request to merge grew by 56% [@chen-stratton].
 
 ::: vis MergeBars 1
-step: With coding agents, the wait from pull request to merge is 56% longer.
 caption: With coding agents, pull requests wait 56% longer to merge. Time from pull request to merge at 655 companies [@chen-stratton].
 :::
 
-<p class="pull">“Teams accumulate code faster than they accumulate trust.” Kent Beck [@beck-trust]</p>
+<p class="pull">“Teams accumulate code faster than they accumulate trust.” <cite>Kent Beck [@beck-trust]</cite></p>
 
-The code that gets through costs you later. Researchers at Carnegie Mellon followed 806 projects that adopted Cursor: commits went up 55% in the first month and the gain was gone after two months, while code complexity went up 42% and stayed there [@he-cursor]. Kristen Maevyn calls the worst kind of that debt decoherence: "locally valid but mutually incompatible or redundant models within a system" [@maevyn]. Picture a frontend halfway through moving its state to a new library, where every change has to land in both the old store and the new cache. Agents make that worse in a very predictable way: they copy whichever of the two patterns they read first.
+The code that gets through costs you later. Researchers at Carnegie Mellon followed 806 projects that adopted Cursor: commits went up 55% in the first month and the gain was gone after two months, while code complexity went up 42% and stayed there [@he-cursor]. Kristen Maevyn calls the worst kind of that debt decoherence: "locally valid but mutually incompatible or redundant models within a system" [@maevyn]. Picture a frontend halfway through moving its state to a new library, where every change has to land in both the old store and the new cache. Agents make that worse in a predictable way: they copy whichever of the two patterns they read first.
 
 So reviewing harder doesn't scale. You'd be reading more code, more slowly, and more of it would be wrong in ways that look right.
 
@@ -49,7 +48,7 @@ You'll write each of them again next week, because the agent that reads your nex
 ::: vis CommentCards 3
 props: {"showAct": true}
 step: "Remove this comment": a lint rule can refuse it.
-step: "Why a second date library?": the plan should have said what the change may add.
+step: "Why a second date library?": decide once which one you use, and a lint rule refuses the other.
 step: "Do we really need this test?": mutation tests can answer it.
 caption: Three review comments every agent PR reviewer knows, and the brake that makes each one unnecessary.
 :::
@@ -78,7 +77,7 @@ I now run my own repos this way. The second time I make the same correction, the
 
 No lint rule can tell whether a change was wanted. That's a decision only a person can make, but it doesn't have to be made at the end, reading a diff. Make it before the agent starts, and a machine can hold the agent to it.
 
-Pocock settles what and why before the agent builds anything: grill the idea, write a spec, cut it into tickets, each in a fresh session [@pocock-skills]. You review the plan, which is much shorter than the diff, and the plan says what the change may add. The new date library is the costly kind of mistake: it compiles, the tests pass, and now the codebase has two ways to format a date, which is decoherence again. Deciding "we use the one we have" takes a person once. After that it's a check: `package.json` goes in CODEOWNERS, so a new dependency needs a person's approval, and a lint rule refuses imports of the library you chose against.
+Pocock settles what and why before the agent builds anything: grill the idea, write a spec, cut it into tickets, each in a fresh session [@pocock-skills]. You review the plan, which is much shorter than the diff. A second date library is the costly kind of mistake: it compiles, the tests pass, and now the codebase has two ways to format a date, which is decoherence again. WordPress.com's new dashboard chose date-fns, and its lint config fails any import of moment with "Please use date-fns instead of moment." [@calypso-lint]. The rest of the codebase still lists both libraries, so the rule is what keeps new code on one. Its message is the review comment, written once, and the agent reads it before you do.
 
 Package managers have started building brakes like this in. Since pnpm 11, a package version that's less than a day old isn't installed at all, because malware on the registry is usually found and pulled within hours [@pnpm-11; @pnpm-supply-chain]. An agent that grabs the newest version of everything is exactly who that brake is for.
 
