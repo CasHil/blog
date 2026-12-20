@@ -180,6 +180,14 @@ amp:
   accessed: 2026-12-20
   note: Amp's own podcast. The page has the full transcript.
 
+calypso-lint:
+  author: Automattic
+  title: The lint config of the WordPress.com dashboard (wp-calypso, client/dashboard/eslint.config.mjs)
+  category: post
+  url: https://github.com/Automattic/wp-calypso/blob/9c7f60aeba943693c0223a01c17ef3e5ede1b6e1/client/dashboard/eslint.config.mjs#L199-L200
+  accessed: 2026-12-20
+  note: The no-restricted-imports rule, lines 199 and 200. Both libraries are in client/package.json at the same commit.
+
 pnpm-11:
   author: pnpm
   title: pnpm 11.0
@@ -208,4 +216,4 @@ olaf-rs:
   category: post
   url: https://github.com/CasHil/olaf-rs
   accessed: 2026-12-18
-  note: My own repo. Measured with cargo-mutants 27.1.0 on commit c79b6db, 18 December 2026; rerun with `cargo mutants --in-place --file src/main.rs --file src/processor.rs` in rust/olaf.
+  note: My own repo. Measured with cargo-mutants 27.1.0 on commit c79b6db, 18 December 2026. To rerun it, run `cargo mutants --in-place --file src/main.rs --file src/processor.rs` in the repo's rust/olaf folder.

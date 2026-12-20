@@ -16,10 +16,18 @@ export const homeFigures = {
 <div class="gate-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>
 <canvas aria-hidden="true"></canvas>
 <p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>
-<figcaption id="gate-cap-${p.slug}">AI agents open pull requests faster than anyone can read them. If every one waits for a human, they pile up and bugs still slip through. Put automated checks first, and the bad ones bounce while the rest merge.</figcaption>
+<figcaption id="gate-cap-${p.slug}">AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?</figcaption>
 </figure>
 <script>${readFileSync(join(root, 'scripts', 'hero.js'))}</script>`,
 }
+
+// A draft shows on preview builds only, and says so wherever it's listed.
+export const DRAFT_TAG = '<span class="draft-tag">Draft</span>'
+const draftTag = (p) => (p.draft ? ` ${DRAFT_TAG}` : '')
+
+// A post in a plain list (earlier posts, a series): title, summary, then date, series, slides
+// and AI label.
+export const postRowFor = (config) => (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${p.series ? ` · ${esc(config.series[p.series].title)}` : ''}${p.deck ? ' · slides' : ''} · ${esc(config.ai.levels[p.ai].label)}${draftTag(p)}</span></a></li>`
 
 // One of the latest posts: date, series and AI label, the title, the summary, the buttons, and
 // the figure beside it when the post has one.
@@ -29,7 +37,7 @@ export function ideaRow(p, config) {
   const slides = p.deck ? `<a class="button line" href="/slides/${p.slug}/">Slides</a>` : ''
   return `<article class="${fig ? 'idea has-fig' : 'idea'}">
 <div class="idea-text">
-<p class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${series} · <a href="/ai/">${esc(config.ai.levels[p.ai].label)}</a></p>
+<p class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${series} · <a href="/ai/">${esc(config.ai.levels[p.ai].label)}</a>${draftTag(p)}</p>
 <h3><a href="/posts/${p.slug}/">${esc(p.title)}</a></h3>
 <p class="sub">${esc(p.summary)}</p>
 <div class="actions"><a class="button fill" href="/posts/${p.slug}/">Read the post</a>${slides}</div>
@@ -44,9 +52,9 @@ export function homeParts(posts, config) {
   const buttons = latest.length ? `<div class="actions"><a class="button fill" href="#latest">${label}</a><a class="button line" href="/reading/">Reading list</a></div>` : ''
   return {
     older: posts.slice(LATEST),
-    band: `<section class="hero">
+    band: `<section class="hero" aria-labelledby="hero-title">
 <div class="hero-text">
-<h1>${esc(config.hero.title)}</h1>
+<h1 id="hero-title">${esc(config.hero.title)}</h1>
 <p class="lead">${esc(config.hero.lead)}</p>
 ${buttons}
 </div>

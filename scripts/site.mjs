@@ -15,8 +15,12 @@ import { createRequire } from 'node:module'
 import { dirname, join, relative, sep } from 'node:path'
 import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
 import { buildArticleVis } from './article-build.mjs'
-import { attr, esc, longDate, postLinks, sourcesSection } from './sources-list.mjs'
-import { homeParts } from './home.mjs'
+import { rewriteDeckIndex } from './deck-page.mjs'
+import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.mjs'
+import { DECK_INPUTS, publicSlides } from './deck-public.mjs'
+import { homeParts, postRowFor } from './home.mjs'
+import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.mjs'
+import { smartQuotes } from './prose.mjs'
 import { siteHeader } from './menu.mjs'
 
 const require = createRequire(join(root, 'package.json'))
@@ -25,8 +29,9 @@ const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 const out = join(root, 'dist', 'site')
 const cacheFile = join(root, 'dist', 'deck-cache.json')
 const theme = THEME
-// Bump when the deck build or its post-processing changes, so cached decks are rebuilt.
-const DECK_VERSION = 2
+// What the decks depend on besides their post and the theme: the deck build and its public
+// settings (scripts/deck-public.mjs). A change to them rebuilds every deck.
+const DECK_VERSION = DECK_INPUTS
 
 const args = process.argv.slice(2)
 const withDrafts = args.includes('--drafts')
@@ -47,6 +52,11 @@ const posts = allPosts.filter((p) => withDrafts || !p.draft)
 const CSS_VERSION = createHash('sha256').update(readFileSync(join(root, 'scripts', 'site.css'))).digest('hex').slice(0, 8)
 
 function page({ title, content, description = '', path = '/', head = '', band = '' }) {
+  // Stryker disable next-line all: site.mjs builds the whole site when imported, so no unit test reaches this line. Without it the quotes stay straight and lint/prose-check.mjs fails in CI.
+  return smartQuotes(shell({ title, content, description, path, head, band }))
+}
+
+function shell({ title, content, description, path, head, band }) {
   // Stryker disable next-line all: site.mjs builds the whole site when imported; the header itself is tested in test/menu.test.mjs, and lint/menu-check.mjs fails on every page without it.
   const header = siteHeader({ title: config.title, portfolio: config.portfolio, path })
   return `<!doctype html>
@@ -57,16 +67,17 @@ function page({ title, content, description = '', path = '/', head = '', band = 
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<link rel="canonical" href="${config.domain}${path}">
 <link rel="alternate" type="application/atom+xml" title="${esc(config.title)}" href="/feed.xml">
-<link rel="preload" href="/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
+${fontPreloads(path)}
 <link rel="stylesheet" href="/site.css?v=${CSS_VERSION}">
 ${head}</head>
 <body>
+${SKIP_LINK}
 ${band ? `<div class="band">\n${header}\n${band}\n</div>` : header}
-<main>
+<main id="main">
 ${content}
 </main>
 <footer class="foot">
-<p>Written by <a href="${config.portfolio}">${esc(config.author)}</a>. Every claim links to its source, and every post says <a href="/ai/">how much AI</a> went into it. Text and slides are licensed <a href="${config.licence.url}" rel="license">${esc(config.licence.name)}</a>; quotes belong to the people quoted. <a href="/feed.xml">Feed</a>.</p>
+<p>Written by <a href="${config.portfolio}">${esc(config.author)}</a>. Every claim links to its source, and every post says <a href="/ai/">how much AI</a> went into it. Text and slides are licensed <a class="nowrap" href="${config.licence.url}" rel="license">${esc(config.licence.name)}</a>, and quotes belong to the people quoted. <a href="/feed.xml">Feed</a>.</p>
 </footer>
 </body>
 </html>
@@ -112,25 +123,6 @@ function visFigures(post, body) {
 </figure>`
   })
   return { body: out, figures: count }
-}
-
-// Replace [@a; @b] with numbered links to the sources list, numbered by first use.
-function cite(post, text) {
-  const order = []
-  const uses = new Map()
-  const body = text.replace(CITE, (_, group) => {
-    const keys = group.split(';').map((k) => k.trim().replace(/^@/, ''))
-    const links = keys.map((k) => {
-      if (!order.includes(k)) order.push(k)
-      const n = order.indexOf(k) + 1
-      const use = (uses.get(k) ?? 0) + 1
-      uses.set(k, use)
-      const s = post.sources[k]
-      return `<a href="#src-${k}" id="cite-${k}-${use}" title="${esc(`${s.author}, ${s.title}`)}">${n}</a>`
-    })
-    return `<sup class="cite">[${links.join(', ')}]</sup>`
-  })
-  return { body, order, uses }
 }
 
 function postPage(post, vis) {
@@ -195,7 +187,7 @@ function aiPage() {
     path: '/ai/',
     content: `<section class="intro-panel">
 <h1>How much AI</h1>
-<p class="lead">Every post carries a label that says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>, which names them after unix file permissions: can the AI read the work, write it, or does it run the whole thing.</p>
+<p class="lead">Every post carries a label that says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>, which names them after Unix file permissions: can the AI read the work, write it, or does it run the whole thing.</p>
 </section>
 <ul class="ai-levels">
 ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name">${esc(aiLevels[k].label)}</p><p>${esc(aiLevels[k].means)}</p></div></li>`).join('\n')}
@@ -205,13 +197,7 @@ ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name
 
 // ---------- home, reading list, feed ----------
 
-const postRow = (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${p.series ? ` · ${esc(config.series[p.series].title)}` : ''}${p.deck ? ' · slides' : ''} · ${esc(aiLevels[p.ai].label)}${p.draft ? ' · draft' : ''}</span></a></li>`
-
-function readingRow(r) {
-  const meta = [esc(r.author), r.published ? longDate(r.published) : ''].filter(Boolean).join(', ')
-  // The category heading does the grouping, so the tags stay in the YAML and off the page.
-  return `<li><a href="${esc(r.url)}" rel="noopener"><span class="name">${esc(r.title)}</span><span class="when">${meta}</span>${r.note ? `<span class="sub">${esc(r.note)}</span>` : ''}</a></li>`
-}
+const postRow = postRowFor(config)
 
 function home() {
   const { older, featured, band } = homeParts(posts, config)
@@ -237,7 +223,7 @@ ${list.slice(0, 5).map(readingRow).join('\n')}
 function readingGroups() {
   const cats = config.categories.reading
   const groups = Object.keys(cats).map((c) => ({ c, items: list.filter((r) => r.category === c) })).filter((g) => g.items.length)
-  return `<nav class="src-index rl-index" aria-label="Topics">${groups.map((g) => `<a href="#${g.c}">${esc(cats[g.c])}</a><span class="count">${g.items.length}</span>`).join('')}</nav>
+  return `${topicIndex(groups, cats)}
 ${groups.map((g) => `<section class="block rl-group" id="${g.c}">
 <h2>${esc(cats[g.c])}</h2>
 <ul class="list reading">
@@ -333,15 +319,6 @@ function hashDir(dir, h) {
 }
 const shared = hashDir(theme, createHash('sha256')).update(readFileSync(join(root, 'pnpm-lock.yaml'))).update(String(DECK_VERSION)).digest('hex')
 
-// The public deck: speaker notes left out (they were written for the room, the post is the
-// written version), and a last slide that points to the post's sources.
-function publicSlides(post) {
-  const text = readFileSync(join(post.map, 'slides.md'), 'utf8').replace(/\n<!--[\s\S]*?-->\n/g, '\n')
-  return `${text.trimEnd()}\n\n---\nlayout: statement\n---\n\n# Every claim on these slides has a source\n\nThe post lists them all, at ${config.domain.replace(/^https:\/\//, '')}\n`
-}
-
-const DECK_CONTROLS = '.slidev-slide-container>.absolute.bottom-0.left-0{opacity:.85!important}.slidev-slide-container>.absolute.bottom-0.left-0:hover,.slidev-slide-container>.absolute.bottom-0.left-0:focus-within{opacity:1!important}'
-
 // The controls under an embedded deck. The deck is on the same site, so the buttons send it the
 // arrow keys (that keeps Slidev's clicks), Slidev's own bar is hidden inside the frame, and the
 // counter follows the deck's address. Full screen and presenter view open the deck itself.
@@ -361,10 +338,8 @@ function buildDeck(post) {
       rmSync(tmp, { force: true })
       if (status === 0) {
         rmSync(join(target, '_redirects'), { force: true })
-        // Slidev hides its controls until the pointer is over them, so on a phone or in the
-        // embed nobody finds them. Keep them on screen, a little quieter until used.
-        const index = join(target, 'index.html')
-        writeFileSync(index, readFileSync(index, 'utf8').replace('</head>', `<style>${DECK_CONTROLS}</style>\n</head>`))
+        // Stryker disable next-line all: buildDeck runs Slidev, too slow for a unit test; without this call the deck has no <main> and lint/a11y-check.mjs fails in CI.
+        rewriteDeckIndex(target)
       }
       done({ ok: status === 0, log })
     })
@@ -421,6 +396,8 @@ assets()
 home()
 reading()
 aiPage()
+// Stryker disable next-line all: site.mjs builds the whole site when imported; without this line lint/a11y-check.mjs fails in CI (no 404.html).
+write(NOT_FOUND, page(notFound(config)))
 const vis = await buildArticleVis(posts, join(out, 'vis'))
 for (const p of posts) postPage(p, vis)
 seriesPages()
