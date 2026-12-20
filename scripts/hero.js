@@ -1,4 +1,6 @@
-// The home page figure: agent pull requests flowing into main. First every one waits for me
+// Stryker disable all: browser code (canvas and DOM), which node:test can't run, like the site's
+// other browser code in scripts/vis and scripts/article. Its markup is tested in test/home.test.mjs.
+// The home page figure of "The brakes were the accelerator" (`figure: gate`): agent pull requests flowing into main. First every one waits for me
 // and they pile up; then the checks decide, the bad ones bounce and the rest merge on their own.
 // That is the argument of "The brakes were the accelerator" in ten seconds. A bad PR looks the
 // same as a good one until something checks it, because agent code looks right far more often
@@ -12,7 +14,9 @@
   const out = { merged: fig.querySelector('[data-count=merged]'), bugs: fig.querySelector('[data-count=bugs]'), back: fig.querySelector('[data-count=back]') }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   const css = getComputedStyle(fig)
-  const C = { cream: css.getPropertyValue('--cream').trim() || '#fbf7ec', sun: css.getPropertyValue('--sunflower').trim() || '#f2b705', bad: '#ff8f7d', line: 'rgba(251,247,236,0.16)', ink: '#1f1d52' }
+  // Colours come from the page (scripts/site.css, .gate-fig), so the figure follows the theme.
+  const v = (name, fallback) => css.getPropertyValue(name).trim() || fallback
+  const C = { pr: v('--fig-pr', '#1f1d52'), prText: v('--fig-pr-text', '#fbf7ec'), main: v('--fig-main', '#1f1d52'), sun: v('--fig-gate', '#f2b705'), label: v('--fig-label', '#1f1d52'), muted: v('--fig-muted', '#5f5d84'), bad: v('--fig-bad', '#c0392b'), line: v('--fig-line', 'rgba(31,29,82,0.18)') }
 
   let W = 0, H = 0, lanes = [], gateX = 0, mainX = 0
   function size() {
@@ -92,9 +96,9 @@
     const x = t.x - PW / 2, y = t.y - PH / 2
     const shown = t.state === 'back' || (t.seen && t.state !== 'go' && t.state !== 'check')
     ctx.globalAlpha = t.a
-    ctx.fillStyle = shown ? C.bad : C.cream
+    ctx.fillStyle = shown ? C.bad : C.pr
     ctx.beginPath(); ctx.roundRect(x, y, PW, PH, PH / 2); ctx.fill()
-    ctx.fillStyle = C.ink
+    ctx.fillStyle = C.prText
     ctx.font = '700 11px Figtree, system-ui, sans-serif'
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
     ctx.fillText(shown ? (t.state === 'back' ? '✕ #' + t.id : 'bug') : 'PR #' + t.id, t.x, t.y + 0.5)
@@ -108,7 +112,7 @@
     for (const y of lanes) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(mainX, y); ctx.stroke() }
     ctx.setLineDash([])
     // main
-    ctx.strokeStyle = C.cream; ctx.lineWidth = 3
+    ctx.strokeStyle = C.main; ctx.lineWidth = 3
     ctx.beginPath(); ctx.moveTo(mainX, lanes[0] - 16); ctx.lineTo(mainX, lanes[lanes.length - 1] + 16); ctx.stroke()
     // the gate: me, or the checks
     const busy = tokens.some((t) => t.state === 'check')
@@ -117,11 +121,11 @@
     ctx.beginPath(); ctx.roundRect(gateX - 3, lanes[0] - 18, 6, lanes[lanes.length - 1] - lanes[0] + 36, 3); ctx.fill()
     ctx.globalAlpha = 1
     ctx.font = '700 12px Figtree, system-ui, sans-serif'; ctx.textBaseline = 'alphabetic'
-    ctx.fillStyle = C.sun; ctx.textAlign = 'center'
+    ctx.fillStyle = C.label; ctx.textAlign = 'center'
     ctx.fillText(mode === 'hand' ? 'you, reviewing' : 'tests · types · lint', gateX, 18)
-    ctx.fillStyle = 'rgba(251,247,236,0.6)'; ctx.textAlign = 'left'
+    ctx.fillStyle = C.muted; ctx.textAlign = 'left'
     ctx.fillText('PRs from AI agents →', 0, 18)
-    ctx.fillStyle = C.cream; ctx.textAlign = 'right'
+    ctx.fillStyle = C.label; ctx.textAlign = 'right'
     ctx.fillText('main', mainX + 4, 18)
     // a check in progress gets a ring
     for (const t of tokens) if (t.state === 'check') {

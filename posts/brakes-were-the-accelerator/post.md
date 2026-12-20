@@ -4,6 +4,7 @@ summary: Why the teams that go fastest with coding agents build their checks fir
 date: 2026-12-17
 series: agentic
 ai: W
+figure: gate
 draft: false
 tags: [review, ci, loops, decoherence]
 ---
