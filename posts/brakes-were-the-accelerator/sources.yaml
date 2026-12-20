@@ -179,6 +179,14 @@ amp:
   accessed: 2026-12-15
   note: A news write-up, not Amp's own words.
 
+calypso-lint:
+  author: Automattic
+  title: The lint config of the WordPress.com dashboard (wp-calypso, client/dashboard/eslint.config.mjs)
+  category: post
+  url: https://github.com/Automattic/wp-calypso/blob/9c7f60aeba943693c0223a01c17ef3e5ede1b6e1/client/dashboard/eslint.config.mjs#L199-L200
+  accessed: 2026-12-20
+  note: The no-restricted-imports rule, lines 199 and 200. Both libraries are in client/package.json at the same commit.
+
 pnpm-11:
   author: pnpm
   title: pnpm 11.0
