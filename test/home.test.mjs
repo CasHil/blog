@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { LATEST, homeFigures, homeParts, ideaRow } from '../scripts/home.mjs'
+import { DRAFT_TAG, LATEST, homeFigures, homeParts, ideaRow, postRowFor } from '../scripts/home.mjs'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -36,7 +36,7 @@ test('an unknown figure draws nothing', () => {
 test('the gate figure has its controls, its caption tied to the post, and the script', () => {
   const fig = homeFigures.gate(post(4))
   assert.ok(fig.startsWith('<figure class="gate-fig" aria-labelledby="gate-cap-p4">\n<div class="gate-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>\n<canvas aria-hidden="true"></canvas>\n'))
-  assert.ok(fig.includes('<p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>\n<figcaption id="gate-cap-p4">AI agents open pull requests faster than anyone can read them. If every one waits for a human, they pile up and bugs still slip through. Put automated checks first, and the bad ones bounce while the rest merge.</figcaption>\n</figure>\n<script>'))
+  assert.ok(fig.includes('<p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>\n<figcaption id="gate-cap-p4">AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?</figcaption>\n</figure>\n<script>'))
   assert.ok(fig.includes("const fig = document.querySelector('.gate-fig')"))
 })
 
@@ -45,9 +45,9 @@ test('the home page shows the latest three posts and leaves the rest as older', 
   const posts = [1, 2, 3, 4, 5].map((n) => post(n))
   const { older, band, featured } = homeParts(posts, config)
   assert.deepEqual(older.map((p) => p.slug), ['p4', 'p5'])
-  assert.equal(band, `<section class="hero">
+  assert.equal(band, `<section class="hero" aria-labelledby="hero-title">
 <div class="hero-text">
-<h1>Hook &amp; more</h1>
+<h1 id="hero-title">Hook &amp; more</h1>
 <p class="lead">The &lt;line&gt;.</p>
 <div class="actions"><a class="button fill" href="#latest">Latest posts</a><a class="button line" href="/reading/">Reading list</a></div>
 </div>
@@ -78,5 +78,19 @@ test('the hook has no decoration above or under the headline', async () => {
   assert.doesNotMatch(css, /h1::(after|before)/)
   assert.doesNotMatch(css, /hero-kicker/)
   const { band } = homeParts([post(1)], config)
-  assert.match(band, /^<section class="hero">\n<div class="hero-text">\n<h1>/)
+  assert.match(band, /^<section class="hero" aria-labelledby="hero-title">\n<div class="hero-text">\n<h1 id="hero-title">/)
+})
+
+test('a draft says so on its home card, after the AI label', () => {
+  assert.equal(DRAFT_TAG, '<span class="draft-tag">Draft</span>')
+  assert.ok(ideaRow(post(5, { draft: true }), config).includes('<a href="/ai/">AI collaboration</a> <span class="draft-tag">Draft</span></p>'))
+  assert.ok(!ideaRow(post(5, { draft: false }), config).includes('draft-tag'))
+})
+
+test('a post in a list: title, summary, date, series, slides, AI label, and Draft for a draft', () => {
+  const row = postRowFor(config)
+  assert.equal(row(post(1, { series: 'agentic', deck: true, draft: true, title: 'A <b>', summary: 'x & y' })),
+    '<li><a href="/posts/p1/"><span class="name">A &lt;b&gt;</span><span class="sub">x &amp; y</span><span class="when"><time datetime="2026-12-11">11 December 2026</time> · Agentic &amp; co · slides · AI collaboration <span class="draft-tag">Draft</span></span></a></li>')
+  assert.equal(row(post(2)),
+    '<li><a href="/posts/p2/"><span class="name">Post 2</span><span class="sub">Idea 2</span><span class="when"><time datetime="2026-12-12">12 December 2026</time> · AI collaboration</span></a></li>')
 })
