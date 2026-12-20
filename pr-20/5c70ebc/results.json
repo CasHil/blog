@@ -1,0 +1,22 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "On a phone a reading list topic jumps to its group",
+      "path": "/reading/",
+      "options": {
+        "phone": true,
+        "kept": true
+      },
+      "steps": [
+        "When click \"Teams and the work\"",
+        "Then see \"Software Factories, Light and Dark\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    }
+  ]
+}
