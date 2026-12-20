@@ -62,7 +62,7 @@ olaf-rs-bench:
   author: Casper Hildebrand
   title: Olaf in Rust against the original, full benchmark
   category: post
-  url: https://github.com/CasHil/olaf-rs/tree/master/rust/bench/results-full/report
+  url: https://github.com/CasHil/olaf-rs/tree/9008d4502a0f64830cf68a6d5fa3289167218141/rust/bench/results-full/report
   published: 2026-12-18
   accessed: 2026-12-18
   note: My own repo, commit 9008d45. One 4-core Intel Xeon VM, median wall time, outputs compared before every timing.
@@ -74,3 +74,39 @@ olaf-rs-ci:
   url: https://github.com/CasHil/olaf-rs/blob/master/.github/workflows/rust.yml
   accessed: 2026-12-18
   note: My own repo.
+
+olaf-rs-bench-2:
+  author: Casper Hildebrand
+  title: Olaf in Rust against the original, full benchmark after the second round
+  category: post
+  url: https://github.com/CasHil/olaf-rs/tree/59408b0cd768e62a974ab36ce9a312d41e0c4b88/rust/bench/results-full/report
+  published: 2026-12-20
+  accessed: 2026-12-20
+  note: My own repo, commit 59408b0. Same method as the first run, on a 4-core Intel Xeon VM.
+
+olaf-rs-pr23:
+  author: Casper Hildebrand
+  title: "olaf-rs pull request 23: faster engine, Gabor and browser module, same output"
+  category: post
+  url: https://github.com/CasHil/olaf-rs/pull/23
+  published: 2026-12-20
+  accessed: 2026-12-20
+  note: My own repo.
+
+olaf-rs-pr25:
+  author: Casper Hildebrand
+  title: "olaf-rs pull request 25: dispatch hot loops to AVX2 at run time, shrink wasm with wasm-opt"
+  category: post
+  url: https://github.com/CasHil/olaf-rs/pull/25
+  published: 2026-12-20
+  accessed: 2026-12-20
+  note: My own repo. Includes the table of techniques that were measured and not kept.
+
+olaf-rs-embedded:
+  author: Casper Hildebrand
+  title: "olaf-rs: on an ESP32, Olaf can now recognise 12 hours of music instead of one track"
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/master/rust/bench/embedded/README.md
+  published: 2026-12-20
+  accessed: 2026-12-20
+  note: My own repo. Measured on the desktop build of the ESP32 code path with simulated audio; not yet run on a real board.
