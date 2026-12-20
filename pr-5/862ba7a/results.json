@@ -1,0 +1,19 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The latest post sits below the hook with its key idea",
+      "path": "/",
+      "options": {},
+      "steps": [
+        "When click \"Latest post\"",
+        "Then see \"Why the teams that go fastest with coding agents build their checks first.\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    }
+  ]
+}
