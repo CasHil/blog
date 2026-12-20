@@ -62,6 +62,43 @@ jobs:
           (cd lint && node --test "test/**/*.test.mjs")
           if [ -n "$BASE" ]; then (cd lint && pnpm run mutate -- --base "$BASE"); fi
 
+      # Every page, drafts included, keeps the typography and voice rules (lint/prose-check.mjs)
+      # and passes axe (WCAG 2.2 AA and best practices) and the phone
+      # rules axe can't see: 44px targets, 16px text, no sideways scroll at 320px, a focus ring on
+      # everything Tab reaches, no motion with reduced motion (lint/a11y-check.mjs). Then the phone
+      # menu on the same build: the links behind a 48px Menu button, full-size rows when open,
+      # Escape closes it, visible without JavaScript, no button on a wide screen (lint/menu-check.mjs).
+      - name: Accessibility and phone menu
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: |
+          pnpm --dir slidev-brand/theme install --no-lockfile
+          pnpm run site --drafts
+          node lint/prose-check.mjs dist/site
+          node lint/a11y-check.mjs dist/site
+          node lint/menu-check.mjs dist/site
+
+      # Every figure played click by click on a phone and a desktop: no clipped or overlapping
+      # text, no buttons that move, no blips, and Next on the last step starts over at step 0.
+      # Then the home page's merge gate figure, drawn at phone and desktop width: the right gates
+      # in each mode, no overlapping or clipped labels, no cut-off pills.
+      - name: Figures, click by click, and the home page figure
+        run: |
+          pnpm --dir slidev-brand/theme install --no-lockfile
+          pnpm run site --no-decks
+          cd lint
+          pnpm exec playwright-core install --with-deps chromium
+          pnpm run check:figures
+          node figure-check.mjs ../dist/site
+
+      # Every public deck as a reader opens it: the post's title and the site's favicon, nothing
+      # from other hosts, no speaker tools in the nav, a nav that never covers a slide, × not x.
+      - name: Decks, slide by slide
+        run: |
+          pnpm run site
+          cd lint
+          pnpm run check:deck
+
       - name: Scan for secrets
         env:
           GITLEAKS_VERSION: 8.30.0
