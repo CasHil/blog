@@ -13,3 +13,16 @@
 }
 .slidev-layout ul.rows.wide > li > span:first-child { flex-basis: 230px; }
 
+.slidev-layout .lint-rule { margin-top: 36px; }
+.slidev-layout .lint-rule code {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 23px;
+  white-space: nowrap;
+  line-height: 1.5;
+  color: var(--c-indigo);
+  background: var(--c-track);
+  padding: 14px 22px;
+  border-radius: var(--r-md);
+}
+.slidev-layout .lint-rule + .caption { margin-top: 14px; }
