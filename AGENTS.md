@@ -27,7 +27,7 @@ The point of this blog is that a reader can check everything. `pnpm run check` (
 
 Judgment calls: give every source a `url` when one exists, even for a book. A quote that reached us through another page gets `via: <key>`. Mark a source `weak: true` when it isn't the primary source or wasn't checked against it (a paraphrase, someone else's write-up, an automatic transcript), and say why in `note:`. Look for the primary source first: a number may not rest on a weak source alone. A preprint is a primary source: say in `note:` that it isn't peer reviewed. Never cite my private notes or files: readers don't have them.
 
-Slides aren't checked by the script. Every number or quote on a slide must also be in the post with its source; the site adds a last slide that points readers to the post's sources.
+Every number or quote on a slide must also be in the post with its source; the site adds a last slide that points readers to the post's sources. `pnpm run check` holds the deck to it (`scripts/slide-claims.mjs`): a percentage, a multiple, money, a count with a unit or a quote of four words or more on a slide (in its text, a component's text or props) must appear in `post.md`. A slide whose numbers are made up says so with `illustration: <why>` in its frontmatter. Claims that aren't numbers or quotes, such as who someone is or what they argue, still need a person's eye.
 
 ## AI labels
 
