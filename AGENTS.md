@@ -6,17 +6,17 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 
 | Path | What |
 | --- | --- |
-| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags` |
+| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags`, `figure` (optional: a live figure of the post's key idea on the home page, one of `HOME_FIGURES` in `scripts/posts.mjs`; the home page shows the latest three posts, each with its figure) |
 | `ai-badges/` | The four [0rwx.com](https://0rwx.com) badges (public domain, CC0), inlined so they follow the text colour |
 | `posts/<slug>/sources.yaml` | Every source the post cites, by key (fields in the file's header) |
 | `posts/<slug>/slides.md`, `components/`, `visuals.ts`, `style.css` | Optional Slidev deck in my brand (`slidev-brand/theme`; `slidev-brand` is a submodule of [CasHil/slidev-brand](https://github.com/CasHil/slidev-brand)) |
 | `reading-list.yaml` | The reading list, newest first, each item with a `category` (fields in the file's header) |
-| `assets/me.jpg` | My photo on the home page (the same one as on cashil.dev, 320px) |
 | `site.json` | Title, domain, author, the home page hook (`hero`: the headline and the line under it), licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), the source and reading-list categories, Cloudflare project `blog` |
 | `scripts/posts.mjs` | Reads posts, sources and the reading list, and holds the source rules |
 | `scripts/check.mjs` | `pnpm run check`: the source rules only |
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, with Back and Next for its clicks (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
+| `scripts/home.mjs`, `scripts/hero.js` | The home page: the hook in the indigo band, then the latest three posts on the cream page with their key idea (a live figure when the post sets `figure:`; `hero.js` draws the merge gate), tested in `test/` |
 | `scripts/sources-list.mjs` | HTML helpers and a post's sources list (in citation order) and title links, tested in `test/` |
 | `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
 | `scripts/publish.mjs` | `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
