@@ -1,0 +1,37 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The slides player has no broken menu buttons",
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then not see \"Change sync settings\"",
+        "And not see \"More Options\""
+      ],
+      "ok": false,
+      "error": "Already holds on main (https://blog.cashil.dev), so it doesn't show this change. Write the criterion before the code, from what should be new, and watch it fail first. If it guards behaviour that must keep working, add \"kept\" to its page options.",
+      "clip": "1.gif"
+    },
+    {
+      "n": 2,
+      "title": "Each reading-list count stays with its topic",
+      "path": "/reading/",
+      "options": {
+        "phone": true,
+        "kept": true
+      },
+      "steps": [
+        "When click \"Code and design\"",
+        "Then see \"Code and design\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "2.gif"
+    }
+  ]
+}
