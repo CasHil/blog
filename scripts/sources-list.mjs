@@ -49,3 +49,9 @@ export function postLinks(post, sourceCount, badge) {
   const slides = post.deck ? `<a href="/slides/${post.slug}/">Slides</a>` : ''
   return `<p class="post-links">${badge}${slides}<a href="#sources">${sourceCount} sources</a></p>`
 }
+
+// The topics of the reading list, each a link to its group with the number of items inside the
+// link, so the count can't wrap away from its name and the whole line is one 44px target.
+export function topicIndex(groups, labels) {
+  return `<nav class="src-index rl-index" aria-label="Topics">${groups.map((g) => `<a href="#${g.c}">${esc(labels[g.c])}<span class="count">${g.items.length}</span></a>`).join('')}</nav>`
+}
