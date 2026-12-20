@@ -17,6 +17,7 @@
 //   ::: vis Decoherence 3          component name, then the number of steps (its slide's clicks)
 //   props: {"stop": 1}             optional: the props the slide passes, as JSON
 //   step: One model.               optional: one line per step, shown under the figure
+//   numbers: 1.56                  optional: values the figure shows that aren't in its props or component
 //   caption: What it shows. [@maevyn]
 //   :::
 import { spawnSync } from 'node:child_process'
@@ -25,6 +26,7 @@ import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { checkSlides } from './slide-claims.mjs'
+import { figureValues, mixedSpeeds, underivable } from './vis-numbers.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const THEME = join(root, 'slidev-brand', 'theme')
@@ -36,14 +38,15 @@ const yaml = require('js-yaml')
 export const CITE = /\[@([\w-]+(?:\s*;\s*@[\w-]+)*)\]/g
 export const VIS = /^::: vis (\w+)(?: (\d+))?\n([\s\S]*?)^:::$/gm
 
-// The fields of a ::: vis block: { name, steps, props, labels, caption }.
+// The fields of a ::: vis block: { name, steps, props, labels, caption, numbers }.
 export function parseVis(name, steps, inner) {
-  const vis = { name, steps: Number(steps ?? 0), props: {}, labels: [], caption: '' }
+  const vis = { name, steps: Number(steps ?? 0), props: {}, labels: [], caption: '', numbers: [] }
   for (const line of inner.split('\n')) {
-    const m = line.match(/^(props|step|caption):\s*(.*)$/)
+    const m = line.match(/^(props|step|caption|numbers):\s*(.*)/)
     if (!m) continue
     if (m[1] === 'props') vis.props = JSON.parse(m[2])
     else if (m[1] === 'step') vis.labels.push(m[2])
+    else if (m[1] === 'numbers') vis.numbers = m[2].split(/[,\s]+/).map(Number)
     else vis.caption = m[2]
   }
   return vis
@@ -151,8 +154,11 @@ export function checkPost(post) {
         const vis = parseVis(name, steps, inner)
         if (!vis.caption) errors.push(`${where(b.line)}: figure ${name} needs a caption`)
         if (vis.labels.length && vis.labels.length !== vis.steps) errors.push(`${where(b.line)}: figure ${name} has ${vis.steps} steps but ${vis.labels.length} step lines`)
+        errors.push(...underivable(vis, figureValues(vis, join(post.map, 'components', `${name}.vue`)))
+          .map((n) => `${where(b.line)}: figure ${name} says ${n}, which the figure doesn't show: use a value from its props or its component, or list it in a numbers: line`))
       } catch { errors.push(`${where(b.line)}: figure ${name}: props is not valid JSON`) }
     }
+    for (const speed of mixedSpeeds(text, post.body)) errors.push(`${where(b.line)}: "${speed}": this post gives speeds as time relative to the original (0.64× C's time), so give this one that way too`)
     if (/^<!-- own -->/.test(text)) continue
     const bare = text.replace(CITE, '').replace(/^\s*\d+\.\s/gm, '').replace(/^(::: vis .*|props: .*)$/gm, '')
     for (const w of weakClaims(text.replace(FIGURE_LINES, ''), post.sources)) {
