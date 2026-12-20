@@ -67,22 +67,42 @@ main { padding-bottom: 48px; }
 .band .top-nav a:hover { background: rgb(251 247 236 / 0.1); }
 .band .top-nav a[aria-current] { background: var(--sunflower); color: var(--indigo); }
 .band .top-nav .ext { color: rgb(251 247 236 / 0.7); }
-/* Phones: the navigation gets its own row under the name, every item visible and full size
-   (NN/g: hidden navigation is found less often; cashil.dev bans a menu for the same reason).
-   17px text, 48px tall targets with the gap inside them, and the current page underlined in
-   sunflower under its word only. It fits on one row down to 320px. After the band rules, so the
-   sunflower pill of the band doesn't win on a phone (it did until December 2026). */
+/* Phones: the links fold into a Menu button (Casper, 20 December 2026: the row of links was too
+   small). The button carries the word as well as the icon (NN/g: a labelled icon is found more
+   often). Open, the links are a list under the header that pushes the page down: 52px rows,
+   18px text, hairlines between them, the current page bold with a sunflower bar. Without
+   JavaScript (no has-menu) the list stays open. After the band rules, so they don't win here. */
+.menu-btn { display: none; }
 @media (max-width: 639px) {
-  .top { flex-wrap: wrap; padding-top: 4px; row-gap: 0; }
-  .brand { font-size: 19px; padding: 14px 0 15px; }
-  .top-nav { width: 100%; gap: 4px; border-bottom: 1px solid var(--rule); }
-  .top-nav a, .top-nav a:last-child { position: relative; min-height: 48px; padding: 0 10px; margin: 0; border-radius: 0; font-size: 17px; }
-  .top-nav a:first-child { margin-left: -10px; }
-  .top-nav a:hover, .band .top-nav a:hover { background: none; }
-  .top-nav a[aria-current], .band .top-nav a[aria-current] { background: none; }
-  .top-nav a[aria-current]::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px; background: var(--sunflower); }
-  .band .top-nav { border-color: rgb(251 247 236 / 0.2); }
-  .band .top-nav a[aria-current] { color: var(--cream); }
+  .top { flex-wrap: wrap; row-gap: 0; min-height: 64px; }
+  .brand { font-size: 19px; padding: 14px 0; }
+  .has-menu .menu-btn { display: inline-flex; align-items: center; gap: 8px; min-width: 48px; min-height: 48px; margin: 0 -10px 0 auto; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--indigo); font: 600 17px/1 var(--sans); cursor: pointer; }
+  .menu-btn:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+  .menu-icon { position: relative; width: 20px; height: 14px; flex: none; }
+  .menu-icon span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 1px; background: currentColor; }
+  .menu-icon span:nth-child(1) { top: 0; }
+  .menu-icon span:nth-child(2) { top: 6px; }
+  .menu-icon span:nth-child(3) { top: 12px; }
+  .is-open .menu-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .is-open .menu-icon span:nth-child(2) { opacity: 0; }
+  .is-open .menu-icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .top-nav { order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 0; margin-bottom: 12px; border-top: 1px solid var(--rule); }
+  .has-menu:not(.is-open) .top-nav { display: none; }
+  .top-nav a, .top-nav a:last-child { position: relative; min-height: 52px; margin: 0; padding: 0 0 0 16px; border-bottom: 1px solid var(--rule); border-radius: 0; font-size: 18px; }
+  .top-nav a:hover, .top-nav a[aria-current], .band .top-nav a:hover, .band .top-nav a[aria-current] { background: none; }
+  .top-nav a[aria-current] { font-weight: 800; color: var(--indigo); }
+  .top-nav a[aria-current]::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 2px; background: var(--sunflower); }
+  .band .menu-btn, .band .top-nav a[aria-current] { color: var(--cream); }
+  .band .top-nav, .band .top-nav a { border-color: rgb(251 247 236 / 0.2); }
+}
+/* The narrowest phones (and 400% zoom): the name and "Blog" stack, so the button stays beside them. */
+@media (max-width: 359px) {
+  .top { column-gap: 8px; }
+  .brand { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 18px; }
+  .brand-sub { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .menu-icon span { transition: transform 200ms var(--soft), opacity 200ms var(--soft); }
 }
 .hero { max-width: 1040px; margin: 0 auto; padding: 72px 20px 0; }
 .hero h1 { color: var(--cream); font-size: clamp(44px, 6.4vw, 80px); line-height: 0.98; letter-spacing: -0.025em; max-width: 9em; }
