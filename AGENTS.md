@@ -46,7 +46,7 @@ caption: Decoherence in a half-finished migration. An illustration [@maevyn].
 :::
 ```
 
-The number is the slide's `clicks`; `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match.
+The number is the slide's `clicks`; `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match. It also fails when a step or caption states a multiple or percentage the figure doesn't show (in its props, its component's text, or a `numbers:` line), and when a post that gives speeds as time relative to the original (0.64× C's time) also says "N× faster" or "N% slower" (`scripts/vis-numbers.mjs`).
 
 Before adding or changing a figure or a data slide, run the checklist in [prompts/storytelling-with-data.md](../../../prompts/storytelling-with-data.md#checklist-for-my-blog-figures-and-slides): one message as the caption, finished state visible before Start, numbers on the marks, illustrations marked as such.
 
