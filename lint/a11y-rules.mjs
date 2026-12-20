@@ -4,7 +4,9 @@
 //   - Text on a phone is at least 16 px; captions, dates and footers included. Citation
 //     numbers (sup) are the one exception: they mark a link, they aren't read as text.
 //   - Nothing scrolls sideways at 320 px, the width of a 1280 px screen at 400 % zoom (WCAG 1.4.10).
-//   - Every element that takes keyboard focus shows it (WCAG 2.4.7).
+//   - Every element that takes keyboard focus shows it (WCAG 2.4.7), with the same ring: one
+//     width, style and offset for links and buttons alike (the colour may follow the background).
+//   - The first stop for Tab is a skip link to the page's main content (WCAG 2.4.1).
 //   - With reduced motion, nothing on the page moves (WCAG 2.3.3).
 //   - A link says where it goes on its own: no "here", "read more" (WCAG 2.4.4).
 export const MIN_TARGET = 44
@@ -34,6 +36,20 @@ export function overflowProblem({ scrollWidth, clientWidth, widest }) {
 
 export function focusProblems(unmarked) {
   return unmarked.map((name) => `"${name}" shows no focus ring when reached with Tab`)
+}
+
+// rings: { name, ring } for every stop of Tab, ring like "solid 3px +2px".
+export function ringProblems(rings) {
+  const counts = new Map()
+  for (const r of rings) counts.set(r.ring, (counts.get(r.ring) ?? 0) + 1)
+  const usual = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0]
+  return rings.filter((r) => r.ring !== usual).map((r) => `"${r.name}" has focus ring ${r.ring}, the rest ${usual}: use the one :focus-visible rule in site.css`)
+}
+
+// first: the first element Tab reaches, as { href, target } (target: the element it points to exists).
+export function skipLinkProblems(first) {
+  if (first?.href === '#main' && first.target) return []
+  return [`the first stop for Tab is ${first ? `"${first.href ?? first.name}"` : 'nothing'}, not a skip link to #main: put <a class="skip" href="#main"> first in <body> and id="main" on <main>`]
 }
 
 export function motionProblems(moving) {
