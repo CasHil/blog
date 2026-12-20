@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { axeProblems, focusProblems, groupByWidth, linkProblems, motionProblems, overflowProblem, targetProblems, textProblems } from '../a11y-rules.mjs'
+import { axeProblems, focusProblems, groupByWidth, linkProblems, motionProblems, overflowProblem, ringProblems, skipLinkProblems, targetProblems, textProblems } from '../a11y-rules.mjs'
 
 test('targetProblems: the 15px phone nav link of December 2026 (37 x 44) fails, 44 x 44 passes', () => {
   assert.deepEqual(targetProblems([{ w: 37.4, h: 44, text: 'Posts' }, { w: 44, h: 44, text: 'Reading list' }, { w: 120, h: 43.6, text: 'Portfolio' }]),
@@ -48,4 +48,20 @@ test('groupByWidth: the same problem at several widths is one line', () => {
     { path: '/ai/', width: 320, message: 'x: y' },
   ]
   assert.deepEqual(groupByWidth(problems), ['/ @320, 390px: x: y', '/ai/ @320px: x: y'])
+})
+
+test('ringProblems: the figure buttons\' 2px ring among 3px links fails, one ring for all passes', () => {
+  const ring = 'solid 3px +2px'
+  assert.deepEqual(ringProblems([{ name: 'Posts', ring }, { name: 'Back', ring: 'solid 2px +2px' }, { name: 'Next', ring }]),
+    ['"Back" has focus ring solid 2px +2px, the rest solid 3px +2px: use the one :focus-visible rule in site.css'])
+  assert.deepEqual(ringProblems([{ name: 'a', ring }, { name: 'b', ring }]), [])
+  assert.deepEqual(ringProblems([]), [])
+})
+
+test('skipLinkProblems: the first Tab stop must be a skip link to an existing #main', () => {
+  assert.deepEqual(skipLinkProblems({ href: '#main', target: true }), [])
+  assert.deepEqual(skipLinkProblems({ href: '/', name: 'Casper Hildebrand' }), ['the first stop for Tab is "/", not a skip link to #main: put <a class="skip" href="#main"> first in <body> and id="main" on <main>'])
+  assert.equal(skipLinkProblems({ href: '#main', target: false }).length, 1)
+  assert.match(skipLinkProblems({ href: null, name: 'Menu' })[0], /is "Menu"/)
+  assert.match(skipLinkProblems(null)[0], /is nothing,/)
 })
