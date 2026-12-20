@@ -404,6 +404,7 @@ assets()
 home()
 reading()
 aiPage()
+// Stryker disable next-line all: site.mjs builds the whole site when imported; without this line lint/a11y-check.mjs fails in CI (no 404.html).
 write(NOT_FOUND, page(notFound(config)))
 const vis = await buildArticleVis(posts, join(out, 'vis'))
 for (const p of posts) postPage(p, vis)
