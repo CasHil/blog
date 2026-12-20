@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { LINT, THEME, checkPost, parseVis, uncommitted } from '../scripts/posts.mjs'
+import { LINT, THEME, checkPost, parseVis, uncommitted, weakClaims } from '../scripts/posts.mjs'
 
 test('a ::: vis block gives its props, step labels and caption', () => {
   const vis = parseVis('Ladder', '3', 'props: {"rungs": 4}\nstep: first\nstep: second\ncaption: The ladder\nignored line')
@@ -65,4 +65,63 @@ test('uncommitted lists a new file in porcelain form', () => {
   } finally {
     rmSync(dir, { recursive: true })
   }
+})
+
+test('checkPost accepts a known home page figure and flags an unknown one', () => {
+  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'gate' }), [])
+  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'nope' }), ['posts/demo/post.md: figure must be a home page figure (HOME_FIGURES in scripts/posts.mjs, drawn by scripts/home.mjs)'])
+})
+
+test('a number backed only by weak sources fails, and names the claim', () => {
+  const sources = { paper, blog: { ...paper, weak: true }, talk: { ...paper, weak: true } }
+  const errors = checkPost(post('Teams ship 40% faster [@blog]. Nobody checked it [@talk; @paper].\n', sources))
+  assert.deepEqual(errors, ['posts/demo/post.md:1: a number rests only on weak sources ([@blog]): cite the primary source, or cut the number: "…Teams ship 40% faster"'])
+})
+
+test('a weak source may back a claim without a number, or a number next to a primary source', () => {
+  const sources = { paper, blog: { ...paper, weak: true } }
+  assert.deepEqual(checkPost(post('As she puts it, slop begets slop [@blog].\n\nTeams ship 40% faster [@blog; @paper].\n\n1. A list item [@blog].\n', sources)), [])
+})
+
+test('weakClaims gives the claim before each citation that has only weak sources', () => {
+  const sources = { a: { weak: true }, b: { weak: false }, c: {} }
+  assert.deepEqual(weakClaims('Up 200% [@a]. Down 3% [@b]. Flat 0 [@c]. Words [@a].', sources), [{ claim: 'Up 200%', keys: ['a'] }])
+})
+
+test('weak must be a boolean', () => {
+  const errors = checkPost(post('See [@paper].\n', { paper: { ...paper, weak: 'yes' } }))
+  assert.deepEqual(errors, ['posts/demo/sources.yaml: paper: weak must be true or false'])
+})
+
+test('a figure\'s step count and props are not numbers a weak source has to back', () => {
+  const body = '::: vis Ladder 2\nprops: {"stop": 1}\ncaption: A ladder [@blog].\n:::\n'
+  const errors = checkPost(post(body, { blog: { ...paper, weak: true } }))
+  assert.ok(!errors.some((e) => e.includes('weak sources')), errors.join('\n'))
+})
+
+test('weakClaims skips list numbers only at the start of a line, and survives an unknown key', () => {
+  const sources = { a: { weak: true } }
+  assert.deepEqual(weakClaims('1. Up 5% [@a].\n12. Words [@a].\nx2. Words [@a]. It rose by 3. Then [@a]. Gone [@nope]. 4 [@nope]', sources), [
+    { claim: 'Up 5%', keys: ['a'] },
+    { claim: '.\nx2. Words', keys: ['a'] },
+    { claim: '. It rose by 3. Then', keys: ['a'] },
+  ])
+})
+
+test('the weak-source error lists every key and ends with the last 70 characters of the claim', () => {
+  const sources = { a: { ...paper, weak: true }, b: { ...paper, weak: true } }
+  const long = `${'x'.repeat(80)} rose 5%`
+  const [error] = checkPost(post(`${long} [@a; @b].\n`, sources))
+  assert.equal(error, `posts/demo/post.md:1: a number rests only on weak sources ([@a], [@b]): cite the primary source, or cut the number: "…${long.slice(-70)}"`)
+})
+
+test('a figure caption with a number on a weak source fails, quoting the caption without the figure lines', () => {
+  const body = '::: vis Ladder 2\nprops: {"stop": 1}\ncaption: Up 5% after the props: 2 [@blog].\n:::\n'
+  const errors = checkPost(post(body, { blog: { ...paper, weak: true } }))
+  assert.ok(errors.includes('posts/demo/post.md:1: a number rests only on weak sources ([@blog]): cite the primary source, or cut the number: "…caption: Up 5% after the props: 2"'), errors.join('\n'))
+})
+
+test('an empty source entry gets errors, not a crash', () => {
+  const errors = checkPost(post('See [@paper].\n', { paper: null }))
+  assert.ok(errors.includes('posts/demo/sources.yaml: paper: needs author and title'))
 })

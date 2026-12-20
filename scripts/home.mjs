@@ -1,0 +1,59 @@
+// The home page: the hook in the indigo band, then the latest posts on the cream page, each with
+// its key idea. Kept out of site.mjs so the tests can call it (site.mjs builds the whole site
+// when imported).
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { root } from './posts.mjs'
+import { esc, longDate } from './sources-list.mjs'
+
+// How many posts the home page shows with their key idea. Older ones go in a plain list.
+export const LATEST = 3
+
+// A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
+// posts.mjs). Each returns the figure and the script that draws it.
+export const homeFigures = {
+  gate: (p) => `<figure class="gate-fig" aria-labelledby="gate-cap-${p.slug}">
+<div class="gate-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>
+<canvas aria-hidden="true"></canvas>
+<p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>
+<figcaption id="gate-cap-${p.slug}">AI agents open pull requests faster than anyone can read them. If every one waits for a human, they pile up and bugs still slip through. Put automated checks first, and the bad ones bounce while the rest merge.</figcaption>
+</figure>
+<script>${readFileSync(join(root, 'scripts', 'hero.js'))}</script>`,
+}
+
+// One of the latest posts: date, series and AI label, the title, the summary, the buttons, and
+// the figure beside it when the post has one.
+export function ideaRow(p, config) {
+  const fig = homeFigures[p.figure]?.(p) ?? ''
+  const series = p.series ? ` · <a href="/series/${p.series}/">${esc(config.series[p.series].title)}</a>` : ''
+  const slides = p.deck ? `<a class="button line" href="/slides/${p.slug}/">Slides</a>` : ''
+  return `<article class="${fig ? 'idea has-fig' : 'idea'}">
+<div class="idea-text">
+<p class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${series} · <a href="/ai/">${esc(config.ai.levels[p.ai].label)}</a></p>
+<h3><a href="/posts/${p.slug}/">${esc(p.title)}</a></h3>
+<p class="sub">${esc(p.summary)}</p>
+<div class="actions"><a class="button fill" href="/posts/${p.slug}/">Read the post</a>${slides}</div>
+</div>
+${fig}</article>`
+}
+
+// The band and the latest posts. `older` is what's left for the "Earlier posts" list.
+export function homeParts(posts, config) {
+  const latest = posts.slice(0, LATEST)
+  const label = latest.length > 1 ? 'Latest posts' : 'Latest post'
+  const buttons = latest.length ? `<div class="actions"><a class="button fill" href="#latest">${label}</a><a class="button line" href="/reading/">Reading list</a></div>` : ''
+  return {
+    older: posts.slice(LATEST),
+    band: `<section class="hero" aria-labelledby="hero-title">
+<div class="hero-text">
+<h1 id="hero-title">${esc(config.hero.title)}</h1>
+<p class="lead">${esc(config.hero.lead)}</p>
+${buttons}
+</div>
+</section>`,
+    featured: latest.length ? `<section class="latest" aria-labelledby="latest">
+<h2 id="latest">${label}</h2>
+${latest.map((p) => ideaRow(p, config)).join('\n')}
+</section>` : '<p class="under">The first post is on its way.</p>',
+  }
+}
