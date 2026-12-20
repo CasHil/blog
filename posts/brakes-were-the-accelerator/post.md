@@ -48,7 +48,7 @@ You'll write each of them again next week, because the agent that reads your nex
 ::: vis CommentCards 3
 props: {"showAct": true}
 step: "Remove this comment": a lint rule can refuse it.
-step: "Why a second date library?": the plan should have said what the change may add.
+step: "Why a second date library?": decide once which one you use, and a lint rule refuses the other.
 step: "Do we really need this test?": mutation tests can answer it.
 caption: Three review comments every agent PR reviewer knows, and the brake that makes each one unnecessary.
 :::
@@ -77,7 +77,7 @@ I now run my own repos this way. The second time I make the same correction, the
 
 No lint rule can tell whether a change was wanted. That's a decision only a person can make, but it doesn't have to be made at the end, reading a diff. Make it before the agent starts, and a machine can hold the agent to it.
 
-Pocock settles what and why before the agent builds anything: grill the idea, write a spec, cut it into tickets, each in a fresh session [@pocock-skills]. You review the plan, which is much shorter than the diff, and the plan says what the change may add. The new date library is the costly kind of mistake: it compiles, the tests pass, and now the codebase has two ways to format a date, which is decoherence again. Deciding "we use the one we have" takes a person once. After that it's a check: `package.json` goes in CODEOWNERS, so a new dependency needs a person's approval, and a lint rule refuses imports of the library you chose against.
+Pocock settles what and why before the agent builds anything: grill the idea, write a spec, cut it into tickets, each in a fresh session [@pocock-skills]. You review the plan, which is much shorter than the diff. A second date library is the costly kind of mistake: it compiles, the tests pass, and now the codebase has two ways to format a date, which is decoherence again. WordPress.com's new dashboard chose date-fns, and its lint config fails any import of moment with "Please use date-fns instead of moment." [@calypso-lint]. The rest of the codebase still lists both libraries, so the rule is what keeps new code on one. Its message is the review comment, written once, and the agent reads it before you do.
 
 Package managers have started building brakes like this in. Since pnpm 11, a package version that's less than a day old isn't installed at all, because malware on the registry is usually found and pulled within hours [@pnpm-11; @pnpm-supply-chain]. An agent that grabs the newest version of everything is exactly who that brake is for.
 
