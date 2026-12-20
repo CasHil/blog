@@ -24,9 +24,9 @@ step: With coding agents, the wait from pull request to merge is 56% longer.
 caption: With coding agents, pull requests wait 56% longer to merge. Time from pull request to merge at 655 companies [@chen-stratton].
 :::
 
-<p class="pull">“Teams accumulate code faster than they accumulate trust.” Kent Beck [@beck-trust]</p>
+<p class="pull">“Teams accumulate code faster than they accumulate trust.” <cite>Kent Beck [@beck-trust]</cite></p>
 
-The code that gets through costs you later. Researchers at Carnegie Mellon followed 806 projects that adopted Cursor: commits went up 55% in the first month and the gain was gone after two months, while code complexity went up 42% and stayed there [@he-cursor]. Kristen Maevyn calls the worst kind of that debt decoherence: "locally valid but mutually incompatible or redundant models within a system" [@maevyn]. Picture a frontend halfway through moving its state to a new library, where every change has to land in both the old store and the new cache. Agents make that worse in a very predictable way: they copy whichever of the two patterns they read first.
+The code that gets through costs you later. Researchers at Carnegie Mellon followed 806 projects that adopted Cursor: commits went up 55% in the first month and the gain was gone after two months, while code complexity went up 42% and stayed there [@he-cursor]. Kristen Maevyn calls the worst kind of that debt decoherence: "locally valid but mutually incompatible or redundant models within a system" [@maevyn]. Picture a frontend halfway through moving its state to a new library, where every change has to land in both the old store and the new cache. Agents make that worse in a predictable way: they copy whichever of the two patterns they read first.
 
 So reviewing harder doesn't scale. You'd be reading more code, more slowly, and more of it would be wrong in ways that look right.
 

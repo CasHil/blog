@@ -16,8 +16,9 @@ import { dirname, join, relative, sep } from 'node:path'
 import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
 import { buildArticleVis } from './article-build.mjs'
 import { rewriteDeckIndex } from './deck-page.mjs'
-import { attr, esc, longDate, postLinks, sourcesSection, topicIndex } from './sources-list.mjs'
+import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.mjs'
 import { homeParts } from './home.mjs'
+import { smartQuotes } from './prose.mjs'
 import { siteHeader } from './menu.mjs'
 
 const require = createRequire(join(root, 'package.json'))
@@ -48,6 +49,11 @@ const posts = allPosts.filter((p) => withDrafts || !p.draft)
 const CSS_VERSION = createHash('sha256').update(readFileSync(join(root, 'scripts', 'site.css'))).digest('hex').slice(0, 8)
 
 function page({ title, content, description = '', path = '/', head = '', band = '' }) {
+  // Stryker disable next-line all: site.mjs builds the whole site when imported, so no unit test reaches this line. Without it the quotes stay straight and lint/prose-check.mjs fails in CI.
+  return smartQuotes(shell({ title, content, description, path, head, band }))
+}
+
+function shell({ title, content, description, path, head, band }) {
   // Stryker disable next-line all: site.mjs builds the whole site when imported; the header itself is tested in test/menu.test.mjs, and lint/menu-check.mjs fails on every page without it.
   const header = siteHeader({ title: config.title, portfolio: config.portfolio, path })
   return `<!doctype html>
@@ -67,7 +73,7 @@ ${band ? `<div class="band">\n${header}\n${band}\n</div>` : header}
 ${content}
 </main>
 <footer class="foot">
-<p>Written by <a href="${config.portfolio}">${esc(config.author)}</a>. Every claim links to its source, and every post says <a href="/ai/">how much AI</a> went into it. Text and slides are licensed <a href="${config.licence.url}" rel="license">${esc(config.licence.name)}</a>; quotes belong to the people quoted. <a href="/feed.xml">Feed</a>.</p>
+<p>Written by <a href="${config.portfolio}">${esc(config.author)}</a>. Every claim links to its source, and every post says <a href="/ai/">how much AI</a> went into it. Text and slides are licensed <a class="nowrap" href="${config.licence.url}" rel="license">${esc(config.licence.name)}</a>, and quotes belong to the people quoted. <a href="/feed.xml">Feed</a>.</p>
 </footer>
 </body>
 </html>
@@ -113,25 +119,6 @@ function visFigures(post, body) {
 </figure>`
   })
   return { body: out, figures: count }
-}
-
-// Replace [@a; @b] with numbered links to the sources list, numbered by first use.
-function cite(post, text) {
-  const order = []
-  const uses = new Map()
-  const body = text.replace(CITE, (_, group) => {
-    const keys = group.split(';').map((k) => k.trim().replace(/^@/, ''))
-    const links = keys.map((k) => {
-      if (!order.includes(k)) order.push(k)
-      const n = order.indexOf(k) + 1
-      const use = (uses.get(k) ?? 0) + 1
-      uses.set(k, use)
-      const s = post.sources[k]
-      return `<a href="#src-${k}" id="cite-${k}-${use}" title="${esc(`${s.author}, ${s.title}`)}">${n}</a>`
-    })
-    return `<sup class="cite">[${links.join(', ')}]</sup>`
-  })
-  return { body, order, uses }
 }
 
 function postPage(post, vis) {
@@ -196,7 +183,7 @@ function aiPage() {
     path: '/ai/',
     content: `<section class="intro-panel">
 <h1>How much AI</h1>
-<p class="lead">Every post carries a label that says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>, which names them after unix file permissions: can the AI read the work, write it, or does it run the whole thing.</p>
+<p class="lead">Every post carries a label that says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>, which names them after Unix file permissions: can the AI read the work, write it, or does it run the whole thing.</p>
 </section>
 <ul class="ai-levels">
 ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name">${esc(aiLevels[k].label)}</p><p>${esc(aiLevels[k].means)}</p></div></li>`).join('\n')}
@@ -207,12 +194,6 @@ ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name
 // ---------- home, reading list, feed ----------
 
 const postRow = (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${p.series ? ` · ${esc(config.series[p.series].title)}` : ''}${p.deck ? ' · slides' : ''} · ${esc(aiLevels[p.ai].label)}${p.draft ? ' · draft' : ''}</span></a></li>`
-
-function readingRow(r) {
-  const meta = [esc(r.author), r.published ? longDate(r.published) : ''].filter(Boolean).join(', ')
-  // The category heading does the grouping, so the tags stay in the YAML and off the page.
-  return `<li><a href="${esc(r.url)}" rel="noopener"><span class="name">${esc(r.title)}</span><span class="when">${meta}</span>${r.note ? `<span class="sub">${esc(r.note)}</span>` : ''}</a></li>`
-}
 
 function home() {
   const { older, featured, band } = homeParts(posts, config)
