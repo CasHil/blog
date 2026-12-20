@@ -17,6 +17,7 @@ import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
 import { buildArticleVis } from './article-build.mjs'
 import { attr, esc, longDate, postLinks, sourcesSection } from './sources-list.mjs'
 import { homeParts } from './home.mjs'
+import { siteHeader } from './menu.mjs'
 
 const require = createRequire(join(root, 'package.json'))
 const MarkdownIt = require('markdown-it')
@@ -45,13 +46,8 @@ const posts = allPosts.filter((p) => withDrafts || !p.draft)
 
 const CSS_VERSION = createHash('sha256').update(readFileSync(join(root, 'scripts', 'site.css'))).digest('hex').slice(0, 8)
 
-// Every page shows which section it belongs to (NN/g: "where am I?"): posts and series pages
-// under Posts, the reading list under Reading list.
-const section = (path) => (path.startsWith('/reading/') ? '/reading/' : path === '/' || path.startsWith('/posts/') || path.startsWith('/series/') ? '/' : '')
-const navLink = (href, label, path) => `<a href="${href}"${section(path) === href ? ' aria-current="page"' : ''}>${label}</a>`
-
 function page({ title, content, description = '', path = '/', head = '', band = '' }) {
-  const header = `<header class="top"><a class="brand" href="/">${esc(config.title)}<span class="brand-sub">Blog</span></a><nav class="top-nav" aria-label="Site">${navLink('/', 'Posts', path)}${navLink('/reading/', 'Reading list', path)}<a href="${config.portfolio}">Portfolio<span class="ext" aria-hidden="true">↗</span></a></nav></header>`
+  const header = siteHeader({ title: config.title, portfolio: config.portfolio, path })
   return `<!doctype html>
 <html lang="en">
 <head>
