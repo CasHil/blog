@@ -1,0 +1,38 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "On a phone the links open from a Menu button",
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"Menu\"",
+        "Then see \"Close\"",
+        "And see \"Reading list\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    },
+    {
+      "n": 2,
+      "title": "Escape closes the menu",
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"Menu\"",
+        "And press \"Escape\"",
+        "Then see \"Menu\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "2.gif"
+    }
+  ]
+}
