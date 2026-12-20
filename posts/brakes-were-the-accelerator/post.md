@@ -30,6 +30,8 @@ The code that gets through costs you later. Researchers at Carnegie Mellon follo
 
 So reviewing harder doesn't scale. You'd be reading more code, more slowly, and more of it would be wrong in ways that look right.
 
+And reviewing all day wears you out. Bryan Bonnet argues that agents turn writing code into something closer to reviewing and debugging it, that every agent that finishes switches your task, and that an answer that's 90% correct is a near miss whose uncertain payoff works like a variable reward: one more prompt might do it. He calls it an informed hypothesis, not a study [@bonnet].
+
 ## Three comments, three brakes
 
 <!-- own -->
@@ -67,7 +69,7 @@ caption: Move a rule up until a machine enforces it, and nobody has to remember 
 
 Boris Cherny kept every review comment in a spreadsheet, and when a row had "more than three or four instances" he wrote a lint rule for it [@cherny-pe]. Matt Pocock calls it "never write the same comment twice", and in his course every rule in the coding standards file became a check or got deleted, which took the file from about 420 lines to 111 [@pocock-pr; @pocock-course].
 
-A new rule usually meets hundreds of old violations, and that's where Pocock's ratchet comes in: CI fails when the count goes up, and a daily job opens a small pull request that fixes one old case, so the count only goes down [@pocock-course]. The same trick handles decoherence. A rule that forbids new imports of the old store stops agents from copying the old pattern, and the ratchet finishes the migration one file at a time.
+A new rule usually meets hundreds of old violations, and that's where Pocock's ratchet comes in: CI fails when the count goes up, and a daily job opens a small pull request that fixes one old case, so the count only goes down [@pocock-course]. The same trick handles decoherence. A rule that forbids new imports of the old store stops agents from copying the old pattern, and the ratchet finishes the migration one file at a time. That's Kristen Maevyn's way out too: finish the transition, or back out of it. If agents turn out unable to do that repair work, she warns, we're "locked into a development model that slowly degrades our systems" [@maevyn].
 
 <!-- own -->
 I now run my own repos this way. The second time I make the same correction, the agent has to propose a check that makes it for me. The lint setup for this blog keeps a baseline of every existing finding, fails a pull request that adds one, and only lets the baseline go down.
