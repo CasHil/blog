@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { attr, esc, longDate, postLinks, sourceItem, sourcesSection, topicIndex } from '../scripts/sources-list.mjs'
+import { attr, cite, esc, inlineCode, longDate, readingRow, postLinks, sourceItem, sourcesSection, topicIndex } from '../scripts/sources-list.mjs'
 
 test('esc escapes the four HTML characters and treats null as empty', () => {
   assert.equal(esc('<a href="x">&</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;')
@@ -37,7 +37,7 @@ const post = { slug: 'demo', deck: true, sources }
 
 test('a source line has author, linked title, date, note, checked date and one arrow per citation', () => {
   const html = sourceItem(post, 'paper', new Map([['paper', 3]]), 7)
-  assert.equal(html, '<li id="src-paper"><span class="src-n">7</span><div><p>A. Author, <a href="https://example.org/p?a=1&amp;b=2" rel="noopener">A &lt;paper&gt;</a>. 19 November 2026. '
+  assert.equal(html, '<li id="src-paper"><span class="src-n">7</span><div><p>A. Author, <cite><a href="https://example.org/p?a=1&amp;b=2" rel="noopener">A &lt;paper&gt;</a></cite>. 19 November 2026. '
     + '<span class="backs"><a class="back" href="#cite-paper-1" aria-label="Back to citation 1">↩</a><a class="back" href="#cite-paper-2" aria-label="Back to citation 2">↩</a><a class="back" href="#cite-paper-3" aria-label="Back to citation 3">↩</a></span></p>'
     + '<p class="src-extra">Not peer reviewed. Checked 16 December 2026.</p></div></li>')
 })
@@ -49,7 +49,7 @@ test('a source without url, date or citations gets a plain title and no extra li
 test('where wins over the published date, and via names the source it came through', () => {
   const html = sourceItem(post, 'quoted', new Map([['quoted', 1]]), 1)
   assert.match(html, /<cite>A post<\/cite>\. Post on X\. <span class="backs">/)
-  assert.match(html, /<p class="src-extra">Quoted via A\. Author, <a href="https:\/\/example\.org\/p\?a=1&amp;b=2" rel="noopener">A &lt;paper&gt;<\/a>\.<\/p>/)
+  assert.match(html, /<p class="src-extra">Quoted via A\. Author, <cite><a href="https:\/\/example\.org\/p\?a=1&amp;b=2" rel="noopener">A &lt;paper&gt;<\/a><\/cite>\.<\/p>/)
   assert.match(sourceItem(post, 'quoted2', new Map(), 1), /Quoted via B\. Writer, <cite>A book<\/cite>\./)
   assert.match(sourceItem(post, 'book', new Map(), 1), /<cite>A book<\/cite>\. Chapter 3\.<\/p><p class="src-extra">Checked 15 December 2026\.<\/p>/)
 })
@@ -69,4 +69,28 @@ test('topicIndex puts each count inside its link, so it never wraps away from it
   const groups = [{ c: 'tools', items: [1, 2, 3, 4, 5] }, { c: 'teams', items: [1] }]
   assert.equal(topicIndex(groups, { tools: 'Harnesses & tools', teams: 'Teams' }),
     '<nav class="src-index rl-index" aria-label="Topics"><a href="#tools">Harnesses &amp; tools<span class="count">5</span></a><a href="#teams">Teams<span class="count">1</span></a></nav>')
+})
+
+test('a note shows `code` in the code face, without its backticks', () => {
+  assert.equal(inlineCode('run `cargo mutants` in `rust/olaf`. A ` alone stays.'), 'run <code>cargo mutants</code> in <code>rust/olaf</code>. A ` alone stays.')
+  const html = sourceItem({ sources: { repo: { author: 'C', title: 'R', note: 'Rerun `x --y`.' } } }, 'repo', new Map(), 1)
+  assert.match(html, /<p class="src-extra">Rerun <code>x --y<\/code>\.<\/p>/)
+})
+
+test('cite numbers sources by first use, links each use back and keeps the citation on its word', () => {
+  const p = { sources: { a: { author: 'A', title: 'T "1"' }, b: { author: 'B', title: 'U' } } }
+  const { body, order, uses } = cite(p, 'One [@a]. Two\t [@b; @a], three[@a].\n\n[@b] starts a line.')
+  assert.equal(body, 'One<sup class="cite">[<a href="#src-a" id="cite-a-1" title="A, T &quot;1&quot;">1</a>]</sup>.'
+    + ' Two<sup class="cite">[<a href="#src-b" id="cite-b-1" title="B, U">2</a>, <a href="#src-a" id="cite-a-2" title="A, T &quot;1&quot;">1</a>]</sup>,'
+    + ' three<sup class="cite">[<a href="#src-a" id="cite-a-3" title="A, T &quot;1&quot;">1</a>]</sup>.\n\n'
+    + '<sup class="cite">[<a href="#src-b" id="cite-b-2" title="B, U">2</a>]</sup> starts a line.')
+  assert.deepEqual(order, ['a', 'b'])
+  assert.deepEqual([...uses], [['a', 3], ['b', 2]])
+})
+
+test('readingRow: the title in a <cite>, author and date, and the note when there is one', () => {
+  assert.equal(readingRow({ url: 'https://x.org/?a&b', title: 'It\'s <b>', author: 'A & B', published: '2026-08' }),
+    '<li><a href="https://x.org/?a&amp;b" rel="noopener"><cite class="name">It\'s &lt;b&gt;</cite><span class="when">A &amp; B, August 2026</span></a></li>')
+  assert.equal(readingRow({ url: 'https://y.org', title: 'T', author: 'C', note: 'Why <it> matters.' }),
+    '<li><a href="https://y.org" rel="noopener"><cite class="name">T</cite><span class="when">C</span><span class="sub">Why &lt;it&gt; matters.</span></a></li>')
 })
