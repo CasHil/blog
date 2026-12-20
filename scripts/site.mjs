@@ -17,7 +17,8 @@ import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
 import { buildArticleVis } from './article-build.mjs'
 import { rewriteDeckIndex } from './deck-page.mjs'
 import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.mjs'
-import { homeParts } from './home.mjs'
+import { homeParts, postRowFor } from './home.mjs'
+import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.mjs'
 import { smartQuotes } from './prose.mjs'
 
 const require = createRequire(join(root, 'package.json'))
@@ -67,12 +68,13 @@ function shell({ title, content, description, path, head, band }) {
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<link rel="canonical" href="${config.domain}${path}">
 <link rel="alternate" type="application/atom+xml" title="${esc(config.title)}" href="/feed.xml">
-<link rel="preload" href="/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
+${fontPreloads(path)}
 <link rel="stylesheet" href="/site.css?v=${CSS_VERSION}">
 ${head}</head>
 <body>
+${SKIP_LINK}
 ${band ? `<div class="band">\n${header}\n${band}\n</div>` : header}
-<main>
+<main id="main">
 ${content}
 </main>
 <footer class="foot">
@@ -196,7 +198,7 @@ ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name
 
 // ---------- home, reading list, feed ----------
 
-const postRow = (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${p.series ? ` · ${esc(config.series[p.series].title)}` : ''}${p.deck ? ' · slides' : ''} · ${esc(aiLevels[p.ai].label)}${p.draft ? ' · draft' : ''}</span></a></li>`
+const postRow = postRowFor(config)
 
 function home() {
   const { older, featured, band } = homeParts(posts, config)
@@ -402,6 +404,7 @@ assets()
 home()
 reading()
 aiPage()
+write(NOT_FOUND, page(notFound(config)))
 const vis = await buildArticleVis(posts, join(out, 'vis'))
 for (const p of posts) postPage(p, vis)
 seriesPages()
