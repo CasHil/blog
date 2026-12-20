@@ -66,3 +66,8 @@ test('uncommitted lists a new file in porcelain form', () => {
     rmSync(dir, { recursive: true })
   }
 })
+
+test('checkPost accepts a known home page figure and flags an unknown one', () => {
+  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'gate' }), [])
+  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'nope' }), ['posts/demo/post.md: figure must be a home page figure (HOME_FIGURES in scripts/posts.mjs, drawn by scripts/home.mjs)'])
+})
