@@ -1,0 +1,18 @@
+/* Slidev's nav sits in the bottom left corner of a full-screen deck, over the slide: hidden until
+   the pointer comes near (nobody finds it on a phone), or on top of the slide's own text (the name
+   on the first and last slide). So the deck leaves a strip under the slide, and the nav sits in
+   that strip: always visible and never over the slide. lint/deck-check.mjs holds it there. */
+html:not(.in-frame) #slide-container { padding-bottom: 48px; }
+html:not(.in-frame) #slide-content { top: calc(50% - 24px) !important; }
+html:not(.in-frame) #slide-container > .absolute.bottom-0.left-0 {
+  opacity: 1 !important; padding: 0 0 0 8px !important; height: 48px; display: flex; align-items: center;
+}
+#slide-container > .absolute.bottom-0.left-0 nav > div {
+  padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; color: #fbf7ec;
+}
+/* Syncing a presenter's tabs means nothing to a reader; Presenter view needs a second screen. */
+#slide-container > .absolute.bottom-0.left-0 button[title="Change sync settings"] { display: none !important; }
+@media (pointer: coarse), (max-width: 599px) {
+  #slide-container > .absolute.bottom-0.left-0 button[title="Presenter Mode"] { display: none !important; }
+}
+html.in-frame #slide-container > .absolute.bottom-0.left-0 { display: none !important; }
