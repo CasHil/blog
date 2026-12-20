@@ -2,10 +2,10 @@
 // Check the phone menu of a built site in a browser (scripts/menu.mjs, menu.js, site.css):
 //   node lint/menu-check.mjs <dist-dir>
 // On every page, at 320, 360 and 390 px wide as a phone: the links are hidden behind a Menu
-// button of at least 48 x 48 px beside the name, and nothing scrolls sideways. Pressing it
-// sets aria-expanded, says Close and shows every link as a row of 48 px or more with 18 px
-// text, under the header and pushing the page down; the current page is bold with a 4 px
-// sunflower bar; Tab goes from the button to the first link; Escape closes it and puts focus
+// button of at least 48 x 48 px beside the name (a link at least 44 px tall), and nothing
+// scrolls sideways. Pressing it sets aria-expanded, says Close and shows every link as a row
+// of 48 px or more with 18 px text, under the header and pushing the page down; the current
+// page is bold with a 4 px sunflower bar; Tab goes from the button to the first link; Escape closes it and puts focus
 // back on the button; following a link closes it. With reduced motion the icon doesn't
 // animate, otherwise it takes at most 200 ms. Without JavaScript the links show and the button
 // doesn't. At 1280 px there is no button and the links are visible.
@@ -21,6 +21,7 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 const PHONES = [320, 360, 390]
 const MIN_BUTTON = 48
 const MIN_ROW = 48
+const MIN_NAME = 44
 const MIN_TEXT = 18
 const MAX_MS = 200
 
@@ -70,6 +71,7 @@ async function phoneClosed(tab, width, problems) {
   const m = await tab.evaluate(measure)
   if (!m.button) { problems.push(`@${width}px: no Menu button on a phone`); return false }
   if (m.button.width < MIN_BUTTON - 0.5 || m.button.height < MIN_BUTTON - 0.5) problems.push(`@${width}px: Menu button is ${Math.round(m.button.width)} x ${Math.round(m.button.height)}px, under ${MIN_BUTTON} x ${MIN_BUTTON}px`)
+  if (m.brand.height < MIN_NAME - 0.5) problems.push(`@${width}px: the name link is ${Math.round(m.brand.height)}px tall, under ${MIN_NAME}px`)
   if (m.button.top >= m.brand.bottom) problems.push(`@${width}px: Menu button wrapped under the name instead of beside it`)
   if (m.label !== 'Menu') problems.push(`@${width}px: closed button reads "${m.label}", not "Menu"`)
   if (m.expanded !== 'false') problems.push(`@${width}px: closed button has aria-expanded=${m.expanded}`)
