@@ -6,7 +6,8 @@
 // landmarks, 24 px targets), then with the rules axe can't see, in a11y-rules.mjs: 44 px
 // tap targets for navigation and buttons, 16 px text on phones, no sideways scroll, a focus
 // ring on everything Tab reaches, nothing moving with reduced motion, link text that says
-// where it goes. Slidev decks (pages that load the slidev app) get axe and the overflow
+// where it goes. On phones the header's Menu is then opened and the same rules run again.
+// Slidev decks (pages that load the slidev app) get axe and the overflow
 // check only: a deck scales a 16:9 slide, so its type follows the slide, not the phone.
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
@@ -63,7 +64,8 @@ function measure(phone) {
   return { targets, texts, overflow: { scrollWidth: root.scrollWidth, clientWidth: root.clientWidth, widest }, links }
 }
 
-async function focusRings(tab) {
+// fromTop: Tab starts at the top of the page, so its first stop must be the skip link.
+async function focusRings(tab, fromTop = true) {
   const unmarked = []
   const rings = []
   let first = null
@@ -85,7 +87,7 @@ async function focusRings(tab) {
     if (!step.hasRing) unmarked.push(step.name)
     else rings.push(step)
   }
-  return [...focusProblems(unmarked), ...ringProblems(rings), ...skipLinkProblems(first)]
+  return [...focusProblems(unmarked), ...ringProblems(rings), ...(fromTop ? skipLinkProblems(first) : [])]
 }
 
 async function moving(tab) {
@@ -99,6 +101,18 @@ async function moving(tab) {
     const after = snap()
     return [...running, ...canvases.filter((_, i) => before[i] !== after[i]).map(() => 'canvas')]
   })
+}
+
+// On a phone the header's links sit behind the Menu button (scripts/menu.mjs): open it and run
+// axe, the tap target, text size, overflow and focus rules again, so the links in it are checked too.
+async function openMenu(tab) {
+  const button = tab.locator('.menu-btn')
+  if (!(await button.count()) || !(await button.isVisible())) return []
+  await tab.evaluate(() => window.scrollTo(0, 0))
+  await button.click()
+  const axe = await tab.evaluate((tags) => window.axe.run(document, { runOnly: { type: 'tag', values: tags } }), AXE_TAGS)
+  const m = await tab.evaluate(measure, true)
+  return [...axeProblems(axe.violations), ...overflowProblem(m.overflow), ...targetProblems(m.targets), ...textProblems(m.texts), ...(await focusRings(tab, false))]
 }
 
 async function checkPage(browser, origin, path) {
@@ -120,6 +134,7 @@ async function checkPage(browser, origin, path) {
     if (!deck) {
       problems.push(...at(targetProblems(m.targets)), ...at(textProblems(m.texts)), ...at(linkProblems(m.links)))
       if (width === 390) problems.push(...at(await focusRings(tab)), ...at(motionProblems(await moving(tab))))
+      if (phone) problems.push(...(await openMenu(tab)).map((message) => ({ path, width, message: `menu open: ${message}` })))
     }
     await tab.close()
   }
