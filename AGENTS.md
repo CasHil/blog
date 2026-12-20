@@ -49,6 +49,8 @@ caption: Decoherence in a half-finished migration. An illustration [@maevyn].
 
 The number is the slide's `clicks`; `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match.
 
+`lint/vis-check.mjs` (`pnpm run check:figures` in `lint/`, after `pnpm run site --no-decks`, and in CI) plays every figure and every deck visual click by click on a fake clock, on a phone and a desktop, and fails on text that doesn't fit its pill or covers other text, buttons that move between steps, an element that flashes up during a step change (a blip), and Next on the last step that doesn't go straight to step 0. Its errors say what to fix; `--only <Name>` checks one, `--frames <dir>` saves every frame.
+
 Before adding or changing a figure or a data slide, run the checklist in [prompts/storytelling-with-data.md](../../../prompts/storytelling-with-data.md#checklist-for-my-blog-figures-and-slides): one message as the caption, finished state visible before Start, numbers on the marks, illustrations marked as such.
 
 ## Writing a post

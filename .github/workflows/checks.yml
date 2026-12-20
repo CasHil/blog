@@ -76,6 +76,16 @@ jobs:
           node lint/a11y-check.mjs dist/site
           node lint/menu-check.mjs dist/site
 
+      # Every figure played click by click on a phone and a desktop: no clipped or overlapping
+      # text, no buttons that move, no blips, and Next on the last step starts over at step 0.
+      - name: Figures, click by click
+        run: |
+          pnpm --dir slidev-brand/theme install --no-lockfile
+          pnpm run site --no-decks
+          cd lint
+          pnpm exec playwright-core install --with-deps chromium
+          pnpm run check:figures
+
       - name: Scan for secrets
         env:
           GITLEAKS_VERSION: 8.30.0
