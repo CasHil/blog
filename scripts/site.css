@@ -273,3 +273,5 @@ html:has(.band) { scrollbar-gutter: auto; }
 .deck-at { min-width: 4.5em; text-align: center; font-weight: 700; color: var(--indigo); font-variant-numeric: tabular-nums; }
 .deck-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .deck-links .button { min-height: 44px; padding: 10px 20px; font-size: 16px; }
+/* Presenter view needs a second screen next to the one you present on: not something a phone has. */
+@media (max-width: 599px) { .deck-links a[href*="/presenter/"] { display: none; } }
