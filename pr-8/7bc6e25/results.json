@@ -1,0 +1,30 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The date-library paragraph quotes the real lint rule",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "Then see \"Please use date-fns instead of moment.\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    },
+    {
+      "n": 2,
+      "title": "The figure names a decision as the brake for the second comment",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "Then see \"decide once which one you use, and a lint rule refuses the other.\""
+      ],
+      "ok": false,
+      "error": "Expected to see \"decide once which one you use, and a lint rule refuses the other.\", but it isn't on the page.",
+      "clip": "2.gif"
+    }
+  ]
+}
