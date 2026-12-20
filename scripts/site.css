@@ -127,7 +127,7 @@ main { padding-bottom: 48px; }
   .idea .sub { font-size: 18px; }
   .gate-fig canvas { height: 240px; }
   .gate-modes { display: flex; }
-  .gate-modes button { flex: 1; padding: 0 10px; font-size: 14px; }
+  .gate-modes button { flex: 1; padding: 0 10px; font-size: 16px; }
 }
 @media (max-width: 639px) { .intro-panel { padding-top: 16px; margin-bottom: 40px; } .intro-panel h1, .hero h1 { font-size: 36px; } }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
