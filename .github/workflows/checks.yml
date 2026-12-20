@@ -62,10 +62,22 @@ jobs:
           (cd lint && node --test "test/**/*.test.mjs")
           if [ -n "$BASE" ]; then (cd lint && pnpm run mutate -- --base "$BASE"); fi
 
+      # The phone menu on every page, drafts included: the links behind a 48px Menu button,
+      # full-size rows when open, Escape closes it, visible without JavaScript, no button on a
+      # wide screen (lint/menu-check.mjs).
+      - name: Phone menu
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: |
+          pnpm --dir slidev-brand/theme install --no-lockfile
+          pnpm run site --no-decks --drafts
+          node lint/menu-check.mjs dist/site
+
       # The home page's merge gate figure, drawn in Chromium at phone and desktop width: the
       # right gates in each mode, no overlapping or clipped labels, no cut-off pills.
       - name: Home page figure
         run: |
+          pnpm --dir slidev-brand/theme install --no-lockfile
           pnpm run site --no-decks
           cd lint
           pnpm exec playwright-core install --with-deps chromium

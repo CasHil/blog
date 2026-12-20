@@ -86,7 +86,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
       <line class="edit" x1="330" y1="282" x2="230" y2="232" marker-end="url(#deco-head)" />
       <line class="edit" x1="490" y1="282" x2="600" y2="232" marker-end="url(#deco-head)" />
       <g class="change">
-        <rect x="300" y="276" width="220" height="48" rx="24" />
+        <rect x="280" y="276" width="260" height="48" rx="24" />
         <text x="410" y="307">Change: mark as shipped</text>
       </g>
       <g class="translate">
@@ -122,7 +122,7 @@ text { font-family: var(--f-display); font-weight: 700; font-size: 21px; text-an
 .twice rect { fill: var(--c-sunflower); }
 .twice text { fill: var(--c-indigo); font-weight: 800; font-size: 22px; }
 .change rect { fill: var(--c-track); stroke: var(--c-slate); stroke-width: 2; }
-.change text { fill: var(--c-indigo); font-size: 20px; }
+.change text { fill: var(--c-indigo); font-size: 18px; }
 .translate rect { fill: var(--c-sunflower); }
 .translate text { fill: var(--c-indigo); font-size: 16px; font-weight: 800; }
 .stale circle { fill: #C2410C; }
