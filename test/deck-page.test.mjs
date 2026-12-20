@@ -15,8 +15,8 @@ test('publicDeckIndex mounts the deck in <main>, the landmark axe asks for', () 
 
 test('publicDeckIndex keeps the controls on screen and hides the nested sync and settings buttons', () => {
   const html = publicDeckIndex(built)
+  assert.ok(html.startsWith('<!DOCTYPE html>\n<html>\n<head>\n<title>Deck</title>\n<style>'), 'the <style> goes at the end of <head>, after the title')
   const style = html.match(/<style>([^<]*)<\/style>\n<\/head>/)?.[1]
-  assert.ok(style, 'one <style> right before </head>')
   assert.equal(style, '.slidev-slide-container>.absolute.bottom-0.left-0{opacity:.85!important}.slidev-slide-container>.absolute.bottom-0.left-0:hover,.slidev-slide-container>.absolute.bottom-0.left-0:focus-within{opacity:1!important}div:has(>button>button[title="Change sync settings"]),div:has(>button>button[title="More Options"]),.w-1px:has(+div>button>button[title="Change sync settings"]){display:none!important}nav .opacity-50{opacity:.8!important}')
 })
 
