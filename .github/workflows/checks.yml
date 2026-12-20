@@ -66,6 +66,7 @@ jobs:
       # text, no buttons that move, no blips, and Next on the last step starts over at step 0.
       - name: Figures, click by click
         run: |
+          pnpm --dir slidev-brand/theme install --no-lockfile
           pnpm run site --no-decks
           cd lint
           pnpm exec playwright-core install --with-deps chromium
