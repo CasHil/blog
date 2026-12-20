@@ -10,7 +10,6 @@
 .vis-btn.fill { background: var(--c-sunflower); border-color: var(--c-sunflower); }
 .vis-btn.fill:hover:not(:disabled) { opacity: 0.9; background: var(--c-sunflower); }
 .vis-btn:disabled { opacity: 0.4; cursor: default; }
-.vis-btn:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: 2px; }
 /* Phones: the step line gets the full width, with Back and Next/Replay under it. */
 @media (max-width: 639px) {
   .vis-controls { flex-wrap: wrap; justify-content: space-between; row-gap: 10px; }
