@@ -7,12 +7,12 @@ import { join } from 'node:path'
 import { LINT, THEME, checkPost, parseVis, uncommitted, visErrors, weakClaims } from '../scripts/posts.mjs'
 
 test('a ::: vis block gives its props, step labels and caption', () => {
-  const vis = parseVis('Ladder', '3', 'props: {"rungs": 4}\nstep: first\nstep: second\ncaption: The ladder\nignored line')
-  assert.deepEqual(vis, { name: 'Ladder', steps: 3, props: { rungs: 4 }, labels: ['first', 'second'], caption: 'The ladder' })
+  const vis = parseVis('Ladder', '3', 'props: {"rungs": 4}\nstep: first\nstep: second\ncaption: The ladder\nnumbers: 1.56, 40 2\nxstep: not a step\nstep:tight\nignored line')
+  assert.deepEqual(vis, { name: 'Ladder', steps: 3, props: { rungs: 4 }, labels: ['first', 'second', 'tight'], caption: 'The ladder', numbers: [1.56, 40, 2] })
 })
 
 test('a ::: vis block without steps or fields gets empty defaults', () => {
-  assert.deepEqual(parseVis('Still', undefined, ''), { name: 'Still', steps: 0, props: {}, labels: [], caption: '' })
+  assert.deepEqual(parseVis('Still', undefined, ''), { name: 'Still', steps: 0, props: {}, labels: [], caption: '', numbers: [] })
 })
 
 const post = (body, sources = {}) => ({
