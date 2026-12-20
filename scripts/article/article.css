@@ -3,15 +3,22 @@
 .vis-outer { position: relative; overflow: hidden; }
 .vis-stage { width: 980px; padding: 8px 0; transform-origin: top left; color: var(--c-indigo); font-family: var(--f-sans); }
 .vis-controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-.vis-step { flex: 1; margin: 0; font: 400 16px/1.4 var(--f-sans); color: var(--c-indigo); }
+.vis-controls.single { justify-content: flex-end; }
+/* Every step line is laid out in the same cell, so the buttons stay put however long the current one is. */
+.vis-step { display: grid; flex: 1; margin: 0; font: 400 16px/1.4 var(--f-sans); color: var(--c-indigo); }
 .vis-count { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--c-slate); margin-right: 6px; }
-.vis-btn { min-height: 44px; min-width: 72px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--c-border, #e6dec9); background: transparent; color: var(--c-indigo); font: 700 15px/1 var(--f-sans); cursor: pointer; transition: background-color 150ms, opacity 150ms; }
+.vis-btn { min-height: 44px; min-width: 72px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--c-border, #e6dec9); background: transparent; color: var(--c-indigo); font: 700 16px/1 var(--f-sans); cursor: pointer; transition: background-color 150ms, opacity 150ms; }
 .vis-btn:hover:not(:disabled) { background: #f3eddd; }
 .vis-btn.fill { background: var(--c-sunflower); border-color: var(--c-sunflower); }
 .vis-btn.fill:hover:not(:disabled) { opacity: 0.9; background: var(--c-sunflower); }
+/* Both labels of Next take up room, so the button keeps its width when it turns into Start over. */
+.vis-labels { display: grid; }
+.vis-labels > span, .vis-step > span { grid-area: 1 / 1; }
+.vis-labels > .off, .vis-step > .off { visibility: hidden; }
+/* What a screen reader announces at each step; the lines above are only for the eye. */
+.vis-step > .vis-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .vis-btn:disabled { opacity: 0.4; cursor: default; }
-.vis-btn:focus-visible { outline: 2px solid var(--c-indigo); outline-offset: 2px; }
-/* Phones: the step line gets the full width, with Back and Next/Replay under it. */
+/* Phones: the step line gets the full width, with Back and Next under it. */
 @media (max-width: 639px) {
   .vis-controls { flex-wrap: wrap; justify-content: space-between; row-gap: 10px; }
   .vis-step { flex-basis: 100%; order: -1; }

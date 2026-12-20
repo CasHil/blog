@@ -6,9 +6,9 @@ name: Casper Hildebrand
 date: December 2026
 ---
 
-# How to go <Marker>faster</Marker> with coding agents
+# The brakes were the <Marker>accelerator</Marker>
 
-What the teams that went fastest built first.
+Why the teams that go fastest with coding agents build their checks first.
 
 <!--
 STORY. One story any team that reviews agent PRs will recognise: agents write the first draft, and the same three review comments keep coming back. No numbers behind that: ask the room rather than claim it. Three acts (checks, review, CI), ending on the five-second moment: the brakes were the accelerator. Don't give that away here. The title sets up the expectation, speed, that the talk turns around.
@@ -77,7 +77,7 @@ clicks: 3
 <!--
 Say: writing got fast, checking did not. The gap is code waiting for review.
 
-BUT. It piles up in review. Boris Cherny (Claude Code), March 2026: code output per engineer at Anthropic up 200% that year, and review became the bottleneck, which is why they built Code Review.
+BUT. It piles up in review. Anthropic, launching Code Review (9 March 2026): "Code output per Anthropic engineer has grown 200% in the last year", and "code review has become a bottleneck".
 
 Even Matt Pocock, who teaches this for a living, said in April 2026: "I don't honestly know what the answer to this yet. I think we just need to be ready to be doing more code review."
 
@@ -88,7 +88,7 @@ The curves are an illustration, not data. The data is on the next slide.
 
 ---
 layout: quote
-by: Kent Beck, creator of extreme programming and TDD
+by: Kent Beck
 ---
 
 Teams accumulate code faster than they accumulate trust.
@@ -145,7 +145,7 @@ clicks: 1
 # Every agent PR also runs CI, so CI fills up
 
 <div class="stat-pair">
-<Stat :value="25" suffix="x" label="more CI jobs in six months at Anthropic, who make Claude" count :at="1" />
+<Stat :value="25" suffix="×" label="more CI jobs in six months at Anthropic, who make Claude" count :at="1" />
 <CiBlocks :at="1" />
 </div>
 
@@ -286,7 +286,7 @@ Our comment stops at the lint layer, one below types, and that is where the dot 
 
 <ul class="lead">
 <li class="cross">Before: 420 lines of rules</li>
-<li class="check">After: 111 lines of text</li>
+<li class="check">After: 111 lines of rules</li>
 </ul>
 
 <!--
@@ -401,6 +401,7 @@ Pocock's PR body: a summary, evidence before and after (the "before" must prove 
 
 ---
 clicks: 3
+illustration: the twelve problems and what each layer catches are made up
 ---
 
 # A human only reviews what cheaper checks let through
@@ -505,6 +506,7 @@ My own example: olaf-rs, a Rust port of Olaf that must print the same bytes as t
 
 ---
 clicks: 2
+illustration: the 48 and 6 tests are made up
 ---
 
 # More checks slow CI, so run only affected tests
@@ -554,7 +556,7 @@ Horthy: control loops work because they're deterministic. Let agents loop on mec
 <li><span>Outer loop</span> What, why, is it right?</li>
 </ul>
 
-<p class="caption">Lauren Tan, React Compiler team, now at xAI</p>
+<p class="caption">After Lauren Tan and Addy Osmani</p>
 
 <!--
 Lauren Tan's warning (AI Engineer, "All Code Is Slop (Except Mine)", November 2026): "if your inner coding loop produces slop, then automating that loop just produces more slop." So fix the inner loop first: that's the brakes. Only then build the outer loop around it, which for her means connecting the tools work comes from (Slack, Sentry, monitoring) and orchestrating agents.
@@ -655,7 +657,7 @@ Osmani's name for the risk: comprehension debt, "the widening gap between how mu
 
 # The risk if we skip the brakes: code nobody understands
 
-Kristen Maevyn, who wrote the decoherence essay: agents can't repair it either. Her way out: finish what is half done. For a team: finish one of its “two of everything”.
+Kristen Maevyn, decoherence essay: if agents can't repair it, we're locked in. Her way out: finish what is half done, like one of a team's “two of everything”.
 
 <!--
 The strongest counterargument, from the decoherence essay. If we let systems grow until only agents can maintain them, and the agents can't do the repair work, we're "locked into a development model that slowly degrades our systems no matter how much effort we put into fixing them". She calls it Decoherence Collapse, and she's more afraid of it than of superintelligence.
@@ -680,12 +682,12 @@ And for us as people (Bonnet): every rule a check enforces is one thing our atte
 
 ---
 
-# Three experiments to try in two weeks
+# Next week, turn one comment into a check
 
 <ul class="rows">
-<li><span>Checks</span> Comment lint rule, then daily cleanup</li>
-<li><span>Review</span> REVIEW.md standards, file owners</li>
-<li><span>CI</span> Mutation tests on changed files</li>
+<li><span>Pick</span> The comment you write most</li>
+<li><span>Check</span> A lint rule with a baseline</li>
+<li><span>Clean up</span> One old case a day</li>
 </ul>
 
 <!--
@@ -746,6 +748,6 @@ Appendix, for questions afterwards. Only words the slides introduced. Full list 
 <ul class="rows wide">
 <li><span>Dark loop</span> Runs with nobody watching</li>
 <li><span>Lit loop</span> A human stays in it</li>
-<li><span>Mutation test</span> Break code; do tests notice?</li>
+<li><span>Mutation test</span> Break code: do tests notice?</li>
 <li><span>Decoherence</span> Many ways that don't fit together</li>
 </ul>
