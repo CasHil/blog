@@ -1,0 +1,30 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The post sources the near-miss slide",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "Then see \"an informed hypothesis, not a study\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    },
+    {
+      "n": 2,
+      "title": "The post gives Maevyn's way out",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "Then see \"That's Kristen Maevyn's way out too\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "2.gif"
+    }
+  ]
+}
