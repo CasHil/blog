@@ -15,7 +15,8 @@ import { createRequire } from 'node:module'
 import { dirname, join, relative, sep } from 'node:path'
 import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
 import { buildArticleVis } from './article-build.mjs'
-import { attr, esc, longDate, postLinks, sourcesSection } from './sources-list.mjs'
+import { rewriteDeckIndex } from './deck-page.mjs'
+import { attr, esc, longDate, postLinks, sourcesSection, topicIndex } from './sources-list.mjs'
 import { homeParts } from './home.mjs'
 import { siteHeader } from './menu.mjs'
 
@@ -26,7 +27,7 @@ const out = join(root, 'dist', 'site')
 const cacheFile = join(root, 'dist', 'deck-cache.json')
 const theme = THEME
 // Bump when the deck build or its post-processing changes, so cached decks are rebuilt.
-const DECK_VERSION = 2
+const DECK_VERSION = 3
 
 const args = process.argv.slice(2)
 const withDrafts = args.includes('--drafts')
@@ -237,7 +238,7 @@ ${list.slice(0, 5).map(readingRow).join('\n')}
 function readingGroups() {
   const cats = config.categories.reading
   const groups = Object.keys(cats).map((c) => ({ c, items: list.filter((r) => r.category === c) })).filter((g) => g.items.length)
-  return `<nav class="src-index rl-index" aria-label="Topics">${groups.map((g) => `<a href="#${g.c}">${esc(cats[g.c])}</a><span class="count">${g.items.length}</span>`).join('')}</nav>
+  return `${topicIndex(groups, cats)}
 ${groups.map((g) => `<section class="block rl-group" id="${g.c}">
 <h2>${esc(cats[g.c])}</h2>
 <ul class="list reading">
@@ -340,8 +341,6 @@ function publicSlides(post) {
   return `${text.trimEnd()}\n\n---\nlayout: statement\n---\n\n# Every claim on these slides has a source\n\nThe post lists them all, at ${config.domain.replace(/^https:\/\//, '')}\n`
 }
 
-const DECK_CONTROLS = '.slidev-slide-container>.absolute.bottom-0.left-0{opacity:.85!important}.slidev-slide-container>.absolute.bottom-0.left-0:hover,.slidev-slide-container>.absolute.bottom-0.left-0:focus-within{opacity:1!important}'
-
 // The controls under an embedded deck. The deck is on the same site, so the buttons send it the
 // arrow keys (that keeps Slidev's clicks), Slidev's own bar is hidden inside the frame, and the
 // counter follows the deck's address. Full screen and presenter view open the deck itself.
@@ -361,10 +360,8 @@ function buildDeck(post) {
       rmSync(tmp, { force: true })
       if (status === 0) {
         rmSync(join(target, '_redirects'), { force: true })
-        // Slidev hides its controls until the pointer is over them, so on a phone or in the
-        // embed nobody finds them. Keep them on screen, a little quieter until used.
-        const index = join(target, 'index.html')
-        writeFileSync(index, readFileSync(index, 'utf8').replace('</head>', `<style>${DECK_CONTROLS}</style>\n</head>`))
+        // Stryker disable next-line all: buildDeck runs Slidev, too slow for a unit test; without this call the deck has no <main> and lint/a11y-check.mjs fails in CI.
+        rewriteDeckIndex(target)
       }
       done({ ok: status === 0, log })
     })
