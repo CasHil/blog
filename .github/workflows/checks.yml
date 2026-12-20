@@ -76,14 +76,17 @@ jobs:
           node lint/a11y-check.mjs dist/site
           node lint/menu-check.mjs dist/site
 
-      # The home page's merge gate figure, drawn in Chromium at phone and desktop width: the
-      # right gates in each mode, no overlapping or clipped labels, no cut-off pills.
-      - name: Home page figure
+      # Every figure played click by click on a phone and a desktop: no clipped or overlapping
+      # text, no buttons that move, no blips, and Next on the last step starts over at step 0.
+      # Then the home page's merge gate figure, drawn at phone and desktop width: the right gates
+      # in each mode, no overlapping or clipped labels, no cut-off pills.
+      - name: Figures, click by click, and the home page figure
         run: |
           pnpm --dir slidev-brand/theme install --no-lockfile
           pnpm run site --no-decks
           cd lint
           pnpm exec playwright-core install --with-deps chromium
+          pnpm run check:figures
           node figure-check.mjs ../dist/site
 
       - name: Scan for secrets
