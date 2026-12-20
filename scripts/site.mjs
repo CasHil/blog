@@ -15,8 +15,12 @@ import { createRequire } from 'node:module'
 import { dirname, join, relative, sep } from 'node:path'
 import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
 import { buildArticleVis } from './article-build.mjs'
-import { attr, esc, longDate, postLinks, sourcesSection } from './sources-list.mjs'
+import { rewriteDeckIndex } from './deck-page.mjs'
+import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.mjs'
 import { DECK_INPUTS, publicSlides } from './deck-public.mjs'
+import { homeParts } from './home.mjs'
+import { smartQuotes } from './prose.mjs'
+import { siteHeader } from './menu.mjs'
 
 const require = createRequire(join(root, 'package.json'))
 const MarkdownIt = require('markdown-it')
@@ -46,13 +50,14 @@ const posts = allPosts.filter((p) => withDrafts || !p.draft)
 
 const CSS_VERSION = createHash('sha256').update(readFileSync(join(root, 'scripts', 'site.css'))).digest('hex').slice(0, 8)
 
-// Every page shows which section it belongs to (NN/g: "where am I?"): posts and series pages
-// under Posts, the reading list under Reading list.
-const section = (path) => (path.startsWith('/reading/') ? '/reading/' : path === '/' || path.startsWith('/posts/') || path.startsWith('/series/') ? '/' : '')
-const navLink = (href, label, path) => `<a href="${href}"${section(path) === href ? ' aria-current="page"' : ''}>${label}</a>`
-
 function page({ title, content, description = '', path = '/', head = '', band = '' }) {
-  const header = `<header class="top"><a class="brand" href="/">${esc(config.title)}<span class="brand-sub">Blog</span></a><nav class="top-nav" aria-label="Site">${navLink('/', 'Posts', path)}${navLink('/reading/', 'Reading list', path)}<a href="${config.portfolio}">Portfolio<span class="ext" aria-hidden="true">↗</span></a></nav></header>`
+  // Stryker disable next-line all: site.mjs builds the whole site when imported, so no unit test reaches this line. Without it the quotes stay straight and lint/prose-check.mjs fails in CI.
+  return smartQuotes(shell({ title, content, description, path, head, band }))
+}
+
+function shell({ title, content, description, path, head, band }) {
+  // Stryker disable next-line all: site.mjs builds the whole site when imported; the header itself is tested in test/menu.test.mjs, and lint/menu-check.mjs fails on every page without it.
+  const header = siteHeader({ title: config.title, portfolio: config.portfolio, path })
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -70,7 +75,7 @@ ${band ? `<div class="band">\n${header}\n${band}\n</div>` : header}
 ${content}
 </main>
 <footer class="foot">
-<p>Written by <a href="${config.portfolio}">${esc(config.author)}</a>. Every claim links to its source, and every post says <a href="/ai/">how much AI</a> went into it. Text and slides are licensed <a href="${config.licence.url}" rel="license">${esc(config.licence.name)}</a>; quotes belong to the people quoted. <a href="/feed.xml">Feed</a>.</p>
+<p>Written by <a href="${config.portfolio}">${esc(config.author)}</a>. Every claim links to its source, and every post says <a href="/ai/">how much AI</a> went into it. Text and slides are licensed <a class="nowrap" href="${config.licence.url}" rel="license">${esc(config.licence.name)}</a>, and quotes belong to the people quoted. <a href="/feed.xml">Feed</a>.</p>
 </footer>
 </body>
 </html>
@@ -116,25 +121,6 @@ function visFigures(post, body) {
 </figure>`
   })
   return { body: out, figures: count }
-}
-
-// Replace [@a; @b] with numbered links to the sources list, numbered by first use.
-function cite(post, text) {
-  const order = []
-  const uses = new Map()
-  const body = text.replace(CITE, (_, group) => {
-    const keys = group.split(';').map((k) => k.trim().replace(/^@/, ''))
-    const links = keys.map((k) => {
-      if (!order.includes(k)) order.push(k)
-      const n = order.indexOf(k) + 1
-      const use = (uses.get(k) ?? 0) + 1
-      uses.set(k, use)
-      const s = post.sources[k]
-      return `<a href="#src-${k}" id="cite-${k}-${use}" title="${esc(`${s.author}, ${s.title}`)}">${n}</a>`
-    })
-    return `<sup class="cite">[${links.join(', ')}]</sup>`
-  })
-  return { body, order, uses }
 }
 
 function postPage(post, vis) {
@@ -199,7 +185,7 @@ function aiPage() {
     path: '/ai/',
     content: `<section class="intro-panel">
 <h1>How much AI</h1>
-<p class="lead">Every post carries a label that says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>, which names them after unix file permissions: can the AI read the work, write it, or does it run the whole thing.</p>
+<p class="lead">Every post carries a label that says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>, which names them after Unix file permissions: can the AI read the work, write it, or does it run the whole thing.</p>
 </section>
 <ul class="ai-levels">
 ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name">${esc(aiLevels[k].label)}</p><p>${esc(aiLevels[k].means)}</p></div></li>`).join('\n')}
@@ -211,39 +197,12 @@ ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name
 
 const postRow = (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${p.series ? ` · ${esc(config.series[p.series].title)}` : ''}${p.deck ? ' · slides' : ''} · ${esc(aiLevels[p.ai].label)}${p.draft ? ' · draft' : ''}</span></a></li>`
 
-function readingRow(r) {
-  const meta = [esc(r.author), r.published ? longDate(r.published) : ''].filter(Boolean).join(', ')
-  // The category heading does the grouping, so the tags stay in the YAML and off the page.
-  return `<li><a href="${esc(r.url)}" rel="noopener"><span class="name">${esc(r.title)}</span><span class="when">${meta}</span>${r.note ? `<span class="sub">${esc(r.note)}</span>` : ''}</a></li>`
-}
-
 function home() {
-  const [latest, ...older] = posts
-  const featured = latest ? `<section class="featured" aria-labelledby="latest">
-<p class="kicker">Latest post · <time datetime="${latest.date}">${longDate(latest.date)}</time></p>
-<h2 id="latest"><a href="/posts/${latest.slug}/">${esc(latest.title)}</a></h2>
-<p class="sub">${esc(latest.summary)}</p>
-<div class="actions"><a class="button fill" href="/posts/${latest.slug}/">Read the post</a>${latest.deck ? `<a class="button line" href="/slides/${latest.slug}/">Slides</a>` : ''}</div>
-<p class="when">${latest.series ? `Series: <a href="/series/${latest.series}/">${esc(config.series[latest.series].title)}</a> · ` : ''}<a href="/ai/">${esc(aiLevels[latest.ai].label)}</a></p>
-</section>` : '<p class="under">The first post is on its way.</p>'
+  const { older, featured, band } = homeParts(posts, config)
   write('/', page({
     title: config.title,
     description: 'Posts by Casper Hildebrand, with a source for every claim and slides where a post comes from a talk.',
-    band: `<section class="hero">
-<div class="hero-text">
-<p class="hero-kicker"><img src="/me.jpg" alt="" width="40" height="40">Casper Hildebrand, software engineer</p>
-<h1>${esc(config.hero.title)}</h1>
-<p class="lead">${esc(config.hero.lead)}</p>
-${latest ? `<div class="actions"><a class="button fill" href="/posts/${latest.slug}/">Read the latest post</a><a class="button line" href="/reading/">Reading list</a></div>` : ''}
-</div>
-<figure class="gate-fig" aria-labelledby="gate-cap">
-<div class="gate-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>
-<canvas aria-hidden="true"></canvas>
-<p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>
-<figcaption id="gate-cap">AI agents open pull requests faster than anyone can read them. If every one waits for a human, they pile up and bugs still slip through. Put automated checks first, and the bad ones bounce while the rest merge. That's the idea behind <a href="${latest ? `/posts/${latest.slug}/` : '/'}">my latest post</a>.</figcaption>
-</figure>
-</section>
-<script>${readFileSync(join(root, 'scripts', 'hero.js'), 'utf8')}</script>`,
+    band,
     content: `${featured}
 ${older.length ? `<section class="block">\n<h2>Earlier posts</h2>\n<ul class="list">\n${older.map(postRow).join('\n')}\n</ul>\n</section>` : ''}
 ${seriesKeys().length > 1 ? `<section class="block">\n<h2>Series</h2>\n<ul class="list">\n${seriesKeys().map(seriesRow).join('\n')}\n</ul>\n</section>` : ''}
@@ -262,7 +221,7 @@ ${list.slice(0, 5).map(readingRow).join('\n')}
 function readingGroups() {
   const cats = config.categories.reading
   const groups = Object.keys(cats).map((c) => ({ c, items: list.filter((r) => r.category === c) })).filter((g) => g.items.length)
-  return `<nav class="src-index rl-index" aria-label="Topics">${groups.map((g) => `<a href="#${g.c}">${esc(cats[g.c])}</a><span class="count">${g.items.length}</span>`).join('')}</nav>
+  return `${topicIndex(groups, cats)}
 ${groups.map((g) => `<section class="block rl-group" id="${g.c}">
 <h2>${esc(cats[g.c])}</h2>
 <ul class="list reading">
@@ -338,7 +297,6 @@ function assets() {
     const [weight, style = 'normal'] = String(w).split('-')
     return `@font-face{font-family:"${family}";font-weight:${weight};font-style:${style};font-display:swap;src:url(/fonts/${name}) format("woff2")}`
   })
-  copyFileSync(join(root, 'assets', 'me.jpg'), join(out, 'me.jpg'))
   writeFileSync(join(out, 'site.css'), `${faces.join('\n')}\n${readFileSync(join(root, 'scripts', 'site.css'), 'utf8')}`)
   writeFileSync(join(out, '_headers'), '/slides/*/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
   writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${config.domain}/sitemap.xml\n`)
@@ -378,6 +336,8 @@ function buildDeck(post) {
       rmSync(tmp, { force: true })
       if (status === 0) {
         rmSync(join(target, '_redirects'), { force: true })
+        // Stryker disable next-line all: buildDeck runs Slidev, too slow for a unit test; without this call the deck has no <main> and lint/a11y-check.mjs fails in CI.
+        rewriteDeckIndex(target)
       }
       done({ ok: status === 0, log })
     })

@@ -2,13 +2,15 @@
 // Used by check.mjs (the rules only) and site.mjs (the rules, then the pages).
 //
 // A post is a folder posts/<slug>/ with:
-//   post.md       frontmatter (title, summary, date, draft, series, ai, tags) and the article in Markdown.
+//   post.md       frontmatter (title, summary, date, draft, series, ai, tags, figure) and the article in Markdown.
 //                 series is optional and must be a key of "series" in site.json.
 //                 ai is required: how much AI was involved, one of the 0rwx.com levels
 //                 in site.json "ai.levels" (0 hand made, R AI inspired, W AI collaboration, X AI made).
 //                 Cite with [@key] or [@a; @b]; keys are in sources.yaml.
-//   sources.yaml  key -> { author, title, category, url | where, published, accessed, via, note }
-//                 category is a key of categories.sources in site.json.
+//   sources.yaml  key -> { author, title, category, url | where, published, accessed, via, note, weak }
+//                 category is a key of categories.sources in site.json. weak: true marks a source that
+//                 isn't the primary one or wasn't checked against it (a paraphrase, someone else's
+//                 write-up, an automatic transcript): it may not be the only source of a number.
 //   slides.md     optional Slidev deck (theme ../../../slidev-brand/theme), with components/.
 //
 // A post can show a deck visual (a .vue in its components/) as an interactive figure:
@@ -22,6 +24,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { slideText, smartText, wordProblems } from './prose.mjs'
+import { checkSlides } from './slide-claims.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const THEME = join(root, 'slidev-brand', 'theme')
@@ -50,7 +54,7 @@ export function parseVis(name, steps, inner) {
     const m = line.match(/^(props|step|caption):\s*(.*)$/)
     if (!m) continue
     if (m[1] === 'props') vis.props = JSON.parse(m[2])
-    else if (m[1] === 'step') vis.labels.push(m[2])
+    else if (m[1] === 'step') vis.labels.push(smartText(m[2]))
     else vis.caption = m[2]
   }
   return vis
@@ -62,6 +66,8 @@ function splitFrontmatter(text, file) {
   if (!m) throw new Error(`${file}: no frontmatter`)
   return { meta: yaml.load(m[1]) ?? {}, body: m[2], offset: m[1].split('\n').length + 2 }
 }
+
+export const readIfThere = (file) => (existsSync(file) ? readFileSync(file, 'utf8') : '')
 
 const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ''))
 
@@ -80,12 +86,16 @@ export function readPosts() {
         slug, map, file, body, offset, sources,
         title: meta.title, summary: meta.summary, date: isoDate(meta.date),
         draft: meta.draft === true, series: meta.series ?? null, tags: meta.tags ?? [],
+        figure: meta.figure,
         ai: meta.ai == null ? null : String(meta.ai).toUpperCase(),
         deck: existsSync(join(map, 'slides.md')),
       }
     })
     .sort((a, b) => b.date.localeCompare(a.date))
 }
+
+// Figures that show a post's key idea on the home page (`figure:` in the frontmatter).
+export const HOME_FIGURES = ['gate']
 
 export function readReadingList() {
   const list = yaml.load(readFileSync(join(root, 'reading-list.yaml'), 'utf8')) ?? []
@@ -111,6 +121,21 @@ function blocks(body) {
 // The claim rule: a paragraph or list that states a number or quotes someone must cite a
 // source. A block that starts with <!-- own --> is the author's own example or experience.
 const NEEDS_SOURCE = /\d|“|”|"/
+const FIGURE_LINES = /^(::: vis|props:) .*/gm
+
+// The weak-source rule: the text before each citation is the claim that citation backs. A
+// claim with a number must cite at least one source that isn't weak.
+export function weakClaims(text, sources) {
+  const out = []
+  let from = 0
+  for (const m of text.matchAll(CITE)) {
+    const claim = text.slice(from, m.index).replace(/^\s*\d+\.\s/gm, '')
+    from = m.index + m[0].length
+    const keys = keysIn(m[1])
+    if (/\d/.test(claim) && keys.every((k) => sources[k]?.weak === true)) out.push({ claim: claim.trim(), keys })
+  }
+  return out
+}
 
 const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 
@@ -119,6 +144,7 @@ export function checkPost(post) {
   const where = (line) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
   if (post.series && !config.series?.[post.series]) errors.push(`${where()}: series ${post.series} is not in site.json`)
   for (const k of ['title', 'summary', 'date']) if (!post[k]) errors.push(`${where()}: frontmatter needs ${k}`)
+  if (post.figure && !HOME_FIGURES.includes(post.figure)) errors.push(`${where()}: figure must be a home page figure (HOME_FIGURES in scripts/posts.mjs, drawn by scripts/home.mjs)`)
   const levels = Object.keys(config.ai?.levels ?? {})
   if (!levels.includes(post.ai)) errors.push(`${where()}: frontmatter needs ai, one of ${levels.join(', ')} (see site.json ai.levels)`)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) errors.push(`${where()}: date must be YYYY-MM-DD`)
@@ -141,10 +167,15 @@ export function checkPost(post) {
     }
     if (/^<!-- own -->/.test(text)) continue
     const bare = text.replace(CITE, '').replace(/^\s*\d+\.\s/gm, '').replace(/^(::: vis .*|props: .*)$/gm, '')
+    for (const w of weakClaims(text.replace(FIGURE_LINES, ''), post.sources)) {
+      errors.push(`${where(b.line)}: a number rests only on weak sources (${w.keys.map((k) => `[@${k}]`).join(', ')}): cite the primary source, or cut the number: "…${w.claim.slice(-70)}"`)
+    }
     if (!cites.length && NEEDS_SOURCE.test(bare)) {
       errors.push(`${where(b.line)}: states a number or a quote without a source: "${text.trim().slice(0, 70)}…"`)
     }
   }
+
+  if (post.deck) errors.push(...checkSlides(post))
 
   for (const [k, s] of Object.entries(post.sources)) {
     const at = `posts/${post.slug}/sources.yaml: ${k}`
@@ -154,8 +185,11 @@ export function checkPost(post) {
     if (!config.categories?.sources?.[s?.category]) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.sources ?? {}).join(', ')}`)
     if (s?.url && !/^https:\/\//.test(s.url)) errors.push(`${at}: url must start with https://`)
     if (s?.url && !s?.accessed) errors.push(`${at}: needs accessed (the date the claim was checked)`)
+    if (s?.weak != null && typeof s.weak !== 'boolean') errors.push(`${at}: weak must be true or false`)
     if (s?.via && !post.sources[s.via]) errors.push(`${at}: via ${s.via} is not a source of this post`)
+    for (const p of s?.note ? wordProblems(slideText(s.note)) : []) errors.push(`${at}: note: ${p}`)
   }
+  for (const p of wordProblems(slideText(readIfThere(join(post.map, 'slides.md'))))) errors.push(`posts/${post.slug}/slides.md: ${p}`)
   return errors
 }
 
