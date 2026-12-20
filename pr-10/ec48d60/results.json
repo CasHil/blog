@@ -1,0 +1,21 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "Next on the last step starts the figure over at step 0",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"Start over\"",
+        "Then see \"0/1\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    }
+  ]
+}
