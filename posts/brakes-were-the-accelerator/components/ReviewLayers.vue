@@ -8,7 +8,7 @@ import { enter, useClickTimeline } from '../visuals'
  */
 const panels = [
   { name: 'Checks', cost: 'cost computer time', left: 12, count: '12 problems arrive' },
-  { name: 'AI reviewer', cost: 'costs money', left: 6, count: '6 are left' },
+  { name: 'AI reviewer', cost: 'costs tokens', left: 6, count: '6 are left' },
   { name: 'You', cost: 'costs your attention', left: 2, count: '2 are left' },
 ]
 const root = ref<HTMLElement | null>(null)
@@ -38,7 +38,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 
 <style scoped>
 .layers { display: flex; align-items: center; gap: 14px; }
-.panel { width: 236px; padding: 24px 24px 20px; border-radius: 22px; background: var(--c-track); }
+.panel { flex: 1; min-width: 236px; padding: 24px 24px 20px; border-radius: 22px; background: var(--c-track); }
 .panel.you { background: var(--c-indigo); color: var(--c-canvas); }
 .dots { display: grid; grid-template-columns: repeat(4, 26px); gap: 12px; margin-bottom: 22px; }
 .d { width: 26px; height: 26px; border-radius: 50%; background: var(--c-indigo); }
