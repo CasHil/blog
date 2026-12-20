@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { attr, esc, longDate, postLinks, sourceItem, sourcesSection } from '../scripts/sources-list.mjs'
+import { attr, esc, longDate, postLinks, sourceItem, sourcesSection, topicIndex } from '../scripts/sources-list.mjs'
 
 test('esc escapes the four HTML characters and treats null as empty', () => {
   assert.equal(esc('<a href="x">&</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;')
@@ -63,4 +63,10 @@ test('the sources section lists cited sources in citation order, numbered from 1
 test('the links under a title: badge, slides when there is a deck, and the source count', () => {
   assert.equal(postLinks(post, 21, '<b>W</b>'), '<p class="post-links"><b>W</b><a href="/slides/demo/">Slides</a><a href="#sources">21 sources</a></p>')
   assert.equal(postLinks({ slug: 'x', deck: false }, 3, ''), '<p class="post-links"><a href="#sources">3 sources</a></p>')
+})
+
+test('topicIndex puts each count inside its link, so it never wraps away from its topic', () => {
+  const groups = [{ c: 'tools', items: [1, 2, 3, 4, 5] }, { c: 'teams', items: [1] }]
+  assert.equal(topicIndex(groups, { tools: 'Harnesses & tools', teams: 'Teams' }),
+    '<nav class="src-index rl-index" aria-label="Topics"><a href="#tools">Harnesses &amp; tools<span class="count">5</span></a><a href="#teams">Teams<span class="count">1</span></a></nav>')
 })

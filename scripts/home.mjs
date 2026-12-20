@@ -44,9 +44,9 @@ export function homeParts(posts, config) {
   const buttons = latest.length ? `<div class="actions"><a class="button fill" href="#latest">${label}</a><a class="button line" href="/reading/">Reading list</a></div>` : ''
   return {
     older: posts.slice(LATEST),
-    band: `<section class="hero">
+    band: `<section class="hero" aria-labelledby="hero-title">
 <div class="hero-text">
-<h1>${esc(config.hero.title)}</h1>
+<h1 id="hero-title">${esc(config.hero.title)}</h1>
 <p class="lead">${esc(config.hero.lead)}</p>
 ${buttons}
 </div>
