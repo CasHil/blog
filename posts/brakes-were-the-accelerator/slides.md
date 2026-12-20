@@ -740,6 +740,6 @@ Appendix, for questions afterwards. Only words the slides introduced. Full list 
 <ul class="rows wide">
 <li><span>Dark loop</span> Runs with nobody watching</li>
 <li><span>Lit loop</span> A human stays in it</li>
-<li><span>Mutation test</span> Break code; do tests notice?</li>
+<li><span>Mutation test</span> Break code: do tests notice?</li>
 <li><span>Decoherence</span> Many ways that don't fit together</li>
 </ul>

@@ -22,6 +22,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { slideText, smartText, wordProblems } from './prose.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const THEME = join(root, 'slidev-brand', 'theme')
@@ -40,7 +41,7 @@ export function parseVis(name, steps, inner) {
     const m = line.match(/^(props|step|caption):\s*(.*)$/)
     if (!m) continue
     if (m[1] === 'props') vis.props = JSON.parse(m[2])
-    else if (m[1] === 'step') vis.labels.push(m[2])
+    else if (m[1] === 'step') vis.labels.push(smartText(m[2]))
     else vis.caption = m[2]
   }
   return vis
@@ -52,6 +53,8 @@ function splitFrontmatter(text, file) {
   if (!m) throw new Error(`${file}: no frontmatter`)
   return { meta: yaml.load(m[1]) ?? {}, body: m[2], offset: m[1].split('\n').length + 2 }
 }
+
+export const readIfThere = (file) => (existsSync(file) ? readFileSync(file, 'utf8') : '')
 
 const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ''))
 
@@ -151,7 +154,9 @@ export function checkPost(post) {
     if (s?.url && !/^https:\/\//.test(s.url)) errors.push(`${at}: url must start with https://`)
     if (s?.url && !s?.accessed) errors.push(`${at}: needs accessed (the date the claim was checked)`)
     if (s?.via && !post.sources[s.via]) errors.push(`${at}: via ${s.via} is not a source of this post`)
+    for (const p of s?.note ? wordProblems(slideText(s.note)) : []) errors.push(`${at}: note: ${p}`)
   }
+  for (const p of wordProblems(slideText(readIfThere(join(post.map, 'slides.md'))))) errors.push(`posts/${post.slug}/slides.md: ${p}`)
   return errors
 }
 
