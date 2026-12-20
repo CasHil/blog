@@ -11,10 +11,18 @@ export function stroke(tl: Tl, el: SVGGeometryElement | undefined, t: number, du
   if (!el) return
   const len = el.getTotalLength()
   el.style.strokeDasharray = `${len} ${len}`
-  // Hidden until it starts drawing: a fully offset dash still shows its round line caps
-  // and any arrowhead marker, which gave away the end points before the click.
-  tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, t)
+  // Hidden until the line is as long as it is wide: before that, a round line cap paints a bare
+  // dot at the start (and a fully offset dash shows its caps and arrowhead at the end points).
+  tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.001 }, t + duration * visibleFrom(len, el))
   tl.fromTo(el, { strokeDashoffset: len }, { strokeDashoffset: 0, duration, ease: 'power2.inOut' }, t)
+}
+
+/** The share of a stroke's draw time after which the drawn part is longer than the line is wide. */
+function visibleFrom(len: number, el: SVGGeometryElement) {
+  const width = parseFloat(getComputedStyle(el).strokeWidth) || 1
+  const share = Math.min(1, width / len)
+  // power2.inOut (a cubic: 4p³, then mirrored), solved for the time at which it reaches `share`.
+  return share <= 0.5 ? Math.cbrt(share / 4) : 1 - Math.cbrt((1 - share) / 4)
 }
 
 /** Fade from one element to another in the same spot (a label or a state that changes). */
