@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { LATEST, homeFigures, homeParts, ideaRow } from '../scripts/home.mjs'
+import { DRAFT_TAG, LATEST, homeFigures, homeParts, ideaRow, postRowFor } from '../scripts/home.mjs'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -79,4 +79,18 @@ test('the hook has no decoration above or under the headline', async () => {
   assert.doesNotMatch(css, /hero-kicker/)
   const { band } = homeParts([post(1)], config)
   assert.match(band, /^<section class="hero" aria-labelledby="hero-title">\n<div class="hero-text">\n<h1 id="hero-title">/)
+})
+
+test('a draft says so on its home card, after the AI label', () => {
+  assert.equal(DRAFT_TAG, '<span class="draft-tag">Draft</span>')
+  assert.ok(ideaRow(post(5, { draft: true }), config).includes('<a href="/ai/">AI collaboration</a> <span class="draft-tag">Draft</span></p>'))
+  assert.ok(!ideaRow(post(5, { draft: false }), config).includes('draft-tag'))
+})
+
+test('a post in a list: title, summary, date, series, slides, AI label, and Draft for a draft', () => {
+  const row = postRowFor(config)
+  assert.equal(row(post(1, { series: 'agentic', deck: true, draft: true, title: 'A <b>', summary: 'x & y' })),
+    '<li><a href="/posts/p1/"><span class="name">A &lt;b&gt;</span><span class="sub">x &amp; y</span><span class="when"><time datetime="2026-12-11">11 December 2026</time> · Agentic &amp; co · slides · AI collaboration <span class="draft-tag">Draft</span></span></a></li>')
+  assert.equal(row(post(2)),
+    '<li><a href="/posts/p2/"><span class="name">Post 2</span><span class="sub">Idea 2</span><span class="when"><time datetime="2026-12-12">12 December 2026</time> · AI collaboration</span></a></li>')
 })

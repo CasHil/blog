@@ -14,7 +14,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { extname, join, relative, resolve, sep } from 'node:path'
 import { chromium } from 'playwright-core'
-import { axeProblems, groupByWidth, focusProblems, linkProblems, motionProblems, overflowProblem, targetProblems, textProblems } from './a11y-rules.mjs'
+import { axeProblems, groupByWidth, focusProblems, linkProblems, motionProblems, overflowProblem, ringProblems, skipLinkProblems, targetProblems, textProblems } from './a11y-rules.mjs'
 
 const [distArg, ...rest] = process.argv.slice(2)
 if (!distArg) { console.error('usage: node a11y-check.mjs <dist-dir> [--only /path/]'); process.exit(2) }
@@ -39,6 +39,10 @@ function pagesIn(dir) {
   })
 }
 
+// The page Cloudflare Pages serves for an address it has no file for. Without it, a mistyped
+// address got the home page with status 200.
+const NOT_FOUND = '/404.html'
+
 function measure(phone) {
   const shown = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' }
   const name = (el) => (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40)
@@ -60,8 +64,11 @@ function measure(phone) {
   return { targets, texts, overflow: { scrollWidth: root.scrollWidth, clientWidth: root.clientWidth, widest }, links }
 }
 
-async function focusRings(tab) {
+// fromTop: Tab starts at the top of the page, so its first stop must be the skip link.
+async function focusRings(tab, fromTop = true) {
   const unmarked = []
+  const rings = []
+  let first = null
   const seen = new Set()
   await tab.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0) })
   for (let i = 0; i < 300; i++) {
@@ -71,13 +78,16 @@ async function focusRings(tab) {
       if (!el || el === document.body) return null
       const s = getComputedStyle(el)
       const hasRing = el.matches(':focus-visible') && ((s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none')
-      return { name: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40), id: el.outerHTML.slice(0, 200), hasRing }
+      const href = el.getAttribute('href')
+      return { name: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40), id: el.outerHTML.slice(0, 200), hasRing, ring: `${s.outlineStyle} ${s.outlineWidth} +${s.outlineOffset}`, href, target: href?.startsWith('#') ? Boolean(document.getElementById(href.slice(1))) : false }
     })
     if (!step || seen.has(step.id)) break
+    first ??= step
     seen.add(step.id)
     if (!step.hasRing) unmarked.push(step.name)
+    else rings.push(step)
   }
-  return unmarked
+  return [...focusProblems(unmarked), ...ringProblems(rings), ...(fromTop ? skipLinkProblems(first) : [])]
 }
 
 async function moving(tab) {
@@ -102,7 +112,7 @@ async function openMenu(tab) {
   await button.click()
   const axe = await tab.evaluate((tags) => window.axe.run(document, { runOnly: { type: 'tag', values: tags } }), AXE_TAGS)
   const m = await tab.evaluate(measure, true)
-  return [...axeProblems(axe.violations), ...overflowProblem(m.overflow), ...targetProblems(m.targets), ...textProblems(m.texts), ...focusProblems(await focusRings(tab))]
+  return [...axeProblems(axe.violations), ...overflowProblem(m.overflow), ...targetProblems(m.targets), ...textProblems(m.texts), ...(await focusRings(tab, false))]
 }
 
 async function checkPage(browser, origin, path) {
@@ -123,7 +133,7 @@ async function checkPage(browser, origin, path) {
     problems.push(...at(overflowProblem(m.overflow)))
     if (!deck) {
       problems.push(...at(targetProblems(m.targets)), ...at(textProblems(m.texts)), ...at(linkProblems(m.links)))
-      if (width === 390) problems.push(...at(focusProblems(await focusRings(tab))), ...at(motionProblems(await moving(tab))))
+      if (width === 390) problems.push(...at(await focusRings(tab)), ...at(motionProblems(await moving(tab))))
       if (phone) problems.push(...(await openMenu(tab)).map((message) => ({ path, width, message: `menu open: ${message}` })))
     }
     await tab.close()
@@ -139,7 +149,8 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const origin = `http://127.0.0.1:${server.address().port}`
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
-const pages = pagesIn(dist).filter((p) => !only || p === only).sort()
+if (!existsSync(join(dist, NOT_FOUND))) { console.error(`Accessibility check failed: no ${NOT_FOUND} in ${distArg}. FIX: build one (notFound in scripts/shell.mjs), or every unknown address answers with the home page.`); process.exit(1) }
+const pages = [...pagesIn(dist), NOT_FOUND].filter((p) => !only || p === only).sort()
 const problems = []
 for (const path of pages) problems.push(...await checkPage(browser, origin, path))
 await browser.close()
