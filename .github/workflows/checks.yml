@@ -62,7 +62,8 @@ jobs:
           (cd lint && node --test "test/**/*.test.mjs")
           if [ -n "$BASE" ]; then (cd lint && pnpm run mutate -- --base "$BASE"); fi
 
-      # Every page, drafts included, passes axe (WCAG 2.2 AA and best practices) and the phone
+      # Every page, drafts included, keeps the typography and voice rules (lint/prose-check.mjs)
+      # and passes axe (WCAG 2.2 AA and best practices) and the phone
       # rules axe can't see: 44px targets, 16px text, no sideways scroll at 320px, a focus ring on
       # everything Tab reaches, no motion with reduced motion (lint/a11y-check.mjs). Then the phone
       # menu on the same build: the links behind a 48px Menu button, full-size rows when open,
@@ -73,6 +74,7 @@ jobs:
         run: |
           pnpm --dir slidev-brand/theme install --no-lockfile
           pnpm run site --drafts
+          node lint/prose-check.mjs dist/site
           node lint/a11y-check.mjs dist/site
           node lint/menu-check.mjs dist/site
 
