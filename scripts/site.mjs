@@ -17,6 +17,7 @@ import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
 import { buildArticleVis } from './article-build.mjs'
 import { rewriteDeckIndex } from './deck-page.mjs'
 import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.mjs'
+import { DECK_INPUTS, publicSlides } from './deck-public.mjs'
 import { homeParts } from './home.mjs'
 import { smartQuotes } from './prose.mjs'
 import { siteHeader } from './menu.mjs'
@@ -27,8 +28,9 @@ const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 const out = join(root, 'dist', 'site')
 const cacheFile = join(root, 'dist', 'deck-cache.json')
 const theme = THEME
-// Bump when the deck build or its post-processing changes, so cached decks are rebuilt.
-const DECK_VERSION = 3
+// What the decks depend on besides their post and the theme: the deck build and its public
+// settings (scripts/deck-public.mjs). A change to them rebuilds every deck.
+const DECK_VERSION = DECK_INPUTS
 
 const args = process.argv.slice(2)
 const withDrafts = args.includes('--drafts')
@@ -314,13 +316,6 @@ function hashDir(dir, h) {
   return h
 }
 const shared = hashDir(theme, createHash('sha256')).update(readFileSync(join(root, 'pnpm-lock.yaml'))).update(String(DECK_VERSION)).digest('hex')
-
-// The public deck: speaker notes left out (they were written for the room, the post is the
-// written version), and a last slide that points to the post's sources.
-function publicSlides(post) {
-  const text = readFileSync(join(post.map, 'slides.md'), 'utf8').replace(/\n<!--[\s\S]*?-->\n/g, '\n')
-  return `${text.trimEnd()}\n\n---\nlayout: statement\n---\n\n# Every claim on these slides has a source\n\nThe post lists them all, at ${config.domain.replace(/^https:\/\//, '')}\n`
-}
 
 // The controls under an embedded deck. The deck is on the same site, so the buttons send it the
 // arrow keys (that keeps Slidev's clicks), Slidev's own bar is hidden inside the frame, and the
