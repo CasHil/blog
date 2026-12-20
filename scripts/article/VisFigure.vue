@@ -48,16 +48,29 @@ async function forward() {
   await nextTick()
   render.value = 'slide'
 }
+// A figure with one step has nothing to step through: its caption says what it shows, and one
+// button plays it again from the start.
+async function replay() {
+  render.value = 'reset'
+  step.value = 0
+  await nextTick()
+  render.value = 'slide'
+  await new Promise((done) => requestAnimationFrame(done))
+  step.value = 1
+}
 </script>
 
 <template>
-  <div class="vis-wrap">
+  <div class="vis-wrap" :data-step="step">
     <div ref="outer" class="vis-outer" :style="{ height: `${height}px` }">
       <div ref="stage" class="vis-stage" :class="{ 'vis-narrow': width < 980 }" :style="{ width: `${width}px`, transform: `scale(${scale})` }">
         <component :is="comp" v-bind="attrs" />
       </div>
     </div>
-    <div v-if="steps > 0" class="vis-controls">
+    <div v-if="steps === 1" class="vis-controls single">
+      <button type="button" class="vis-btn fill" @click="replay">Replay</button>
+    </div>
+    <div v-else-if="steps > 1" class="vis-controls">
       <button type="button" class="vis-btn" :disabled="step === 0" @click="go(-1)">Back</button>
       <p class="vis-step">
         <span v-for="i in steps + 1" :key="i" :class="{ off: i - 1 !== step }" aria-hidden="true"><span class="vis-count">{{ i - 1 }}/{{ steps }}</span> {{ labels[i - 1] }}</span>
