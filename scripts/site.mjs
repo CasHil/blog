@@ -47,6 +47,7 @@ const posts = allPosts.filter((p) => withDrafts || !p.draft)
 const CSS_VERSION = createHash('sha256').update(readFileSync(join(root, 'scripts', 'site.css'))).digest('hex').slice(0, 8)
 
 function page({ title, content, description = '', path = '/', head = '', band = '' }) {
+  // Stryker disable next-line all: site.mjs builds the whole site when imported; the header itself is tested in test/menu.test.mjs, and lint/menu-check.mjs fails on every page without it.
   const header = siteHeader({ title: config.title, portfolio: config.portfolio, path })
   return `<!doctype html>
 <html lang="en">
