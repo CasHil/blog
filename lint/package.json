@@ -5,7 +5,8 @@
   "description": "Oxlint and jscpd ratchet for the code in tooling/projects (blog, informatica). See README.md.",
   "scripts": {
     "ratchet": "node ratchet.mjs",
-    "mutate": "node mutate.mjs"
+    "mutate": "node mutate.mjs",
+    "check:figures": "node vis-check.mjs ../dist/site"
   },
   "devDependencies": {
     "@stryker-mutator/core": "10.1.1",
