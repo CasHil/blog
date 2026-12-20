@@ -88,7 +88,7 @@ The curves are an illustration, not data. The data is on the next slide.
 
 ---
 layout: quote
-by: Kent Beck, creator of extreme programming and TDD
+by: Kent Beck
 ---
 
 Teams accumulate code faster than they accumulate trust.
@@ -393,6 +393,7 @@ Pocock's PR body: a summary, evidence before and after (the "before" must prove 
 
 ---
 clicks: 3
+illustration: the twelve problems and what each layer catches are made up
 ---
 
 # A human only reviews what cheaper checks let through
@@ -499,6 +500,7 @@ My own example: olaf-rs, a Rust port of Olaf that must print the same bytes as t
 
 ---
 clicks: 2
+illustration: the 48 and 6 tests are made up
 ---
 
 # More checks slow CI, so run only affected tests
@@ -548,7 +550,7 @@ Horthy: control loops work because they're deterministic. Let agents loop on mec
 <li><span>Outer loop</span> What, why, is it right?</li>
 </ul>
 
-<p class="caption">Lauren Tan, React Compiler team, now at xAI</p>
+<p class="caption">After Lauren Tan and Addy Osmani</p>
 
 <!--
 Lauren Tan's warning (AI Engineer, "All Code Is Slop (Except Mine)", November 2026): "if your inner coding loop produces slop, then automating that loop just produces more slop." So fix the inner loop first: that's the brakes. Only then build the outer loop around it, which for her means connecting the tools work comes from (Slack, Sentry, monitoring) and orchestrating agents.
@@ -649,7 +651,7 @@ Osmani's name for the risk: comprehension debt, "the widening gap between how mu
 
 # The risk if we skip the brakes: code nobody understands
 
-Kristen Maevyn, who wrote the decoherence essay: agents can't repair it either. Her way out: finish what is half done. For a team: finish one of its “two of everything”.
+Kristen Maevyn, decoherence essay: if agents can't repair it, we're locked in. Her way out: finish what is half done, like one of a team's “two of everything”.
 
 <!--
 The strongest counterargument, from the decoherence essay. If we let systems grow until only agents can maintain them, and the agents can't do the repair work, we're "locked into a development model that slowly degrades our systems no matter how much effort we put into fixing them". She calls it Decoherence Collapse, and she's more afraid of it than of superintelligence.
