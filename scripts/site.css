@@ -32,7 +32,7 @@ blockquote { margin: 20px 0; padding: 2px 0 2px 18px; border-left: 3px solid var
 
 .top, main, .foot { max-width: 1040px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 .top { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 12px; }
-.brand { display: inline-flex; align-items: baseline; gap: 10px; font: 800 21px/1 var(--display); color: var(--indigo); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+.brand { display: inline-flex; align-items: baseline; gap: 10px; font: 800 21px/1 var(--display); color: var(--indigo); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; padding: 12px 0; }
 /* No logo tile: like cashil.dev, the name is the mark. The small label says which of the sites
    this is (cashil.dev, the blog or the lessons). */
 .brand-sub { padding-left: 10px; border-left: 1px solid var(--rule); font: 600 16px/1 var(--sans); color: var(--muted); letter-spacing: 0; }
@@ -43,19 +43,6 @@ blockquote { margin: 20px 0; padding: 2px 0 2px 18px; border-left: 3px solid var
 .top-nav a[aria-current] { background: var(--sunflower); color: var(--indigo); }
 .top-nav a:last-child { margin-right: -14px; }
 .top-nav .ext { font-size: 0.85em; color: var(--muted); }
-/* Phones: the navigation gets its own row under the name, so every item stays visible
-   (NN/g: show four or five top-level items instead of hiding them). */
-@media (max-width: 639px) {
-  .top { flex-wrap: wrap; padding-top: 14px; row-gap: 0; }
-  .brand { font-size: 19px; }
-  /* Plain links lined up with the name; the current one is underlined in sunflower instead of
-     a pill, which stuck out past the page edge on a narrow screen. */
-  .top-nav { width: 100%; gap: 22px; border-bottom: 1px solid var(--rule); }
-  .top-nav a, .top-nav a:last-child { padding: 0; margin: 0; border-radius: 0; font-size: 15px; }
-  .top-nav a:hover { background: none; }
-  .top-nav a[aria-current] { background: none; box-shadow: inset 0 -3px 0 var(--sunflower); }
-  .band .top-nav { border-color: rgb(251 247 236 / 0.2); }
-}
 main { padding-bottom: 48px; }
 .foot { border-top: 1px solid var(--rule); padding-top: 20px; padding-bottom: 48px; font-size: 15px; color: var(--muted); }
 .foot a { color: var(--muted); }
@@ -79,9 +66,43 @@ main { padding-bottom: 48px; }
 .band .top-nav a:hover { background: rgb(251 247 236 / 0.1); }
 .band .top-nav a[aria-current] { background: var(--sunflower); color: var(--indigo); }
 .band .top-nav .ext { color: rgb(251 247 236 / 0.7); }
-/* Phones: the current item is underlined, not a pill (see the header rules above). This sits
-   after the band's pill rule, which otherwise wins and draws a square yellow block. */
-@media (max-width: 639px) { .band .top-nav a[aria-current] { background: none; color: var(--cream); } }
+/* Phones: the links fold into a Menu button (Casper, 20 December 2026: the row of links was too
+   small). The button carries the word as well as the icon (NN/g: a labelled icon is found more
+   often). Open, the links are a list under the header that pushes the page down: 52px rows,
+   18px text, hairlines between them, the current page bold with a sunflower bar. Without
+   JavaScript (no has-menu) the list stays open. After the band rules, so they don't win here. */
+.menu-btn { display: none; }
+@media (max-width: 639px) {
+  .top { flex-wrap: wrap; row-gap: 0; min-height: 64px; }
+  .brand { font-size: 19px; padding: 14px 0; }
+  .has-menu .menu-btn { display: inline-flex; align-items: center; gap: 8px; min-width: 48px; min-height: 48px; margin: 0 -10px 0 auto; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--indigo); font: 600 17px/1 var(--sans); cursor: pointer; }
+  .menu-btn:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+  .menu-icon { position: relative; width: 20px; height: 14px; flex: none; }
+  .menu-icon span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 1px; background: currentColor; }
+  .menu-icon span:nth-child(1) { top: 0; }
+  .menu-icon span:nth-child(2) { top: 6px; }
+  .menu-icon span:nth-child(3) { top: 12px; }
+  .is-open .menu-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .is-open .menu-icon span:nth-child(2) { opacity: 0; }
+  .is-open .menu-icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .top-nav { order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 0; margin-bottom: 12px; border-top: 1px solid var(--rule); }
+  .has-menu:not(.is-open) .top-nav { display: none; }
+  .top-nav a, .top-nav a:last-child { position: relative; min-height: 52px; margin: 0; padding: 0 0 0 16px; border-bottom: 1px solid var(--rule); border-radius: 0; font-size: 18px; }
+  .top-nav a:hover, .top-nav a[aria-current], .band .top-nav a:hover, .band .top-nav a[aria-current] { background: none; }
+  .top-nav a[aria-current] { font-weight: 800; color: var(--indigo); }
+  .top-nav a[aria-current]::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 2px; background: var(--sunflower); }
+  .band .menu-btn, .band .top-nav a[aria-current] { color: var(--cream); }
+  .band .top-nav, .band .top-nav a { border-color: rgb(251 247 236 / 0.2); }
+}
+/* The narrowest phones (and 400% zoom): the name and "Blog" stack, so the button stays beside them. */
+@media (max-width: 359px) {
+  .top { column-gap: 8px; }
+  .brand { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 18px; }
+  .brand-sub { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .menu-icon span { transition: transform 200ms var(--soft), opacity 200ms var(--soft); }
+}
 .hero { max-width: 1040px; margin: 0 auto; padding: 72px 20px 0; }
 .hero h1 { color: var(--cream); font-size: clamp(44px, 6.4vw, 80px); line-height: 0.98; letter-spacing: -0.025em; max-width: 9em; }
 .hero .lead { color: rgb(251 247 236 / 0.86); font-size: 20px; line-height: 1.5; max-width: 30em; margin: 24px 0 0; }

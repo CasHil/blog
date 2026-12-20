@@ -17,17 +17,18 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, with Back and Next for its clicks (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
 | `scripts/home.mjs`, `scripts/hero.js` | The home page: the hook in the indigo band, then the latest three posts on the cream page with their key idea (a live figure when the post sets `figure:`; `hero.js` draws the merge gate), tested in `test/`; the drawn figure is checked in Chromium by `lint/figure-check.mjs` |
+| `scripts/menu.mjs`, `scripts/menu.js` | The header: the name and the links, which on phones (under 640px) fold into a Menu button that opens them as full-size rows (Casper, 20 December 2026); without JavaScript they stay visible. Markup tested in `test/`, behaviour in a browser by `lint/menu-check.mjs` (in CI) |
 | `scripts/sources-list.mjs` | HTML helpers and a post's sources list (in citation order) and title links, tested in `test/` |
 | `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
 | `scripts/publish.mjs` | `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
 
 ## Sources
 
-The point of this blog is that a reader can check everything. `pnpm run check` (and every site build) enforces the source rules in `scripts/posts.mjs`: every `[@key]` resolves and every source is cited, sources have author, title, `url` or `where`, `accessed` and a known `category`, and a block that states a number or a quote cites something (an own example starts with `<!-- own -->`). Its errors say what to fix.
+The point of this blog is that a reader can check everything. `pnpm run check` (and every site build) enforces the source rules in `scripts/posts.mjs`: every `[@key]` resolves and every source is cited, sources have author, title, `url` or `where`, `accessed` and a known `category`, a block that states a number or a quote cites something (an own example starts with `<!-- own -->`), and a number never rests only on sources marked `weak: true`. Its errors say what to fix.
 
-Judgment calls: give every source a `url` when one exists, even for a book. A quote that reached us through another page gets `via: <key>`. Say in `note:` when a source is weak (a preprint, a transcript, a write-up). Never cite my private notes or files: readers don't have them.
+Judgment calls: give every source a `url` when one exists, even for a book. A quote that reached us through another page gets `via: <key>`. Mark a source `weak: true` when it isn't the primary source or wasn't checked against it (a paraphrase, someone else's write-up, an automatic transcript), and say why in `note:`. Look for the primary source first: a number may not rest on a weak source alone. A preprint is a primary source: say in `note:` that it isn't peer reviewed. Never cite my private notes or files: readers don't have them.
 
-Slides aren't checked by the script. Every number or quote on a slide must also be in the post with its source; the site adds a last slide that points readers to the post's sources.
+Every number or quote on a slide must also be in the post with its source; the site adds a last slide that points readers to the post's sources. `pnpm run check` holds the deck to it (`scripts/slide-claims.mjs`): a percentage, a multiple, money, a count with a unit or a quote of four words or more on a slide (in its text, a component's text or props) must appear in `post.md`. A slide whose numbers are made up says so with `illustration: <why>` in its frontmatter. Claims that aren't numbers or quotes, such as who someone is or what they argue, still need a person's eye.
 
 ## AI labels
 
