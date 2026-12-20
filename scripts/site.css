@@ -46,6 +46,7 @@ blockquote { margin: 20px 0; padding: 2px 0 2px 18px; border-left: 3px solid var
 main { padding-bottom: 48px; }
 .foot { border-top: 1px solid var(--rule); padding-top: 20px; padding-bottom: 48px; font-size: 16px; color: var(--muted); }
 .foot a { color: var(--muted); }
+.nowrap { white-space: nowrap; }
 
 /* The opening of every page: the title in big type straight on the page, no box around it. */
 .intro-panel { padding: 24px 0 0; margin-bottom: 56px; }
@@ -168,6 +169,7 @@ main { padding-bottom: 48px; }
 .list a { display: grid; gap: 2px; padding: 18px 0; text-decoration: none; color: var(--body); }
 @media (hover: hover) { .list a:hover .name { text-decoration: underline; text-decoration-color: var(--sunflower); text-decoration-thickness: 2px; text-underline-offset: 3px; } }
 .list .name { font: 800 21px/1.2 var(--display); color: var(--indigo); }
+.list cite.name { font-style: normal; }
 .list .sub { color: var(--body); }
 .list .when { font-size: 16px; color: var(--muted); }
 
@@ -199,6 +201,7 @@ main { padding-bottom: 48px; }
 .post > ol > li::marker, .post > ul > li::marker { color: var(--muted); font-family: var(--sans); font-weight: 700; }
 .post em, .post cite { font-style: italic; }
 .post .pull { margin: 40px 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--sunflower); font: 800 28px/1.25 var(--display); color: var(--indigo); letter-spacing: -0.01em; }
+.post .pull cite { display: block; margin-top: 10px; font: 600 17px/1.4 var(--sans); font-style: normal; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
 .post .pull .cite { font-family: var(--sans); }
 @media (max-width: 639px) { .post { font-size: 18px; } .post .pull { font-size: 23px; } }
 
@@ -234,6 +237,8 @@ main { padding-bottom: 48px; }
 /* The arrows back to the text stay on one line together. */
 .sources .backs { white-space: nowrap; }
 .sources cite { font-style: normal; color: var(--indigo); }
+/* A command in a source note: the code face at the note's own size, so it stays 16px on a phone. */
+.sources code { font-size: 1em; overflow-wrap: anywhere; }
 .src-index { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0 0 8px; font-size: 16px; }
 .src-index a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--indigo); }
 .src-index a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
