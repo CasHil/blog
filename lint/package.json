@@ -6,7 +6,8 @@
   "scripts": {
     "ratchet": "node ratchet.mjs",
     "mutate": "node mutate.mjs",
-    "check:figures": "node vis-check.mjs ../dist/site"
+    "check:figures": "node vis-check.mjs ../dist/site",
+    "check:deck": "node deck-check.mjs ../dist/site"
   },
   "devDependencies": {
     "@stryker-mutator/core": "10.1.1",

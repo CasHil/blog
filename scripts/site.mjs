@@ -16,6 +16,7 @@ import { dirname, join, relative, sep } from 'node:path'
 import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
 import { buildArticleVis } from './article-build.mjs'
 import { attr, esc, longDate, postLinks, sourcesSection } from './sources-list.mjs'
+import { DECK_INPUTS, publicSlides } from './deck-public.mjs'
 
 const require = createRequire(join(root, 'package.json'))
 const MarkdownIt = require('markdown-it')
@@ -23,8 +24,9 @@ const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 const out = join(root, 'dist', 'site')
 const cacheFile = join(root, 'dist', 'deck-cache.json')
 const theme = THEME
-// Bump when the deck build or its post-processing changes, so cached decks are rebuilt.
-const DECK_VERSION = 2
+// What the decks depend on besides their post and the theme: the deck build and its public
+// settings (scripts/deck-public.mjs). A change to them rebuilds every deck.
+const DECK_VERSION = DECK_INPUTS
 
 const args = process.argv.slice(2)
 const withDrafts = args.includes('--drafts')
@@ -357,15 +359,6 @@ function hashDir(dir, h) {
 }
 const shared = hashDir(theme, createHash('sha256')).update(readFileSync(join(root, 'pnpm-lock.yaml'))).update(String(DECK_VERSION)).digest('hex')
 
-// The public deck: speaker notes left out (they were written for the room, the post is the
-// written version), and a last slide that points to the post's sources.
-function publicSlides(post) {
-  const text = readFileSync(join(post.map, 'slides.md'), 'utf8').replace(/\n<!--[\s\S]*?-->\n/g, '\n')
-  return `${text.trimEnd()}\n\n---\nlayout: statement\n---\n\n# Every claim on these slides has a source\n\nThe post lists them all, at ${config.domain.replace(/^https:\/\//, '')}\n`
-}
-
-const DECK_CONTROLS = '.slidev-slide-container>.absolute.bottom-0.left-0{opacity:.85!important}.slidev-slide-container>.absolute.bottom-0.left-0:hover,.slidev-slide-container>.absolute.bottom-0.left-0:focus-within{opacity:1!important}'
-
 // The controls under an embedded deck. The deck is on the same site, so the buttons send it the
 // arrow keys (that keeps Slidev's clicks), Slidev's own bar is hidden inside the frame, and the
 // counter follows the deck's address. Full screen and presenter view open the deck itself.
@@ -385,10 +378,6 @@ function buildDeck(post) {
       rmSync(tmp, { force: true })
       if (status === 0) {
         rmSync(join(target, '_redirects'), { force: true })
-        // Slidev hides its controls until the pointer is over them, so on a phone or in the
-        // embed nobody finds them. Keep them on screen, a little quieter until used.
-        const index = join(target, 'index.html')
-        writeFileSync(index, readFileSync(index, 'utf8').replace('</head>', `<style>${DECK_CONTROLS}</style>\n</head>`))
       }
       done({ ok: status === 0, log })
     })
