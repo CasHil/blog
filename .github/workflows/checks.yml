@@ -62,6 +62,15 @@ jobs:
           (cd lint && node --test "test/**/*.test.mjs")
           if [ -n "$BASE" ]; then (cd lint && pnpm run mutate -- --base "$BASE"); fi
 
+      # The home page's merge gate figure, drawn in Chromium at phone and desktop width: the
+      # right gates in each mode, no overlapping or clipped labels, no cut-off pills.
+      - name: Home page figure
+        run: |
+          pnpm run site --no-decks
+          cd lint
+          pnpm exec playwright-core install --with-deps chromium
+          node figure-check.mjs ../dist/site
+
       - name: Scan for secrets
         env:
           GITLEAKS_VERSION: 8.30.0
