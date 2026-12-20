@@ -17,7 +17,7 @@ const navLink = (href, label, path) => `<a href="${href}"${section(path) === hre
 const ICON = '<span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>'
 
 // menu.js without its comments, inlined after the header so the button works before the page has loaded.
-const MENU_JS = readFileSync(join(root, 'scripts', 'menu.js'), 'utf8').replace(/^\s*\/\/.*\n/gm, '').trim()
+const MENU_JS = readFileSync(join(root, 'scripts', 'menu.js'), 'utf8').replace(/^\s*\/\/.*\n/gm, '')
 
 export function siteHeader({ title, portfolio, path }) {
   return `<header class="top"><a class="brand" href="/">${esc(title)} <span class="brand-sub">Blog</span></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">${ICON}<span class="menu-label">Menu</span></button><nav class="top-nav" id="site-nav" aria-label="Site">${navLink('/', 'Posts', path)}${navLink('/reading/', 'Reading list', path)}<a href="${esc(portfolio)}">Portfolio<span class="ext" aria-hidden="true">↗</span></a></nav></header>

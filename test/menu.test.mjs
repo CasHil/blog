@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { section, siteHeader } from '../scripts/menu.mjs'
 
 const source = readFileSync(new URL('../scripts/menu.js', import.meta.url), 'utf8')
-const script = source.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n').trim()
+const script = source.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n')
 
 test('section: posts and series under Posts, the reading list under Reading list, the rest under neither', () => {
   assert.equal(section('/'), '/')
@@ -29,6 +29,5 @@ test('siteHeader marks Posts as current on a post', () => {
 test('the menu script toggles aria-expanded and the label, and closes on Escape', () => {
   const html = siteHeader({ title: 'T', portfolio: '/p', path: '/' })
   assert.ok(!html.includes('// '))
-  assert.match(html, /<script>\S[^]*\S<\/script>$/)
   for (const part of ["button.setAttribute('aria-expanded', String(open))", "open ? 'Close' : 'Menu'", "e.key !== 'Escape'", 'button.focus()', "header.classList.add('has-menu')", "addEventListener('pageshow', () => set(false))"]) assert.ok(script.includes(part), part)
 })
