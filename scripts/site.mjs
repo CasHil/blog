@@ -384,6 +384,7 @@ function buildDeck(post) {
       rmSync(tmp, { force: true })
       if (status === 0) {
         rmSync(join(target, '_redirects'), { force: true })
+        // Stryker disable next-line all: buildDeck runs Slidev, too slow for a unit test; without this call the deck has no <main> and lint/a11y-check.mjs fails in CI.
         rewriteDeckIndex(target)
       }
       done({ ok: status === 0, log })
