@@ -1,0 +1,22 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The phone header shows every section, full size",
+      "path": "/",
+      "options": {
+        "phone": true,
+        "kept": true
+      },
+      "steps": [
+        "Then see \"Reading list\"",
+        "And see \"Portfolio\""
+      ],
+      "ok": false,
+      "error": "Expected to see \"Portfolio\", but it isn't on the page.",
+      "clip": "1.gif"
+    }
+  ]
+}
