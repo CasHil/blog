@@ -64,14 +64,17 @@ jobs:
 
       # Every page, drafts included, passes axe (WCAG 2.2 AA and best practices) and the phone
       # rules axe can't see: 44px targets, 16px text, no sideways scroll at 320px, a focus ring on
-      # everything Tab reaches, no motion with reduced motion (lint/a11y-check.mjs).
-      - name: Accessibility on phones
+      # everything Tab reaches, no motion with reduced motion (lint/a11y-check.mjs). Then the phone
+      # menu on the same build: the links behind a 48px Menu button, full-size rows when open,
+      # Escape closes it, visible without JavaScript, no button on a wide screen (lint/menu-check.mjs).
+      - name: Accessibility and phone menu
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: |
           pnpm --dir slidev-brand/theme install --no-lockfile
           pnpm run site --drafts
           node lint/a11y-check.mjs dist/site
+          node lint/menu-check.mjs dist/site
 
       - name: Scan for secrets
         env:
