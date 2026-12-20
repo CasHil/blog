@@ -1,0 +1,34 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "Apostrophes in a post are curly",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"a package version that’s less than a day old\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    },
+    {
+      "n": 2,
+      "title": "The footer has no semicolon",
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"and quotes belong to the people quoted\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "2.gif"
+    }
+  ]
+}
