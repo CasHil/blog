@@ -20,7 +20,6 @@ I didn't start there. Before a talk to my team I read what the people at the fro
 By September 2026, more than 40% of pull requests on GitHub started as an agent's draft, up from 17% in March [@octoverse]. All that code goes to review. Anthropic says code output per engineer there grew 200% in a year, and that "code review has become a bottleneck" [@anthropic-code-review]. Fiona Chen and James Stratton looked at 655 companies and found that coding agents raised lines of code by 44%, while the effect on finished work was small and only borderline significant, and the time from pull request to merge grew by 56% [@chen-stratton].
 
 ::: vis MergeBars 1
-step: With coding agents, the wait from pull request to merge is 56% longer.
 caption: With coding agents, pull requests wait 56% longer to merge. Time from pull request to merge at 655 companies [@chen-stratton].
 :::
 
