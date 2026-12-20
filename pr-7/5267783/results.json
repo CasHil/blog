@@ -1,0 +1,19 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "With the checks first, a person still decides intent",
+      "path": "/",
+      "options": {},
+      "steps": [
+        "When click \"Checks go first\"",
+        "Then see \"decide one thing: is this what we want?\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    }
+  ]
+}
