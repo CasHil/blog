@@ -24,6 +24,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { checkSlides } from './slide-claims.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const THEME = join(root, 'slidev-brand', 'theme')
@@ -161,6 +162,8 @@ export function checkPost(post) {
       errors.push(`${where(b.line)}: states a number or a quote without a source: "${text.trim().slice(0, 70)}…"`)
     }
   }
+
+  if (post.deck) errors.push(...checkSlides(post))
 
   for (const [k, s] of Object.entries(post.sources)) {
     const at = `posts/${post.slug}/sources.yaml: ${k}`
