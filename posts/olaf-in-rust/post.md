@@ -94,7 +94,7 @@ The price was size. The engine binary was 2.7× bigger than C's and the browser 
 ## Two days later: letting it climb
 
 <!-- own -->
-Two days later I asked a simple question: "How can we make this faster while still being byte-identical?" That turned into a way of working I'd call agent hillclimbing. I set the direction in one-line messages, some of them sent just before I went back to sleep, and threads of agents ran in parallel. Each one profiled, tried a change, measured it, and kept it or dropped it. The byte-identical case suites decided whether a change was allowed at all, and the benchmark decided whether it was worth keeping.
+Two days later I asked a simple question: "How can we make this faster while still being byte-identical?" That turned into a way of working I'd call agent hillclimbing. I set the direction in one-line messages, some of them sent right before I went back to sleep, and threads of agents ran in parallel. Each one profiled, tried a change, measured it, and kept it or dropped it. The byte-identical case suites decided whether a change was allowed at all, and the benchmark decided whether it was worth keeping.
 
 The first round profiled the engine and found peak picking at about half the time and the FFT at about a third. Peak picking now compares eight frequency bins at once, the max filter skips work whose result can't change, and the FFT's input window slides forward without copying samples: 28% fewer instructions for the same output. Gabor, the one place Rust had lost to C, allocated memory on every inverse FFT and had two multiply loops the compiler couldn't vectorise. Fixing those took it from 4 to 7% slower than C to 0.75 to 0.83× C's time [@olaf-rs-pr23; @olaf-rs-bench-2].
 
