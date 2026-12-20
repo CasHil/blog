@@ -334,7 +334,7 @@ The comment: “Why a second date library?”
 So a person decides once. Then a check holds every agent to it.
 
 <div class="lint-rule">
-<code>{ name: 'moment',<br>&nbsp;&nbsp;message: 'Please use date-fns instead of moment.' }</code>
+<code>{ name: 'moment',<br>  message: 'Please use date-fns instead of moment.' }</code>
 </div>
 
 <p class="caption">The WordPress.com dashboard's lint config</p>
