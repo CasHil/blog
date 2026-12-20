@@ -34,3 +34,7 @@ Four deploys on 18 December 2026 stopped on a step that passed when run again: a
 ## Typography and voice
 
 `prose-check.mjs <dist-dir>` runs the rules in `scripts/prose.mjs` on every built page but the decks: curly quotes, a citation attached to the word before it, a pull quote's speaker in a `<cite>`, no semicolons, no filler words outside a quote, names spelled one way. The blog's CI runs it on the build with drafts.
+
+## Figures, click by click
+
+`vis-check.mjs` opens every figure of a built site on a page of its own (a post's ::: vis blocks with their step lines, and the deck visuals that are only on a slide, from `vis-figures.mjs`), installs Playwright's fake clock and plays it: Back to step 0, Next to the end, and Next once more. At every settled step it fails on text that sticks out of its pill, box or the figure, text over text, and Back and Next buttons that moved. During every change it samples each frame (60 per second) and fails on an element that shows although it is hidden before and after, and on a line with round caps that shows as a dot before it has length. Next on the last step must show step 0 at once. Post figures run at 390px (the 440px stage) and 1280px; deck-only ones at 1280px, where the stage is the deck's own 980px. It caught the dot on "Agents write code faster than we can check it", the backwards replay and the overflowing pill on the decoherence slide (20 December 2026). `pnpm run check:figures` after `pnpm run site --no-decks`; `CHROMIUM_PATH` points it at a local Chromium.
