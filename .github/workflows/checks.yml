@@ -72,6 +72,14 @@ jobs:
           pnpm exec playwright-core install --with-deps chromium
           pnpm run check:figures
 
+      # Every public deck as a reader opens it: the post's title and the site's favicon, nothing
+      # from other hosts, no speaker tools in the nav, a nav that never covers a slide, × not x.
+      - name: Decks, slide by slide
+        run: |
+          pnpm run site
+          cd lint
+          pnpm run check:deck
+
       - name: Scan for secrets
         env:
           GITLEAKS_VERSION: 8.30.0

@@ -18,6 +18,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, with Back and Next for its clicks (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
 | `scripts/sources-list.mjs` | HTML helpers and a post's sources list (in citation order) and title links, tested in `test/` |
+| `scripts/deck-public.mjs`, `scripts/deck/` | What a public deck changes from Slidev's speaker defaults: the post's title without " - Slidev", the site's favicon (inlined), no pen, recorder or presenter sync, and (the Slidev addon in `scripts/deck/`) the nav in a strip under the slide instead of over it, hidden inside the post's frame. Tested in `test/` |
 | `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
 | `scripts/publish.mjs` | `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
 
@@ -49,6 +50,8 @@ caption: Decoherence in a half-finished migration. An illustration [@maevyn].
 The number is the slide's `clicks`; `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match.
 
 `lint/vis-check.mjs` (`pnpm run check:figures` in `lint/`, after `pnpm run site --no-decks`, and in CI) plays every figure and every deck visual click by click on a fake clock, on a phone and a desktop, and fails on text that doesn't fit its pill or covers other text, buttons that move between steps, an element that flashes up during a step change (a blip), and Next on the last step that doesn't go straight to step 0. Its errors say what to fix; `--only <Name>` checks one, `--frames <dir>` saves every frame.
+
+`lint/deck-check.mjs` (`pnpm run check:deck` in `lint/`, after `pnpm run site`, and in CI) opens every built deck slide by slide at its last click, on a desktop, a phone in landscape and a phone, and fails on Slidev's defaults (the " - Slidev" title, its CDN favicon, a request to another host), speaker tools in the nav, the nav over the slide, a number written with the letter x instead of ×, and text outside the slide.
 
 Before adding or changing a figure or a data slide, run the checklist in [prompts/storytelling-with-data.md](../../../prompts/storytelling-with-data.md#checklist-for-my-blog-figures-and-slides): one message as the caption, finished state visible before Start, numbers on the marks, illustrations marked as such.
 
