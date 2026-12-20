@@ -48,7 +48,16 @@ olaf-rs:
   category: post
   url: https://github.com/CasHil/olaf-rs
   accessed: 2026-12-18
-  note: My own repo. The README has the first benchmark (16 recordings, 20 runs each, a 4-core VM) and how the speed got there.
+  note: My own repo. The README has the first benchmark (16 recordings, 20 runs each, a 4-core VM) and how the speed got there. Earlier runs, such as 338 ms after the hot loops were tuned, are in the history of rust/bench/results/summary.md.
+
+olaf-rs-parallel:
+  author: Casper Hildebrand
+  title: olaf-rs, benchmark after parallel indexing
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/ec2d0b94dc327f4cd3cdd8abf7fdbcc31acccf9b/rust/bench/results/summary.md
+  published: 2026-12-18
+  accessed: 2026-12-20
+  note: My own repo, commit ec2d0b9. The store-parallel row, mean of 20 runs on a 4-core VM.
 
 olaf-rs-parity:
   author: Casper Hildebrand
@@ -62,10 +71,10 @@ olaf-rs-bench:
   author: Casper Hildebrand
   title: Olaf in Rust against the original, full benchmark
   category: post
-  url: https://github.com/CasHil/olaf-rs/tree/9008d4502a0f64830cf68a6d5fa3289167218141/rust/bench/results-full/report
+  url: https://github.com/CasHil/olaf-rs/tree/41a7d6de90b529621f1bb06d82d3c59ae7a77efe/rust/bench/results-full/report
   published: 2026-12-18
-  accessed: 2026-12-18
-  note: My own repo, commit 9008d45. One 4-core Intel Xeon VM, median wall time, outputs compared before every timing.
+  accessed: 2026-12-20
+  note: My own repo, the report of commit 41a7d6d, which measured commit 9008d45. One 4-core Intel Xeon VM, median wall time, outputs compared before every timing.
 
 olaf-rs-ci:
   author: Casper Hildebrand

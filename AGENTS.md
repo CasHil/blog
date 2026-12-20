@@ -50,7 +50,7 @@ caption: Decoherence in a half-finished migration. An illustration [@maevyn].
 :::
 ```
 
-The number is the slide's `clicks`; `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match.
+The number is the slide's `clicks`; `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match. It also fails when a step or caption states a multiple or percentage the figure doesn't show (in its props, its component's text, or a `numbers:` line), and when a post that gives speeds as time relative to the original (0.64× C's time) also says "N× faster" or "N% slower" (`scripts/vis-numbers.mjs`).
 
 `lint/vis-check.mjs` (`pnpm run check:figures` in `lint/`, after `pnpm run site --no-decks`, and in CI) plays every figure and every deck visual click by click on a fake clock, on a phone and a desktop, and fails on text that doesn't fit its pill or covers other text, buttons that move between steps, an element that flashes up during a step change (a blip), and Next on the last step that doesn't go straight to step 0. Its errors say what to fix; `--only <Name>` checks one, `--frames <dir>` saves every frame.
 
@@ -82,7 +82,7 @@ pnpm run deploy              # staging + before/after list, only from a clean ma
 pnpm run deploy -- --promote # the staged build goes live, after checking dist/changes/index.html
 ```
 
-Every PR gets the cashil.dev proof in GitHub Actions (`.github/workflows/proof.yml`, the shared workflow in CasHil/cashil.dev): a preview on the Pages project as `pr-<n>`, a comment with the views that changed (main next to the PR) and a clip per criterion in the PR description. The repo is public, so Actions minutes are free. `.github/workflows/checks.yml` runs the checks, the lint ratchet, the tests, mutation testing and the secret scan on every PR. Going live stays on my machine (`pnpm run deploy`). Decks are cached in `dist/deck-cache.json` and only rebuilt when the post folder, the theme or the lock file changed. Each deck is built with hash routing and one JavaScript bundle (`site-deck.mjs`, same as informatica), so a deck is about ten files.
+Every PR gets the cashil.dev proof in GitHub Actions (`.github/workflows/proof.yml`, the shared workflow in CasHil/cashil.dev): a preview on the Pages project as `pr-<n>`, a comment with the views that changed (main next to the PR) and a clip per criterion in the PR description. Previews leave drafts out, and a draft doesn't block a PR (Casper, 20 December 2026): a PR that only changes a draft post writes `None: <slug> is a draft, visitors see nothing until it is published` under Criteria. The PR that publishes it plays its criteria. The repo is public, so Actions minutes are free. `.github/workflows/checks.yml` runs the checks, the lint ratchet, the tests, mutation testing and the secret scan on every PR. Going live stays on my machine (`pnpm run deploy`). Decks are cached in `dist/deck-cache.json` and only rebuilt when the post folder, the theme or the lock file changed. Each deck is built with hash routing and one JavaScript bundle (`site-deck.mjs`, same as informatica), so a deck is about ten files.
 
 The project uses pnpm (Casper, 17 December 2026), never npm: `pnpm-lock.yaml` is the lockfile, and `pnpm-workspace.yaml` allows the build scripts of esbuild and workerd (wrangler).
 
