@@ -70,3 +70,13 @@ test('no posts: no buttons and a line that the first is coming', () => {
   assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n\n</div>'))
   assert.equal(featured, '<p class="under">The first post is on its way.</p>')
 })
+
+test('the hook has no decoration above or under the headline', async () => {
+  // Casper, 20 December 2026: no eyebrow line above the headline and no accent bar under it.
+  const { readFileSync } = await import('node:fs')
+  const css = readFileSync(new URL('../scripts/site.css', import.meta.url), 'utf8')
+  assert.doesNotMatch(css, /h1::(after|before)/)
+  assert.doesNotMatch(css, /hero-kicker/)
+  const { band } = homeParts([post(1)], config)
+  assert.match(band, /^<section class="hero">\n<div class="hero-text">\n<h1>/)
+})
