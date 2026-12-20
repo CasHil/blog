@@ -11,7 +11,7 @@ import { enter, useClickTimeline } from '../visuals'
  */
 const all = [
   { id: 'comments', file: 'users.ts', code: '// loop over the users', text: 'Remove this comment, it doesn’t do anything.', act: 'a lint rule' },
-  { id: 'library', file: 'package.json', code: '+ "moment": "^2.30.1"', text: 'Why a second date library?', act: 'a plan' },
+  { id: 'library', file: 'package.json', code: '+ "moment": "^2.30.1"', text: 'Why a second date library?', act: 'a decision' },
   { id: 'tests', file: 'retry.test.ts', code: 'expect(MAX_RETRIES).toBe(3)', text: 'Do we really need this test?', act: 'mutation tests' },
 ]
 const props = withDefaults(defineProps<{ only?: string; at?: number; showAct?: boolean }>(), { at: 1, showAct: false })
