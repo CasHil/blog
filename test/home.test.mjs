@@ -45,9 +45,9 @@ test('the home page shows the latest three posts and leaves the rest as older', 
   const posts = [1, 2, 3, 4, 5].map((n) => post(n))
   const { older, band, featured } = homeParts(posts, config)
   assert.deepEqual(older.map((p) => p.slug), ['p4', 'p5'])
-  assert.equal(band, `<section class="hero">
+  assert.equal(band, `<section class="hero" aria-labelledby="hero-title">
 <div class="hero-text">
-<h1>Hook &amp; more</h1>
+<h1 id="hero-title">Hook &amp; more</h1>
 <p class="lead">The &lt;line&gt;.</p>
 <div class="actions"><a class="button fill" href="#latest">Latest posts</a><a class="button line" href="/reading/">Reading list</a></div>
 </div>
@@ -78,5 +78,5 @@ test('the hook has no decoration above or under the headline', async () => {
   assert.doesNotMatch(css, /h1::(after|before)/)
   assert.doesNotMatch(css, /hero-kicker/)
   const { band } = homeParts([post(1)], config)
-  assert.match(band, /^<section class="hero">\n<div class="hero-text">\n<h1>/)
+  assert.match(band, /^<section class="hero" aria-labelledby="hero-title">\n<div class="hero-text">\n<h1 id="hero-title">/)
 })
