@@ -1,0 +1,30 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "Speeds read as time relative to C",
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "steps": [
+        "Then see \"it took 1.46× C's time\""
+      ],
+      "ok": false,
+      "error": "Expected to see \"it took 1.46× C's time\", but it isn't on the page.",
+      "clip": "1.gif"
+    },
+    {
+      "n": 2,
+      "title": "The four-core result agrees with the benchmark",
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "steps": [
+        "Then see \"indexes in 0.21× C's time on four\""
+      ],
+      "ok": false,
+      "error": "Expected to see \"indexes in 0.21× C's time on four\", but it isn't on the page.",
+      "clip": "2.gif"
+    }
+  ]
+}
