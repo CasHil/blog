@@ -109,4 +109,4 @@ olaf-rs-embedded:
   url: https://github.com/CasHil/olaf-rs/blob/master/rust/bench/embedded/README.md
   published: 2026-12-20
   accessed: 2026-12-20
-  note: My own repo. Measured on the desktop build of the ESP32 code path with simulated audio; not yet run on a real board.
+  note: My own repo. Measured on the desktop build of the ESP32 code path with simulated audio, not yet run on a real board.
