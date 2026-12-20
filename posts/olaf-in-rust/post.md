@@ -1,7 +1,7 @@
 ---
 title: Rust didn't make it faster by itself
-summary: I had an agent port the audio fingerprinter from my bachelor thesis from C to Rust in one day. A faithful port ran at C's speed, and the speedup came from what Rust made safe to change.
-date: 2026-12-18
+summary: I had an agent port the audio fingerprinter from my bachelor thesis from C to Rust in a day, then let it hillclimb. A faithful port ran at C's speed, and every speedup came from what Rust made safe to change.
+date: 2026-12-20
 series: agentic
 ai: W
 draft: true
@@ -89,12 +89,47 @@ step: The old max filter on WebAssembly: the browser module goes from 1.89× to 
 caption: The two big gaps were a C compiler and a missing SIMD unit, not Rust. Median wall time against the original, outputs identical in every build [@olaf-rs-bench].
 :::
 
-The price is size. The engine binary is 2.7× bigger than C's and the browser module 2.5×, while memory use stays about the same [@olaf-rs-bench].
+The price was size. The engine binary was 2.7× bigger than C's and the browser module 2.5×, while memory use stayed about the same [@olaf-rs-bench].
+
+## Two days later: letting it climb
+
+<!-- own -->
+Two days later I asked a simple question: "How can we make this faster while still being byte-identical?" That turned into a way of working I'd call agent hillclimbing. I set the direction in one-line messages, some of them sent right before I went back to sleep, and threads of agents ran in parallel. Each one profiled, tried a change, measured it, and kept it or dropped it. The byte-identical case suites decided whether a change was allowed at all, and the benchmark decided whether it was worth keeping.
+
+The first round profiled the engine and found peak picking at about half the time and the FFT at about a third. Peak picking now compares eight frequency bins at once, the max filter skips work whose result can't change, and the FFT's input window slides forward without copying samples: 28% fewer instructions for the same output. Gabor, the one place Rust had lost to C, allocated memory on every inverse FFT and had two multiply loops the compiler couldn't vectorise. Fixing those took it from 4 to 7% slower than C to 0.75 to 0.83× C's time [@olaf-rs-pr23; @olaf-rs-bench-2].
+
+::: vis RatioBars 1
+props: {"max": 1.5, "steps": 1, "groups": [{"title": "Engine: fingerprint 12 min of audio", "rows": [{"label": "C, olaf_c", "value": 1.0, "note": "392 ms", "kind": "orig"}, {"label": "Rust, day one", "value": 0.68, "kind": "was"}, {"label": "Rust, after the climb", "value": 0.54, "note": "211 ms", "kind": "rust", "at": 1}]}, {"title": "Gabor: index with gabor-pair", "rows": [{"label": "C", "value": 1.0, "note": "1.15 s", "kind": "orig"}, {"label": "Rust, day one", "value": 1.07, "kind": "was"}, {"label": "Rust, after the climb", "value": 0.75, "note": "868 ms", "kind": "rust", "at": 1}]}, {"title": "Browser module: match 12 min of audio live", "rows": [{"label": "C, olaf.wasm", "value": 1.0, "note": "509 ms", "kind": "orig"}, {"label": "Rust, day one", "value": 1.1, "kind": "was"}, {"label": "Rust, after the climb", "value": 0.91, "note": "464 ms", "kind": "rust", "at": 1}]}]}
+step: After the climb, the engine, Gabor and the browser module all beat the original.
+caption: The second round made Rust faster than the original everywhere it was slower, with the same bytes out. Time on one core relative to the original [@olaf-rs-bench; @olaf-rs-bench-2].
+:::
+
+The next round went after build tricks: profile-guided optimisation, BOLT, building for newer CPUs only, and a smaller standard library. Most of them were measured and dropped. PGO and BOLT each saved about 2%, not worth a two-stage build. Building for newer CPUs saved 7%, but the binary wouldn't run on older ones, so the agent compiled the two hottest loops twice and picks the AVX2 copy at run time instead, for about 8%. wasm-opt shrank the browser module from 152 to 116 KB. Halving the engine binary would have needed nightly Rust, and that was my call to make: I chose to stay on stable [@olaf-rs-pr25].
+
+The guard caught something too. Before the first round could merge, the mutation tests in CI showed that nothing tested peak picking directly: the case suites only checked it through the whole pipeline. The agent added a test that runs the peak picker against a plain bin-by-bin copy of C's algorithm, and removed a few lines no test could tell apart from a broken version, because nothing ever read what they wrote [@olaf-rs-pr23].
+
+## Back to what Olaf was for
+
+<!-- own -->
+For the last climb I asked the agent to find Olaf's original purpose and see whether the speed and size gains could serve it better. The paper is clear about it: Olaf is meant to run on microcontrollers such as the ESP32, with "at least 250 kB memory" [@olaf-joss]. Upstream's embedded build compiles one recording into the firmware, at most 17.5 minutes long, at 8 bytes per fingerprint [@olaf-rs-embedded].
+
+The agent built a benchmark first: a library padded to 10 minutes up to 24 hours with altered copies of the recordings, 360 noisy ten-second clips that should match and 192 that shouldn't. Then it climbed one setting at a time on the 12-hour library, keeping a change only when recall went up with no false alarms and within the ESP32's memory. One step looked great at 92.8% recall until it started naming 1.6% of the wrong clips, so the next step traded a little recall back to get to zero [@olaf-rs-embedded].
+
+::: vis HillClimb 5
+step: Triplets instead of pairs: more recall, a sixth of the memory.
+step: More fingerprints per frame: best recall, but false alarms.
+step: At least 5 matching fingerprints: no more false alarms.
+step: Keep candidates for 4 seconds instead of 9: back under the RAM budget.
+step: Store fewer fingerprints per frame, so 12 hours fit in 4 MB of flash.
+caption: Climbing one setting at a time on a 12-hour library, a step stayed only with no false alarms and within the ESP32's memory. The climb ran before a fix to the benchmark, so its numbers differ a little from the final results [@olaf-rs-embedded].
+:::
+
+With the packed index at 3 to 4.5 bytes per fingerprint, a 12-hour library fits in the 4 MB flash of the cheapest ESP32 modules. It finds 85% of the noisy clips where upstream's settings find 73%, uses 109 KiB of memory instead of 733 KiB, and names none of the wrong clips. Everything about it is opt-in, and with the default settings every output still matches C byte for byte. None of it has run on a real board yet: the memory is measured on the desktop build and the microphone is simulated [@olaf-rs-embedded].
 
 ## Who did what
 
 <!-- own -->
-I didn't write a line of the Rust. Claude Code wrote all of it, the tests and the benchmark scripts too, in one day: I asked at half past ten in the morning, and I tagged the first release ten minutes before midnight, after 19 pull requests. My part was choosing the scope, asking why, and making the calls that changed what "true to the original" meant: keep LMDB, Olaf's database, in C so index files stay compatible, decode audio with the same FFmpeg source as upstream, and build it with the same compiler.
+I didn't write a line of the Rust. Claude Code wrote all of it, the tests and the benchmark scripts too. The port itself took one day: I asked at half past ten in the morning, and I tagged the first release ten minutes before midnight, after 19 pull requests. The climb two days later added three more. My part was choosing the scope, asking why, and making the calls that changed what "true to the original" meant: keep LMDB, Olaf's database, in C so index files stay compatible, decode audio with the same FFmpeg source as upstream, build it with the same compiler, and stay on stable Rust.
 
 The evidence that the port is right is the automated comparison with the original, not a review of every line. That's the kind of evidence Rust Anything is built for, and it's also why the repository calls itself an experiment and not a replacement for Olaf. Any bug in it is a bug in the port, not in Olaf [@olaf-rs].
 
@@ -104,7 +139,7 @@ Olaf is Joren Six's work, and so are the algorithms in the port: the spectral fr
 ## Same answers, different speed
 
 <!-- own -->
-Because the output is byte-identical, the Rust port would find exactly the same songs in my movie clips as the C version did in 2021. One out of 134 by default, five after tuning. It would find them faster.
+With the default settings the output is byte-identical, so the Rust port would find exactly the same songs in my movie clips as the C version did in 2021. One out of 134 by default, five after tuning. It would find them faster.
 
 <!-- own -->
-That's the result I'd point other people to. A faithful Rust port of well-optimised C runs at C's speed, and that's what the language promises. The speedup came after the port, from changes Rust made safe enough to try: threads that the compiler checks, and loops rewritten for the vector units, with the original recordings there to say whether the bytes still match. So if you're tempted by the numbers online, ask first what you'd change once you're in Rust, because that's where the gain is.
+That's the result I'd point other people to. A faithful Rust port of well-optimised C runs at C's speed, and that's what the language promises. The speedup came after the port, from changes Rust made safe enough to try: threads that the compiler checks, and loops rewritten for the vector units, with the original recordings there to say whether the bytes still match. The climb showed the same thing twice over: every gain came from changing the code, never from the language alone, and the recordings are what made it safe to let agents change it while I slept. So if you're tempted by the numbers online, ask first what you'd change once you're in Rust, and what will tell you the bytes still match, because that's where the gain is.
