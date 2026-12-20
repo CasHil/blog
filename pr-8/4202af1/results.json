@@ -1,0 +1,30 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The date-library paragraph quotes the real lint rule",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "Then see \"Please use date-fns instead of moment.\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    },
+    {
+      "n": 2,
+      "title": "The slide for the second comment shows the same rule",
+      "path": "/slides/brakes-were-the-accelerator/#/21",
+      "options": {},
+      "steps": [
+        "Then see \"Please use date-fns instead of moment.\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "2.gif"
+    }
+  ]
+}
