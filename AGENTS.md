@@ -6,28 +6,32 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 
 | Path | What |
 | --- | --- |
-| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags` |
+| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags`, `figure` (optional: a live figure of the post's key idea on the home page, one of `HOME_FIGURES` in `scripts/posts.mjs`; the home page shows the latest three posts, each with its figure) |
 | `ai-badges/` | The four [0rwx.com](https://0rwx.com) badges (public domain, CC0), inlined so they follow the text colour |
 | `posts/<slug>/sources.yaml` | Every source the post cites, by key (fields in the file's header) |
 | `posts/<slug>/slides.md`, `components/`, `visuals.ts`, `style.css` | Optional Slidev deck in my brand (`slidev-brand/theme`; `slidev-brand` is a submodule of [CasHil/slidev-brand](https://github.com/CasHil/slidev-brand)) |
 | `reading-list.yaml` | The reading list, newest first, each item with a `category` (fields in the file's header) |
-| `assets/me.jpg` | My photo on the home page (the same one as on cashil.dev, 320px) |
 | `site.json` | Title, domain, author, the home page hook (`hero`: the headline and the line under it), licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), the source and reading-list categories, Cloudflare project `blog` |
 | `scripts/posts.mjs` | Reads posts, sources and the reading list, and holds the source rules |
 | `scripts/check.mjs` | `pnpm run check`: the source rules only |
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, with Back and Next for its clicks (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
+| `scripts/home.mjs`, `scripts/hero.js` | The home page: the hook in the indigo band, then the latest three posts on the cream page with their key idea (a live figure when the post sets `figure:`; `hero.js` draws the merge gate), tested in `test/`; the drawn figure is checked in Chromium by `lint/figure-check.mjs` |
+| `scripts/shell.mjs` | The page around the content: the fonts preloaded first (the serif only on posts), the skip link, and `404.html`, which Cloudflare Pages serves with status 404 for any unknown address, tested in `test/` |
+| `scripts/menu.mjs`, `scripts/menu.js` | The header: the name and the links, which on phones (under 640px) fold into a Menu button that opens them as full-size rows (Casper, 20 December 2026); without JavaScript they stay visible. Markup tested in `test/`, behaviour in a browser by `lint/menu-check.mjs` (in CI) |
+| `scripts/prose.mjs` | Typography and voice on every built page: curly quotes, a citation attached to the word before it, a pull quote's speaker in a `<cite>`, no semicolons, no filler words ("very", "just") outside a quote, names spelled one way (Unix, Rust Anything). The build stops on any of them, and `pnpm run check` runs the word rules on source notes and slides. Other people's titles go in a `<cite>` and keep their own wording, tested in `test/` |
 | `scripts/sources-list.mjs` | HTML helpers and a post's sources list (in citation order) and title links, tested in `test/` |
+| `scripts/deck-public.mjs`, `scripts/deck/` | What a public deck changes from Slidev's speaker defaults: the post's title without " - Slidev", the site's favicon (inlined), no pen, recorder or presenter sync, and (the Slidev addon in `scripts/deck/`) the nav in a strip under the slide instead of over it, hidden inside the post's frame. Tested in `test/` |
 | `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
 | `scripts/publish.mjs` | `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
 
 ## Sources
 
-The point of this blog is that a reader can check everything. `pnpm run check` (and every site build) enforces the source rules in `scripts/posts.mjs`: every `[@key]` resolves and every source is cited, sources have author, title, `url` or `where`, `accessed` and a known `category`, and a block that states a number or a quote cites something (an own example starts with `<!-- own -->`). Its errors say what to fix.
+The point of this blog is that a reader can check everything. `pnpm run check` (and every site build) enforces the source rules in `scripts/posts.mjs`: every `[@key]` resolves and every source is cited, sources have author, title, `url` or `where`, `accessed` and a known `category`, a block that states a number or a quote cites something (an own example starts with `<!-- own -->`), and a number never rests only on sources marked `weak: true`. Its errors say what to fix.
 
-Judgment calls: give every source a `url` when one exists, even for a book. A quote that reached us through another page gets `via: <key>`. Say in `note:` when a source is weak (a preprint, a transcript, a write-up). Never cite my private notes or files: readers don't have them.
+Judgment calls: give every source a `url` when one exists, even for a book. A quote that reached us through another page gets `via: <key>`. Mark a source `weak: true` when it isn't the primary source or wasn't checked against it (a paraphrase, someone else's write-up, an automatic transcript), and say why in `note:`. Look for the primary source first: a number may not rest on a weak source alone. A preprint is a primary source: say in `note:` that it isn't peer reviewed. Never cite my private notes or files: readers don't have them.
 
-Slides aren't checked by the script. Every number or quote on a slide must also be in the post with its source; the site adds a last slide that points readers to the post's sources.
+Every number or quote on a slide must also be in the post with its source; the site adds a last slide that points readers to the post's sources. `pnpm run check` holds the deck to it (`scripts/slide-claims.mjs`): a percentage, a multiple, money, a count with a unit or a quote of four words or more on a slide (in its text, a component's text or props) must appear in `post.md`. A slide whose numbers are made up says so with `illustration: <why>` in its frontmatter. Claims that aren't numbers or quotes, such as who someone is or what they argue, still need a person's eye.
 
 ## AI labels
 
@@ -47,6 +51,12 @@ caption: Decoherence in a half-finished migration. An illustration [@maevyn].
 ```
 
 The number is the slide's `clicks`; `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match.
+
+`lint/vis-check.mjs` (`pnpm run check:figures` in `lint/`, after `pnpm run site --no-decks`, and in CI) plays every figure and every deck visual click by click on a fake clock, on a phone and a desktop, and fails on text that doesn't fit its pill or covers other text, buttons that move between steps, an element that flashes up during a step change (a blip), and Next on the last step that doesn't go straight to step 0. Its errors say what to fix; `--only <Name>` checks one, `--frames <dir>` saves every frame.
+
+A figure with one step shows only a Replay button, so it has no `step:` line (the check fails on one): its caption says what it shows.
+
+`lint/deck-check.mjs` (`pnpm run check:deck` in `lint/`, after `pnpm run site`, and in CI) opens every built deck slide by slide at its last click, on a desktop, a phone in landscape and a phone, and fails on Slidev's defaults (the " - Slidev" title, its CDN favicon, a request to another host), speaker tools in the nav, the nav over the slide, a number written with the letter x instead of ×, and text outside the slide.
 
 Before adding or changing a figure or a data slide, run the checklist in [prompts/storytelling-with-data.md](../../../prompts/storytelling-with-data.md#checklist-for-my-blog-figures-and-slides): one message as the caption, finished state visible before Start, numbers on the marks, illustrations marked as such.
 
