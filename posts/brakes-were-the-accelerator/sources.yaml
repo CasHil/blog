@@ -207,4 +207,4 @@ olaf-rs:
   category: post
   url: https://github.com/CasHil/olaf-rs
   accessed: 2026-12-18
-  note: My own repo. Measured with cargo-mutants 27.1.0 on commit c79b6db, 18 December 2026; rerun with `cargo mutants --in-place --file src/main.rs --file src/processor.rs` in rust/olaf.
+  note: My own repo. Measured with cargo-mutants 27.1.0 on commit c79b6db, 18 December 2026. To rerun it, run `cargo mutants --in-place --file src/main.rs --file src/processor.rs` in the repo's rust/olaf folder.
