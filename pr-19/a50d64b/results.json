@@ -1,0 +1,19 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "A one-step figure only replays",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "When click \"Replay\"",
+        "Then see \"costs tokens\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    }
+  ]
+}
