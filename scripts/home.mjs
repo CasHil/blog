@@ -16,7 +16,7 @@ export const homeFigures = {
 <div class="gate-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>
 <canvas aria-hidden="true"></canvas>
 <p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>
-<figcaption id="gate-cap-${p.slug}">AI agents open pull requests faster than anyone can read them. If every one waits for a human, they pile up and bugs still slip through. Put automated checks first, and the bad ones bounce while the rest merge.</figcaption>
+<figcaption id="gate-cap-${p.slug}">AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?</figcaption>
 </figure>
 <script>${readFileSync(join(root, 'scripts', 'hero.js'))}</script>`,
 }

@@ -4,7 +4,6 @@
   "scripts/article/main.ts import(no-unassigned-import)": 2,
   "scripts/article/main.ts typescript(ban-ts-comment)": 1,
   "scripts/hero.js eslint(complexity)": 1,
-  "scripts/hero.js eslint(max-depth)": 2,
   "scripts/hero.js eslint(max-lines-per-function)": 1,
   "scripts/posts.mjs eslint(complexity)": 2,
   "scripts/posts.mjs eslint(max-depth)": 1,
