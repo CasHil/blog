@@ -71,3 +71,7 @@ test('checkPost accepts a known home page figure and flags an unknown one', () =
   assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'gate' }), [])
   assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'nope' }), ['posts/demo/post.md: figure must be a home page figure (HOME_FIGURES in scripts/posts.mjs, drawn by scripts/home.mjs)'])
 })
+
+test('a ::: vis step line gets curly quotes, as the page shows it', () => {
+  assert.deepEqual(parseVis('X', '1', 'step: "Remove this comment": it\'s a rule.').labels, ['“Remove this comment”: it’s a rule.'])
+})

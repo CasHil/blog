@@ -20,7 +20,7 @@ caption: In my 2021 thesis, Olaf found 1 of 134 songs in movie clips, and 5 afte
 :::
 
 <!-- own -->
-Five years later I came back to Olaf for a different reason. Rust has become a bit of a hype in the AI world, and I kept running into impressive numbers from people who had an agent port their code to it. Then I found rust-anything, a tool that "records what a program does, replays the same inputs against Rust and shows you where the two differ" [@rust-anything]. C is on its list of verified languages, so I wanted to see what would happen if I pointed it at code I knew well. It was my first experiment with rust-anything, and with Rust at all.
+Five years later I came back to Olaf for a different reason. Rust has become a bit of a hype in the AI world, and I kept running into impressive numbers from people who had an agent port their code to it. Then I found Rust Anything, a tool that "records what a program does, replays the same inputs against Rust and shows you where the two differ" [@rust-anything]. C is on its list of verified languages, so I wanted to see what would happen if I pointed it at code I knew well. It was my first experiment with Rust Anything, and with Rust at all.
 
 ## The rule: same bytes out
 
@@ -29,7 +29,7 @@ I asked Claude Code, Anthropic's coding agent, to catch my old fork up with Olaf
 
 The one rule was that the port had to print exactly the same bytes as the C version. That's stricter than "gives the same answers", and it's what makes the comparison honest: if both programs do exactly the same work, any difference in time is the language and the code, not a changed algorithm. It also means an index built by one can be read by the other [@olaf-rs].
 
-The agent recorded the C tool with rust-anything on 63 cases: every command, argument errors, missing and empty files, unicode paths, streaming from stdin. Every Rust build had to replay them with the same output and exit codes. On top of that, the benchmark script refuses to time anything until both tools print identical fingerprints and query results on the full test audio [@olaf-rs].
+The agent recorded the C tool with Rust Anything on 63 cases: every command, argument errors, missing and empty files, Unicode paths, streaming from stdin. Every Rust build had to replay them with the same output and exit codes. On top of that, the benchmark script refuses to time anything until both tools print identical fingerprints and query results on the full test audio [@olaf-rs].
 
 The first straight port passed the replay, but it wasn't byte-identical, and it was 1.46× slower than C. The agent had used a Rust FFT crate, and its last bits differed from Olaf's FFT, PFFFT. So it ported PFFFT exactly, down to the layout of its SSE vector lanes. The output became identical, at 1.3× slower. Tuning the hot loops brought it to within 1% of C [@olaf-rs].
 
@@ -40,7 +40,7 @@ About half an hour after I'd asked, the first pull request was up: the same outp
 
 The answer is the main finding of this whole experiment. Rust's own homepage makes two promises: it's "blazingly fast and memory-efficient", and its type system and ownership model "guarantee memory-safety and thread-safety" [@rust-lang]. Fast here means as fast as C, not faster than C. Olaf's hot path is a hand-vectorised FFT and a peak filter, and the same instructions in the same order take the same time in either language. The rule I'd set, same bytes out, even forbids the compiler from reordering the floating point maths.
 
-The impressive numbers online mostly come from somewhere else. rust-anything's own showcase has Prettier running 18× faster in Rust, and its README says straight away that "most of that gain came from avoiding Node startup" [@rust-anything]. Porting from JavaScript or Python gets you away from a runtime. Porting from good C doesn't.
+The impressive numbers online mostly come from somewhere else. Rust Anything's own showcase has Prettier running 18× faster in Rust, and its README says straight away that "most of that gain came from avoiding Node startup" [@rust-anything]. Porting from JavaScript or Python gets you away from a runtime. Porting from good C doesn't.
 
 The binary was bigger for a duller reason: Rust links its standard library into every program, about 260 KiB, mostly for printing panic backtraces, while the C tool borrows the system's shared C library [@olaf-rs].
 
@@ -96,7 +96,7 @@ The price is size. The engine binary is 2.7× bigger than C's and the browser mo
 <!-- own -->
 I didn't write a line of the Rust. Claude Code wrote all of it, the tests and the benchmark scripts too, in one day: I asked at half past ten in the morning, and I tagged the first release ten minutes before midnight, after 19 pull requests. My part was choosing the scope, asking why, and making the calls that changed what "true to the original" meant: keep LMDB, Olaf's database, in C so index files stay compatible, decode audio with the same FFmpeg source as upstream, and build it with the same compiler.
 
-The evidence that the port is right is the automated comparison with the original, not a review of every line. That's the kind of evidence rust-anything is built for, and it's also why the repository calls itself an experiment and not a replacement for Olaf. Any bug in it is a bug in the port, not in Olaf [@olaf-rs].
+The evidence that the port is right is the automated comparison with the original, not a review of every line. That's the kind of evidence Rust Anything is built for, and it's also why the repository calls itself an experiment and not a replacement for Olaf. Any bug in it is a bug in the port, not in Olaf [@olaf-rs].
 
 <!-- own -->
 Olaf is Joren Six's work, and so are the algorithms in the port: the spectral front end, the peak extraction, the fingerprints, the matching and the index layout. I wanted a more permissive licence at first, but Olaf is under the AGPL, and a translation of AGPL code is a derivative work, so olaf-rs is under the AGPL too, with the original copyright in every file. The parts it borrows from (PFFFT, C Algorithms, LMDB and Gaborator) keep their notices.
@@ -104,7 +104,7 @@ Olaf is Joren Six's work, and so are the algorithms in the port: the spectral fr
 ## Same answers, different speed
 
 <!-- own -->
-Because the output is byte-identical, the Rust port would find exactly the same songs in my movie clips as the C version did in 2021. One out of 134 by default, five after tuning. It would just find them faster.
+Because the output is byte-identical, the Rust port would find exactly the same songs in my movie clips as the C version did in 2021. One out of 134 by default, five after tuning. It would find them faster.
 
 <!-- own -->
 That's the result I'd point other people to. A faithful Rust port of well-optimised C runs at C's speed, and that's what the language promises. The speedup came after the port, from changes Rust made safe enough to try: threads that the compiler checks, and loops rewritten for the vector units, with the original recordings there to say whether the bytes still match. So if you're tempted by the numbers online, ask first what you'd change once you're in Rust, because that's where the gain is.
