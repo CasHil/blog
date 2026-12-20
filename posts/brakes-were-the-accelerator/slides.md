@@ -77,7 +77,7 @@ clicks: 3
 <!--
 Say: writing got fast, checking did not. The gap is code waiting for review.
 
-BUT. It piles up in review. Boris Cherny (Claude Code), March 2026: code output per engineer at Anthropic up 200% that year, and review became the bottleneck, which is why they built Code Review.
+BUT. It piles up in review. Anthropic, launching Code Review (9 March 2026): "Code output per Anthropic engineer has grown 200% in the last year", and "code review has become a bottleneck".
 
 Even Matt Pocock, who teaches this for a living, said in April 2026: "I don't honestly know what the answer to this yet. I think we just need to be ready to be doing more code review."
 

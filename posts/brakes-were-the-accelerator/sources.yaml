@@ -2,7 +2,8 @@
 # Fields: author, title, category (a key of categories.sources in site.json: the sources list
 # is grouped by it), url (or where, for sources without a public link), published,
 # accessed (when the claim was checked against the source), via (a secondary quote: the key
-# of the page that quoted it), note (a caveat shown under the source).
+# of the page that quoted it), note (a caveat shown under the source), weak (true when it isn't
+# the primary source or wasn't checked against it: it may then not be the only source of a number).
 # Research for the talk this post is based on was done on 15 and 16 December 2026.
 
 octoverse:
@@ -13,14 +14,13 @@ octoverse:
   published: 2026-10-28
   accessed: 2026-12-15
 
-cherny-x:
-  author: Boris Cherny
-  title: Posts on X about code review at Anthropic
-  category: post
-  url: https://x.com/bcherny/status/2031089411820228645
-  published: 2026-03-10
-  accessed: 2026-12-16
-  note: Paraphrased from a collection (claude-code-best-practice), not checked word for word.
+anthropic-code-review:
+  author: Anthropic
+  title: Bringing Code Review to Claude Code
+  category: article
+  url: https://claude.com/blog/code-review
+  published: 2026-03-09
+  accessed: 2026-12-20
 
 osmani-factories:
   author: Addy Osmani
@@ -80,23 +80,15 @@ pocock-course:
   accessed: 2026-12-15
   note: A paid course. Details come from its lesson pages and office hours.
 
-tan-trust:
-  author: Lauren Tan
-  title: Trust before parallel
-  category: article
-  url: https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/
-  published: 2026
-  accessed: 2026-12-15
-  note: A write-up of her ideas by someone else.
-
 tan-slop:
   author: Lauren Tan
   title: All Code Is Slop (Except Mine), AI Engineer
   category: talk
   url: https://sozai.app/transcript/all-code-is-slop-lauren-tan-spacexsi/
   published: 2026-11
-  accessed: 2026-12-16
-  note: Quoted from an automatic transcript. She doesn't define the inner and outer loop exactly.
+  accessed: 2026-12-20
+  weak: true
+  note: Quoted from an automatic transcript of the talk. She doesn't define the inner and outer loop exactly.
 
 horthy-mlops:
   author: Dex Horthy
@@ -171,13 +163,13 @@ osmani-practical:
   accessed: 2026-12-15
 
 amp:
-  author: StartupHub
-  title: Quinn Slack, Amp killed mandatory code review
-  category: article
-  url: https://www.startuphub.ai/ai-news/technology/2026/quinn-slack-amp-killed-mandatory-code-review
-  published: 2026
-  accessed: 2026-12-15
-  note: A news write-up, not Amp's own words.
+  author: Quinn Slack and Thorsten Ball (Amp)
+  title: "The Company of the Future, Raising an Agent (season 2, episode 6)"
+  category: talk
+  url: https://ampcode.com/podcast/season-02/episode-06
+  published: 2026-10-20
+  accessed: 2026-12-20
+  note: Amp's own podcast. The page has the full transcript.
 
 pnpm-11:
   author: pnpm
