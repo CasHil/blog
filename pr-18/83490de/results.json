@@ -1,0 +1,30 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The deck opens with the post's title",
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "Then see \"The brakes were the accelerator\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    },
+    {
+      "n": 2,
+      "title": "The closing list is the post's next-week list",
+      "path": "/slides/brakes-were-the-accelerator/#/42",
+      "options": {},
+      "steps": [
+        "Then see \"Next week, turn one comment into a check\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "2.gif"
+    }
+  ]
+}
