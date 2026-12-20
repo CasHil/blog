@@ -5,10 +5,10 @@
 // button of at least 48 x 48 px beside the name (a link at least 44 px tall), and nothing
 // scrolls sideways. Pressing it sets aria-expanded, says Close and shows every link as a row
 // of 48 px or more with 18 px text, under the header and pushing the page down; the current
-// page is bold with a 4 px sunflower bar; Tab goes from the button to the first link; Escape closes it and puts focus
-// back on the button; following a link closes it. With reduced motion the icon doesn't
-// animate, otherwise it takes at most 200 ms. Without JavaScript the links show and the button
-// doesn't. At 1280 px there is no button and the links are visible.
+// page is bold with a 4 px sunflower bar; Tab goes from the button to the first link; Escape
+// closes it and puts focus back on the button; following a link closes it. With reduced
+// motion the icon doesn't animate, otherwise it takes at most 200 ms. Without JavaScript the
+// links show and the button doesn't. At 1280 px there is no button and the links are visible.
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { extname, join, relative, resolve, sep } from 'node:path'
