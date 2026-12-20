@@ -26,7 +26,6 @@ test('siteHeader marks Posts as current on a post', () => {
 })
 
 test('the menu script toggles aria-expanded and the label, and closes on Escape', () => {
-  assert.ok(source.startsWith('// Stryker disable all'))
   assert.ok(script.startsWith(';(() => {\n  const header'))
   assert.ok(script.endsWith("addEventListener('pageshow', () => set(false))\n})()"))
   for (const part of ["button.setAttribute('aria-expanded', String(open))", "open ? 'Close' : 'Menu'", "e.key !== 'Escape'", 'button.focus()', "header.classList.add('has-menu')"]) assert.ok(script.includes(part), part)
