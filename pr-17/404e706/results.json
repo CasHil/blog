@@ -1,0 +1,37 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "An unknown address shows a 404 page with a way home",
+      "path": "/no-such-page/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"This page doesn’t exist\"",
+        "And click \"Go to the posts\"",
+        "Then see \"Latest post\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    },
+    {
+      "n": 2,
+      "title": "Tab starts with a skip link",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When press \"Tab\"",
+        "Then see \"Skip to the text\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "2.gif"
+    }
+  ]
+}
