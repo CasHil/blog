@@ -42,7 +42,7 @@ clicks: 3
 WHAT IS, made concrete. These are examples, not a measured top three: we have no numbers on how often each comes up. Ask the room before clicking: which comment do you type most? Then show these, one per click.
 
 1. A comment that explains nothing and can't run. Lauren Tan's pstack even ships a "comment-sicko" agent that hunts them down.
-2. A new dependency nobody asked for: the agent needed to format a date and pulled in a second date library. It compiles and the tests pass, and now there are two ways to do it: decoherence, the slide after next. The same goes for a refactor or a config change nobody asked for.
+2. A new dependency nobody asked for: the agent needed to format a date and pulled in a second date library. It compiles and the tests pass, and now there are two ways to do it: decoherence, the slide after next. WordPress.com's dashboard has a real lint rule for exactly this (act 2). The same goes for a refactor or a config change nobody asked for.
 3. A test nobody needs: it repeats another test, checks a constant, or only checks the mock. Agents write a lot of tests, and more tests isn't better tests.
 
 These three are the thread of the talk, as examples. Each one opens an act. They show up in every stack: web, mobile, backend.
@@ -233,7 +233,7 @@ clicks: 3
 <CommentCards show-act />
 
 <!--
-The map of the talk. The comment a machine can check becomes a lint rule. The comment no machine can check needs a decision, made earlier, in a plan. The test we doubt we need goes to CI: mutation tests show whether it catches anything.
+The map of the talk. The comment a machine can check becomes a lint rule. The comment no machine can check needs a person's decision first, made once, and then a rule holds agents to it. The test we doubt we need goes to CI: mutation tests show whether it catches anything.
 -->
 
 ---
@@ -331,10 +331,18 @@ The comment: “Why a second date library?”
 
 # No check can tell if a change was wanted
 
-So a person decides before the agent starts. Then a check can hold the agent to that decision.
+So a person decides once. Then a check holds every agent to it.
+
+<div class="lint-rule">
+<code>{ name: 'moment',<br>&nbsp;&nbsp;message: 'Please use date-fns instead of moment.' }</code>
+</div>
+
+<p class="caption">The WordPress.com dashboard's lint config</p>
 
 <!--
-BUT some comments can't move up a layer. A lint rule can't tell whether a new library, a config change or a refactor was wanted. That's a decision, and decisions need a human. THEREFORE the human decides early, on a plan, and machines enforce it from then on: package.json in CODEOWNERS so a new dependency needs a person, and a lint rule that refuses the library we chose against.
+BUT some comments can't move up a layer. A lint rule can't tell whether a new library, a config change or a refactor was wanted. That's a decision, and decisions need a human. THEREFORE the human decides early, once, and a machine enforces it from then on.
+
+The real example: WordPress.com's new dashboard chose date-fns. The wider codebase still lists both date-fns and moment, so its lint config fails any dashboard import of moment, with the review comment as the error message. The agent reads that message before any person does. Link in the post's sources.
 -->
 
 ---
@@ -423,9 +431,7 @@ Anthropic's stopping rule: an early review loop ran more than 50 rounds overnigh
 <!--
 Changes we can't undo are called one-way doors. Each PR says whether it's a one-way door (hard to revert) or a two-way door. Humans read every one-way door closely.
 
-Some files are ours to decide: package.json, the README, shared config. Package managers add a brake here too: since pnpm 11, a version less than a day old isn't installed by default, because malware on the registry is usually caught within hours (pnpm docs, in the post's sources).
-
-Some files are ours to decide: package.json, the README, shared config. Make that mechanical: put them in CODEOWNERS, so a change to them needs our approval. The comment turns into a required reviewer.
+Some files are ours to decide: package.json, the README, shared config. Make that mechanical: put them in CODEOWNERS, so a change to them needs our approval. Package managers add a brake here too: since pnpm 11, a version less than a day old isn't installed by default, because malware on the registry is usually caught within hours (pnpm docs, in the post's sources).
 
 This is not "stop reading the rest". Dex Horthy (March 2026): "Please please read the code. We tried not reading the code for like six months. Uh, it did not end well." Read everything, but read the one-way doors first and hardest.
 -->
