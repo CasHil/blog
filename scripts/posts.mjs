@@ -37,6 +37,16 @@ const yaml = require('js-yaml')
 export const CITE = /\[@([\w-]+(?:\s*;\s*@[\w-]+)*)\]/g
 export const VIS = /^::: vis (\w+)(?: (\d+))?\n([\s\S]*?)^:::$/gm
 
+// What is wrong with a parsed ::: vis block. A figure with one step shows only a Replay button,
+// so a step line would never be seen: what it shows belongs in the caption.
+export function visErrors(vis) {
+  const errors = []
+  if (!vis.caption) errors.push(`figure ${vis.name} needs a caption`)
+  if (vis.steps === 1 && vis.labels.length) errors.push(`figure ${vis.name} has one step, so it shows no step line: say it in the caption and remove the step: line`)
+  else if (vis.labels.length && vis.labels.length !== vis.steps) errors.push(`figure ${vis.name} has ${vis.steps} steps but ${vis.labels.length} step lines`)
+  return errors
+}
+
 // The fields of a ::: vis block: { name, steps, props, labels, caption }.
 export function parseVis(name, steps, inner) {
   const vis = { name, steps: Number(steps ?? 0), props: {}, labels: [], caption: '' }
@@ -152,8 +162,7 @@ export function checkPost(post) {
       if (!existsSync(join(post.map, 'components', `${name}.vue`))) errors.push(`${where(b.line)}: no components/${name}.vue`)
       try {
         const vis = parseVis(name, steps, inner)
-        if (!vis.caption) errors.push(`${where(b.line)}: figure ${name} needs a caption`)
-        if (vis.labels.length && vis.labels.length !== vis.steps) errors.push(`${where(b.line)}: figure ${name} has ${vis.steps} steps but ${vis.labels.length} step lines`)
+        for (const e of visErrors(vis)) errors.push(`${where(b.line)}: ${e}`)
       } catch { errors.push(`${where(b.line)}: figure ${name}: props is not valid JSON`) }
     }
     if (/^<!-- own -->/.test(text)) continue

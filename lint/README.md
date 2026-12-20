@@ -17,6 +17,10 @@ A finding names its fix. Never raise the baseline to get green; the config files
 
 `site-check.mjs` checks a built site for dead links and slide overflow before the blog or informatica goes to staging. A few hosts put every automated request behind a bot challenge, so a link to them fails at random even though the page opens fine in a browser. Those hosts are in `BOT_BLOCKED` in `external-links.mjs`, one line each with the reason and the date: their links are still tried, and a failure is printed as a warning instead of failing the deploy. Add a host only after opening the page in a browser. Tests: `node --test "test/**/*.test.mjs"` in this folder.
 
+## Home page figure
+
+`figure-check.mjs <dist-dir>` opens the built home page in Chromium at 360, 390 and 1366 px with reduced motion and reads the layout the merge gate figure (`scripts/hero.js`) publishes on `.gate-fig`: with the checks first there are two gates, the human one after the checks, and in both modes no label overlaps another or leaves the canvas and no pill is cut off. The rules are in `gate-figure.mjs`, tested in `test/`. CI runs it on every PR (`.github/workflows/checks.yml`).
+
 ## Steps that fail at random
 
 Four deploys on 18 December 2026 stopped on a step that passed when run again: a slide that took over 30 s to load in `site-check.mjs`, a screenshot that timed out in `site-compare.mjs`, and a Cloudflare upload that dropped its connection. Each of those is now tried once more (`retry.mjs`), with a warning. A screenshot that fails twice puts the page under "Not compared" in the before/after report instead of stopping it. `site-check.mjs` opens 4 decks at a time instead of 6.
@@ -38,6 +42,8 @@ Four deploys on 18 December 2026 stopped on a step that passed when run again: a
 ## Figures, click by click
 
 `vis-check.mjs` opens every figure of a built site on a page of its own (a post's ::: vis blocks with their step lines, and the deck visuals that are only on a slide, from `vis-figures.mjs`), installs Playwright's fake clock and plays it: Back to step 0, Next to the end, and Next once more. At every settled step it fails on text that sticks out of its pill, box or the figure, text over text, and Back and Next buttons that moved. During every change it samples each frame (60 per second) and fails on an element that shows although it is hidden before and after, and on a line with round caps that shows as a dot before it has length. Next on the last step must show step 0 at once. Post figures run at 390px (the 440px stage) and 1280px; deck-only ones at 1280px, where the stage is the deck's own 980px. It caught the dot on "Agents write code faster than we can check it", the backwards replay and the overflowing pill on the decoherence slide (20 December 2026). `pnpm run check:figures` after `pnpm run site --no-decks`; `CHROMIUM_PATH` points it at a local Chromium.
+
+It also fails on bare text (no pill or box of its own) that sits on a drawn line, two straight lines that cross, text that wraps inside a box made for one line, and on a figure with one step that shows Back, a counter or a step line instead of only Replay. Those caught the label on the curve of "Agents write code faster than we can check it", the crossing lines of the decoherence slide and the dead Back button under the merge-time figure (20 December 2026).
 
 ## Decks, slide by slide
 

@@ -105,6 +105,25 @@ async function checkFigure(browser, f, i, width) {
   let state = await tab.evaluate(measure)
   settledProblems(state, ctx)
   const tag = `${f.name}-${width}`
+  if (f.steps === 1) await checkReplay(tab, state, { ...ctx, tag })
+  else await checkSteps(tab, f, state, { ...ctx, tag })
+  await tab.close()
+  return [...ctx.problems]
+}
+
+// A figure with one step: no Back, no counter and no step line (nothing to step through, and the
+// caption already says it), only a Replay button that plays the one step again and ends on it.
+async function checkReplay(tab, state, ctx) {
+  if (state.dead.length) ctx.problems.add(`${ctx.where}: a one-step figure shows controls that do nothing (${state.dead.join(', ')}); it gets only Replay`)
+  Object.assign(ctx, { change: 'Replay', tag: `${ctx.tag}-replay` })
+  const { after, frames } = await change(tab, 'button.vis-btn.fill', state, ctx)
+  settledProblems(after, ctx)
+  if (after.step !== 1) ctx.problems.add(`${ctx.where}: Replay ends on step ${after.step}, not on the figure's one step`)
+  if (frames.every((fr) => sameVisible(fr.elements, after.elements))) ctx.problems.add(`${ctx.where}: Replay doesn't play anything`)
+}
+
+async function checkSteps(tab, f, state, ctx) {
+  const { tag, where } = ctx
   for (let s = f.steps; s > 0; s--) {
     Object.assign(ctx, { change: `Back to step ${s - 1}`, tag: `${tag}-back${s - 1}` })
     state = (await change(tab, 'button.vis-btn:not(.fill)', state, ctx)).after
@@ -123,8 +142,6 @@ async function checkFigure(browser, f, i, width) {
     if (after.step !== 0) ctx.problems.add(`${where}: Next on the last step ends on step ${after.step}, not step 0`)
     else if (!sameVisible(frames[0].elements, after.elements)) ctx.problems.add(`${where}: Next on the last step plays the figure backwards before it starts again; it should show step 0 at once`)
   }
-  await tab.close()
-  return [...ctx.problems]
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
@@ -136,7 +153,7 @@ await browser.close()
 server.close()
 
 if (problems.length) {
-  console.error(`Figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: give the text room (a wider pill, a shorter label or a .vis-narrow rule), keep the buttons in one place, and show an element only when it has something to show.`)
+  console.error(`Figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: give the text room (a wider pill, a shorter label or a .vis-narrow rule), move a bare label off its line, route lines so they never cross, keep the buttons in one place, and show an element only when it has something to show.`)
   process.exit(1)
 }
 console.log(`Figure check: ${figures.length} figures played step by step, no clipped or overlapping text, no moving buttons, no blips.`)
