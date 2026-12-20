@@ -80,6 +80,17 @@ export function measure() {
       if (b && b !== stage && inset(t, local(b.getBoundingClientRect())) < 0) problems.push(`"${t.text}" sticks out of its box by ${r(-inset(t, local(b.getBoundingClientRect())))}px`)
     }
   }
+  // Text that wraps inside a box drawn for one line: its lines leave the box no room above and below.
+  const linesOf = new Map()
+  for (const t of texts) if (!(t.el instanceof SVGElement)) linesOf.set(t.el, [...(linesOf.get(t.el) ?? []), t])
+  for (const [el, ls] of linesOf) {
+    const rows = new Set(ls.map((t) => Math.round(t.top))).size
+    let b = el
+    while (b && b !== stage && !hasBox(b)) b = b.parentElement
+    if (rows < 2 || !b || b === stage) continue
+    const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || 1.2 * parseFloat(getComputedStyle(el).fontSize)
+    if (local(b.getBoundingClientRect()).bottom - local(b.getBoundingClientRect()).top < rows * lineHeight + 8) problems.push(`"${ls[0].text}" wraps onto ${rows} lines in a box made for one`)
+  }
   for (const [i, a] of texts.entries()) {
     for (const b of texts.slice(i + 1)) {
       if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue
@@ -89,15 +100,58 @@ export function measure() {
     }
   }
 
+  // Lines and curves drawn as strokes: points every 3px along each, in stage pixels. Text must not
+  // sit on one, and two straight lines must not cross (lines that only meet at an end may).
+  const strokes = [...stage.querySelectorAll('line, path, polyline')].filter((el) => opacity(el) > 0.05 && (el.tagName === 'line' || (getComputedStyle(el).stroke !== 'none' && getComputedStyle(el).fill === 'none')))
+  const pointsOf = (el) => {
+    const m = el.getScreenCTM()
+    const len = el.getTotalLength()
+    const pts = []
+    for (let d = 0; d <= len; d += 3) {
+      const p = el.getPointAtLength(d).matrixTransform(m)
+      pts.push({ x: (p.x - box.left) / scale, y: (p.y - box.top) / scale })
+    }
+    return pts
+  }
+  // Text on its own pill or box covers the line under it; only bare text can sit on a line.
+  const backed = (el) => {
+    if (el instanceof SVGElement) return shapeOf(el) !== null
+    for (let b = el; b && b !== stage; b = b.parentElement) if (hasBox(b)) return true
+    return false
+  }
+  const strokeName = (el) => `<${el.tagName} class="${el.getAttribute('class') ?? ''}">`
+  for (const el of strokes) {
+    const pts = pointsOf(el)
+    const half = parseFloat(getComputedStyle(el).strokeWidth) / 2
+    for (const t of texts.filter((x) => !backed(x.el))) {
+      const hit = pts.some((p) => p.x > t.left - half && p.x < t.right + half && p.y > t.top + 0.25 * (t.bottom - t.top) - half && p.y < t.bottom - 0.2 * (t.bottom - t.top) + half)
+      if (hit) problems.push(`"${t.text}" sits on a line (${strokeName(el)})`)
+    }
+  }
+  const lines = strokes.filter((el) => el.tagName === 'line').map((el) => { const p = pointsOf(el); return { el, a: p[0], b: p.at(-1) } })
+  const cross = (p, q, r, s) => {
+    const d = (q.x - p.x) * (s.y - r.y) - (q.y - p.y) * (s.x - r.x)
+    if (Math.abs(d) < 1e-9) return false
+    const u = ((r.x - p.x) * (s.y - r.y) - (r.y - p.y) * (s.x - r.x)) / d
+    const v = ((r.x - p.x) * (q.y - p.y) - (r.y - p.y) * (q.x - p.x)) / d
+    const len1 = Math.hypot(q.x - p.x, q.y - p.y)
+    const len2 = Math.hypot(s.x - r.x, s.y - r.y)
+    const margin = (len) => 4 / len
+    return u > margin(len1) && u < 1 - margin(len1) && v > margin(len2) && v < 1 - margin(len2)
+  }
+  for (const [i, l] of lines.entries()) {
+    for (const m of lines.slice(i + 1)) if (cross(l.a, l.b, m.a, m.b)) problems.push(`${strokeName(l.el)} and ${strokeName(m.el)} cross`)
+  }
+
   // Relative to the figure, so only a change inside the figure counts.
   const wrap = stage.closest('.vis-wrap')?.getBoundingClientRect() ?? box
   const rectOf = (sel) => {
     const b = document.querySelector(sel)?.getBoundingClientRect()
     return b ? [b.x - wrap.x, b.y - wrap.y, b.width, b.height].map(Math.round) : null
   }
-  const count = [...document.querySelectorAll('.vis-count')].find((e) => e.checkVisibility({ visibilityProperty: true }))?.textContent ?? '0/0'
   return {
-    step: Number(count.split('/')[0]),
+    step: Number(document.querySelector('.vis-wrap')?.getAttribute('data-step') ?? 0),
+    dead: [...document.querySelectorAll('.vis-btn:not(.fill), .vis-count, .vis-step')].filter((e) => e.checkVisibility({ visibilityProperty: true })).map((e) => e.className),
     controls: { back: rectOf('.vis-btn:not(.fill)'), next: rectOf('.vis-btn.fill') },
     elements,
     problems: [...new Set(problems)],

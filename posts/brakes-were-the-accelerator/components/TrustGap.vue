@@ -24,7 +24,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
       <path class="trust" d="M40 270 C 260 258, 470 236, 640 214" />
       <text class="l-code" x="652" y="48">written</text>
       <text class="l-trust" x="652" y="222">checked</text>
-      <text class="l-gap" x="452" y="182">waiting for review</text>
+      <text class="l-gap" x="628" y="200" text-anchor="end">waiting for review</text>
       <text class="axis-label" x="700" y="296" text-anchor="end">time</text>
     </svg>
   </div>
