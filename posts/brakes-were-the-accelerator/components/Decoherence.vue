@@ -5,14 +5,15 @@ import { enter, pop, stroke, swap, useClickTimeline } from '../visuals'
 /**
  * Maevyn's decoherence made concrete with a made-up state migration (an old store to a new query
  * cache). Click 1: one model, every screen reads from the old store: you know where
- * an order lives. Click 2: half migrated, two screens read from the query cache, so the same
+ * an order lives. Click 2: half migrated, the list and the overview read from the query cache, so the same
  * order exists twice and you have to ask which copy is right. Click 3: one change ("mark as shipped")
- * has to be made in both places and translated between them; miss one and a screen shows old data.
+ * has to be made in both places and translated between them; miss one and the detail screen,
+ * still on the old store, shows old data.
  * An illustration of the idea, not measured.
  */
 const screens = [
-  { x: 40, label: 'Order list' },
-  { x: 300, label: 'Order detail' },
+  { x: 40, label: 'Order detail' },
+  { x: 300, label: 'Order list' },
   { x: 560, label: 'Overview' },
 ]
 const W = 200
@@ -52,19 +53,20 @@ useClickTimeline(root, ({ tl, step, q }) => {
       </defs>
 
       <!-- where each screen gets an order from -->
-      <line class="to-store moves" x1="140" y1="62" x2="170" y2="150" />
-      <line class="to-store" x1="400" y1="62" x2="230" y2="150" />
+      <!-- the screens that move to the cache sit on its side, so no two lines ever cross -->
+      <line class="to-store" x1="140" y1="62" x2="170" y2="150" />
+      <line class="to-store moves" x1="400" y1="62" x2="230" y2="150" />
       <line class="to-store moves" x1="660" y1="62" x2="290" y2="150" />
-      <line class="to-query" x1="140" y1="62" x2="560" y2="150" />
-      <line class="to-query" x1="660" y1="62" x2="640" y2="150" />
+      <line class="to-query" x1="400" y1="62" x2="540" y2="150" />
+      <line class="to-query" x1="660" y1="62" x2="660" y2="150" />
 
       <g v-for="s in screens" :key="s.label" class="screen">
         <rect :x="s.x" y="14" :width="W" height="48" rx="24" />
         <text :x="s.x + W / 2" y="45">{{ s.label }}</text>
       </g>
       <g class="stale">
-        <circle cx="742" cy="20" r="15" />
-        <text x="742" y="27">!</text>
+        <circle cx="232" cy="20" r="15" />
+        <text x="232" y="27">!</text>
       </g>
 
       <g class="store">

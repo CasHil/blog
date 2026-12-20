@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { LINT, THEME, checkPost, parseVis, uncommitted, weakClaims } from '../scripts/posts.mjs'
+import { LINT, THEME, checkPost, parseVis, uncommitted, visErrors, weakClaims } from '../scripts/posts.mjs'
 
 test('a ::: vis block gives its props, step labels and caption', () => {
   const vis = parseVis('Ladder', '3', 'props: {"rungs": 4}\nstep: first\nstep: second\ncaption: The ladder\nnumbers: 1.56, 40 2\nxstep: not a step\nstep:tight\nignored line')
@@ -67,9 +67,33 @@ test('uncommitted lists a new file in porcelain form', () => {
   }
 })
 
+const vis = (steps, labels, caption = 'C') => ({ name: 'F', steps, props: {}, labels, caption })
+
+test('a figure needs a caption, and step lines that match its steps', () => {
+  assert.deepEqual(visErrors(vis(3, ['a', 'b', 'c'])), [])
+  assert.deepEqual(visErrors(vis(3, [])), [])
+  assert.deepEqual(visErrors(vis(0, [], '')), ['figure F needs a caption'])
+  assert.deepEqual(visErrors(vis(3, ['a', 'b'])), ['figure F has 3 steps but 2 step lines'])
+  assert.deepEqual(visErrors(vis(2, ['a', 'b', 'c'])), ['figure F has 2 steps but 3 step lines'])
+})
+
+test('a one-step figure has no step line: its caption says what it shows', () => {
+  assert.deepEqual(visErrors(vis(1, [])), [])
+  assert.deepEqual(visErrors(vis(1, ['The same as the caption'])), ['figure F has one step, so it shows no step line: say it in the caption and remove the step: line'])
+})
+
+test('checkPost names the line of a figure that is wrong', () => {
+  const errors = checkPost(post('Intro.\n\n::: vis Bars 1\nstep: Same as the caption.\ncaption: Bars.\n:::\n'))
+  assert.ok(errors.includes('posts/demo/post.md:3: figure Bars has one step, so it shows no step line: say it in the caption and remove the step: line'), errors.join('\n'))
+})
+
 test('checkPost accepts a known home page figure and flags an unknown one', () => {
   assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'gate' }), [])
   assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'nope' }), ['posts/demo/post.md: figure must be a home page figure (HOME_FIGURES in scripts/posts.mjs, drawn by scripts/home.mjs)'])
+})
+
+test('a ::: vis step line gets curly quotes, as the page shows it', () => {
+  assert.deepEqual(parseVis('X', '1', 'step: "Remove this comment": it\'s a rule.').labels, ['“Remove this comment”: it’s a rule.'])
 })
 
 test('a number backed only by weak sources fails, and names the claim', () => {

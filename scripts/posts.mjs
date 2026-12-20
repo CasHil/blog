@@ -25,6 +25,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { slideText, smartText, wordProblems } from './prose.mjs'
 import { checkSlides } from './slide-claims.mjs'
 import { figureValues, mixedSpeeds, underivable } from './vis-numbers.mjs'
 
@@ -38,6 +39,16 @@ const yaml = require('js-yaml')
 export const CITE = /\[@([\w-]+(?:\s*;\s*@[\w-]+)*)\]/g
 export const VIS = /^::: vis (\w+)(?: (\d+))?\n([\s\S]*?)^:::$/gm
 
+// What is wrong with a parsed ::: vis block. A figure with one step shows only a Replay button,
+// so a step line would never be seen: what it shows belongs in the caption.
+export function visErrors(vis) {
+  const errors = []
+  if (!vis.caption) errors.push(`figure ${vis.name} needs a caption`)
+  if (vis.steps === 1 && vis.labels.length) errors.push(`figure ${vis.name} has one step, so it shows no step line: say it in the caption and remove the step: line`)
+  else if (vis.labels.length && vis.labels.length !== vis.steps) errors.push(`figure ${vis.name} has ${vis.steps} steps but ${vis.labels.length} step lines`)
+  return errors
+}
+
 // The fields of a ::: vis block: { name, steps, props, labels, caption, numbers }.
 export function parseVis(name, steps, inner) {
   const vis = { name, steps: Number(steps ?? 0), props: {}, labels: [], caption: '', numbers: [] }
@@ -45,7 +56,7 @@ export function parseVis(name, steps, inner) {
     const m = line.match(/^(props|step|caption|numbers):\s*(.*)/)
     if (!m) continue
     if (m[1] === 'props') vis.props = JSON.parse(m[2])
-    else if (m[1] === 'step') vis.labels.push(m[2])
+    else if (m[1] === 'step') vis.labels.push(smartText(m[2]))
     else if (m[1] === 'numbers') vis.numbers = m[2].split(/[,\s]+/).map(Number)
     else vis.caption = m[2]
   }
@@ -58,6 +69,8 @@ function splitFrontmatter(text, file) {
   if (!m) throw new Error(`${file}: no frontmatter`)
   return { meta: yaml.load(m[1]) ?? {}, body: m[2], offset: m[1].split('\n').length + 2 }
 }
+
+export const readIfThere = (file) => (existsSync(file) ? readFileSync(file, 'utf8') : '')
 
 const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ''))
 
@@ -152,8 +165,7 @@ export function checkPost(post) {
       if (!existsSync(join(post.map, 'components', `${name}.vue`))) errors.push(`${where(b.line)}: no components/${name}.vue`)
       try {
         const vis = parseVis(name, steps, inner)
-        if (!vis.caption) errors.push(`${where(b.line)}: figure ${name} needs a caption`)
-        if (vis.labels.length && vis.labels.length !== vis.steps) errors.push(`${where(b.line)}: figure ${name} has ${vis.steps} steps but ${vis.labels.length} step lines`)
+        for (const e of visErrors(vis)) errors.push(`${where(b.line)}: ${e}`)
         errors.push(...underivable(vis, figureValues(vis, join(post.map, 'components', `${name}.vue`)))
           .map((n) => `${where(b.line)}: figure ${name} says ${n}, which the figure doesn't show: use a value from its props or its component, or list it in a numbers: line`))
       } catch { errors.push(`${where(b.line)}: figure ${name}: props is not valid JSON`) }
@@ -181,7 +193,9 @@ export function checkPost(post) {
     if (s?.url && !s?.accessed) errors.push(`${at}: needs accessed (the date the claim was checked)`)
     if (s?.weak != null && typeof s.weak !== 'boolean') errors.push(`${at}: weak must be true or false`)
     if (s?.via && !post.sources[s.via]) errors.push(`${at}: via ${s.via} is not a source of this post`)
+    for (const p of s?.note ? wordProblems(slideText(s.note)) : []) errors.push(`${at}: note: ${p}`)
   }
+  for (const p of wordProblems(slideText(readIfThere(join(post.map, 'slides.md'))))) errors.push(`posts/${post.slug}/slides.md: ${p}`)
   return errors
 }
 

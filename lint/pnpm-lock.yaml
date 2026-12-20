@@ -169,6 +169,9 @@ importers:
       '@stryker-mutator/core':
         specifier: 10.1.1
         version: 10.1.1
+      axe-core:
+        specifier: 4.14.1
+        version: 4.14.1
       jscpd:
         specifier: 5.4.3
         version: 5.4.3
@@ -692,6 +695,10 @@ packages:
   angular-html-parser@10.11.0:
     resolution: {integrity: sha512-3vERzJ65UFDr3C7uozLJwsNcQS3FS784dSh583oDgDTTZMgXe3/pdyXgKndxiP5R2lvYRfW6gSl145Hnyf2OFA==}
     engines: {node: '>= 14'}
+
+  axe-core@4.14.1:
+    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
+    engines: {node: '>=4'}
 
   balanced-match@4.0.4:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
@@ -1629,6 +1636,8 @@ snapshots:
       require-from-string: 2.0.2
 
   angular-html-parser@10.11.0: {}
+
+  axe-core@4.14.1: {}
 
   balanced-match@4.0.4: {}
 

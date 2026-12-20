@@ -1,10 +1,12 @@
 // Stryker disable all: browser code (canvas and DOM), which node:test can't run, like the site's
-// other browser code in scripts/vis and scripts/article. Its markup is tested in test/home.test.mjs.
-// The home page figure of "The brakes were the accelerator" (`figure: gate`): agent pull requests flowing into main. First every one waits for me
-// and they pile up; then the checks decide, the bad ones bounce and the rest merge on their own.
-// That is the argument of "The brakes were the accelerator" in ten seconds. A bad PR looks the
-// same as a good one until something checks it, because agent code looks right far more often
-// than it is right. Plain canvas, no dependencies. With reduced motion it draws one still frame.
+// other browser code in scripts/vis and scripts/article. Its markup is tested in test/home.test.mjs
+// and its drawing in lint/figure-check.mjs.
+// The home page figure of "The brakes were the accelerator" (`figure: gate`): agent pull requests
+// flowing into main. First every one waits for me: they pile up, and a bug that looks right slips
+// through. Then the checks go first and bounce the broken ones, and I only see green pull requests
+// and decide one thing, whether this is what we want. Plain canvas, no dependencies. With reduced
+// motion it draws one still frame per mode. The figure publishes its layout as data attributes
+// (gates, labels, clipped pills) so lint/figure-check.mjs can check it in a browser.
 ;(() => {
   const fig = document.querySelector('.gate-fig')
   if (!fig) return
@@ -17,143 +19,244 @@
   // Colours come from the page (scripts/site.css, .gate-fig), so the figure follows the theme.
   const v = (name, fallback) => css.getPropertyValue(name).trim() || fallback
   const C = { pr: v('--fig-pr', '#1f1d52'), prText: v('--fig-pr-text', '#fbf7ec'), main: v('--fig-main', '#1f1d52'), sun: v('--fig-gate', '#f2b705'), label: v('--fig-label', '#1f1d52'), muted: v('--fig-muted', '#5f5d84'), bad: v('--fig-bad', '#c0392b'), line: v('--fig-line', 'rgba(31,29,82,0.18)') }
+  const BOLD = '700 12px Figtree, system-ui, sans-serif', PLAIN = '500 12px Figtree, system-ui, sans-serif'
 
-  let W = 0, H = 0, lanes = [], gateX = 0, mainX = 0
+  // Two gates. The checks are machines: every PR is checked at once, in a quarter of a second.
+  // You are one person: one PR at a time. Reading every line takes long; deciding whether a green
+  // PR is what we want, with the checks already done, is quick.
+  const GATES = {
+    hand: [{ id: 'human', title: 'you', sub: 'reading every line', wait: 1300, pause: 200 }],
+    checks: [
+      { id: 'checks', title: 'tests · types · lint', sub: 'does it work?', wait: 260, pause: 0 },
+      { id: 'human', title: 'you', sub: 'is this what we want?', wait: 320, pause: 80 },
+    ],
+  }
+  const PW = 46, PH = 20, GAP = 54, ROW1 = 16, ROW2 = 32
+
+  let W = 0, H = 0, lanes = [], mainX = 0, gates = [], labels = []
+  let mode = 'hand', tokens = [], seq = 1, count = { merged: 0, bugs: 0, back: 0 }
+  let spawnAt = 0, humanFree = 0, autoSwitch = still ? 0 : 6500, started = 0, clipped = 0
+
   function size() {
     const r = canvas.getBoundingClientRect()
     const dpr = Math.min(devicePixelRatio || 1, 2)
     W = r.width; H = r.height
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    const n = H < 300 ? 4 : 5
-    lanes = Array.from({ length: n }, (_, i) => 34 + (i + 0.5) * ((H - 52) / n))
-    gateX = Math.round(W * 0.6); mainX = W - 18
+    const n = H < 300 ? 4 : 5, top = 46, bottom = H - 26
+    lanes = Array.from({ length: n }, (_, i) => top + (i + 0.5) * ((bottom - top) / n))
+    mainX = W - 4
+    layout()
   }
 
-  const PW = 46, PH = 20, GAP = 54
-  let mode = 'hand', tokens = [], seq = 1, count = { merged: 0, bugs: 0, back: 0 }
-  let spawnAt = 0, handFree = 0, autoSwitch = still ? 0 : 6500, started = 0
+  // Where the gates stand and where their labels go. The human gate stands in the same place in
+  // both modes; the checks come in before it. Labels are measured, kept inside the canvas and
+  // pushed apart when they would touch; the one at the bottom is lifted until its arrow fits.
+  function layout() {
+    const x = { checks: Math.round(W * 0.36), human: Math.round(W * 0.7) }
+    gates = GATES[mode].map((g) => ({ ...g, x: x[g.id] }))
+    const want = [
+      { text: 'main', x: W, y: ROW1, align: 'right', font: BOLD, color: C.label },
+      { text: 'PRs from AI agents →', x: 0, y: H - 6, align: 'left', font: PLAIN, color: C.muted },
+      ...gates.flatMap((g) => [
+        { text: g.title, x: g.x, y: ROW1, align: 'center', font: BOLD, color: C.label },
+        { text: g.sub, x: g.x, y: ROW2, align: 'center', font: PLAIN, color: C.muted },
+      ]),
+    ]
+    labels = want.map(box)
+    for (const y of [ROW1, ROW2]) spread(labels.filter((l) => l.y === y).toSorted((a, b) => a.x0 - b.x0))
+    fig.dataset.gates = gates.map((g) => g.id).join(',')
+    fig.dataset.gateX = gates.map((g) => g.x).join(',')
+    fig.dataset.size = `${Math.round(W)}x${Math.round(H)}`
+    fig.dataset.labels = JSON.stringify(labels.map(({ text, x0, x1, y0, y1 }) => ({ text, x0: +x0.toFixed(1), x1: +x1.toFixed(1), y0: +y0.toFixed(1), y1: +y1.toFixed(1) })))
+  }
+
+  function box(l) {
+    ctx.font = l.font
+    const m = ctx.measureText(l.text)
+    const x0 = l.align === 'left' ? l.x : l.align === 'right' ? l.x - m.width : l.x - m.width / 2
+    const y = Math.min(l.y, H - 1 - m.actualBoundingBoxDescent)
+    return { ...l, y, x0, x1: x0 + m.width, y0: y - m.actualBoundingBoxAscent, y1: y + m.actualBoundingBoxDescent }
+  }
+
+  // One row of labels, left to right: keep each inside the canvas, at least 10px from the one before.
+  function spread(row) {
+    let edge = 0
+    for (const l of row) { const dx = Math.max(0, edge - l.x0); l.x0 += dx; l.x1 += dx; edge = l.x1 + 10 }
+    edge = W
+    for (const l of row.toReversed()) { const dx = Math.min(0, edge - l.x1); l.x0 += dx; l.x1 += dx; edge = l.x0 - 10 }
+  }
 
   function setMode(m, fromUser) {
     mode = m
     if (fromUser) autoSwitch = 0
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)))
     fig.dataset.mode = m
+    count = { merged: 0, bugs: 0, back: 0 }
+    layout()
+    for (const t of tokens) if (t.state === 'check' && !gates.some((g) => g.id === t.gate)) t.state = 'go'
     if (still) stillFrame()
   }
   buttons.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode, true)))
 
+  // A PR is fine, has a bug that looks right, or works but isn't what we wanted.
   function spawn(now) {
-    const free = lanes.map((y, i) => i).filter((i) => !tokens.some((t) => t.lane === i && t.x < PW + 8))
+    const free = lanes.map((y, i) => i).filter((i) => !tokens.some((t) => t.lane === i && t.x < PW * 1.5 + 8))
     if (!free.length) return
     const lane = free[Math.floor(Math.random() * free.length)]
-    tokens.push({ id: seq++, lane, x: -PW, y: lanes[lane], vy: 0, bad: Math.random() < 0.22, state: 'go', t: now, a: 1 })
+    const r = Math.random()
+    tokens.push({ id: seq++, lane, x: PW / 2 + 1, y: lanes[lane], vy: 0, kind: r < 0.22 ? 'bug' : r < 0.3 ? 'off' : 'ok', state: 'go', cleared: [], t: now, a: 0 })
   }
 
-  // How far a token may travel this frame: up to the gate, or up to the token in front of it.
-  function limit(tok) {
-    if (tok.state !== 'go') return Infinity
-    let stop = gateX - PW / 2 - 6
-    for (const o of tokens) if (o !== tok && o.lane === tok.lane && o.x > tok.x && o.state !== 'out') stop = Math.min(stop, o.x - GAP)
+  const nextGate = (t) => gates.find((g) => !t.cleared.includes(g.id) && g.x > t.x)
+
+  // How far a token may travel this frame: up to its next gate, or up to the token in front of it.
+  function limit(t) {
+    const g = nextGate(t)
+    let stop = g ? g.x - PW / 2 - 6 : Infinity
+    for (const o of tokens) if (o !== t && o.lane === t.lane && o.x > t.x && o.state !== 'back' && o.state !== 'out') stop = Math.min(stop, o.x - GAP)
     return stop
   }
 
+  // What a gate decides. The checks bounce every bug. You catch what isn't wanted, and when you
+  // read every line yourself, half the bugs that look right.
+  function verdict(t, g) {
+    if (g.id === 'checks') return t.kind === 'bug'
+    return t.kind === 'off' || (t.kind === 'bug' && Math.random() < 0.5)
+  }
+
+  function arrive(t, now) {
+    const g = nextGate(t)
+    if (!g || t.x < g.x - PW / 2 - 7) return
+    if (g.id === 'human' && now < humanFree) return
+    if (g.id === 'human') humanFree = now + g.wait + g.pause
+    t.state = 'check'; t.gate = g.id; t.t = now
+  }
+
+  function decide(t, now) {
+    const g = gates.find((x) => x.id === t.gate)
+    if (now - t.t < g.wait) return
+    t.cleared.push(g.id); t.t = now
+    if (verdict(t, g)) { t.state = 'back'; t.by = g.id; count.back++ }
+    else t.state = nextGate(t) ? 'go' : 'pass'
+  }
+
   function step(now, dt) {
-    if (now > spawnAt) { spawn(now); spawnAt = now + (mode === 'hand' ? 420 : 380) }
+    if (now > spawnAt) { spawn(now); spawnAt = now + 420 }
     const speed = 150 * dt
     for (const t of tokens) {
       if (t.state === 'go') {
+        t.a = Math.min(1, t.a + dt * 4)
         t.x = Math.min(t.x + speed, limit(t))
-        const atGate = t.x >= gateX - PW / 2 - 7
-        if (atGate) {
-          if (mode === 'checks') { t.state = 'check'; t.t = now }
-          else if (now >= handFree) { t.state = 'check'; t.t = now; handFree = now + 1500 }
-        }
-      } else if (t.state === 'check') {
-        const wait = mode === 'checks' ? 260 : 1300
-        if (now - t.t > wait) {
-          // By hand you miss some: a bad PR that looks right gets through one time in two.
-          const caught = t.bad && (mode === 'checks' || Math.random() < 0.5)
-          t.state = caught ? 'back' : 'pass'; t.t = now; t.seen = t.bad
-          if (caught) count.back++
-        }
-      } else if (t.state === 'pass') {
+        if (!nextGate(t)) t.state = 'pass'
+        else arrive(t, now)
+      } else if (t.state === 'check') decide(t, now)
+      else if (t.state === 'pass') {
+        t.a = Math.min(1, t.a + dt * 4)
         t.x += speed * 1.4
-        if (t.x >= mainX - PW / 2) { t.state = 'out'; t.t = now; count[t.bad ? 'bugs' : 'merged']++ }
+        if (t.x >= mainX - PW / 2 - 2) { t.state = 'out'; count[t.kind === 'bug' ? 'bugs' : 'merged']++ }
       } else if (t.state === 'back') {
-        t.vy += 900 * dt; t.y += t.vy * dt; t.x -= speed * 0.3; t.a = Math.max(0, t.a - dt * 1.4)
-        if (t.a === 0) t.state = 'gone'
-      } else if (t.state === 'out') {
-        t.a = Math.max(0, t.a - dt * 3)
-        if (t.a === 0) t.state = 'gone'
-      }
+        t.vy = Math.min(t.vy + 120 * dt, 40); t.y += t.vy * dt; t.x -= speed * 0.4; t.a = Math.max(0, t.a - dt * 1.6)
+      } else if (t.state === 'out') t.a = Math.max(0, t.a - dt * 3)
     }
-    tokens = tokens.filter((t) => t.state !== 'gone')
+    tokens = tokens.filter((t) => t.a > 0 || t.state === 'go')
     if (autoSwitch && now - started > autoSwitch) { autoSwitch = 0; setMode('checks') }
   }
 
+  // A bug the checks or you bounced is red with a cross; one that got into main is red and says
+  // so. A PR you sent back because it isn't what we want is muted, with a return arrow.
+  function look(t) {
+    if (t.state === 'back' && t.by === 'human' && t.kind === 'off') return { fill: C.muted, text: '↩ #' + t.id }
+    if (t.state === 'back') return { fill: C.bad, text: '✕ bug' }
+    if (t.kind === 'bug' && (t.state === 'pass' || t.state === 'out')) return { fill: C.bad, text: 'bug' }
+    return { fill: C.pr, text: '#' + t.id }
+  }
+
   function pill(t) {
-    const x = t.x - PW / 2, y = t.y - PH / 2
-    const shown = t.state === 'back' || (t.seen && t.state !== 'go' && t.state !== 'check')
+    const x = t.x - PW / 2, y = t.y - PH / 2, { fill, text } = look(t)
+    if (t.a > 0.5 && (x < -0.5 || x + PW > W + 0.5)) clipped++
     ctx.globalAlpha = t.a
-    ctx.fillStyle = shown ? C.bad : C.pr
+    ctx.fillStyle = fill
     ctx.beginPath(); ctx.roundRect(x, y, PW, PH, PH / 2); ctx.fill()
     ctx.fillStyle = C.prText
     ctx.font = '700 11px Figtree, system-ui, sans-serif'
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-    ctx.fillText(shown ? (t.state === 'back' ? '✕ #' + t.id : 'bug') : 'PR #' + t.id, t.x, t.y + 0.5)
+    ctx.fillText(text, t.x, t.y + 0.5)
     ctx.globalAlpha = 1
+  }
+
+  function drawGates(now) {
+    const top = lanes[0] - 18, height = lanes[lanes.length - 1] - lanes[0] + 36
+    for (const g of gates) {
+      const busy = tokens.some((t) => t.state === 'check' && t.gate === g.id)
+      ctx.fillStyle = C.sun; ctx.globalAlpha = busy ? 1 : 0.75
+      ctx.beginPath(); ctx.roundRect(g.x - 3, top, 6, height, 3); ctx.fill()
+      ctx.globalAlpha = 1
+    }
+    // A check in progress gets a ring that fills up.
+    ctx.strokeStyle = C.sun; ctx.lineWidth = 2
+    for (const t of tokens) if (t.state === 'check') {
+      const g = gates.find((x) => x.id === t.gate)
+      const p = Math.max(0.05, Math.min(1, t.p ?? (now - t.t) / g.wait))
+      ctx.beginPath(); ctx.arc(g.x, t.y, 16, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); ctx.stroke()
+    }
   }
 
   function draw(now) {
     ctx.clearRect(0, 0, W, H)
-    // lanes
     ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.setLineDash([2, 6])
     for (const y of lanes) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(mainX, y); ctx.stroke() }
     ctx.setLineDash([])
-    // main
     ctx.strokeStyle = C.main; ctx.lineWidth = 3
-    ctx.beginPath(); ctx.moveTo(mainX, lanes[0] - 16); ctx.lineTo(mainX, lanes[lanes.length - 1] + 16); ctx.stroke()
-    // the gate: me, or the checks
-    const busy = tokens.some((t) => t.state === 'check')
-    ctx.fillStyle = C.sun
-    ctx.globalAlpha = busy ? 1 : 0.75
-    ctx.beginPath(); ctx.roundRect(gateX - 3, lanes[0] - 18, 6, lanes[lanes.length - 1] - lanes[0] + 36, 3); ctx.fill()
-    ctx.globalAlpha = 1
-    ctx.font = '700 12px Figtree, system-ui, sans-serif'; ctx.textBaseline = 'alphabetic'
-    ctx.fillStyle = C.label; ctx.textAlign = 'center'
-    ctx.fillText(mode === 'hand' ? 'you, reviewing' : 'tests · types · lint', gateX, 18)
-    ctx.fillStyle = C.muted; ctx.textAlign = 'left'
-    ctx.fillText('PRs from AI agents →', 0, 18)
-    ctx.fillStyle = C.label; ctx.textAlign = 'right'
-    ctx.fillText('main', mainX + 4, 18)
-    // a check in progress gets a ring
-    for (const t of tokens) if (t.state === 'check') {
-      const p = Math.min(1, (now - t.t) / (mode === 'checks' ? 260 : 1300))
-      ctx.strokeStyle = C.sun; ctx.lineWidth = 2
-      ctx.beginPath(); ctx.arc(gateX, t.y, 16, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); ctx.stroke()
-    }
+    ctx.beginPath(); ctx.moveTo(mainX, lanes[0] - 18); ctx.lineTo(mainX, lanes[lanes.length - 1] + 18); ctx.stroke()
+    drawGates(now)
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'
+    for (const l of labels) { ctx.font = l.font; ctx.fillStyle = l.color; ctx.fillText(l.text, l.x0, l.y) }
+    clipped = 0
     for (const t of tokens) pill(t)
     out.merged.textContent = count.merged
     out.bugs.textContent = count.bugs
     out.back.textContent = count.back
   }
 
-  // One still frame for reduced motion: the moment the argument is clearest in each mode.
-  function stillFrame() {
-    tokens = []; count = mode === 'hand' ? { merged: 3, bugs: 1, back: 1 } : { merged: 14, bugs: 0, back: 5 }
+  // One still frame per mode for reduced motion, the moment each mode is clearest. By hand: a
+  // queue in every lane, one PR being read, and a bug that got into main. Checks first: a bug
+  // bounced by the checks, green PRs on their way to you, one you send back, the rest merging.
+  const T = (id, lane, x, state) => ({ id, lane, x, y: lanes[lane], state, kind: 'ok', cleared: [], a: 1 })
+  const extend = Object.assign
+  function stillHand() {
+    const h = gates[0].x, front = h - PW / 2 - 7
     lanes.forEach((y, i) => {
-      if (mode === 'hand') for (let k = 0; k < 3 + (i % 2); k++) tokens.push({ id: 20 + i * 4 + k, lane: i, x: gateX - PW / 2 - 7 - k * GAP, y, state: k === 0 && i === 1 ? 'check' : 'go', t: performance.now() - 600, a: 1 })
-      else tokens.push({ id: 40 + i, lane: i, x: gateX + 60 + (i % 3) * 70, y, state: 'pass', a: 1 }, { id: 30 + i, lane: i, x: gateX - 120 - (i % 2) * 90, y, state: 'go', a: 1 })
+      for (let k = 0; front - k * GAP - PW / 2 >= 2; k++) tokens.push(extend(T(20 + i * 5 + k, i, front - k * GAP, k === 0 && i === 1 ? 'check' : 'go'), { gate: 'human', p: 0.6 }))
     })
-    if (mode === 'checks') tokens.push({ id: 29, lane: 2, x: gateX - 20, y: lanes[2] + 40, state: 'back', seen: true, bad: true, a: 0.6 })
+    tokens.push(extend(T(17, lanes.length - 1, (h + mainX) / 2 + 4, 'pass'), { kind: 'bug' }), T(16, 0, (h + mainX) / 2 + 4, 'pass'))
+    count = { merged: 3, bugs: 1, back: 1 }
+  }
+  function stillChecks() {
+    const [c, h] = gates.map((g) => g.x), last = lanes.length - 1
+    tokens.push(
+      T(51, 0, PW / 2 + 12, 'go'), T(50, 2, c - PW / 2 - 7 - GAP, 'go'), extend(T(48, 1, c - PW / 2 - 7, 'check'), { gate: 'checks', p: 0.7 }),
+      extend(T(46, last, c - 26, 'back'), { kind: 'bug', by: 'checks', y: lanes[last] + 14, a: 0.7 }),
+      extend(T(45, 0, h - PW / 2 - 7, 'check'), { gate: 'human', p: 0.4 }), T(47, 2, (c + h) / 2, 'go'),
+      extend(T(44, 1, h - 26, 'back'), { kind: 'off', by: 'human', y: lanes[1] + 14, a: 0.7 }),
+      T(43, 2, (h + mainX) / 2 + 4, 'pass'), T(42, last, (h + mainX) / 2 + 4, 'pass'),
+    )
+    if (last > 3) tokens.push(T(49, 3, (c + h) / 2, 'go'))
+    count = { merged: 14, bugs: 0, back: 5 }
+  }
+  function stillFrame() {
+    tokens = []
+    if (mode === 'hand') stillHand(); else stillChecks()
     draw(performance.now())
+    fig.dataset.clipped = String(clipped)
   }
 
   size()
   addEventListener('resize', () => { size(); if (still) stillFrame() })
+  // Labels are measured: measure again once Figtree has loaded.
+  document.fonts?.ready.then(() => { layout(); if (still) stillFrame() })
   setMode('hand')
-  if (still) { stillFrame(); return }
+  if (still) return
 
   let last = 0, visible = true
   new IntersectionObserver(([e]) => { visible = e.isIntersecting }).observe(canvas)
