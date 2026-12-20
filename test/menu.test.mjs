@@ -13,6 +13,7 @@ test('section: posts and series under Posts, the reading list under Reading list
   assert.equal(section('/reading/'), '/reading/')
   assert.equal(section('/ai/'), '')
   assert.equal(section('/x/posts/'), '')
+  assert.equal(section('/x/reading/'), '')
 })
 
 test('siteHeader: the name, a Menu button that controls the nav, the links, then the menu script', () => {
@@ -26,6 +27,8 @@ test('siteHeader marks Posts as current on a post', () => {
 })
 
 test('the menu script toggles aria-expanded and the label, and closes on Escape', () => {
-  assert.ok(!siteHeader({ title: 'T', portfolio: '/p', path: '/' }).includes('// '))
+  const html = siteHeader({ title: 'T', portfolio: '/p', path: '/' })
+  assert.ok(!html.includes('// '))
+  assert.match(html, /<script>\S[^]*\S<\/script>$/)
   for (const part of ["button.setAttribute('aria-expanded', String(open))", "open ? 'Close' : 'Menu'", "e.key !== 'Escape'", 'button.focus()', "header.classList.add('has-menu')", "addEventListener('pageshow', () => set(false))"]) assert.ok(script.includes(part), part)
 })
