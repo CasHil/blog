@@ -84,7 +84,6 @@ main { padding-bottom: 48px; }
 @media (max-width: 639px) { .band .top-nav a[aria-current] { background: none; color: var(--cream); } }
 .hero { max-width: 1040px; margin: 0 auto; padding: 72px 20px 0; }
 .hero h1 { color: var(--cream); font-size: clamp(44px, 6.4vw, 80px); line-height: 0.98; letter-spacing: -0.025em; max-width: 9em; }
-.hero h1::after { content: ''; display: block; width: 72px; height: 6px; margin-top: 24px; border-radius: 3px; background: var(--sunflower); }
 .hero .lead { color: rgb(251 247 236 / 0.86); font-size: 20px; line-height: 1.5; max-width: 30em; margin: 24px 0 0; }
 .hero .actions { margin-top: 32px; }
 .band .button.line { border-color: rgb(251 247 236 / 0.5); color: var(--cream); }
@@ -236,10 +235,8 @@ html:has(.band) { scrollbar-gutter: auto; }
   .hero-text > * { animation: rise 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .hero-text > :nth-child(2) { animation-delay: 80ms; }
   .hero-text > :nth-child(3) { animation-delay: 200ms; }
-  .hero h1::after { animation: grow 560ms 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: left; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
 .deck-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 14px; }
 .deck-step { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--track); }
 .deck-step button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--indigo); font: 700 20px/1 var(--sans); cursor: pointer; transition: background-color 150ms var(--soft); }
