@@ -17,7 +17,7 @@ I didn't start there. Before a talk to my team I read what the people at the fro
 
 ## Typing got cheap, checking didn't
 
-By September 2026, more than 40% of pull requests on GitHub started as an agent's draft, up from 17% in March [@octoverse]. All that code goes to review. Boris Cherny said code output per engineer at Anthropic went up 200%, and that review became the bottleneck [@cherny-x]. Fiona Chen and James Stratton looked at 655 companies and found that coding agents raised lines of code by 44%, while the effect on finished work was small and only borderline significant, and the time from pull request to merge grew by 56% [@chen-stratton].
+By September 2026, more than 40% of pull requests on GitHub started as an agent's draft, up from 17% in March [@octoverse]. All that code goes to review. Anthropic says code output per engineer there grew 200% in a year, and that "code review has become a bottleneck" [@anthropic-code-review]. Fiona Chen and James Stratton looked at 655 companies and found that coding agents raised lines of code by 44%, while the effect on finished work was small and only borderline significant, and the time from pull request to merge grew by 56% [@chen-stratton].
 
 ::: vis MergeBars 1
 step: With coding agents, the wait from pull request to merge is 56% longer.
@@ -29,6 +29,8 @@ caption: With coding agents, pull requests wait 56% longer to merge. Time from p
 The code that gets through costs you later. Researchers at Carnegie Mellon followed 806 projects that adopted Cursor: commits went up 55% in the first month and the gain was gone after two months, while code complexity went up 42% and stayed there [@he-cursor]. Kristen Maevyn calls the worst kind of that debt decoherence: "locally valid but mutually incompatible or redundant models within a system" [@maevyn]. Picture a frontend halfway through moving its state to a new library, where every change has to land in both the old store and the new cache. Agents make that worse in a predictable way: they copy whichever of the two patterns they read first.
 
 So reviewing harder doesn't scale. You'd be reading more code, more slowly, and more of it would be wrong in ways that look right.
+
+And reviewing all day wears you out. Bryan Bonnet argues that agents turn writing code into something closer to reviewing and debugging it, that every agent that finishes switches your task, and that an answer that's 90% correct is a near miss whose uncertain payoff works like a variable reward: one more prompt might do it. He calls it an informed hypothesis, not a study [@bonnet].
 
 ## Three comments, three brakes
 
@@ -56,18 +58,18 @@ caption: Three review comments every agent PR reviewer knows, and the brake that
 
 A useless comment doesn't stay alone for long, because an agent learns your conventions from the code around it and copies them. Fixing it in review once doesn't help: it has to never get in.
 
-Lauren Tan ranks the places a correction can live from strongest to weakest: architecture and types, then lint rules and tests, then agent instructions, and last a human remembering it [@tan-trust]. Instructions sit low for a reason: Dex Horthy says frontier models can only follow about 150 to 200 instructions [@horthy-mlops], so every line in your instructions file spends that budget, and the agent can still skip it.
+Lauren Tan ranks the places a correction can live from strongest to weakest: the code itself, through its architecture, types, lint rules and tests, then verification, and only then prose such as agent instructions [@tan-slop]. Below all of that sits a rule nobody wrote down, which works only while someone remembers it. Instructions sit low for a reason: Dex Horthy says frontier models can only follow about 150 to 200 instructions [@horthy-mlops], so every line in your instructions file spends that budget, and the agent can still skip it.
 
 ::: vis LayerLadder 2
 props: {"stop": 1, "label": "the rule from the review comment", "stuck": "Often still at the bottom: \u201cupdate the changelog\u201d"}
 step: A rule starts as something a person has to remember.
 step: As a lint rule, CI enforces it and nobody has to remember it.
-caption: Move a rule up until a machine enforces it, and nobody has to remember it. Where a correction can live, strongest first, after Lauren Tan [@tan-trust].
+caption: Move a rule up until a machine enforces it, and nobody has to remember it. Where a correction can live, strongest first, after Lauren Tan [@tan-slop].
 :::
 
 Boris Cherny kept every review comment in a spreadsheet, and when a row had "more than three or four instances" he wrote a lint rule for it [@cherny-pe]. Matt Pocock calls it "never write the same comment twice", and in his course every rule in the coding standards file became a check or got deleted, which took the file from about 420 lines to 111 [@pocock-pr; @pocock-course].
 
-A new rule usually meets hundreds of old violations, and that's where Pocock's ratchet comes in: CI fails when the count goes up, and a daily job opens a small pull request that fixes one old case, so the count only goes down [@pocock-course]. The same trick handles decoherence. A rule that forbids new imports of the old store stops agents from copying the old pattern, and the ratchet finishes the migration one file at a time.
+A new rule usually meets hundreds of old violations, and that's where Pocock's ratchet comes in: CI fails when the count goes up, and a daily job opens a small pull request that fixes one old case, so the count only goes down [@pocock-course]. The same trick handles decoherence. A rule that forbids new imports of the old store stops agents from copying the old pattern, and the ratchet finishes the migration one file at a time. That's Kristen Maevyn's way out too: finish the transition, or back out of it. If agents turn out unable to do that repair work, she warns, we're "locked into a development model that slowly degrades our systems" [@maevyn].
 
 <!-- own -->
 I now run my own repos this way. The second time I make the same correction, the agent has to propose a check that makes it for me. The lint setup for this blog keeps a baseline of every existing finding, fails a pull request that adds one, and only lets the baseline go down.
@@ -107,7 +109,7 @@ With those brakes in place, you can stop watching. A loop needs an end state, a 
 
 Addy Osmani's test for when a loop can run unwatched: its check is cheap, runs often and is hard to fake, and when a wrong answer is expensive, a person stays in it [@osmani-factories]. The ratchet passes that test, which makes it a good first loop to leave alone.
 
-Nobody agrees yet on how far to take this. Amp dropped mandatory code review and optimises for fixing mistakes fast [@amp], while Horthy tried skipping review and wrote that "Shipping unread code spells disaster within months" [@horthy-pe].
+Nobody agrees yet on how far to take this. Amp has no mandatory code review: its changes are small, go live within minutes, and anyone can roll one back [@amp], while Horthy tried skipping review and wrote that "Shipping unread code spells disaster within months" [@horthy-pe].
 
 ## The brakes were the accelerator
 
