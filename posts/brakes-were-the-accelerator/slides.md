@@ -6,9 +6,9 @@ name: Casper Hildebrand
 date: December 2026
 ---
 
-# How to go <Marker>faster</Marker> with coding agents
+# The brakes were the <Marker>accelerator</Marker>
 
-What the teams that went fastest built first.
+Why the teams that go fastest with coding agents build their checks first.
 
 <!--
 STORY. One story any team that reviews agent PRs will recognise: agents write the first draft, and the same three review comments keep coming back. No numbers behind that: ask the room rather than claim it. Three acts (checks, review, CI), ending on the five-second moment: the brakes were the accelerator. Don't give that away here. The title sets up the expectation, speed, that the talk turns around.
@@ -145,7 +145,7 @@ clicks: 1
 # Every agent PR also runs CI, so CI fills up
 
 <div class="stat-pair">
-<Stat :value="25" suffix="x" label="more CI jobs in six months at Anthropic, who make Claude" count :at="1" />
+<Stat :value="25" suffix="×" label="more CI jobs in six months at Anthropic, who make Claude" count :at="1" />
 <CiBlocks :at="1" />
 </div>
 
@@ -286,7 +286,7 @@ Our comment stops at the lint layer, one below types, and that is where the dot 
 
 <ul class="lead">
 <li class="cross">Before: 420 lines of rules</li>
-<li class="check">After: 111 lines of text</li>
+<li class="check">After: 111 lines of rules</li>
 </ul>
 
 <!--
@@ -676,12 +676,12 @@ And for us as people (Bonnet): every rule a check enforces is one thing our atte
 
 ---
 
-# Three experiments to try in two weeks
+# Next week, turn one comment into a check
 
 <ul class="rows">
-<li><span>Checks</span> Comment lint rule, then daily cleanup</li>
-<li><span>Review</span> REVIEW.md standards, file owners</li>
-<li><span>CI</span> Mutation tests on changed files</li>
+<li><span>Pick</span> The comment you write most</li>
+<li><span>Check</span> A lint rule with a baseline</li>
+<li><span>Clean up</span> One old case a day</li>
 </ul>
 
 <!--
