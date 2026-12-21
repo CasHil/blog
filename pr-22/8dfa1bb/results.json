@@ -1,0 +1,19 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The Olaf post is on the home page and opens",
+      "path": "/",
+      "options": {},
+      "steps": [
+        "When click \"Rust didn’t make it faster by itself\"",
+        "Then see \"How a computer recognises a song\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    }
+  ]
+}
