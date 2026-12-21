@@ -1,0 +1,18 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The post links olaf-rs 0.2.0",
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "steps": [
+        "Then see \"olaf-rs 0.2.0 is the exact one\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    }
+  ]
+}
