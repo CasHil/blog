@@ -115,7 +115,26 @@ olaf-rs-embedded:
   author: Casper Hildebrand
   title: "olaf-rs: on an ESP32, Olaf can now recognise 12 hours of music instead of one track"
   category: post
-  url: https://github.com/CasHil/olaf-rs/blob/master/rust/bench/embedded/README.md
+  url: https://github.com/CasHil/olaf-rs/blob/c581710a2f2c5bf996bafb3027e16593cfa2aaab/rust/bench/embedded/README.md
   published: 2026-12-20
-  accessed: 2026-12-20
+  accessed: 2026-12-21
   note: My own repo. Measured on the desktop build of the ESP32 code path with simulated audio, not yet run on a real board.
+
+olaf-rs-experiments:
+  author: Casper Hildebrand
+  title: "olaf-rs: an ESP32 can now recognise 12 hours of music, not one song"
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/c581710a2f2c5bf996bafb3027e16593cfa2aaab/rust/EXPERIMENTS.md
+  published: 2026-12-20
+  accessed: 2026-12-21
+  note: My own repo, commit c581710. Every experiment of the speed and ESP32 climbs, kept or not, with the figures. Measured on the desktop build of the ESP32 code path with simulated audio.
+
+wang-shazam:
+  author: Avery Wang
+  title: An Industrial-Strength Audio Search Algorithm
+  category: research
+  url: https://zenodo.org/records/1416340
+  published: 2003-10-27
+  accessed: 2026-12-21
+  weak: true
+  note: The paper behind Shazam's method (ISMIR 2003). Cited for the idea only. Only the record page was checked here, not the PDF.
