@@ -1,6 +1,8 @@
 ## Summary
 
-<!-- What a visitor sees differently, and why, in one or two lines. -->
+<!-- What a visitor sees differently, and why, in one or two lines: at most 50 words
+outside code blocks; stacking and merge notes go under Merge Danger.
+Check a draft: `node lint/pr-body.ts body.md`. -->
 
 ## Criteria
 
