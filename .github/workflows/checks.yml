@@ -37,6 +37,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 lint/check_attribution.py "origin/${{ github.base_ref }}" HEAD
 
+      # TypeScript, not JavaScript: no new .js/.mjs/.cjs/.jsx files (lint/no_new_js.py).
+      - name: No new JavaScript files
+        if: github.event_name == 'pull_request'
+        run: python3 lint/no_new_js.py "origin/${{ github.base_ref }}" HEAD
+
       # Every claim is cited, every source has author, url and accessed date, every
       # post has an AI label, every figure is valid.
       - name: Sources, labels and figures
@@ -58,8 +63,8 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          node --test "test/**/*.test.mjs"
-          (cd lint && node --test "test/**/*.test.mjs")
+          node --test "test/**/*.test.{mjs,ts,mts}"
+          (cd lint && node --test "test/**/*.test.{mjs,ts,mts}")
           if [ -n "$BASE" ]; then (cd lint && pnpm run mutate -- --base "$BASE"); fi
 
       # Every page, drafts included, keeps the typography and voice rules (lint/prose-check.mjs)
