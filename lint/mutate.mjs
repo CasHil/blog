@@ -5,7 +5,7 @@
 // and names the line: write a test in test/ that catches it. Same rule as cashil.dev's
 // scripts/mutate-changed.mjs.
 //   node mutate.mjs [--base <ref>]   default base: origin/main
-// Only scripts/**/*.mjs and *.js count (not Vue components or the site's own browser code
+// Only scripts/**/*.mjs, *.js, *.ts and *.mts count (not Vue components or the site's own browser code
 // under scripts/vis or scripts/article). A truly equivalent mutant gets
 // `// Stryker disable next-line <mutator>: <reason>`.
 import { spawnSync } from 'node:child_process'
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 const here = dirname(fileURLToPath(import.meta.url))
 const repo = resolve(here, '..')
 const TARGETS = ['.']
-const SOURCE = /^scripts\/(?!vis\/|article\/)[^/]+\.m?js$/
+const SOURCE = /^scripts\/(?!vis\/|article\/)[^/]+\.m?[jt]s$/
 const base = process.argv.includes('--base') ? process.argv[process.argv.indexOf('--base') + 1] : 'origin/main'
 
 function changedRanges(target) {
@@ -40,7 +40,7 @@ function mutate(target, ranges) {
   mkdirSync(dirname(config), { recursive: true })
   writeFileSync(config, JSON.stringify({
     testRunner: 'command',
-    commandRunner: { command: 'node --test "test/**/*.test.mjs"' },
+    commandRunner: { command: 'node --test "test/**/*.test.{mjs,ts,mts}"' },
     mutate: ranges,
     ignorePatterns: ['/*', '!/scripts', '!/test', '!/package.json', '!/site.json',
       // The paths the scripts point at, so a test can see that they exist.

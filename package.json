@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/deck.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node --test \"test/**/*.test.mjs\"",
+    "test": "node --test \"test/**/*.test.{mjs,ts,mts}\"",
     "site": "node scripts/site.mjs",
     "deploy": "node scripts/publish.mjs"
   },
