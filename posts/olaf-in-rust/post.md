@@ -167,4 +167,4 @@ The bigger lesson is about the judge. An agent climbs whatever you measure, quic
 ## Try it
 
 <!-- own -->
-There are two releases. olaf-rs 0.1.0 is the exact one from the end of day one: the whole port, byte for byte the same output as the original [@olaf-rs-release]. The speed climb and the ESP32 library settings are on the main branch since, waiting for the next exact release [@olaf-rs]. olaf-next 0.2.0-next.1 is the experimental one, with the changed index format that fits a day of music on a 4 MB board [@olaf-next-release]. Neither has run on a real ESP32 yet, so that's my next step: a board, a microphone, and a judge that measures what it hears in a real room.
+There are two releases. olaf-rs 0.2.0 is the exact one: the whole port, byte for byte the same output as the original, with the speed climb and the opt-in ESP32 library settings [@olaf-rs-release]. olaf-next 0.2.0-next.1 is the experimental one, with the changed index format that fits a day of music on a 4 MB board [@olaf-next-release]. Neither has run on a real ESP32 yet, so that's my next step: a board, a microphone, and a judge that measures what it hears in a real room.
