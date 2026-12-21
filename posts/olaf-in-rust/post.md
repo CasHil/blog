@@ -1,7 +1,7 @@
 ---
 title: Rust didn't make it faster by itself
 summary: I had an agent port Olaf, an audio fingerprinter, from C to Rust, then let it climb. A faithful port ran at C's speed. The gains came from what Rust made safe to change, and from a judge strict enough to let agents change it.
-date: 2026-12-21
+date: 2026-12-20
 series: agentic
 ai: W
 tags: [rust, porting, benchmarks, olaf]
@@ -11,7 +11,7 @@ tags: [rust, porting, benchmarks, olaf]
 Olaf is Joren Six's acoustic fingerprinting system: you give it a few seconds of audio and it tells you which recording they came from. It's small, written in C, and light enough to run on a microcontroller [@olaf; @olaf-joss]. I'd worked with it at university, so I knew roughly what it does and where it struggles.
 
 <!-- own -->
-Years later I came back to it, and this post is what happened over the four days after that: an AI agent ported all of it to Rust, made it faster than the original without changing a single byte of its output, and then used the speed and space it won to make Olaf better at the job it was built for. Along the way I learned more about where speedups come from than about Rust.
+Years later I came back to it, and this post is what happened over the three days after that: an AI agent ported all of it to Rust, made it faster than the original without changing a single byte of its output, and then used the speed and space it won to make Olaf better at the job it was built for. Along the way I learned more about where speedups come from than about Rust.
 
 ## How a computer recognises a song
 
