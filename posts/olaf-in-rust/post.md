@@ -1,26 +1,17 @@
 ---
 title: Rust didn't make it faster by itself
-summary: I had an agent port the audio fingerprinter from my bachelor thesis from C to Rust, then let it climb. A faithful port ran at C's speed. The gains came from what Rust made safe to change, and from a judge strict enough to let agents change it.
-date: 2026-12-21
+summary: I had an agent port Olaf, an audio fingerprinter, from C to Rust, then let it climb. A faithful port ran at C's speed. The gains came from what Rust made safe to change, and from a judge strict enough to let agents change it.
+date: 2026-12-20
 series: agentic
 ai: W
-draft: true
 tags: [rust, porting, benchmarks, olaf]
 ---
 
 <!-- own -->
-In 2021 I spent my bachelor thesis trying to get a piece of software to recognise the songs in films. The software was Olaf, Joren Six's acoustic fingerprinting system: you give it a few seconds of audio and it tells you which recording they came from. It's small, written in C, and light enough to run on a microcontroller [@olaf; @olaf-joss].
-
-On real movie clips, with music under dialogue and sound effects, Olaf's default setup got 1 song right and missed 133. After I tuned its parameters it got 5 right, 3 wrong, and still missed 126 [@thesis]. For movie music, that was the honest answer to my research question.
-
-::: vis ThesisDots 2
-step: The default setup found 1 of the 134 songs.
-step: Tuned, it found 5, named 3 wrongly and still missed 126.
-caption: In my 2021 thesis, Olaf found 1 of 134 songs in movie clips, and 5 after tuning. One dot per clip [@thesis].
-:::
+Olaf is Joren Six's acoustic fingerprinting system: you give it a few seconds of audio and it tells you which recording they came from. It's small, written in C, and light enough to run on a microcontroller [@olaf; @olaf-joss]. I'd worked with it at university, so I knew roughly what it does and where it struggles.
 
 <!-- own -->
-Five years later I came back to Olaf, and this post is what happened over the four days after that: an AI agent ported all of it to Rust, made it faster than the original without changing a single byte of its output, and then used the speed and space it won to make Olaf better at the job it was built for. Along the way I learned more about where speedups come from than about Rust.
+Years later I came back to it, and this post is what happened over the three days after that: an AI agent ported all of it to Rust, made it faster than the original without changing a single byte of its output, and then used the speed and space it won to make Olaf better at the job it was built for. Along the way I learned more about where speedups come from than about Rust.
 
 ## How a computer recognises a song
 
@@ -47,7 +38,7 @@ Two words come back later. Recall is the share of clips a system names correctly
 Rust has become a bit of a hype in the AI world, and I kept running into impressive numbers from people who had an agent port their code to it. Then I found Rust Anything, a tool that "records what a program does, replays the same inputs against Rust and shows you where the two differ" [@rust-anything]. C is on its list of verified languages, so I wanted to see what would happen if I pointed it at code I knew well. It was my first experiment with Rust Anything, and with Rust at all.
 
 <!-- own -->
-I asked Claude Code, Anthropic's coding agent, to catch my old fork up with Olaf's main branch, port it to Rust and give me a clear before and after. Upstream had grown a lot since my thesis: on top of the C core there's now a desktop CLI in Zig, a browser build, ESP32 firmware and more. We started with the C core and its small command line tool, `olaf_c`, which is also the part my thesis used.
+I asked Claude Code, Anthropic's coding agent, to catch my old fork up with Olaf's main branch, port it to Rust and give me a clear before and after. Upstream had grown a lot since I last used it: on top of the C core there's now a desktop CLI in Zig, a browser build, ESP32 firmware and more. We started with the C core and its small command line tool, `olaf_c`, the part I knew best.
 
 The one rule was that the port had to print exactly the same bytes as the C version. That's stricter than "gives the same answers", and it's what makes the comparison honest: if both programs do exactly the same work, any difference in time is the language and the code, not a changed algorithm. It also means an index built by one can be read by the other [@olaf-rs].
 
@@ -173,5 +164,7 @@ The gains came after the port, and none of them came from the language alone. Th
 
 The bigger lesson is about the judge. An agent climbs whatever you measure, quickly and without getting bored, so the measure has to say everything you care about. Here that meant byte-identical recordings, mutation tests, false alarms next to recall, and clips no setting was tuned on. When the measure missed something, the climb found the gap: one idea gained 3 points on the tuning clips and lost 2 on the others, and the 12-hour library passed the benchmark but didn't fit the firmware's memory until someone compared the two [@olaf-rs-experiments]. Most of my work was deciding what counted as better.
 
+## Try it
+
 <!-- own -->
-And my movie clips? With the default settings the output is byte-identical, so the port finds exactly the same songs the C version did in 2021: one out of 134, five after tuning, only sooner. The library settings find far more of the clips in the new benchmark, but those are songs with noise, not songs under dialogue. Whether they'd find the music in films is the question I'd ask next, and this time I'd build the judge first.
+There are two releases. olaf-rs 0.1.0 is the exact one from the end of day one: the whole port, byte for byte the same output as the original [@olaf-rs-release]. The speed climb and the ESP32 library settings are on the main branch since, waiting for the next exact release [@olaf-rs]. olaf-next 0.2.0-next.1 is the experimental one, with the changed index format that fits a day of music on a 4 MB board [@olaf-next-release]. Neither has run on a real ESP32 yet, so that's my next step: a board, a microphone, and a judge that measures what it hears in a real room.
