@@ -4,15 +4,6 @@
 # accessed (when the claim was checked against the source), via (a secondary quote: the key
 # of the page that quoted it), note (a caveat shown under the source).
 
-thesis:
-  author: Casper Hildebrand
-  title: Analysing the performance of the OLAF framework in the context of identifying music in movies
-  category: research
-  url: https://repository.tudelft.nl/record/uuid:ea13cb1d-6498-45f4-a58c-060578709ee7
-  published: 2021-07-02
-  accessed: 2026-12-18
-  note: My bachelor thesis (TU Delft, CSE3000 Research Project), supervised by Cynthia Liem and Jaehun Kim.
-
 olaf:
   author: Joren Six
   title: "Olaf: Overly Lightweight Acoustic Fingerprinting"
@@ -138,3 +129,21 @@ wang-shazam:
   accessed: 2026-12-21
   weak: true
   note: The paper behind Shazam's method (ISMIR 2003). Cited for the idea only. Only the record page was checked here, not the PDF.
+
+olaf-rs-release:
+  author: Casper Hildebrand
+  title: olaf-rs 0.1.0
+  category: post
+  url: https://github.com/CasHil/olaf-rs/releases/tag/olaf-rs-v0.1.0
+  published: 2026-12-18
+  accessed: 2026-12-21
+  note: My own repo. The exact release from 18 December 2026, byte-identical to the original's output.
+
+olaf-next-release:
+  author: Casper Hildebrand
+  title: olaf-next 0.2.0-next.1
+  category: post
+  url: https://github.com/CasHil/olaf-rs/releases/tag/olaf-rs-v0.2.0-next.1
+  published: 2026-12-21
+  accessed: 2026-12-21
+  note: My own repo. The tag of an experimental pre-release with a lossy index format, not byte-identical to the original.
