@@ -204,9 +204,9 @@ pnpm-supply-chain:
 
 cashil-dev-proof:
   author: Casper Hildebrand
-  title: The criteria check in cashil.dev (proof/record.mjs)
+  title: The criteria check in cashil.dev (proof/record.ts)
   category: post
-  url: https://github.com/CasHil/cashil.dev/blob/main/proof/record.mjs
+  url: https://github.com/CasHil/cashil.dev/blob/main/proof/record.ts
   accessed: 2026-12-18
   note: My own code. The rule is in the function failIfAlreadyOnMain.
 
