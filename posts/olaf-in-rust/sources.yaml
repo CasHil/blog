@@ -132,12 +132,12 @@ wang-shazam:
 
 olaf-rs-release:
   author: Casper Hildebrand
-  title: olaf-rs 0.1.0
+  title: olaf-rs 0.2.0
   category: post
-  url: https://github.com/CasHil/olaf-rs/releases/tag/olaf-rs-v0.1.0
-  published: 2026-12-18
+  url: https://github.com/CasHil/olaf-rs/releases/tag/olaf-rs-v0.2.0
+  published: 2026-12-21
   accessed: 2026-12-21
-  note: My own repo. The exact release from 18 December 2026, byte-identical to the original's output.
+  note: My own repo. The exact release, byte-identical to the original's output.
 
 olaf-next-release:
   author: Casper Hildebrand
@@ -146,4 +146,4 @@ olaf-next-release:
   url: https://github.com/CasHil/olaf-rs/releases/tag/olaf-rs-v0.2.0-next.1
   published: 2026-12-21
   accessed: 2026-12-21
-  note: My own repo. The tag of an experimental pre-release with a lossy index format, not byte-identical to the original.
+  note: My own repo. An experimental pre-release with a lossy index format, not byte-identical to the original.
