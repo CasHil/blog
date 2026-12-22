@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Check the explained words of a built site's posts in a browser (scripts/progress.ts,
+// Check the explained words of a built site's posts in a browser (scripts/glossary-card.ts,
 // glossary-html.ts, site.css):
 //   node lint/glossary-check.ts <dist-dir>
 // What it holds each post with a glossary to is in README.md, "Glossary".
@@ -13,7 +13,6 @@ if (!distArg) { console.error('usage: node glossary-check.ts <dist-dir>'); proce
 const dist = resolve(distArg)
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' }
 const WIDTHS = [390, 1100, 1440]
-const HALF_A_MINUTE = 31_000
 
 const server = createServer((req, res) => {
   const path = join(dist, decodeURIComponent((req.url ?? '/').split(/[?#]/)[0]))
@@ -77,20 +76,6 @@ async function hovering(tab: Page, id: string, say: Say) {
   say((await look(tab)).cards.length > 0, `the card of "${id}" stays after the pointer left`)
 }
 
-async function remembering(tab: Page, origin: string, path: string, say: Say) {
-  const readMarks = async () => {
-    await tab.goto(origin, { waitUntil: 'load' })
-    return tab.locator(`time[data-post="${path.split('/')[2]}"] + .read-mark`).count()
-  }
-  await tab.goto(`${origin}${path}`, { waitUntil: 'load' })
-  await scrollTo(tab, '#sources', 0.5)
-  say(await readMarks() > 0, 'the post is marked Read right after jumping to its end')
-  await tab.goto(`${origin}${path}`, { waitUntil: 'load' })
-  await scrollTo(tab, '#sources', 0.5)
-  await tab.clock.fastForward(HALF_A_MINUTE)
-  say(await readMarks() !== 1, 'the home page does not mark the post Read')
-}
-
 async function withoutScript(browser: Browser, url: string, id: string, say: Say) {
   const tab = await browser.newPage({ javaScriptEnabled: false })
   await tab.goto(url, { waitUntil: 'load' })
@@ -113,7 +98,6 @@ async function checkPost(browser: Browser, origin: string, path: string, ids: st
   await reading(tab, ids, say)
   await tapping(tab, ids, say)
   if (!phone) for (const id of ids) await hovering(tab, id, say)
-  await remembering(tab, origin, path, say)
   await context.close()
   if (phone) await withoutScript(browser, `${origin}${path}`, ids[0], say)
   return problems
@@ -132,7 +116,7 @@ await browser.close()
 server.close()
 
 if (problems.length) {
-  console.error(`Glossary check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the behaviour is scripts/progress.ts, the markup scripts/glossary-html.ts, the look the glossary rules in scripts/site.css.`)
+  console.error(`Glossary check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the behaviour is scripts/glossary-card.ts, the markup scripts/glossary-html.ts, the look the glossary rules in scripts/site.css.`)
   process.exit(1)
 }
 console.log(`Glossary check: ${posts.length} posts with a glossary at ${WIDTHS.join(', ')} px: every word is marked and shows its own meaning, and nothing opens by itself.`)
