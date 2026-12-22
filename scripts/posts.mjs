@@ -97,8 +97,9 @@ export function readPosts() {
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
-// Figures that show a post's key idea on the home page (`figure:` in the frontmatter).
-export const HOME_FIGURES = ['gate']
+// Figures that show a post's key idea on the home page (`figure:` in the frontmatter). Every
+// published post has one (Casper, 22 December 2026).
+export const HOME_FIGURES = ['gate', 'race']
 
 export function readReadingList() {
   const list = yaml.load(readFileSync(join(root, 'reading-list.yaml'), 'utf8')) ?? []
@@ -147,6 +148,7 @@ export function checkPost(post) {
   const where = (line) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
   if (post.series && !config.series?.[post.series]) errors.push(`${where()}: series ${post.series} is not in site.json`)
   for (const k of ['title', 'summary', 'date']) if (!post[k]) errors.push(`${where()}: frontmatter needs ${k}`)
+  if (!post.figure && !post.draft) errors.push(`${where()}: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.mjs), add it to HOME_FIGURES in scripts/posts.mjs and name it here`)
   if (post.figure && !HOME_FIGURES.includes(post.figure)) errors.push(`${where()}: figure must be a home page figure (HOME_FIGURES in scripts/posts.mjs, drawn by scripts/home.mjs)`)
   const levels = Object.keys(config.ai?.levels ?? {})
   if (!levels.includes(post.ai)) errors.push(`${where()}: frontmatter needs ai, one of ${levels.join(', ')} (see site.json ai.levels)`)

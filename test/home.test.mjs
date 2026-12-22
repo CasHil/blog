@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DRAFT_TAG, LATEST, homeFigures, homeParts, ideaRow, postRowFor } from '../scripts/home.mjs'
+import { DRAFT_TAG, LATEST, RACE, homeFigures, homeParts, ideaRow, postRowFor, raceRatio } from '../scripts/home.mjs'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -35,9 +35,29 @@ test('an unknown figure draws nothing', () => {
 
 test('the gate figure has its controls, its caption tied to the post, and the script', () => {
   const fig = homeFigures.gate(post(4))
-  assert.ok(fig.startsWith('<figure class="gate-fig" aria-labelledby="gate-cap-p4">\n<div class="gate-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>\n<canvas aria-hidden="true"></canvas>\n'))
+  assert.ok(fig.startsWith('<figure class="gate-fig" aria-labelledby="gate-cap-p4">\n<div class="fig-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>\n<canvas aria-hidden="true"></canvas>\n'))
   assert.ok(fig.includes('<p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>\n<figcaption id="gate-cap-p4">AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?</figcaption>\n</figure>\n<script>'))
   assert.ok(fig.includes("const fig = document.querySelector('.gate-fig')"))
+})
+
+test('the race figure has a button per step with its times, a lane per language, and the script as JavaScript', () => {
+  const fig = homeFigures.race(post(5))
+  assert.ok(fig.startsWith('<figure class="race-fig" data-cores="1" aria-labelledby="race-cap-p5">'))
+  assert.ok(fig.includes('data-mode="work" data-c="379" data-rust="214" data-cores="1" data-times="0.56× C’s time." data-note="No copies, scans that stop early, lookups that are remembered." aria-pressed="false">Remove work</button>'))
+  assert.equal(fig.match(/aria-pressed="true"/g).length, 1)
+  assert.ok(fig.includes('data-lane="c"><span class="race-name">C, the original</span><span class="race-time">334 ms</span>'))
+  assert.ok(fig.includes('data-lane="rust"><span class="race-name">Rust</span><span class="race-time">338 ms</span>'))
+  assert.equal(fig.match(/class="race-core"/g).length, 5)
+  assert.ok(fig.includes('<p class="race-result is-in"><b>1.01× C’s time.</b> The same work'))
+  assert.ok(fig.includes('<figcaption id="race-cap-p5">'))
+  assert.doesNotMatch(fig, /as string|<HTMLElement>|: number/)
+})
+
+test('the race shows the ratios the Olaf post states with their sources', async () => {
+  const { readFileSync } = await import('node:fs')
+  const text = readFileSync(new URL('../posts/olaf-in-rust/post.md', import.meta.url), 'utf8')
+  assert.deepEqual(RACE.map(raceRatio), ['1.01×', '0.56×', '0.16×'])
+  for (const r of RACE) assert.ok(text.includes(raceRatio(r)), `the post doesn't state ${raceRatio(r)}`)
 })
 
 test('the home page shows the latest three posts and leaves the rest as older', () => {

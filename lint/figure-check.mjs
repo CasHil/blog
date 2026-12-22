@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Check the home page's merge gate figure in a browser: at phone and desktop width, with reduced
+// Check the home page's figures in a browser. The race (race-figure.ts): every step ends on its
+// measured times, inside the figure, and on four cores Rust finishes while C is still running.
+// The merge gate: at phone and desktop width, with reduced
 // motion (one still frame per mode), each mode shows the right gates in the right order, no label
 // overlaps another or leaves the canvas, and no pill is cut off. The rules are in gate-figure.mjs.
 //   node lint/figure-check.mjs <dist-dir>
@@ -8,6 +10,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import { gateProblems } from './gate-figure.mjs'
+import { raceProblems } from './race-figure.ts'
 
 const dist = resolve(process.argv[2] ?? '')
 if (!process.argv[2] || !existsSync(join(dist, 'index.html'))) { console.error('usage: node figure-check.mjs <dist-dir> (a built site)'); process.exit(2) }
@@ -19,6 +22,21 @@ const server = createServer((req, res) => {
   res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file))
 })
 await new Promise((r) => server.listen(0, '127.0.0.1', r))
+
+// One step of the race as the page shows it, next to what its button says it should show.
+const readRace = (page) => page.locator('.race-fig').evaluate((fig) => {
+  const { dataset } = fig.querySelector('[aria-pressed=true]')
+  const edge = fig.getBoundingClientRect()
+  const texts = [...fig.querySelectorAll('button, .race-name, .race-time, .race-result')]
+  return {
+    times: dataset.times,
+    result: fig.querySelector('.race-result').textContent,
+    lanes: [...fig.querySelectorAll('.race-lane')].map((l) => ({ time: l.querySelector('.race-time').textContent, expected: `${dataset[l.dataset.lane]} ms`, done: l.dataset.done === 'true' })),
+    cores: [...fig.querySelectorAll('[data-lane=rust] .race-core')].filter((c) => c.getBoundingClientRect().width > 0).length,
+    expectedCores: Number(dataset.cores),
+    outside: texts.filter((t) => { const r = t.getBoundingClientRect(); return r.left < edge.left - 0.5 || r.right > edge.right + 0.5 || t.scrollWidth > t.clientWidth + 1 }).map((t) => t.textContent),
+  }
+})
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 const problems = []
@@ -33,13 +51,26 @@ for (const width of [360, 390, 1366]) {
     const state = await page.locator('.gate-fig').evaluate((el) => ({ ...el.dataset }))
     problems.push(...gateProblems(mode, state).map((p) => `${width}px, ${p}`))
   }
+  const race = page.locator('.race-fig')
+  if (!await race.count()) problems.push(`${width}px: no .race-fig on the home page`)
+  else for (const button of await race.locator('[data-mode]').all()) {
+    await button.click()
+    problems.push(...raceProblems(`${width}px, ${await button.textContent()}`, await readRace(page)))
+  }
   await page.close()
 }
+// The race moves: on four cores Rust is done while C still runs.
+const moving = await browser.newPage({ viewport: { width: 390, height: 900 } })
+await moving.goto(`http://127.0.0.1:${server.address().port}/`)
+await moving.click('.race-fig [data-mode=cores]')
+await moving.waitForSelector('[data-lane=rust][data-done=true]', { timeout: 10_000 }).then(async () => {
+  if (await moving.locator('[data-lane=c]').getAttribute('data-done') === 'true') problems.push('race: C was done before Rust on four cores')
+}, () => problems.push('race: Rust never finished after a click on "Use 4 cores"'))
 await browser.close()
 server.close()
 
 if (problems.length) {
-  console.error(`Merge gate figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: scripts/hero.js; its layout() places the gates and labels.`)
+  console.error(`Home page figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the merge gate is scripts/hero.js (layout() places the gates and labels), the race is scripts/race.ts and .race-fig in scripts/site.css.`)
   process.exit(1)
 }
-console.log('Merge gate figure: right gates in both modes, no overlapping or clipped labels, no cut-off pills, at 360, 390 and 1366 px.')
+console.log('Home page figures: the race ends on its measured times, the merge gate has the right gates in both modes, no text sticks out or overlaps, at 360, 390 and 1366 px.')
