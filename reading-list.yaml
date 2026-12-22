@@ -24,7 +24,7 @@
   published: 2026-12-13
   added: 2026-12-17
   tags: [practice]
-  note: "AI-written React piles up useState flags (uploading, uploaded, cancelling) until the code is hard to follow. As an experiment he bans useState with a lint rule, so the agent has to write explicit state machines with useReducer or XState. His reason: even if we stop reviewing pull requests, people still need to understand the system to steer it."
+  note: "AI-written React piles up useState flags (uploading, uploaded, cancelling) until the code is hard to follow. As an experiment, Fitzsimons bans useState with a lint rule, so the agent has to write explicit state machines with useReducer or XState. The reason: even if we stop reviewing pull requests, people still need to understand the system to steer it."
 
 - title: A Language For Nobody
   author: Armin Ronacher
@@ -33,7 +33,7 @@
   published: 2026-12-13
   added: 2026-12-17
   tags: [languages]
-  note: "Agents now build programming languages and compilers for other agents, helped by test suites and existing implementations they can check themselves against. The code suits agents and looks repulsive to people. What he wonders about is the community: languages used to come with people who took responsibility and mentored each other, and a language you generate yourself may have a community of one."
+  note: "Agents now build programming languages and compilers for other agents, helped by test suites and existing implementations they can check themselves against. The code suits agents and looks repulsive to people. The open question is the community: languages used to come with people who took responsibility and mentored each other, and a language you generate yourself may have a community of one."
 
 - title: The case for AI systems engineering
   author: swyx
@@ -96,7 +96,7 @@
   published: 2026-08
   added: 2026-12-17
   tags: [security]
-  note: "The industry tries to control AI with sandboxes and guardrails. Yegge expects that to work against you as models get smarter, and governs his own agents with rules instead: a fence politely turns an agent away from what it isn't supposed to do. His fifty or so agents have no memory of their own, so rulings are written down as law, and over time programs enforce them."
+  note: "The industry tries to control AI with sandboxes and guardrails. Yegge expects that to work against you as models get smarter, and proposes governing agents with rules instead: a fence politely turns an agent away from what it isn't supposed to do. The fifty or so agents in Yegge's own setup have no memory of their own, so rulings are written down as law, and over time programs enforce them."
 
 - title: Software Factories, Light and Dark
   author: Addy Osmani
