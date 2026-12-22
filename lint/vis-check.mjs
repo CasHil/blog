@@ -6,13 +6,14 @@
 //   node lint/vis-check.mjs <dist-site-dir> [--only <Name>] [--frames <dir>]
 // At every settled step:
 // - text that sticks out of its pill or box, or out of the stage, or covers other text
-// - the Back and Next buttons in another place than at the other steps
-// During every step change (Back, Next, and Next on the last step), frame by frame:
-// - a blip: an element that shows although it is hidden both before and after the change, or a
-//   line drawn with round caps that shows as a dot before it has any length
-// - Next on the last step must go straight back to step 0, without playing the steps backwards
-// Every figure gets the buttons here, so each step can be checked. A post figure without `buttons:`
-// is also opened the way a reader sees it: no buttons, and it plays once from start to finish.
+// - the step lines in another place than at the other steps
+// During every step change (each step line in order, then backwards), frame by frame:
+// - a blip: an element that shows although it is hidden both at the step before and after the
+//   change, or a line drawn with round caps that shows as a dot before it has any length. Going back
+//   to an earlier line plays that step from the one before it, so anything of a later step is a blip
+// Every figure gets its step lines here, so each step can be checked. A post figure is also opened
+// the way a reader sees it: at its start before it scrolls into view, then playing once to the end,
+// with step lines only where post.md gives a `buttons:` reason.
 // Figures in a post are checked on a phone (390px, the 440px stage) and a desktop (1280px);
 // deck-only ones at desktop, which is the deck's own 980px size.
 import { createServer } from 'node:http'
@@ -40,7 +41,7 @@ function figurePage(f, asRead) {
   const post = readFileSync(join(dist, 'posts', f.slug, 'index.html'), 'utf8')
   const labels = ['', ...(f.labels.length ? f.labels : Array.from({ length: f.steps }, (_, i) => `Step ${i + 1}`))]
   const fig = `<figure class="vis" data-vis="${f.slug}/${f.name}" data-steps="${f.steps}"${asRead && !f.buttons ? '' : ' data-buttons'} data-props="${attr(f.props)}" data-labels="${attr(labels)}"><div class="vis-mount"></div><figcaption>${f.name}</figcaption></figure>`
-  return post.replace(/<article class="post">[\s\S]*<\/article>/, `<article class="post">${fig}</article>`)
+  return post.replace(/<article class="post">[\s\S]*<\/article>/, `<article class="post" style="padding-top: 2000px">${fig}</article>`)
 }
 
 const server = createServer((req, res) => {
@@ -53,8 +54,6 @@ const server = createServer((req, res) => {
 })
 await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const origin = `http://127.0.0.1:${server.address().port}`
-
-const sameVisible = (a, b) => a.length === b.length && a.every((e, i) => e.visible === b[i].visible && Math.abs(e.opacity - b[i].opacity) < 0.02 && Math.abs(e.x - b[i].x) < 0.5 && Math.abs(e.y - b[i].y) < 0.5)
 
 async function shot(tab, name) {
   if (!framesDir) return
@@ -84,12 +83,12 @@ async function change(tab, button, before, ctx) {
     }
   })
   for (const [what, [a, b]] of seen) ctx.problems.add(`${ctx.where}: blip on ${ctx.change}: ${what}, frames ${a + 1} to ${b + 1}`)
-  return { after, frames }
+  return after
 }
 
 function settledProblems(state, ctx) {
   for (const p of state.problems) ctx.problems.add(`${ctx.where} at step ${state.step}: ${p}`)
-  if (ctx.controls && JSON.stringify(state.controls) !== JSON.stringify(ctx.controls)) ctx.problems.add(`${ctx.where}: the Back and Next buttons move between steps (${JSON.stringify(ctx.controls)} at step ${ctx.controlsStep}, ${JSON.stringify(state.controls)} at step ${state.step})`)
+  if (ctx.controls && JSON.stringify(state.controls) !== JSON.stringify(ctx.controls)) ctx.problems.add(`${ctx.where}: the step lines move between steps (${JSON.stringify(ctx.controls)} at step ${ctx.controlsStep}, ${JSON.stringify(state.controls)} at step ${state.step})`)
   ctx.controls ??= state.controls
   ctx.controlsStep ??= state.step
 }
@@ -102,7 +101,8 @@ async function checkFigure(browser, f, i, width) {
   await tab.clock.runFor(1000)
   await tab.waitForSelector('.vis-stage [data-motion]', { timeout: 10000 })
   await tab.evaluate(() => document.fonts.ready)
-  await tab.clock.runFor(SETTLE)
+  // Scrolled into view it still is at step 0: the fake clock holds it there until a click.
+  await scrollTo(tab)
   const ctx = { where, problems: new Set(), controls: null, controlsStep: null, tag: '' }
   let state = await tab.evaluate(measure)
   settledProblems(state, ctx)
@@ -112,10 +112,19 @@ async function checkFigure(browser, f, i, width) {
   return [...ctx.problems]
 }
 
-// A figure without buttons, as a reader sees it: it starts over when it comes into view, plays every
-// step and stays finished.
+// Scrolls to the figure like a reader. The browser reports it in view on its own time, not on the
+// fake clock, so this waits for a report of its own, which comes after the figure's.
+async function scrollTo(tab) {
+  await tab.locator('.vis-outer').evaluate((el) => new Promise((done) => {
+    el.scrollIntoView({ block: 'center', behavior: 'instant' })
+    new IntersectionObserver(([entry]) => entry.isIntersecting && done()).observe(el)
+  }))
+}
+
+// A figure as a reader sees it: below the window it waits at its start, so nobody sees it finished
+// before it plays. In view it plays every step and stays finished.
 async function checkPlays(browser, f, i) {
-  if (f.buttons || f.where !== 'post' || !f.steps) return []
+  if (f.where !== 'post' || !f.steps) return []
   const tab = await browser.newPage({ viewport: { width: 390, height: 900 } })
   await tab.clock.install()
   // Every step the figure sets, however short it shows
@@ -126,40 +135,31 @@ async function checkPlays(browser, f, i) {
     }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-step'] })
   })
   await tab.goto(`${origin}/__vis/${i}/read/`, { waitUntil: 'load' })
-  // A tall figure starts below the middle of the window, so scroll to it like a reader. The browser
-  // reports it in view on its own time, not on the fake clock.
-  await tab.locator('.vis-outer').evaluate((el) => el.scrollIntoView({ block: 'center' }))
-  await tab.waitForFunction(() => globalThis.stepsSeen.length, null, { timeout: 5000 }).catch(() => {})
-  await tab.clock.runFor(1500 + f.steps * 2000)
+  const waits = await tab.waitForSelector('.vis-wrap[data-step="0"]', { timeout: 5000 }).catch(() => null)
+  await scrollTo(tab)
+  await tab.clock.runFor(1500 + f.steps * 3000)
   const seen = await tab.evaluate(() => globalThis.stepsSeen)
   const buttons = await tab.locator('.vis-btn').count()
   await tab.close()
-  const problems = buttons ? [`${f.slug}/${f.name}: shows ${buttons} buttons, but post.md gives no buttons: reason`] : []
+  const problems = buttons && !f.buttons ? [`${f.slug}/${f.name}: shows ${buttons} buttons, but post.md gives no buttons: reason`] : []
+  if (!waits) problems.push(`${f.slug}/${f.name}: shows its last step while it is still below the window, so it starts over in front of the reader`)
   const wanted = Array.from({ length: f.steps + 1 }, (_, n) => n).join()
   if (!seen.join().endsWith(wanted)) problems.push(`${f.slug}/${f.name}: plays steps ${seen.join()} by itself, expected it to end with ${wanted}`)
   return problems
 }
 
-async function checkSteps(tab, f, state, ctx) {
-  const { tag, where } = ctx
-  for (let s = f.steps; s > 0; s--) {
-    Object.assign(ctx, { change: `Back to step ${s - 1}`, tag: `${tag}-back${s - 1}` })
-    state = (await change(tab, 'button.vis-btn:not(.fill)', state, ctx)).after
-    settledProblems(state, ctx)
+// Every step line in order, then the earlier ones from the end back to the first.
+async function checkSteps(tab, f, start, ctx) {
+  const { tag } = ctx
+  const settled = [start]
+  const play = async (s, what) => {
+    Object.assign(ctx, { change: `${what} step ${s}`, tag: `${tag}-${what}${s}` })
+    settled[s] = await change(tab, `.vis-steps li:nth-child(${s}) .vis-btn`, settled[s - 1], ctx)
+    settledProblems(settled[s], ctx)
+    if (settled[s].step !== s) ctx.problems.add(`${ctx.where}: step line ${s} ends on step ${settled[s].step}`)
   }
-  for (let s = 0; s < f.steps; s++) {
-    Object.assign(ctx, { change: `Next to step ${s + 1}`, tag: `${tag}-next${s + 1}` })
-    state = (await change(tab, 'button.vis-btn.fill', state, ctx)).after
-    settledProblems(state, ctx)
-  }
-  if (f.steps > 0) {
-    const atEnd = state
-    Object.assign(ctx, { change: 'Next on the last step', tag: `${tag}-restart` })
-    const { after, frames } = await change(tab, 'button.vis-btn.fill', atEnd, ctx)
-    settledProblems(after, ctx)
-    if (after.step !== 0) ctx.problems.add(`${where}: Next on the last step ends on step ${after.step}, not step 0`)
-    else if (!sameVisible(frames[0].elements, after.elements)) ctx.problems.add(`${where}: Next on the last step plays the figure backwards before it starts again; it should show step 0 at once`)
-  }
+  for (let s = 1; s <= f.steps; s++) await play(s, 'play')
+  for (let s = f.steps - 1; s > 0; s--) await play(s, 'replay')
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
@@ -180,7 +180,7 @@ await browser.close()
 server.close()
 
 if (problems.length) {
-  console.error(`Figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: give the text room (a wider pill, a shorter label or a .vis-narrow rule), move a bare label off its line, route lines so they never cross, keep the buttons in one place, and show an element only when it has something to show.`)
+  console.error(`Figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: give the text room (a wider pill, a shorter label or a .vis-narrow rule), move a bare label off its line, route lines so they never cross, keep the step lines in one place, and show an element only when it has something to show.`)
   process.exit(1)
 }
-console.log(`Figure check: ${figures.length} figures played step by step, no clipped or overlapping text, no moving buttons, no blips.`)
+console.log(`Figure check: ${figures.length} figures played step by step, no clipped or overlapping text, no moving step lines, no blips.`)

@@ -1,6 +1,6 @@
 // Runs in the page (tab.evaluate), so it uses nothing from outside its own body. Measures one
 // figure: every element of the stage (shown or not, where, how opaque), the step it is on, where
-// its buttons are, and what is wrong with its text right now. Sizes are in stage pixels (the
+// its step lines are, and what is wrong with its text right now. Sizes are in stage pixels (the
 // 980px or 440px the figure was drawn for), not screen pixels.
 export function measure() {
   const stage = document.querySelector('.vis-stage')
@@ -145,13 +145,13 @@ export function measure() {
 
   // Relative to the figure, so only a change inside the figure counts.
   const wrap = stage.closest('.vis-wrap')?.getBoundingClientRect() ?? box
-  const rectOf = (sel) => {
-    const b = document.querySelector(sel)?.getBoundingClientRect()
-    return b ? [b.x - wrap.x, b.y - wrap.y, b.width, b.height].map(Math.round) : null
+  const rectOf = (el) => {
+    const b = el.getBoundingClientRect()
+    return [b.x - wrap.x, b.y - wrap.y, b.width, b.height].map(Math.round)
   }
   return {
     step: Number(document.querySelector('.vis-wrap')?.getAttribute('data-step') ?? 0),
-    controls: { back: rectOf('.vis-btn:not(.fill)'), next: rectOf('.vis-btn.fill') },
+    controls: [...document.querySelectorAll('.vis-btn')].map(rectOf),
     elements,
     problems: [...new Set(problems)],
   }

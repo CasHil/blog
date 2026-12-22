@@ -17,8 +17,8 @@
 // A post can show a deck visual (a .vue in its components/) as an interactive figure:
 //   ::: vis Decoherence 3          component name, then the number of steps (its slide's clicks)
 //   props: {"stop": 1}             optional: the props the slide passes, as JSON
-//   buttons: why stepping helps    optional: Back and Next, only when the reader learns from each
-//                                  step on its own. Without it the figure plays once by itself.
+//   buttons: why stepping helps    optional: the step lines under the figure, each plays its step when
+//                                  tapped. Only when the reader learns from each step on its own. Without it the figure plays once by itself.
 //   step: One model.               with buttons: one line per step, shown under the figure
 //   numbers: 1.56                  optional: values the figure shows that aren't in its props or component
 //   caption: What it shows. [@maevyn]
