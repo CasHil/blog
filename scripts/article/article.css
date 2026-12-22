@@ -3,7 +3,6 @@
 .vis-outer { position: relative; overflow: hidden; }
 .vis-stage { width: 980px; padding: 8px 0; transform-origin: top left; color: var(--c-indigo); font-family: var(--f-sans); }
 .vis-controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-.vis-controls.single { justify-content: flex-end; }
 /* Every step line is laid out in the same cell, so the buttons stay put however long the current one is. */
 .vis-step { display: grid; flex: 1; margin: 0; font: 400 16px/1.4 var(--f-sans); color: var(--c-indigo); }
 .vis-count { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--c-slate); margin-right: 6px; }
