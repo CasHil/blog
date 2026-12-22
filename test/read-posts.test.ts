@@ -30,7 +30,7 @@ test('readPosts lists the posts newest first with plain-string dates', () => {
 test('readPosts turns source dates into strings and the ai level into capitals', () => {
   for (const p of readPosts()) {
     assert.match(p.ai, /^[0RWX]$/)
-    for (const s of Object.values(p.sources) as any[]) {
+    for (const s of Object.values(p.sources) as { accessed: unknown; published?: unknown }[]) {
       assert.equal(typeof s.accessed, 'string')
       if (s.published != null) assert.equal(typeof s.published, 'string')
     }
