@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { glossaryErrors, terms } from '../scripts/glossary.ts'
-import { glossaryBar, glossarySection, progressScript, sideColumn } from '../scripts/glossary-html.ts'
+import { glossaryCards, progressScript } from '../scripts/glossary-html.ts'
 
 const peak = { term: 'Peak', means: 'A loud point.' }
 const recall = { term: 'Recall', means: 'Clips named <right>.' }
@@ -35,26 +35,15 @@ test('an entry needs a term and a meaning, without numbers or quotes', () => {
   for (const means of ['One of 12 points.', 'A “loud” point.', 'A "loud" point.']) assert.match(errors({ term: 'Peak', means })[0], /^posts\/olaf\/glossary.yaml: peak: means states a number or a quote/)
 })
 
-test('the button starts hidden and counts the words', () => {
-  const html = glossaryBar(terms(post()))
-  assert.match(html, /^<div class="glossary-bar" hidden><button type="button" popovertarget="glossary">Glossary <span class="count"><span data-unlocked>0<\/span> of 2<\/span><\/button><\/div>$/)
+test('each word gets a hidden card with its own meaning, escaped', () => {
+  const [recallCard, peakCard, ...rest] = glossaryCards(terms(post())).split('\n')
+  assert.equal(recallCard, '<div class="glossary-card" id="term-recall" popover role="dialog" aria-label="Recall" tabindex="-1"><dl><dt>Recall</dt><dd>Clips named &lt;right&gt;.</dd></dl></div>')
+  assert.match(peakCard, /id="term-peak" popover .*<dd>A loud point\.<\/dd>/)
+  assert.deepEqual(rest, [])
 })
 
-test('the contents come first beside the article, then the bar', () => {
-  assert.match(sideColumn('<nav></nav>', terms(post())), /^<div class="side">\n<nav><\/nav>\n<div class="glossary-bar" hidden>[\s\S]*<\/div>\n<\/div>$/)
-})
-
-test('the section holds every meaning, escaped, so it works without JavaScript', () => {
-  const html = glossarySection(terms(post()))
-  assert.match(html, /<section class="glossary" id="glossary"/)
-  assert.match(html, /<div id="term-recall" data-term="recall"><dt>Recall<\/dt><dd>Clips named &lt;right&gt;\.<\/dd><\/div>\n<div id="term-peak"/)
-})
-
-test('a post without a glossary gets no bar and no section', () => {
-  assert.equal(glossaryBar([]), '')
-  assert.equal(sideColumn('', []), '')
-  assert.equal(sideColumn('<nav></nav>', []), '<div class="side">\n<nav></nav>\n</div>')
-  assert.equal(glossarySection([]), '')
+test('a post without a glossary gets no cards', () => {
+  assert.equal(glossaryCards([]), '')
 })
 
 test('the script is plain JavaScript in a script tag', () => {
