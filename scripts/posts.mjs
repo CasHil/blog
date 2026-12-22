@@ -11,6 +11,7 @@
 //                 category is a key of categories.sources in site.json. weak: true marks a source that
 //                 isn't the primary one or wasn't checked against it (a paraphrase, someone else's
 //                 write-up, an automatic transcript): it may not be the only source of a number.
+//   glossary.yaml optional: the post's own words, <id> -> { term, means } (scripts/glossary.ts).
 //   slides.md     optional Slidev deck (theme ../../../slidev-brand/theme), with components/.
 //
 // A post can show a deck visual (a .vue in its components/) as an interactive figure:
@@ -25,6 +26,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { glossaryErrors } from './glossary.ts'
 import { slideText, smartText, wordProblems } from './prose.mjs'
 import { checkSlides } from './slide-claims.mjs'
 import { figureValues, mixedSpeeds, underivable } from './vis-numbers.mjs'
@@ -72,6 +74,8 @@ function splitFrontmatter(text, file) {
 
 export const readIfThere = (file) => (existsSync(file) ? readFileSync(file, 'utf8') : '')
 
+const readYaml = (file) => yaml.load(readIfThere(file)) ?? {}
+
 const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ''))
 
 export function readPosts() {
@@ -82,11 +86,11 @@ export function readPosts() {
       const map = join(dir, slug)
       const file = join(map, 'post.md')
       const { meta, body, offset } = splitFrontmatter(readFileSync(file, 'utf8'), file)
-      const sourcesFile = join(map, 'sources.yaml')
-      const sources = existsSync(sourcesFile) ? yaml.load(readFileSync(sourcesFile, 'utf8')) ?? {} : {}
+      const sources = readYaml(join(map, 'sources.yaml'))
       for (const s of Object.values(sources)) for (const k of ['published', 'accessed']) if (s?.[k] != null) s[k] = isoDate(s[k])
       return {
         slug, map, file, body, offset, sources,
+        glossary: readYaml(join(map, 'glossary.yaml')),
         title: meta.title, summary: meta.summary, date: isoDate(meta.date),
         draft: meta.draft === true, series: meta.series ?? null, tags: meta.tags ?? [],
         figure: meta.figure,
@@ -184,6 +188,7 @@ export function checkPost(post) {
   }
 
   if (post.deck) errors.push(...checkSlides(post))
+  errors.push(...glossaryErrors(post))
 
   for (const [k, s] of Object.entries(post.sources)) {
     const at = `posts/${post.slug}/sources.yaml: ${k}`

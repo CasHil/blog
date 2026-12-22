@@ -20,9 +20,9 @@ The program is Olaf, Joren Six's acoustic fingerprinting system: you give it a f
 
 The trick Olaf uses is the one Shazam made famous [@wang-shazam]. It works in three steps [@olaf-joss].
 
-First, it turns the sound into a picture of which pitches are loud at which moment, and keeps only the loudest points: the peaks. Noise drowns the quiet parts of that picture, but the peaks mostly survive.
+First, it turns the sound into a picture of which pitches are loud at which moment, and keeps only the loudest points: the [peaks](#term-peak). Noise drowns the quiet parts of that picture, but the peaks mostly survive.
 
-Second, it combines a few nearby peaks into a fingerprint: their pitches and the time between them, packed into one number. A song gives thousands of these numbers, and Olaf stores them in an index, each with the song it came from and when.
+Second, it combines a few nearby peaks into a [fingerprint](#term-fingerprint): their pitches and the time between them, packed into one number. A song gives thousands of these numbers, and Olaf stores them in an [index](#term-index), each with the song it came from and when.
 
 Third, to recognise a clip, it makes fingerprints of the clip in the same way and looks each one up. Most lookups find something by chance, scattered all over the index. But if the clip came from a song in the index, many of its fingerprints point to the same song at the same offset, all agreeing that the clip starts, say, 12 seconds in. That agreement is the match [@olaf-joss].
 
@@ -33,7 +33,7 @@ step: The clip's fingerprints agree on one offset, so the clip is that song, 12 
 caption: How Olaf names a clip: peaks, then fingerprints, then one offset that many fingerprints agree on. An illustration with made-up peaks [@olaf-joss].
 :::
 
-Two words come back later. Recall is the share of clips a system names correctly. A false alarm is a clip of music that isn't in the index, named as something that is. A system that wants more recall can accept weaker agreement, but then it starts naming songs it never heard.
+Two words come back later. [Recall](#term-recall) is the share of clips a system names correctly. A [false alarm](#term-false-alarm) is a clip of music that isn't in the index, named as something that is. A system that wants more recall can accept weaker agreement, but then it starts naming songs it never heard.
 
 ## Why Rust, and why this rule
 
@@ -47,7 +47,7 @@ The one rule was that the port had to print exactly the same bytes as the C vers
 
 The agent recorded the C tool with Rust Anything on 63 cases: every command, argument errors, missing and empty files, Unicode paths, streaming from stdin. Every Rust build had to replay them with the same output and exit codes. On top of that, the benchmark script refuses to time anything until both tools print identical fingerprints and query results on the full test audio [@olaf-rs].
 
-I give every speed in this post as time relative to the original: 0.5× takes half as long. The first straight port passed the replay, but it wasn't byte-identical, and it took 1.46× C's time. The agent had used a Rust FFT crate, the maths that makes the picture of pitches, and its last bits differed from Olaf's own FFT, PFFFT. So it ported PFFFT exactly. The output became identical, at 1.3× C's time. Tuning the hot loops brought it to 0.99× [@olaf-rs; @olaf-rs-first].
+I give every speed in this post as time relative to the original: 0.5× takes half as long. The first straight port passed the replay, but it wasn't [byte-identical](#term-byte-identical), and it took 1.46× C's time. The agent had used a Rust [FFT](#term-fft) crate, the maths that makes the picture of pitches, and its last bits differed from Olaf's own FFT, PFFFT. So it ported PFFFT exactly. The output became identical, at 1.3× C's time. Tuning the hot loops brought it to 0.99× [@olaf-rs; @olaf-rs-first].
 
 ## "I thought Rust usually promised gains"
 
@@ -60,7 +60,7 @@ The impressive numbers online mostly come from somewhere else. Rust Anything's o
 
 ## What Rust did make cheap
 
-The second promise is the one that paid off first. Olaf's C tool runs on one thread. In Rust the compiler refuses a data race, so the agent's next step was to fingerprint files on all cores while one thread writes the index in the original order. That pull request was merged eight minutes after the first one. It cut indexing on four cores to 0.30× C's time, and the index stayed byte-identical [@olaf-rs-parallel; @olaf-rs-day].
+The second promise is the one that paid off first. Olaf's C tool runs on one thread. In Rust the compiler refuses a [data race](#term-data-race), so the agent's next step was to fingerprint files on all cores while one thread writes the index in the original order. That pull request was merged eight minutes after the first one. It cut indexing on four cores to 0.30× C's time, and the index stayed byte-identical [@olaf-rs-parallel; @olaf-rs-day].
 
 You can do this in other languages too, and Olaf already does: its desktop CLI, written in Zig, indexes on several threads. Against that one, both on four threads, the port ends up at 0.52× the original's time instead of the 0.16× it reaches against the C tool [@olaf-rs-bench-2]. What Rust changed is how little it took to trust an agent with threads.
 
@@ -83,7 +83,7 @@ Upstream had grown a lot since I last used it: on top of the C core there's now 
 
 It became eight phases, and every one used the same trick as the first port: build the original, record what it does, and replay those recordings against the Rust build in CI. The ESP32 firmware runs in Espressif's emulator and prints the same serial output as the desktop build. The browser module only matched C bit for bit after the agent reproduced Zig's own sort, because it orders ties differently from Rust's. Upstream's own Zig test suite runs against the Rust CLI: 66 of its 68 tests pass, and the other two skip, as they do for upstream's own build on Linux [@olaf-rs-parity].
 
-From the seventh pull request on, every one also ran mutation tests on the lines it changed, which I wrote about in [my last post](/posts/brakes-were-the-accelerator/): the tool breaks the new code on purpose and checks that some test notices. They needed 12 machines at once to keep up with pull requests this big, and have since moved to a weekly run [@olaf-rs-ci; @olaf-rs-weekly].
+From the seventh pull request on, every one also ran [mutation tests](#term-mutation-test) on the lines it changed, which I wrote about in [my last post](/posts/brakes-were-the-accelerator/): the tool breaks the new code on purpose and checks that some test notices. They needed 12 machines at once to keep up with pull requests this big, and have since moved to a weekly run [@olaf-rs-ci; @olaf-rs-weekly].
 
 With every phase merged, the agent benchmarked the whole thing against the original on one machine, comparing the outputs before every timing. Two results were bad, and neither was Rust's fault. The desktop CLI was slow because its audio decoder, FFmpeg, was compiled with a different C compiler than upstream uses. With the same compiler it matched the original. The browser module was slow because one of the new loops needs vector instructions that the module doesn't have. The old loop closed most of that gap, but at 1.10× it was still behind C [@olaf-rs-bench].
 
@@ -96,7 +96,7 @@ caption: The two big gaps were a C compiler and a missing vector unit, not Rust.
 
 That was the end of day one: 19 pull requests merged, about thirteen hours after I'd asked [@olaf-rs-day].
 
-Typing speed doesn't explain that day. The agents never had to ask me what the program should do, because the original answers that question for any input you give it. The parts hardly touched each other, so the browser module, the Gabor backend and the desktop CLI were all open at the same time [@olaf-rs-day]. And nothing waited for me to read tens of thousands of lines, because the recordings had already compared them with the original.
+Typing speed doesn't explain that day. The agents never had to ask me what the program should do, because the original answers that question for any input you give it. The parts hardly touched each other, so the browser module, the [Gabor](#term-gabor) backend and the desktop CLI were all open at the same time [@olaf-rs-day]. And nothing waited for me to read tens of thousands of lines, because the recordings had already compared them with the original.
 
 <!-- own -->
 That's also the limit of the story. A port comes with its own answer key, and most work doesn't. For a new feature somebody still has to decide what right looks like before an agent can go this fast.
@@ -104,9 +104,9 @@ That's also the limit of the story. A port comes with its own answer key, and mo
 ## Letting it climb
 
 <!-- own -->
-Two days later I asked a simple question: "How can we make this faster while still being byte-identical?" That turned into a way of working I'd call agent hillclimbing, after the search method of the same name: from where you stand, take a step, keep it if it's higher, and repeat. For an agent, a step is one change to the code.
+Two days later I asked a simple question: "How can we make this faster while still being byte-identical?" That turned into a way of working I'd call [agent hillclimbing](#term-hillclimbing), after the search method of the same name: from where you stand, take a step, keep it if it's higher, and repeat. For an agent, a step is one change to the code.
 
-What makes that safe is the judge, and here the judge had three parts: the byte-identical case suites decide whether a change is allowed at all, the mutation tests decide whether the tests would notice it breaking, and the benchmark decides whether it's worth keeping. My part was the direction, in one-line messages, some sent right before I went back to sleep.
+What makes that safe is the [judge](#term-judge), and here the judge had three parts: the byte-identical case suites decide whether a change is allowed at all, the mutation tests decide whether the tests would notice it breaking, and the benchmark decides whether it's worth keeping. My part was the direction, in one-line messages, some sent right before I went back to sleep.
 
 The first round found peak picking at about half the time and the FFT at about a third. Most of the gain came from doing less: no copies of columns, a scan that stops at the first larger value, cached lookups, and no memory allocated per FFT. The engine went from 4.30 to 3.11 billion instructions for the same output. Gabor, a slower and more robust way of fingerprinting in Olaf and the one place Rust still lost to C, went from slightly behind C (1.04× to 1.07×) to well ahead of it (0.75× to 0.83×) [@olaf-rs-pr23; @olaf-rs-bench-2].
 

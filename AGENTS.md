@@ -9,6 +9,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags`, `figure` (required once published: an animation of the post's key idea on the home page, one of `HOME_FIGURES` in `scripts/posts.mjs`, see [the key idea](#the-key-idea); the home page shows the latest three posts, each with its figure) |
 | `ai-badges/` | The four [0rwx.com](https://0rwx.com) badges (public domain, CC0), inlined so they follow the text colour |
 | `posts/<slug>/sources.yaml` | Every source the post cites, by key (fields in the file's header) |
+| `posts/<slug>/glossary.yaml` | Optional: the post's own words, each with one meaning, see [the glossary](#the-glossary) |
 | `posts/<slug>/slides.md`, `components/`, `visuals.ts`, `style.css` | Optional Slidev deck in my brand (`slidev-brand/theme`; `slidev-brand` is a submodule of [CasHil/slidev-brand](https://github.com/CasHil/slidev-brand)) |
 | `reading-list.yaml` | The reading list, newest first, each item with a `category` (fields in the file's header) |
 | `site.json` | Title, domain, author, the home page hook (`hero`: the headline and the line under it), licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), the source and reading-list categories, Cloudflare project `blog` |
@@ -20,6 +21,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/shell.mjs` | The page around the content: the fonts preloaded first (the serif only on posts), the skip link, and `404.html`, which Cloudflare Pages serves with status 404 for any unknown address, tested in `test/` |
 | `scripts/menu.mjs`, `scripts/menu.js` | The header: the name and the links, which on phones (under 640px) fold into a Menu button that opens them as full-size rows (Casper, 20 December 2026); without JavaScript they stay visible. Markup tested in `test/`, behaviour in a browser by `lint/menu-check.mjs` (in CI) |
 | `scripts/prose.mjs` | Typography and voice on every built page: curly quotes, a citation attached to the word before it, a pull quote's speaker in a `<cite>`, no semicolons, no filler words ("very", "just") outside a quote, names spelled one way (Unix, Rust Anything). The build stops on any of them, and `pnpm run check` runs the word rules on source notes and slides. Other people's titles go in a `<cite>` and keep their own wording, tested in `test/` |
+| `scripts/glossary.ts`, `scripts/glossary-html.ts`, `scripts/progress.ts` | A post's glossary: its rules, its HTML, and the browser script that unlocks words and remembers in localStorage which words and posts a reader has reached. Rules and HTML tested in `test/`, behaviour in a browser by `lint/glossary-check.ts` (in CI) |
 | `scripts/sources-list.mjs` | HTML helpers and a post's sources list (in citation order) and title links, tested in `test/` |
 | `scripts/deck-public.mjs`, `scripts/deck/` | What a public deck changes from Slidev's speaker defaults: the post's title without " - Slidev", the site's favicon (inlined), no pen, recorder or presenter sync, and (the Slidev addon in `scripts/deck/`) the nav in a strip under the slide instead of over it, hidden inside the post's frame. Tested in `test/` |
 | `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
@@ -65,6 +67,12 @@ A figure with one step shows only a Replay button, so it has no `step:` line (th
 `lint/deck-check.mjs` (`pnpm run check:deck` in `lint/`, after `pnpm run site`, and in CI) opens every built deck slide by slide at its last click, on a desktop, a phone in landscape and a phone, and fails on Slidev's defaults (the " - Slidev" title, its CDN favicon, a request to another host), speaker tools in the nav, the nav over the slide, a number written with the letter x instead of ×, and text outside the slide.
 
 Before adding or changing a figure or a data slide, run the checklist in [prompts/storytelling-with-data.md](../../../prompts/storytelling-with-data.md#checklist-for-my-blog-figures-and-slides): one message as the caption, finished state visible before Start, numbers on the marks, illustrations marked as such.
+
+## The glossary
+
+A post that introduces its own words can have a `glossary.yaml` (`<id>: { term, means }`). `post.md` links each word once, where it's introduced: `[peaks](#term-peak)`. A word unlocks when the reader gets there, the end of the article unlocks the rest, and what's unlocked stays unlocked in that browser. The home page and the series pages mark a post "Read" once its end was reached. Nothing is sent anywhere.
+
+It stays quiet: a dotted line under the word, one line under the contents on a wide screen (the words too when the window is tall enough), and on a phone a button that only shows when scrolling back up or at the end. Nothing pops up by itself. Without JavaScript the whole glossary is a section after the article. Keep a meaning to one or two sentences, in the sense this post uses, and pick only words that come back later or that a developer may not know.
 
 ## Writing a post
 

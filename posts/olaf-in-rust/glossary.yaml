@@ -1,0 +1,38 @@
+# The post's own words, each with the one meaning it has here. post.md introduces each once, as a
+# link: [peaks](#term-peak). The rules are in scripts/glossary.ts.
+peak:
+  term: Peak
+  means: "A loud point in the sound: one pitch at one moment that stands out from everything around it."
+fingerprint:
+  term: Fingerprint
+  means: "A few nearby peaks packed into one number: their pitches and the time between them."
+index:
+  term: Index
+  means: "Where Olaf keeps the fingerprints of every song it knows, each with its song and time, so it can look one up quickly."
+recall:
+  term: Recall
+  means: "The share of clips a system names correctly. Higher is better."
+false-alarm:
+  term: False alarm
+  means: "A clip of music that isn't in the index, named as a song that is."
+byte-identical:
+  term: Byte-identical
+  means: "Exactly the same output, down to the last byte."
+fft:
+  term: FFT
+  means: "Fast Fourier transform: the maths that turns a sound into the pitches it's made of."
+data-race:
+  term: Data race
+  means: "Two threads use the same memory at the same time, at least one of them writes, and nothing decides who goes first."
+gabor:
+  term: Gabor
+  means: "A slower and more robust way of fingerprinting that Olaf also has."
+mutation-test:
+  term: Mutation test
+  means: "A tool breaks the code on purpose, one small change at a time, and checks that some test notices."
+hillclimbing:
+  term: Agent hillclimbing
+  means: "An agent changes one thing, keeps it if the measurement gets better, drops it if not, and repeats."
+judge:
+  term: Judge
+  means: "Whatever decides if a change stays: here the recorded cases, the mutation tests and the benchmark together."

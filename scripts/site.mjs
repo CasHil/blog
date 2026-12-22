@@ -21,6 +21,8 @@ import { DECK_INPUTS, publicSlides } from './deck-public.mjs'
 import { homeParts, postRowFor } from './home.mjs'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.mjs'
 import { smartQuotes } from './prose.mjs'
+import { terms } from './glossary.ts'
+import { glossarySection, progressScript, sideColumn } from './glossary-html.ts'
 import { siteHeader } from './menu.mjs'
 
 const require = createRequire(join(root, 'package.json'))
@@ -138,6 +140,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 <li><a href="#sources">Sources</a></li>
 </ol>
 </nav>` : ''
+  const words = terms(post)
   const deck = post.deck ? `<section class="slides" id="slides">
 <h2>The slides</h2>
 <div class="deck-frame"><iframe src="/slides/${post.slug}/" title="Slides: ${esc(post.title)}" loading="lazy" allowfullscreen></iframe></div>
@@ -159,16 +162,18 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 ${postLinks(post, order.length, aiBadge(post.ai))}
 </section>
 <div class="post-grid">
-${toc}
+${sideColumn(toc, words)}
 <div class="post-main">
-<article class="post">
+<article class="post" data-slug="${post.slug}">
 ${html}
 </article>
+${glossarySection(words)}
 ${deck}
 ${sourcesSection(post, order, uses)}
 </div>
 </div>
-${spy}`,
+${spy}
+${progressScript()}`,
   }))
 }
 
@@ -214,7 +219,8 @@ ${seriesKeys().length > 1 ? `<section class="block">\n<h2>Series</h2>\n<ul class
 ${list.slice(0, 5).map(readingRow).join('\n')}
 </ul>
 <p><a href="/reading/">The whole reading list</a></p>
-</section>`,
+</section>
+${progressScript()}`,
   }))
 }
 
@@ -265,7 +271,8 @@ function seriesPages() {
 </section>
 <ul class="list">
 ${posts.filter((p) => p.series === k).map(postRow).join('\n')}
-</ul>`,
+</ul>
+${progressScript()}`,
     }))
   }
 }

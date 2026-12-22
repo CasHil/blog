@@ -87,11 +87,12 @@ jobs:
           # rules axe can't see: 44px targets, 16px text, no sideways scroll at 320px, a focus ring on
           # everything Tab reaches, no motion with reduced motion (lint/a11y-check.mjs). Then the phone
           # menu on the same build: the links behind a 48px Menu button, full-size rows when open,
-          # Escape closes it, visible without JavaScript, no button on a wide screen (lint/menu-check.mjs).
+          # Escape closes it, visible without JavaScript, no button on a wide screen (lint/menu-check.mjs). Then a post's glossary: words unlock in
+          # reading order, stay unlocked, and never get in the way (lint/glossary-check.ts).
           - name: Accessibility and phone menu
             build: --drafts
             chromium: /usr/bin/google-chrome
-            check: node prose-check.mjs ../dist/site && node a11y-check.mjs ../dist/site && node menu-check.mjs ../dist/site
+            check: node prose-check.mjs ../dist/site && node a11y-check.mjs ../dist/site && node menu-check.mjs ../dist/site && node glossary-check.ts ../dist/site
           # Every figure played click by click on a phone and a desktop: no clipped or overlapping
           # text, no buttons that move, no blips, and Next on the last step starts over at step 0.
           # Then the home page's merge gate figure, drawn at phone and desktop width: the right gates

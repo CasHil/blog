@@ -49,3 +49,7 @@ It also fails on bare text (no pill or box of its own) that sits on a drawn line
 
 `deck-check.mjs` opens every deck of a built site (`pnpm run site`, with decks) the way a reader does: at 1366×768 every slide at its last click, a phone in landscape and a phone on the first and last slide, and the first slide in a frame like the post's. It fails on a tab title with " - Slidev" or different from the post's, a favicon that isn't the site's own, a request to another host, a speaker tool in the nav (pen, recorder, sync, exporter, and Presenter view on a phone), the nav over the slide, a number written with x instead of ×, text outside the slide, and Slidev's nav inside the post's frame. The rules are in `deck-rules.mjs`, tested in `test/deck-rules.test.mjs`. `pnpm run check:deck`.
 
+
+## Glossary
+
+`glossary-check.ts <dist-dir>` opens every post with a glossary at 390, 1200 and 1440 px and fails when a word shows before the reader got to it, when scrolling past a word doesn't unlock it or a reload locks it again, when the end leaves a word locked, when the panel opens by itself, covers the text on a wide screen or doesn't close with Escape, when a word opens more than its own meaning, when the phone button shows while scrolling down or stays hidden while scrolling up, when a post isn't marked "Read" on the home page after half a minute at its end (or is before that), and when the glossary isn't complete without JavaScript. The blog's CI runs it after the menu check.

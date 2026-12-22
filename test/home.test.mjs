@@ -12,7 +12,7 @@ const post = (n, extra = {}) => ({ slug: `p${n}`, title: `Post ${n}`, summary: `
 test('ideaRow without a figure, series or slides', () => {
   assert.equal(ideaRow(post(1), config), `<article class="idea">
 <div class="idea-text">
-<p class="when"><time datetime="2026-12-11">11 December 2026</time> · <a href="/ai/">AI collaboration</a></p>
+<p class="when"><time datetime="2026-12-11" data-post="p1">11 December 2026</time> · <a href="/ai/">AI collaboration</a></p>
 <h3><a href="/posts/p1/">Post 1</a></h3>
 <p class="sub">Idea 1</p>
 <div class="actions"><a class="button fill" href="/posts/p1/">Read the post</a></div>
@@ -110,7 +110,7 @@ test('a draft says so on its home card, after the AI label', () => {
 test('a post in a list: title, summary, date, series, slides, AI label, and Draft for a draft', () => {
   const row = postRowFor(config)
   assert.equal(row(post(1, { series: 'agentic', deck: true, draft: true, title: 'A <b>', summary: 'x & y' })),
-    '<li><a href="/posts/p1/"><span class="name">A &lt;b&gt;</span><span class="sub">x &amp; y</span><span class="when"><time datetime="2026-12-11">11 December 2026</time> · Agentic &amp; co · slides · AI collaboration <span class="draft-tag">Draft</span></span></a></li>')
+    '<li><a href="/posts/p1/"><span class="name">A &lt;b&gt;</span><span class="sub">x &amp; y</span><span class="when"><time datetime="2026-12-11" data-post="p1">11 December 2026</time> · Agentic &amp; co · slides · AI collaboration <span class="draft-tag">Draft</span></span></a></li>')
   assert.equal(row(post(2)),
-    '<li><a href="/posts/p2/"><span class="name">Post 2</span><span class="sub">Idea 2</span><span class="when"><time datetime="2026-12-12">12 December 2026</time> · AI collaboration</span></a></li>')
+    '<li><a href="/posts/p2/"><span class="name">Post 2</span><span class="sub">Idea 2</span><span class="when"><time datetime="2026-12-12" data-post="p2">12 December 2026</time> · AI collaboration</span></a></li>')
 })
