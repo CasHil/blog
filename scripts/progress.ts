@@ -43,34 +43,10 @@ function place(card: HTMLElement, word: HTMLElement) {
   card.style.top = `${(below ? rect.bottom + GAP : rect.top - GAP - height) + scrollY}px`
 }
 
-// Opens a popover while the pointer is on what it belongs to or on the popover itself. A click or
-// tap keeps it open until it's dismissed.
-function opens(popup: HTMLElement, sources: HTMLElement[], open: (source: HTMLElement) => void) {
-  let pinned = false, timer = 0
-  const later = (what: () => void, ms: number) => { clearTimeout(timer); timer = setTimeout(what, ms) }
-  const present = (source: HTMLElement) => {
-    if (!popup.matches(':popover-open')) popup.showPopover({ source } as ShowPopoverOptions)
-    open(source)
-  }
-  const leave = (e: PointerEvent) => { if (e.pointerType === 'mouse') later(() => { if (!pinned && popup.popover) popup.hidePopover() }, 250) }
-  popup.addEventListener('beforetoggle', (e) => { if ((e as ToggleEvent).newState === 'closed') pinned = false })
-  popup.addEventListener('pointerenter', () => clearTimeout(timer))
-  popup.addEventListener('pointerleave', leave)
-  for (const el of sources) {
-    el.addEventListener('click', (e) => {
-      e.preventDefault()
-      clearTimeout(timer)
-      present(el)
-      pinned = true
-      popup.focus({ preventScroll: true })
-    })
-    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !pinned) later(() => present(el), 150) })
-    el.addEventListener('pointerleave', leave)
-  }
-}
-
-// The card a word opens: its own meaning only, copied from the list.
+// The card a word opens: its own meaning only, copied from the list. It stays while the pointer is on
+// the word or the card. A click or tap keeps it open until it's dismissed.
 function setUpCard(list: HTMLElement, links: HTMLAnchorElement[], unlock: (term: string) => void) {
+  let pinned = false, timer = 0
   const card = document.createElement('div')
   card.className = 'glossary-card'
   card.popover = 'auto'
@@ -78,20 +54,36 @@ function setUpCard(list: HTMLElement, links: HTMLAnchorElement[], unlock: (term:
   card.setAttribute('role', 'dialog')
   card.setAttribute('aria-label', 'What this word means')
   document.body.append(card)
-  opens(card, links, (source) => {
-    const id = idOf(source as HTMLAnchorElement)
-    unlock(id)
+  const later = (what: () => void, ms: number) => { clearTimeout(timer); timer = setTimeout(what, ms) }
+  const open = (word: HTMLAnchorElement) => {
     const meaning = document.createElement('dl')
-    for (const el of list.querySelectorAll(`#term-${id} > *`)) meaning.append(el.cloneNode(true))
+    for (const el of list.querySelectorAll(`#term-${idOf(word)} > *`)) meaning.append(el.cloneNode(true))
     card.replaceChildren(meaning)
-    place(card, source)
-  })
+    if (!card.matches(':popover-open')) card.showPopover({ source: word } as ShowPopoverOptions)
+    unlock(idOf(word))
+    place(card, word)
+  }
+  const leave = (e: PointerEvent) => { if (e.pointerType === 'mouse') later(() => { if (!pinned) card.hidePopover() }, 250) }
+  card.addEventListener('beforetoggle', (e) => { if ((e as ToggleEvent).newState === 'closed') pinned = false })
+  card.addEventListener('pointerenter', () => clearTimeout(timer))
+  card.addEventListener('pointerleave', leave)
+  for (const word of links) {
+    word.addEventListener('click', (e) => {
+      e.preventDefault()
+      clearTimeout(timer)
+      open(word)
+      pinned = true
+      card.focus({ preventScroll: true })
+    })
+    word.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !pinned) later(() => open(word), 150) })
+    word.addEventListener('pointerleave', leave)
+  }
 }
 
 // The list: beside the text where there's room (the same width as in site.css), else a panel that
-// the button opens.
+// the button opens and closes with a click (popovertarget).
 function setUpList(list: HTMLElement, bar: HTMLElement) {
-  const wide = matchMedia('(min-width: 1360px)')
+  const wide = matchMedia('(min-width: 1200px)')
   const fit = () => {
     list.popover = wide.matches ? null : 'auto'
     list.tabIndex = wide.matches ? 0 : -1
@@ -99,7 +91,6 @@ function setUpList(list: HTMLElement, bar: HTMLElement) {
   wide.addEventListener('change', fit)
   fit()
   for (const el of [bar, ...list.querySelectorAll<HTMLElement>('[hidden]')]) el.hidden = false
-  opens(list, [...bar.querySelectorAll('button')], () => {})
 }
 
 function show(unlocked: Set<string>, links: HTMLAnchorElement[]) {
@@ -108,6 +99,20 @@ function show(unlocked: Set<string>, links: HTMLAnchorElement[]) {
   const n = document.querySelectorAll('[data-term]:not(.is-locked)').length
   for (const el of document.querySelectorAll('[data-unlocked]')) el.textContent = String(n)
   for (const el of document.querySelectorAll('.glossary-bar, .glossary')) el.classList.toggle('is-empty', n === 0)
+}
+
+// A word arrives: the marker strokes over it in the text, then its meaning settles into the list
+// (is-new, in site.css). Words that arrive together follow each other. The newest is the last in the
+// list and glides into view, unless the reader is in the list.
+function arrive(words: HTMLAnchorElement[], list: HTMLElement) {
+  words.forEach((word, i) => {
+    for (const el of [word, list.querySelector<HTMLElement>(`#term-${idOf(word)}`)]) {
+      el?.style.setProperty('--after', `${Math.min(i, 5) * 90}ms`)
+      el?.classList.add('is-new')
+    }
+  })
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!list.matches(':hover, :focus-within')) list.scrollTo({ top: list.scrollHeight, behavior: calm ? 'instant' : 'smooth' })
 }
 
 // Returns what unlocks the words the reader has reached.
@@ -124,9 +129,9 @@ function glossary(unlocked: Set<string>): (all: boolean) => void {
     const before = unlocked.size
     for (const a of links) if (all || a.getBoundingClientRect().bottom < innerHeight * 0.8) unlocked.add(idOf(a))
     if (unlocked.size === before) return
+    const fresh = links.filter((a) => a.classList.contains('is-locked') && unlocked.has(idOf(a)))
     show(unlocked, links)
-    // The newest word is the last in the list: keep it in view, unless the reader is in the list.
-    if (!list.matches(':hover, :focus-within')) list.scrollTop = list.scrollHeight
+    arrive(fresh, list)
   }
 }
 

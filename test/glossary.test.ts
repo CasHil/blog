@@ -37,7 +37,7 @@ test('an entry needs a term and a meaning, without numbers or quotes', () => {
 
 test('the button starts hidden and counts the words', () => {
   const html = glossaryBar(terms(post()))
-  assert.match(html, /^<div class="glossary-bar" hidden><button type="button" aria-haspopup="dialog" aria-controls="glossary">Glossary <span class="count"><span data-unlocked>0<\/span> of 2<\/span><\/button><\/div>$/)
+  assert.match(html, /^<div class="glossary-bar" hidden><button type="button" popovertarget="glossary">Glossary <span class="count"><span data-unlocked>0<\/span> of 2<\/span><\/button><\/div>$/)
 })
 
 test('the contents come first beside the article, then the bar', () => {

@@ -12,7 +12,7 @@ const [distArg] = process.argv.slice(2)
 if (!distArg) { console.error('usage: node glossary-check.ts <dist-dir>'); process.exit(2) }
 const dist = resolve(distArg)
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' }
-const WIDTHS = [390, 1200, 1440]
+const WIDTHS = [390, 1100, 1200, 1440]
 const HALF_A_MINUTE = 31_000
 
 const server = createServer((req, res) => {
@@ -28,6 +28,7 @@ const look = (tab: Page) => tab.evaluate(() => {
   const list = document.querySelector('#glossary')
   const box = list?.getBoundingClientRect()
   const text = document.querySelector('.post > p')?.getBoundingClientRect()
+  const bar = document.querySelector('.glossary-bar button')?.getBoundingClientRect()
   const last = [...document.querySelectorAll('#glossary [data-term]')].filter(shown).at(-1)?.getBoundingClientRect()
   return {
     unlocked: [...document.querySelectorAll('#glossary [data-term]:not(.is-locked)')].map((el) => el.getAttribute('data-term')),
@@ -36,6 +37,7 @@ const look = (tab: Page) => tab.evaluate(() => {
     card: document.querySelectorAll('.glossary-card:popover-open dd').length,
     button: shown(document.querySelector('.glossary-bar button')),
     covers: Boolean(box && text && box.width && box.right > text.left && box.left < text.right),
+    underPointer: Boolean(box && bar && box.bottom > bar.top),
     newestInView: !last || last.bottom <= innerHeight,
   }
 })
@@ -53,7 +55,7 @@ const scrollTo = async (tab: Page, selector: string, share: number) => {
 
 type Say = (when: boolean, problem: string) => void
 
-const WIDE = 1360
+const WIDE = 1200
 
 async function unlocking(tab: Page, ids: string[], width: number, say: Say) {
   const start = await look(tab)
@@ -80,12 +82,21 @@ async function tapping(tab: Page, ids: string[], say: Say) {
 // Where there's no room beside the text, the button opens every meaning so far.
 async function panel(tab: Page, phone: boolean, say: Say) {
   if (!(await look(tab)).button) { say(true, 'the button is hidden after scrolling back up'); return }
+  if (!phone) {
+    await tab.hover('.glossary-bar button')
+    await tab.clock.runFor(400)
+    if ((await look(tab)).open) { say(true, 'the panel opens on hover'); return }
+  }
   await tab.click('.glossary-bar button')
   const all = await look(tab)
-  say(!phone && all.covers, 'the panel covers the text')
+  if (!phone && all.underPointer) { say(true, 'the panel opens over its button, under the pointer'); return }
   say(all.meanings !== all.unlocked.length, `the button shows ${all.meanings} meanings for ${all.unlocked.length} unlocked words`)
   await tab.keyboard.press('Escape')
   say((await look(tab)).open, 'Escape does not close the panel')
+  if (phone) return
+  await tab.click('.glossary-bar button')
+  await tab.click('.glossary-bar button')
+  say((await look(tab)).open, 'the button does not close the panel it opened')
 }
 
 // Hovering a word shows its meaning beside it, not over it, and moving away closes it.
