@@ -8,6 +8,15 @@
 # The first entries came from the research for the December 2026 talk: read and liked,
 # but they didn't make it into the talk.
 
+- title: My 2026 in Agents
+  author: Christian Dupuis (Docker)
+  category: harness
+  url: https://www.docker.com/blog/my-2026-in-agents/
+  published: 2026-12-22
+  added: 2026-12-22
+  tags: [security, practice]
+  note: "In March, Dupuis wouldn't give AI write access to the team's GitHub repos. Now agents push code every day, because a sandbox (which Docker sells) limits what they can reach and they never hold the real credentials. Isolation alone isn't enough: agents also need their own identity, and proof of which person, agent and sandbox made each change. The work left for people is writing specs, defining done and making decisions."
+
 - title: "The path to an AI-native SDLC: where and how to start"
   author: Louis Claxton, Reshmi Krishna and Bernard Park (Anthropic)
   category: teams
