@@ -116,28 +116,6 @@ It's a job-market paper, not peer reviewed. Older drafts quoted online use diffe
 -->
 
 ---
-clicks: 3
----
-
-# Watching agents tires us more than coding did
-
-<AttentionCost />
-
-<!--
-BUT the cost isn't only time; it's people. Bryan Bonnet, an engineer at Google ("Why Agentic Coding Feels More Draining Than Manual Coding", 3 December 2026), puts research on attention next to his own experience:
-
-- Writing code by hand can become flow: one problem, small predictable results. Supervising agents keeps us in review mode all day, judging code we didn't write, which is harder than extending code we built.
-- Every agent that finishes is an interruption we didn't choose, and each switch leaves attention behind on the last task.
-- An answer that's 90% right feels like being one prompt away. It works like a near-miss on a slot machine and keeps us prompting.
-
-Say the number: in METR's study (2025), experienced developers expected AI to make them 24% faster. They took 19% longer, and afterwards still thought they'd been 20% faster. One study of early-2025 tools, but it shows how far feeling fast and being fast can drift apart.
-
-And it lands on review: Faros AI (2025, 1,255 teams) saw 98% more merged PRs and 91% more review time with high AI adoption.
-
-His own caveat: it's a hypothesis built on research, not a study of engineers using agents. His tips fit the talk: fewer agents at once, review in batches, stop after 2–3 prompts and debug it yourself, and let checks catch what they can.
--->
-
----
 layout: stats
 clicks: 1
 ---

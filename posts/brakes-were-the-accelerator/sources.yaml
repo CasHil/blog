@@ -22,15 +22,6 @@ anthropic-code-review:
   published: 2026-03-09
   accessed: 2026-12-20
 
-bonnet:
-  author: Bryan Bonnet (Google Research)
-  title: Why Agentic Coding Feels More Draining Than Manual Coding
-  category: research
-  url: https://research.google/pubs/why-agentic-coding-feels-more-draining-than-manual-coding/
-  published: 2026-12-03
-  accessed: 2026-12-20
-  note: A hypothesis built on research into attention, not a study of engineers using agents.
-
 osmani-factories:
   author: Addy Osmani
   title: Software Factories, Light and Dark
