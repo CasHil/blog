@@ -16,7 +16,9 @@
 // A post can show a deck visual (a .vue in its components/) as an interactive figure:
 //   ::: vis Decoherence 3          component name, then the number of steps (its slide's clicks)
 //   props: {"stop": 1}             optional: the props the slide passes, as JSON
-//   step: One model.               optional: one line per step, shown under the figure
+//   buttons: why stepping helps    optional: Back and Next, only when the reader learns from each
+//                                  step on its own. Without it the figure plays once by itself.
+//   step: One model.               with buttons: one line per step, shown under the figure
 //   numbers: 1.56                  optional: values the figure shows that aren't in its props or component
 //   caption: What it shows. [@maevyn]
 //   :::
@@ -39,24 +41,27 @@ const yaml = require('js-yaml')
 export const CITE = /\[@([\w-]+(?:\s*;\s*@[\w-]+)*)\]/g
 export const VIS = /^::: vis (\w+)(?: (\d+))?\n([\s\S]*?)^:::$/gm
 
-// What is wrong with a parsed ::: vis block. A figure with one step shows only a Replay button,
-// so a step line would never be seen: what it shows belongs in the caption.
+// What is wrong with a parsed ::: vis block. A figure has no buttons unless it says what stepping
+// adds (Casper, 22 December 2026). Without them it plays by itself, so a step line would never be
+// seen: what it shows belongs in the caption.
 export function visErrors(vis) {
   const errors = []
   if (!vis.caption) errors.push(`figure ${vis.name} needs a caption`)
-  if (vis.steps === 1 && vis.labels.length) errors.push(`figure ${vis.name} has one step, so it shows no step line: say it in the caption and remove the step: line`)
-  else if (vis.labels.length && vis.labels.length !== vis.steps) errors.push(`figure ${vis.name} has ${vis.steps} steps but ${vis.labels.length} step lines`)
+  if (!vis.buttons && vis.labels.length) errors.push(`figure ${vis.name} plays by itself, so it shows no step line: say it in the caption and remove the step: lines, or add buttons: with what the reader learns from stepping`)
+  if (vis.buttons && (vis.steps < 2 || !vis.labels.length)) errors.push(`figure ${vis.name} has buttons, so it needs at least two steps and a step line for each`)
+  else if (vis.buttons && vis.labels.length !== vis.steps) errors.push(`figure ${vis.name} has ${vis.steps} steps but ${vis.labels.length} step lines`)
   return errors
 }
 
-// The fields of a ::: vis block: { name, steps, props, labels, caption, numbers }.
+// The fields of a ::: vis block: { name, steps, props, labels, caption, numbers, buttons }.
 export function parseVis(name, steps, inner) {
-  const vis = { name, steps: Number(steps ?? 0), props: {}, labels: [], caption: '', numbers: [] }
+  const vis = { name, steps: Number(steps ?? 0), props: {}, labels: [], caption: '', numbers: [], buttons: '' }
   for (const line of inner.split('\n')) {
-    const m = line.match(/^(props|step|caption|numbers):\s*(.*)/)
+    const m = line.match(/^(props|step|caption|numbers|buttons):\s*(.*)/)
     if (!m) continue
     if (m[1] === 'props') vis.props = JSON.parse(m[2])
     else if (m[1] === 'step') vis.labels.push(smartText(m[2]))
+    else if (m[1] === 'buttons') vis.buttons = m[2]
     else if (m[1] === 'numbers') vis.numbers = m[2].split(/[,\s]+/).map(Number)
     else vis.caption = m[2]
   }
@@ -97,8 +102,9 @@ export function readPosts() {
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
-// Figures that show a post's key idea on the home page (`figure:` in the frontmatter).
-export const HOME_FIGURES = ['gate']
+// Figures that show a post's key idea on the home page (`figure:` in the frontmatter). Every
+// published post has one (Casper, 22 December 2026).
+export const HOME_FIGURES = ['gate', 'race']
 
 export function readReadingList() {
   const list = yaml.load(readFileSync(join(root, 'reading-list.yaml'), 'utf8')) ?? []
@@ -147,6 +153,7 @@ export function checkPost(post) {
   const where = (line) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
   if (post.series && !config.series?.[post.series]) errors.push(`${where()}: series ${post.series} is not in site.json`)
   for (const k of ['title', 'summary', 'date']) if (!post[k]) errors.push(`${where()}: frontmatter needs ${k}`)
+  if (!post.figure && !post.draft) errors.push(`${where()}: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.mjs), add it to HOME_FIGURES in scripts/posts.mjs and name it here`)
   if (post.figure && !HOME_FIGURES.includes(post.figure)) errors.push(`${where()}: figure must be a home page figure (HOME_FIGURES in scripts/posts.mjs, drawn by scripts/home.mjs)`)
   const levels = Object.keys(config.ai?.levels ?? {})
   if (!levels.includes(post.ai)) errors.push(`${where()}: frontmatter needs ai, one of ${levels.join(', ')} (see site.json ai.levels)`)

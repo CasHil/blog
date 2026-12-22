@@ -19,7 +19,7 @@ A finding names its fix. Never raise the baseline to get green; the config files
 
 ## Home page figure
 
-`figure-check.mjs <dist-dir>` opens the built home page in Chromium at 360, 390 and 1366 px with reduced motion and reads the layout the merge gate figure (`scripts/hero.js`) publishes on `.gate-fig`: with the checks first there are two gates, the human one after the checks, and in both modes no label overlaps another or leaves the canvas and no pill is cut off. The rules are in `gate-figure.mjs`, tested in `test/`. CI runs it on every PR (`.github/workflows/checks.yml`).
+`figure-check.mjs <dist-dir>` opens the built home page in Chromium at 360, 390 and 1366 px with reduced motion and reads the layout the merge gate figure (`scripts/hero.js`) publishes on `.gate-fig`: with the checks first there are two gates, the human one after the checks, and in both modes no label overlaps another or leaves the canvas and no pill is cut off. It also plays every step of the race figure (`scripts/race.ts`): each ends on its measured times inside the figure, and on four cores Rust finishes while C still runs. The rules are in `gate-figure.mjs` and `race-figure.ts`, tested in `test/`. CI runs it on every PR (`.github/workflows/checks.yml`).
 
 ## Steps that fail at random
 
@@ -43,7 +43,9 @@ Four deploys on 18 December 2026 stopped on a step that passed when run again: a
 
 `vis-check.mjs` opens every figure of a built site on a page of its own (a post's ::: vis blocks with their step lines, and the deck visuals that are only on a slide, from `vis-figures.mjs`), installs Playwright's fake clock and plays it: Back to step 0, Next to the end, and Next once more. At every settled step it fails on text that sticks out of its pill, box or the figure, text over text, and Back and Next buttons that moved. During every change it samples each frame (60 per second) and fails on an element that shows although it is hidden before and after, and on a line with round caps that shows as a dot before it has length. Next on the last step must show step 0 at once. Post figures run at 390px (the 440px stage) and 1280px; deck-only ones at 1280px, where the stage is the deck's own 980px. It caught the dot on "Agents write code faster than we can check it", the backwards replay and the overflowing pill on the decoherence slide (20 December 2026). `pnpm run check:figures` after `pnpm run site --no-decks`; `CHROMIUM_PATH` points it at a local Chromium.
 
-It also fails on bare text (no pill or box of its own) that sits on a drawn line, two straight lines that cross, text that wraps inside a box made for one line, and on a figure with one step that shows Back, a counter or a step line instead of only Replay. Those caught the label on the curve of "Agents write code faster than we can check it", the crossing lines of the decoherence slide and the dead Back button under the merge-time figure (20 December 2026).
+It also fails on bare text (no pill or box of its own) that sits on a drawn line, two straight lines that cross, text that wraps inside a box made for one line. Those caught the label on the curve of "Agents write code faster than we can check it", the crossing lines of the decoherence slide (20 December 2026).
+
+Every figure gets Back and Next in this check, so each step can be measured. A post figure without `buttons:` is also opened as a reader sees it: it must show no buttons and play from step 0 to its last step by itself.
 
 ## Decks, slide by slide
 
