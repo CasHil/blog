@@ -63,6 +63,8 @@ The number is the slide's `clicks`, and `buttons:` is optional (below); `props:`
 
 `lint/vis-check.mjs` (`pnpm run check:figures` in `lint/`, after `pnpm run site --no-decks`, and in CI) plays every figure and every deck visual click by click on a fake clock, on a phone and a desktop, and fails on text that doesn't fit its pill or covers other text, buttons that move between steps, an element that flashes up during a step change (a blip), and Next on the last step that doesn't go straight to step 0. Its errors say what to fix; `--only <Name>` checks one, `--frames <dir>` saves every frame.
 
+A caption says what the figure shows, never how or when it was measured. When a figure needs a note to be read right ("these steps come from a later run"), change the figure, for example to times relative to one baseline. Run details go in the source's `note:` in `sources.yaml`.
+
 A figure has no buttons by default: it plays its steps once when it scrolls into view and stays finished, and its caption says what it shows. Graphs never need buttons. Add `buttons: <what the reader learns from stepping>` with a `step:` line per step only when stepping really adds something (Casper, 22 December 2026). The check fails on step lines without a reason, and the reason is there for the reviewer: it isn't shown on the site.
 
 `lint/deck-check.mjs` (`pnpm run check:deck` in `lint/`, after `pnpm run site`, and in CI) opens every built deck slide by slide at its last click, on a desktop, a phone in landscape and a phone, and fails on Slidev's defaults (the " - Slidev" title, its CDN favicon, a request to another host), speaker tools in the nav, the nav over the slide, a number written with the letter x instead of ×, and text outside the slide.
