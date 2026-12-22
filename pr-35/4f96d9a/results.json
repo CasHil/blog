@@ -1,0 +1,19 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "A word in the post opens its meaning",
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "steps": [
+        "When click \"mutation tests\"",
+        "Then see \"A tool breaks the code on purpose\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    }
+  ]
+}
