@@ -46,6 +46,8 @@ export function smartQuotes(html) {
 
 // Words the posts may not use outside a quote, and names with one right spelling.
 export const FILLER = /\b(very|just|really|probably|maybe|basically|actually|I think)\b/i
+// A line this blog no longer uses, in any form: say what goes wrong instead.
+export const RETIRED = /\blooks? right\b[^.]{0,30}\bthan\b/i
 export const NAMES = { unix: 'Unix', unicode: 'Unicode', github: 'GitHub', javascript: 'JavaScript', typescript: 'TypeScript', 'rust-anything': 'Rust Anything' }
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' }
@@ -78,6 +80,7 @@ export function wordProblems(text) {
   return [
     ...each(text, /;/g, () => 'semicolon: use a full stop, a comma or a colon', own),
     ...each(text, new RegExp(FILLER.source, 'gi'), (w) => `"${w}" says nothing: cut it`, own),
+    ...each(text, new RegExp(RETIRED.source, 'gi'), () => 'a retired line: say what goes wrong, such as "it can pass every test and still be wrong"', own),
     ...each(text, names, (w) => `write ${NAMES[w]}, not ${w}`),
   ]
 }
