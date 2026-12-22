@@ -5,7 +5,7 @@
   "portfolio": "https://cashil.dev",
   "hero": {
     "title": "I stopped writing most of my code.",
-    "lead": "Agents write it now, but their code looks right far more often than it is right. So I plan, review and decide what's worth building, and that turned out to be harder than typing. This is where I write down what I learn."
+    "lead": "Agents write it now, but I still have to check that it does what I meant. So I plan, review and decide what's worth building, and that turned out to be harder than typing. This is where I write down what I learn."
   },
   "licence": {
     "name": "CC BY-NC-SA 4.0",
