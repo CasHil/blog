@@ -44,11 +44,7 @@ You'll write each of them again next week, because the agent that reads your nex
 
 <!-- own -->
 ::: vis CommentCards 3
-buttons: each comment has its own answer to read
 props: {"showAct": true}
-step: "Remove this comment": a lint rule can refuse it.
-step: "Why a second date library?": decide once which one you use, and a lint rule refuses the other.
-step: "Do we really need this test?": mutation tests can answer it.
 caption: Three review comments every agent PR reviewer knows, and the brake that makes each one unnecessary.
 :::
 
