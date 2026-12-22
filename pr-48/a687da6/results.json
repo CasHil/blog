@@ -1,0 +1,140 @@
+{
+  "version": 2,
+  "sha": "a687da603104205a0860243dec4e3afe698c9e37",
+  "baseSha": "5c0b7030331a8642630dd898925be3a79b3e31cc",
+  "preview": "https://pr-48.blog-dz9.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The reading list opens with one short sentence",
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then not see \"grouped by topic and newest first\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Expected not to see \"grouped by topic and newest first\", but it is on the page."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "The AI page explains the labels without the Unix detour",
+      "path": "/ai/",
+      "options": {},
+      "steps": [
+        "Then not see \"Unix file permissions\""
+      ],
+      "before": {
+        "clip": "2-before.gif",
+        "held": false,
+        "error": "Expected not to see \"Unix file permissions\", but it is on the page."
+      },
+      "after": {
+        "clip": "2-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-4-before.png",
+      "after": "page-4-after.png"
+    },
+    {
+      "path": "/ai/",
+      "options": {
+        "dark": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-5-before.png",
+      "after": "page-5-after.png"
+    },
+    {
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-6-before.png",
+      "after": "page-6-after.png"
+    },
+    {
+      "path": "/reading/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-7-before.png",
+      "after": "page-7-after.png"
+    },
+    {
+      "path": "/reading/",
+      "options": {
+        "dark": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-8-before.png",
+      "after": "page-8-after.png"
+    },
+    {
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-9-before.png",
+      "after": "page-9-after.png"
+    }
+  ]
+}
