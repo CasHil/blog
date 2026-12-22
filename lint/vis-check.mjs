@@ -11,6 +11,8 @@
 // - a blip: an element that shows although it is hidden both before and after the change, or a
 //   line drawn with round caps that shows as a dot before it has any length
 // - Next on the last step must go straight back to step 0, without playing the steps backwards
+// Every figure gets the buttons here, so each step can be checked. A post figure without `buttons:`
+// is also opened the way a reader sees it: no buttons, and it plays once from start to finish.
 // Figures in a post are checked on a phone (390px, the 440px stage) and a desktop (1280px);
 // deck-only ones at desktop, which is the deck's own 980px size.
 import { createServer } from 'node:http'
@@ -34,17 +36,17 @@ const figures = allFigures(root).filter((f) => existsSync(join(dist, 'posts', f.
 if (!figures.length) { console.error(`vis-check: no figures found in ${dist}. Build the site first: pnpm run site --no-decks`); process.exit(2) }
 
 const attr = (v) => JSON.stringify(v).replaceAll('&', '&amp;').replaceAll('"', '&quot;')
-function figurePage(f) {
+function figurePage(f, asRead) {
   const post = readFileSync(join(dist, 'posts', f.slug, 'index.html'), 'utf8')
   const labels = ['', ...(f.labels.length ? f.labels : Array.from({ length: f.steps }, (_, i) => `Step ${i + 1}`))]
-  const fig = `<figure class="vis" data-vis="${f.slug}/${f.name}" data-steps="${f.steps}" data-props="${attr(f.props)}" data-labels="${attr(labels)}"><div class="vis-mount"></div><figcaption>${f.name}</figcaption></figure>`
+  const fig = `<figure class="vis" data-vis="${f.slug}/${f.name}" data-steps="${f.steps}"${asRead && !f.buttons ? '' : ' data-buttons'} data-props="${attr(f.props)}" data-labels="${attr(labels)}"><div class="vis-mount"></div><figcaption>${f.name}</figcaption></figure>`
   return post.replace(/<article class="post">[\s\S]*<\/article>/, `<article class="post">${fig}</article>`)
 }
 
 const server = createServer((req, res) => {
   const path = decodeURIComponent(req.url.split(/[?#]/)[0])
-  const fig = path.match(/^\/__vis\/(\d+)\/$/)
-  if (fig) { res.writeHead(200, { 'content-type': 'text/html' }).end(figurePage(figures[Number(fig[1])])); return }
+  const fig = path.match(/^\/__vis\/(\d+)\/(read\/)?$/)
+  if (fig) { res.writeHead(200, { 'content-type': 'text/html' }).end(figurePage(figures[Number(fig[1])], Boolean(fig[2]))); return }
   const file = [join(dist, path), join(dist, path, 'index.html')].find((p) => p.startsWith(dist) && existsSync(p) && statSync(p).isFile())
   if (!file) { res.writeHead(404).end(); return }
   res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file))
@@ -105,21 +107,37 @@ async function checkFigure(browser, f, i, width) {
   let state = await tab.evaluate(measure)
   settledProblems(state, ctx)
   const tag = `${f.name}-${width}`
-  if (f.steps === 1) await checkReplay(tab, state, { ...ctx, tag })
-  else await checkSteps(tab, f, state, { ...ctx, tag })
+  await checkSteps(tab, f, state, { ...ctx, tag })
   await tab.close()
   return [...ctx.problems]
 }
 
-// A figure with one step: no Back, no counter and no step line (nothing to step through, and the
-// caption already says it), only a Replay button that plays the one step again and ends on it.
-async function checkReplay(tab, state, ctx) {
-  if (state.dead.length) ctx.problems.add(`${ctx.where}: a one-step figure shows controls that do nothing (${state.dead.join(', ')}); it gets only Replay`)
-  Object.assign(ctx, { change: 'Replay', tag: `${ctx.tag}-replay` })
-  const { after, frames } = await change(tab, 'button.vis-btn.fill', state, ctx)
-  settledProblems(after, ctx)
-  if (after.step !== 1) ctx.problems.add(`${ctx.where}: Replay ends on step ${after.step}, not on the figure's one step`)
-  if (frames.every((fr) => sameVisible(fr.elements, after.elements))) ctx.problems.add(`${ctx.where}: Replay doesn't play anything`)
+// A figure without buttons, as a reader sees it: it starts over when it comes into view, plays every
+// step and stays finished.
+async function checkPlays(browser, f, i) {
+  if (f.buttons || f.where !== 'post' || !f.steps) return []
+  const tab = await browser.newPage({ viewport: { width: 390, height: 900 } })
+  await tab.clock.install()
+  // Every step the figure sets, however short it shows
+  await tab.addInitScript(() => {
+    globalThis.stepsSeen = []
+    new MutationObserver((changes) => {
+      for (const { target } of changes) globalThis.stepsSeen.push(Number(target.getAttribute('data-step')))
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-step'] })
+  })
+  await tab.goto(`${origin}/__vis/${i}/read/`, { waitUntil: 'load' })
+  // A tall figure starts below the middle of the window, so scroll to it like a reader. The browser
+  // reports it in view on its own time, not on the fake clock.
+  await tab.locator('.vis-outer').evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  await tab.waitForFunction(() => globalThis.stepsSeen.length, null, { timeout: 5000 }).catch(() => {})
+  await tab.clock.runFor(1500 + f.steps * 2000)
+  const seen = await tab.evaluate(() => globalThis.stepsSeen)
+  const buttons = await tab.locator('.vis-btn').count()
+  await tab.close()
+  const problems = buttons ? [`${f.slug}/${f.name}: shows ${buttons} buttons, but post.md gives no buttons: reason`] : []
+  const wanted = Array.from({ length: f.steps + 1 }, (_, n) => n).join()
+  if (!seen.join().endsWith(wanted)) problems.push(`${f.slug}/${f.name}: plays steps ${seen.join()} by itself, expected it to end with ${wanted}`)
+  return problems
 }
 
 async function checkSteps(tab, f, state, ctx) {
@@ -154,6 +172,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
   for (let next = queue.shift(); next; next = queue.shift()) {
     const [n, { f, i, width }] = next
     found[n] = await checkFigure(browser, f, i, width)
+    if (width === 390) found[n].push(...await checkPlays(browser, f, i))
   }
 }))
 const problems = found.flat()

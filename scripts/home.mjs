@@ -14,7 +14,7 @@ export const LATEST = 3
 // olaf-rs's benchmarks. The post states the same three ratios with their sources.
 export const RACE = [
   { id: 'port', label: 'Port it', c: 334, rust: 338, cores: 1, note: 'The same work takes the same time in either language.' },
-  { id: 'work', label: 'Remove work', c: 379, rust: 214, cores: 1, note: 'No copies, scans that stop early, lookups that are remembered.' },
+  { id: 'work', label: 'Remove work', c: 379, rust: 214, cores: 1, note: 'No copies, scans that stop early, cached lookups.' },
   { id: 'cores', label: 'Use 4 cores', c: 379, rust: 60, cores: 4, note: 'Four recordings at a time, and one thread writes the index in order.' },
 ]
 export const raceRatio = ({ c, rust }) => `${(rust / c).toFixed(2)}×`
@@ -37,7 +37,7 @@ export const homeFigures = {
 ${raceLane('c', 'C, the original')}
 ${raceLane('rust', 'Rust')}
 <p class="race-result is-in"><b>${raceTimes(RACE[0])}</b> ${RACE[0].note}</p>
-<figcaption id="race-cap-${p.slug}">Porting a C program to Rust gave the same speed. The gains came from the steps after it, and a step only counted if the output stayed the same, byte for byte. Measured times for indexing 12 minutes of audio, played ten times slower.</figcaption>
+<figcaption id="race-cap-${p.slug}">Porting a C program to Rust gave the same speed. The gains came from the steps after it, and a step only counted if the output stayed the same, byte for byte. Measured times for indexing 12 minutes of audio, played ten times slower. The last two steps come from a later run, so C’s time differs a little.</figcaption>
 </figure>
 <script>${stripTypeScriptTypes(readFileSync(join(root, 'scripts', 'race.ts'), 'utf8'))}</script>`,
 }

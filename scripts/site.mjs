@@ -117,7 +117,7 @@ function visFigures(post, body) {
     count += 1
     const v = parseVis(name, steps, inner)
     const labels = v.labels.map((l) => l.replace(CITE, '').trim())
-    return `<figure class="vis" data-vis="${post.slug}/${v.name}" data-steps="${v.steps}" data-props="${attr(v.props)}" data-labels="${attr(['', ...labels])}">
+    return `<figure class="vis" data-vis="${post.slug}/${v.name}" data-steps="${v.steps}"${v.buttons ? ' data-buttons' : ''} data-props="${attr(v.props)}" data-labels="${attr(['', ...labels])}">
 <div class="vis-mount"><noscript>This figure needs JavaScript.</noscript></div>
 <figcaption>${esc(v.caption)}</figcaption>
 </figure>`
@@ -322,7 +322,7 @@ const shared = hashDir(theme, createHash('sha256')).update(readFileSync(join(roo
 // The controls under an embedded deck. The deck is on the same site, so the buttons send it the
 // arrow keys (that keeps Slidev's clicks), Slidev's own bar is hidden inside the frame, and the
 // counter follows the deck's address. Full screen and presenter view open the deck itself.
-const DECK_BAR = `(()=>{const f=document.querySelector('.deck-frame iframe'),at=document.querySelector('.deck-at');if(!f)return;let total='';const show=()=>{try{const w=f.contentWindow,m=w.location.hash.match(/^#\\/(\\d+)/);if(!total){const t=w.document.querySelector('nav')?.textContent.match(/\\/\\s*(\\d+)/);if(t)total=t[1]}at.textContent=(m?m[1]:'1')+(total?' / '+total:'')}catch(e){}};f.addEventListener('load',()=>{const d=f.contentDocument,st=d.createElement('style');st.textContent='.slidev-slide-container>.absolute.bottom-0.left-0{display:none!important}';d.head.append(st);f.contentWindow.addEventListener('hashchange',show);setTimeout(show,400)});document.querySelectorAll('.deck-step button').forEach((b)=>b.addEventListener('click',()=>{const w=f.contentWindow;for(const t of['keydown','keyup'])w.dispatchEvent(new w.KeyboardEvent(t,{key:b.dataset.key,code:b.dataset.key,bubbles:true}));setTimeout(show,150)}))})()`
+const DECK_BAR = `(()=>{const f=document.querySelector('.deck-frame iframe'),at=document.querySelector('.deck-at');if(!f)return;let total='';const ring=()=>f.parentElement.classList.toggle('in-use',document.activeElement===f);addEventListener('blur',ring);addEventListener('focus',ring);document.addEventListener('focusin',ring);const show=()=>{try{const w=f.contentWindow,m=w.location.hash.match(/^#\\/(\\d+)/);if(!total){const t=w.document.querySelector('nav')?.textContent.match(/\\/\\s*(\\d+)/);if(t)total=t[1]}at.textContent=(m?m[1]:'1')+(total?' / '+total:'')}catch(e){}};f.addEventListener('load',()=>{const d=f.contentDocument,st=d.createElement('style');st.textContent='.slidev-slide-container>.absolute.bottom-0.left-0{display:none!important}';d.head.append(st);f.contentWindow.addEventListener('hashchange',show);setTimeout(show,400)});document.querySelectorAll('.deck-step button').forEach((b)=>b.addEventListener('click',()=>{const w=f.contentWindow;for(const t of['keydown','keyup'])w.dispatchEvent(new w.KeyboardEvent(t,{key:b.dataset.key,code:b.dataset.key,bubbles:true}));setTimeout(show,150)}))})()`
 
 function buildDeck(post) {
   const tmp = join(post.map, '.site-slides.md')

@@ -53,7 +53,7 @@ export function allFigures(root) {
     const names = readdirSync(dir).filter((f) => f.endsWith('.vue')).map((f) => f.slice(0, -4))
     const post = readFileSync(join(posts, slug, 'post.md'), 'utf8')
     const inPost = [...post.matchAll(VIS)].map(([, name, steps, inner]) => parseVis(name, steps, inner))
-    for (const v of inPost) out.push({ slug, name: v.name, steps: v.steps, props: v.props, labels: v.labels, where: 'post' })
+    for (const v of inPost) out.push({ slug, name: v.name, steps: v.steps, props: v.props, labels: v.labels, buttons: Boolean(v.buttons), where: 'post' })
     const slides = join(posts, slug, 'slides.md')
     if (!existsSync(slides)) continue
     for (const f of deckFigures(readFileSync(slides, 'utf8'), names)) {

@@ -29,7 +29,7 @@ test('every figure: the post ones with their step lines, then the deck-only ones
   writeFileSync(join(dir, 'post.md'), '::: vis Bars 1\nstep: grows\ncaption: Bars\n:::\n')
   writeFileSync(join(dir, 'slides.md'), '---\nclicks: 1\n---\n\n<Bars />\n\n---\nclicks: 2\n---\n\n<Gap />\n\n---\n\n<Gap />\n')
   assert.deepEqual(allFigures(root), [
-    { slug: 'demo', name: 'Bars', steps: 1, props: {}, labels: ['grows'], where: 'post' },
+    { slug: 'demo', name: 'Bars', steps: 1, props: {}, labels: ['grows'], buttons: false, where: 'post' },
     { slug: 'demo', name: 'Gap', steps: 2, props: {}, labels: [], where: 'deck' },
     { slug: 'demo', name: 'Gap', steps: 0, props: {}, labels: [], where: 'deck' },
   ])

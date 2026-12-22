@@ -43,7 +43,7 @@ test('the gate figure has its controls, its caption tied to the post, and the sc
 test('the race figure has a button per step with its times, a lane per language, and the script as JavaScript', () => {
   const fig = homeFigures.race(post(5))
   assert.ok(fig.startsWith('<figure class="race-fig" data-cores="1" aria-labelledby="race-cap-p5">'))
-  assert.ok(fig.includes('data-mode="work" data-c="379" data-rust="214" data-cores="1" data-times="0.56× C’s time." data-note="No copies, scans that stop early, lookups that are remembered." aria-pressed="false">Remove work</button>'))
+  assert.ok(fig.includes('data-mode="work" data-c="379" data-rust="214" data-cores="1" data-times="0.56× C’s time." data-note="No copies, scans that stop early, cached lookups." aria-pressed="false">Remove work</button>'))
   assert.equal(fig.match(/aria-pressed="true"/g).length, 1)
   assert.ok(fig.includes('data-lane="c"><span class="race-name">C, the original</span><span class="race-time">334 ms</span>'))
   assert.ok(fig.includes('data-lane="rust"><span class="race-name">Rust</span><span class="race-time">338 ms</span>'))
