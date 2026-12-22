@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DRAFT_TAG, LATEST, RACE, homeFigures, homeParts, ideaRow, postRow, raceRatio } from '../scripts/home.mjs'
+import { DRAFT_TAG, LATEST, MAZE, RACE, homeFigures, homeParts, ideaRow, postRow, raceRatio, searchSteps } from '../scripts/home.mjs'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -48,6 +48,30 @@ test('the race figure has a button per step with its times, a lane per language,
   assert.ok(fig.includes('<p class="race-result is-in"><b>1.01× C’s time.</b> The same work'))
   assert.ok(fig.includes('<figcaption id="race-cap-p5">'))
   assert.doesNotMatch(fig, /as string|<HTMLElement>|: number/)
+})
+
+test('the maze search counts the fewest steps, and an unreachable node is never reached', () => {
+  assert.deepEqual(searchSteps({ nodes: [0, 0, 0, 0, 0], edges: [[0, 1], [2, 1], [0, 2], [2, 3]] }), [0, 1, 1, 2, Infinity])
+})
+
+test('in the maze the answer is found last, after every other place', () => {
+  const steps = searchSteps(MAZE)
+  const goal = steps.pop()
+  assert.equal(goal, 5)
+  assert.ok(steps.every((s) => s < goal))
+})
+
+test('the maze figure has both ways, a finished question first, and the script as JavaScript', () => {
+  const fig = homeFigures.maze(post(6))
+  assert.ok(fig.startsWith('<figure class="maze-fig" data-mode="ask" aria-labelledby="maze-cap-p6">'))
+  assert.equal(fig.match(/aria-pressed="true"/g).length, 1)
+  assert.ok(fig.includes('data-note="You have the answer." aria-pressed="true">Ask for the answer</button>'))
+  assert.ok(fig.includes('<path class="maze-edge" data-step="1" d="M30 130L110 75"/>'))
+  assert.ok(fig.includes('<circle class="maze-node maze-start" data-step="0" cx="30" cy="130" r="17"/><circle class="maze-node" data-step="1" cx="110" cy="75" r="10"/>'))
+  assert.ok(fig.includes('<circle class="maze-node maze-goal" data-step="5" cx="450" cy="130" r="17"/>'))
+  assert.equal(fig.match(/class="maze-edge"/g).length, MAZE.edges.length)
+  assert.ok(fig.includes('<figcaption id="maze-cap-p6">'))
+  assert.doesNotMatch(fig, /<HTMLElement>|: number/)
 })
 
 test('the race shows the ratios the Olaf post states with their sources', async () => {

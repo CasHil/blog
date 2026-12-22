@@ -156,6 +156,23 @@ main { padding-bottom: 48px; }
 .race-result.is-in { opacity: 1; }
 .race-result b { color: var(--indigo); }
 .race-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
+/* The friction figure (scripts/maze.ts): asking draws one line from the question to the answer,
+   working it out lights every place on the way. */
+.maze-fig { margin: 0; min-width: 0; }
+.maze-fig svg { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.maze-edge { stroke: rgb(31 29 82 / 0.16); stroke-width: 3; transition: stroke 320ms var(--soft); }
+.maze-edge.is-lit { stroke: var(--indigo); }
+.maze-node { fill: #d9d4cd; transition: fill 320ms var(--soft); }
+.maze-node.is-lit { fill: var(--indigo); }
+.maze-goal.is-lit { fill: var(--sunflower); }
+.maze-mark { stroke: #fbf7ec; stroke-width: 3; }
+.maze-tick { stroke: var(--indigo); }
+.maze-short { stroke: var(--indigo); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.maze-fig[data-mode="ask"][data-done="true"] .maze-short { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 500ms var(--soft); }
+.maze-result { min-height: 3em; margin: 12px 0 0; font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--indigo); opacity: 0; transition: opacity 220ms var(--soft); }
+.maze-fig[data-done="true"] .maze-result { opacity: 1; }
+.maze-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .maze-fig * { transition: none !important; } }
 @media (max-width: 639px) {
   .race-track { height: 52px; }
   .hero { padding-top: 32px; }
