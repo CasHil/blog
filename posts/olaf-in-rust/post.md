@@ -79,7 +79,7 @@ After that came four smaller changes, measured one by one, that let the processo
 
 ::: vis RatioBars 3
 props: {"max": 1.5, "steps": 3, "groups": [{"rows": [{"label": "C, olaf_c", "value": 1.0, "note": "340 ms", "kind": "orig"}, {"label": "Rust, first attempt", "value": 1.46, "note": "bytes differ", "kind": "was"}, {"label": "Rust, FFT ported exactly", "value": 1.3, "kind": "was", "at": 1}, {"label": "Rust, hot loops tuned", "value": 0.99, "note": "338 ms", "kind": "rust", "at": 1}, {"label": "Rust, several values at once", "value": 0.64, "note": "217 ms", "kind": "rust", "at": 2}, {"label": "Rust, 4 threads", "value": 0.18, "note": "61 ms", "kind": "rust", "at": 3}]}]}
-caption: The port itself only matched C. The gains came from the two changes after it, shown here on one core first and then on four. Time to fingerprint 12 minutes of audio, relative to C, shorter is faster [@olaf-rs].
+caption: The port itself only matched C. The gains came from the two changes after it, shown here on one core first and then on four. Time to fingerprint 12 minutes of audio [@olaf-rs].
 :::
 
 ## The rest of Olaf, in a day
@@ -89,13 +89,13 @@ Upstream had grown a lot since I last used it: on top of the C core there's now 
 
 It became eight phases, and every one used the same trick as the first port: build the original, record what it does, and replay those recordings against the Rust build in CI. The ESP32 firmware runs in Espressif's emulator and prints the same serial output as the desktop build. The browser module only matched C bit for bit after the agent reproduced Zig's own sort, because it orders ties differently from Rust's. Upstream's own Zig test suite runs against the Rust CLI: 66 of its 68 tests pass, and the other two skip, as they do for upstream's own build on Linux [@olaf-rs-parity].
 
-From the seventh pull request on, every one also ran [mutation tests](#term-mutation-test) on the lines it changed, which I wrote about in [my last post](/posts/brakes-were-the-accelerator/): the tool breaks the new code on purpose and checks that some test notices. They needed 12 machines at once to keep up with pull requests this big, and have since moved to a weekly run [@olaf-rs-ci; @olaf-rs-weekly].
+From the seventh pull request on, every one also ran [mutation tests](#term-mutation-test) on the lines it changed, which I wrote about in [my last post](/posts/brakes-were-the-accelerator/): the tool breaks the new code on purpose and checks that some test notices [@olaf-rs-ci].
 
 With every phase merged, the agent benchmarked the whole thing against the original on one machine, comparing the outputs before every timing. Two results were bad, and neither came from Rust itself. The desktop CLI was slow because its audio decoder, FFmpeg, was compiled with a different C compiler than upstream uses. With the same compiler it matched the original. The browser module was slow because one of the new loops needs vector instructions that the module doesn't have. The old loop closed most of that gap, but at 1.10× it was still behind C [@olaf-rs-bench].
 
 ::: vis RatioBars 2
 props: {"max": 2.0, "steps": 2, "groups": [{"title": "Desktop CLI: decode and index 16 tracks, 1 thread", "rows": [{"label": "Zig, upstream", "value": 1.0, "note": "1.21 s", "kind": "orig"}, {"label": "Rust, FFmpeg built by gcc", "value": 1.21, "note": "1.46 s", "kind": "was"}, {"label": "Rust, FFmpeg by Zig's clang", "value": 0.97, "note": "1.17 s", "kind": "rust", "at": 1}]}, {"title": "Browser module: match 12 min of audio in Node", "rows": [{"label": "C, olaf.wasm", "value": 1.0, "note": "405 ms", "kind": "orig"}, {"label": "Rust, new loop", "value": 1.89, "note": "766 ms", "kind": "was"}, {"label": "Rust, old loop", "value": 1.1, "note": "445 ms", "kind": "rust", "at": 2}]}]}
-caption: A different C compiler explains the first gap, and missing vector instructions most of the second. Median wall time against the original, outputs identical in every build [@olaf-rs-bench].
+caption: A different C compiler explains the first gap, and missing vector instructions most of the second [@olaf-rs-bench].
 :::
 
 That was the end of day one: 19 pull requests merged, about thirteen hours after I'd asked [@olaf-rs-day].
@@ -121,9 +121,8 @@ caption: Every change gets the same two questions: is the output still the same,
 Nothing on that list needs Rust. You could do the same work in C, so these gains come from having checks that let an agent try one idea after another, not from the language.
 
 ::: vis RatioBars 1
-props: {"max": 1.5, "steps": 1, "groups": [{"title": "Engine: fingerprint 12 min of audio", "rows": [{"label": "C, olaf_c", "value": 1.0, "note": "392 ms", "kind": "orig"}, {"label": "Rust, day one", "value": 0.68, "kind": "was"}, {"label": "Rust, less work", "value": 0.54, "note": "211 ms", "kind": "rust", "at": 1}, {"label": "Rust, newer CPUs' loops", "value": 0.5, "kind": "rust", "at": 1}]}, {"title": "Gabor: index with gabor-pair", "rows": [{"label": "C", "value": 1.0, "note": "1.15 s", "kind": "orig"}, {"label": "Rust, day one", "value": 1.07, "kind": "was"}, {"label": "Rust, after the climb", "value": 0.75, "note": "868 ms", "kind": "rust", "at": 1}]}, {"title": "Browser module: match 12 min of audio live", "rows": [{"label": "C, olaf.wasm", "value": 1.0, "note": "509 ms", "kind": "orig"}, {"label": "Rust, day one", "value": 1.1, "kind": "was"}, {"label": "Rust, after the climb", "value": 0.91, "note": "464 ms", "kind": "rust", "at": 1}]}]}
-numbers: 0.64, 0.92
-caption: Removing work did most of it, with the same bytes out. Time on one core relative to the original. Day one's 0.68× comes from a later, fuller benchmark than the 0.64× above, and 0.50× is calculated, not measured: 0.54× times the 0.92× of the loops for newer CPUs [@olaf-rs-bench; @olaf-rs-bench-2; @olaf-rs-experiments].
+props: {"max": 1.5, "steps": 1, "groups": [{"title": "Engine: fingerprint 12 min of audio", "rows": [{"label": "C, olaf_c", "value": 1.0, "note": "392 ms", "kind": "orig"}, {"label": "Rust, day one", "value": 0.68, "kind": "was"}, {"label": "Rust, less work", "value": 0.54, "note": "211 ms", "kind": "rust", "at": 1}]}, {"title": "Gabor: index with gabor-pair", "rows": [{"label": "C", "value": 1.0, "note": "1.15 s", "kind": "orig"}, {"label": "Rust, day one", "value": 1.07, "kind": "was"}, {"label": "Rust, after the climb", "value": 0.75, "note": "868 ms", "kind": "rust", "at": 1}]}, {"title": "Browser module: match 12 min of audio live", "rows": [{"label": "C, olaf.wasm", "value": 1.0, "note": "509 ms", "kind": "orig"}, {"label": "Rust, day one", "value": 1.1, "kind": "was"}, {"label": "Rust, after the climb", "value": 0.91, "note": "464 ms", "kind": "rust", "at": 1}]}]}
+caption: Removing work did most of it, with the same bytes out. Time on one core [@olaf-rs-bench; @olaf-rs-bench-2].
 :::
 
 The tests had a gap too. Before the first round could merge, the mutation tests showed that nothing tested peak picking directly: the recorded cases only covered it as part of the whole program. The agent added a test against a plain copy of C's algorithm, and removed a few lines that made no difference, because nothing ever read what they wrote [@olaf-rs-pr23].
@@ -146,7 +145,7 @@ To hold many recordings at all, the port got a packed index of 3 to 4.5 bytes pe
 
 ::: vis HillClimb 4
 numbers: 72.5, 92.2
-caption: Recall climbed from 72.5% to 92.2%. Each dip bought something: fewer false positives, less memory or a smaller index. A frame is a short slice of audio, and a candidate is a possible match the program is still following. A mistake in the benchmark was corrected between the sixth and seventh rows, so those two don't compare exactly [@olaf-rs-experiments].
+caption: Recall climbed from 72.5% to 92.2%. Each dip bought something: fewer false positives, less memory or a smaller index. A frame is a short slice of audio, and a candidate is a possible match the program is still following [@olaf-rs-experiments].
 :::
 
 Two moves surprised me. Cutting every peak above 3.5 kHz lost 7 points on its own, but it halved the index. The freed space went to twice as many fingerprints below 3.5 kHz, the range small speakers and microphones share, and that won back more than the cut had cost. And the clip from the microphone can be fingerprinted more densely than the library, which costs no flash at all [@olaf-rs-experiments].
