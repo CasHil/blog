@@ -22,7 +22,7 @@ Promise (Stanton, "make me care"): in 35 minutes you'll know what the teams that
 layout: statement
 ---
 
-# Agent code looks right more often than it is right
+# Agent code can pass every test and still be wrong
 
 <!--
 WHAT IS. Agents write most of the first draft now. It compiles, it reads well, the tests are green. And then someone has to review it.
