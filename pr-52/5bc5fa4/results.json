@@ -1,0 +1,164 @@
+{
+  "version": 2,
+  "sha": "5bc5fa4b0fb671cca0e1477e8f55ccd298947578",
+  "baseSha": "a9db76b451396c554b0dca834522da875cafb0c1",
+  "preview": "https://pr-52.blog-dz9.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The race needs no note on its measurements",
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When scroll to \"make it faster by itself\"",
+        "Then not see \"The last two steps come from a later run\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Expected not to see \"The last two steps come from a later run\", but it is on the page."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "The caption of the speed figure stays on its message",
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "steps": [
+        "When scroll to \"Removing work did most of it\"",
+        "Then not see \"comes from a later, fuller benchmark\""
+      ],
+      "before": {
+        "clip": "2-before.gif",
+        "held": false,
+        "error": "Expected not to see \"comes from a later, fuller benchmark\", but it is on the page."
+      },
+      "after": {
+        "clip": "2-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 3,
+      "title": "The caption of the ESP32 figure stays on its message",
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "steps": [
+        "When scroll to \"Recall climbed from 72.5%\"",
+        "Then not see \"A mistake in the benchmark was corrected\""
+      ],
+      "before": {
+        "clip": "3-before.gif",
+        "held": false,
+        "error": "Expected not to see \"A mistake in the benchmark was corrected\", but it is on the page."
+      },
+      "after": {
+        "clip": "3-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png"
+    },
+    {
+      "path": "/",
+      "options": {
+        "dark": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png"
+    },
+    {
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-3-before.png",
+      "after": "page-3-after.png"
+    },
+    {
+      "path": "/ai/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
