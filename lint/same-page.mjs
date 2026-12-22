@@ -37,6 +37,13 @@ async function bytes(fetch, url) {
   return r.ok ? Buffer.from(await r.arrayBuffer()) : null
 }
 
+/** Whether a page is there. Only a 404 means it isn't: any other failure, such as a bot check (403), says nothing about it. */
+export function pageExists(status) {
+  if (status === 404) return false
+  if (status >= 200 && status < 300) return true
+  throw new Error(`the server answered ${status ?? 'nothing'}`)
+}
+
 /**
  * True when `path` on `built` and on `live` have the same HTML (apart from Cloudflare's script)
  * and load the same files with the same content. Any failed request means false: the
