@@ -168,7 +168,7 @@ The evidence that the port is right is the automated comparison with the origina
 
 ## What this says beyond Olaf
 
-Indexing the same 12 minutes of audio took the first pull request 1.01× C's time. The current release takes 0.56× on one core and 0.16× on four [@olaf-rs-first; @olaf-rs-bench-2]. Against C with settings like Rust's, one core takes 0.64× [@olaf-rs-tuned]. If you're tempted by the numbers online, ask what the original was paying for, a runtime or a slow startup. Good C has neither.
+Indexing the same 12 minutes of audio took the first pull request 1.01× C's time. The current release takes 0.56× on one core and 0.16× on four [@olaf-rs-first; @olaf-rs-bench-2]. If you're tempted by the numbers online, ask what the original was paying for, a runtime or a slow startup. Good C has neither.
 
 The bigger lesson is about what you measure. An agent improves whatever number you give it, so the checks have to cover everything you care about. Here that meant byte-identical recordings, mutation tests, false positives next to recall, and clips no setting was tuned on. Those last clips caught an idea that gained 3 points on the tuning clips and lost 2 on the others. The benchmark did miss something: the 12-hour library passed it, but didn't fit the memory the firmware had set aside [@olaf-rs-experiments]. Most of my work was deciding what counted as better.
 
