@@ -77,7 +77,7 @@ ${band ? `<div class="band">\n${header}\n${band}\n</div>` : header}
 ${content}
 </main>
 <footer class="foot">
-<p>Written by <a href="${config.portfolio}">${esc(config.author)}</a>. Every claim links to its source, and every post says <a href="/ai/">how much AI</a> went into it. Text and slides are licensed <a class="nowrap" href="${config.licence.url}" rel="license">${esc(config.licence.name)}</a>, and quotes belong to the people quoted. <a href="/feed.xml">Feed</a>.</p>
+<p>Written by <a href="${config.portfolio}">${esc(config.author)}</a>. Text and slides are licensed <a class="nowrap" href="${config.licence.url}" rel="license">${esc(config.licence.name)}</a>, and quotes belong to the people quoted. <a href="/feed.xml">Feed</a>.</p>
 </footer>
 </body>
 </html>
