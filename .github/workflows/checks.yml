@@ -63,46 +63,66 @@ jobs:
           node --test "test/**/*.test.{mjs,ts,mts}"
           (cd lint && node --test "test/**/*.test.{mjs,ts,mts}")
 
-      # Every page, drafts included, keeps the typography and voice rules (lint/prose-check.mjs)
-      # and passes axe (WCAG 2.2 AA and best practices) and the phone
-      # rules axe can't see: 44px targets, 16px text, no sideways scroll at 320px, a focus ring on
-      # everything Tab reaches, no motion with reduced motion (lint/a11y-check.mjs). Then the phone
-      # menu on the same build: the links behind a 48px Menu button, full-size rows when open,
-      # Escape closes it, visible without JavaScript, no button on a wide screen (lint/menu-check.mjs).
-      - name: Accessibility and phone menu
-        env:
-          CHROMIUM_PATH: /usr/bin/google-chrome
-        run: |
-          pnpm --dir slidev-brand/theme install --no-lockfile
-          pnpm run site --drafts
-          node lint/prose-check.mjs dist/site
-          node lint/a11y-check.mjs dist/site
-          node lint/menu-check.mjs dist/site
-
-      # Every figure played click by click on a phone and a desktop: no clipped or overlapping
-      # text, no buttons that move, no blips, and Next on the last step starts over at step 0.
-      # Then the home page's merge gate figure, drawn at phone and desktop width: the right gates
-      # in each mode, no overlapping or clipped labels, no cut-off pills.
-      - name: Figures, click by click, and the home page figure
-        run: |
-          pnpm --dir slidev-brand/theme install --no-lockfile
-          pnpm run site --no-decks
-          cd lint
-          pnpm exec playwright-core install --with-deps chromium
-          pnpm run check:figures
-          node figure-check.mjs ../dist/site
-
-      # Every public deck as a reader opens it: the post's title and the site's favicon, nothing
-      # from other hosts, no speaker tools in the nav, a nav that never covers a slide, × not x.
-      - name: Decks, slide by slide
-        run: |
-          pnpm run site
-          cd lint
-          pnpm run check:deck
-
       - name: Scan for secrets
         env:
           GITLEAKS_VERSION: 8.30.0
         run: |
           curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" git . -c .gitleaks.toml --no-banner
+
+  # What a reader sees, on a built site: three jobs next to each other, so the slowest one
+  # sets the time instead of the sum.
+  site:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Every page, drafts included, keeps the typography and voice rules (lint/prose-check.mjs)
+          # and passes axe (WCAG 2.2 AA and best practices) and the phone
+          # rules axe can't see: 44px targets, 16px text, no sideways scroll at 320px, a focus ring on
+          # everything Tab reaches, no motion with reduced motion (lint/a11y-check.mjs). Then the phone
+          # menu on the same build: the links behind a 48px Menu button, full-size rows when open,
+          # Escape closes it, visible without JavaScript, no button on a wide screen (lint/menu-check.mjs).
+          - name: Accessibility and phone menu
+            build: --drafts
+            check: node prose-check.mjs ../dist/site && node a11y-check.mjs ../dist/site && node menu-check.mjs ../dist/site
+          # Every figure played click by click on a phone and a desktop: no clipped or overlapping
+          # text, no buttons that move, no blips, and Next on the last step starts over at step 0.
+          # Then the home page's merge gate figure, drawn at phone and desktop width: the right gates
+          # in each mode, no overlapping or clipped labels, no cut-off pills.
+          - name: Figures, click by click, and the home page figure
+            build: --no-decks
+            check: pnpm run check:figures && node figure-check.mjs ../dist/site
+          # Every public deck as a reader opens it: the post's title and the site's favicon, nothing
+          # from other hosts, no speaker tools in the nav, a nav that never covers a slide, × not x.
+          - name: Decks, slide by slide
+            build: ""
+            check: pnpm run check:deck
+    env:
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            lint/pnpm-lock.yaml
+      - name: Build the site
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir lint install --frozen-lockfile
+          pnpm --dir slidev-brand/theme install --no-lockfile
+          pnpm run site ${{ matrix.build }}
+      - name: Check
+        working-directory: lint
+        run: ${{ matrix.check }}
