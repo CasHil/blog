@@ -4,8 +4,8 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { retryOnce, retrySyncOnce } from '../retry.mjs'
-import { assetsOf, samePage, stripInjected } from '../same-page.mjs'
-import { promote } from '../staging.mjs'
+import { assetsOf, pageExists, samePage, stripInjected } from '../same-page.mjs'
+import { productionOf, promote } from '../staging.mjs'
 
 const timeout = () => Object.assign(new Error('page.goto: Timeout 30000ms exceeded.\nCall log: …'), { name: 'TimeoutError' })
 const quiet = () => {}
@@ -76,6 +76,18 @@ test('promote: an upload that fails twice is reported, not retried a third time'
   const wrangler = () => { calls++; return { status: 1, stdout: '', stderr: '' } }
   assert.deepEqual(promote({ wrangler, dist: stagedDist(sha), project: 'blog', sha, label: 'blog' }), { ok: false, message: 'uploading to production failed' })
   assert.equal(calls, 2)
+})
+
+test('productionOf: the live site is compared at its Pages address, not behind the domain\'s bot check', () => {
+  assert.equal(productionOf('https://staging.blog-dz9.pages.dev'), 'https://blog-dz9.pages.dev')
+})
+
+test('pageExists: only a 404 is a new page, a bot check is a failure', () => {
+  assert.equal(pageExists(200), true)
+  assert.equal(pageExists(299), true)
+  assert.equal(pageExists(404), false)
+  for (const status of [199, 300, 403, 503]) assert.throws(() => pageExists(status), { message: `the server answered ${status}` })
+  assert.throws(() => pageExists(undefined), { message: 'the server answered nothing' })
 })
 
 // samePage: skip the screenshot when nothing about the page changed

@@ -6,7 +6,7 @@
 // that every page on the list was meant to change.
 //   node lint/site-compare.mjs <dist-dir> <staging-url> <live-url> [--out dir] [--skip /slides/]
 // A page whose HTML and files are identical on both is skipped without a screenshot
-// (same-page.mjs). A screenshot that fails twice puts the page under "Not compared" in
+// (same-page.mjs). A page that doesn't load or a screenshot that fails twice puts the page under "Not compared" in
 // the report instead of stopping the run (retry.mjs).
 // Pages are the .html files in <dist-dir>; --skip leaves out a path prefix (the decks,
 // which site-check.mjs already checks slide by slide). Default --out: <dist-dir>/../changes.
@@ -15,7 +15,7 @@ import { join, relative, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import pixelmatch from 'pixelmatch'
 import { retryOnce } from './retry.mjs'
-import { samePage } from './same-page.mjs'
+import { pageExists, samePage } from './same-page.mjs'
 import { PNG } from 'pngjs'
 
 const VIEWPORT = { width: 1280, height: 900 }
@@ -23,8 +23,8 @@ const TABS = 4
 const MIN_CHANGED = 0.0005
 
 async function shoot(tab, url) {
-  const response = await tab.goto(url, { waitUntil: 'load' }).catch(() => null)
-  if (!response || !response.ok()) return null
+  const response = await tab.goto(url, { waitUntil: 'load' })
+  if (!pageExists(response?.status())) return null
   await tab.evaluate(() => document.fonts.ready)
   await tab.waitForTimeout(300)
   return PNG.sync.read(await tab.screenshot({ fullPage: true, animations: 'disabled' }))
@@ -105,5 +105,5 @@ const missed = changes.filter((c) => c.notCompared)
 const differ = changes.filter((c) => !c.notCompared)
 console.log(`Before/after: ${differ.length} of ${total} pages on ${built} look different from ${live}.`)
 for (const { path, isNew } of differ) console.log(`  ${path}${isNew ? ' (new page)' : ''}`)
-if (missed.length) console.log(`Not compared (${missed.length}), the screenshot failed twice; open these yourself:\n${missed.map((c) => `  ${c.path} (${c.notCompared})`).join('\n')}`)
+if (missed.length) console.log(`Not compared (${missed.length}), the page or its screenshot failed twice; open these yourself:\n${missed.map((c) => `  ${c.path} (${c.notCompared})`).join('\n')}`)
 if (changes.length) console.log(`Side by side: ${join(out, 'index.html')}`)
