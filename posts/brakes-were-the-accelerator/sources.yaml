@@ -206,9 +206,9 @@ cashil-dev-proof:
   author: Casper Hildebrand
   title: The criteria check in cashil.dev (proof/record.ts)
   category: post
-  url: https://github.com/CasHil/cashil.dev/blob/main/proof/record.ts
+  url: https://github.com/CasHil/cashil.dev/blob/e988cbcc0bc8b58f246a93a13cfe891261436389/proof/record.ts
   accessed: 2026-12-18
-  note: My own code. The rule is in the function failIfAlreadyOnMain.
+  note: My own code, commit e988cbc. The rule is in the function failIfAlreadyOnMain.
 
 olaf-rs:
   author: Casper Hildebrand
