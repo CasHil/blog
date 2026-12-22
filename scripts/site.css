@@ -281,7 +281,6 @@ main { padding-bottom: 48px; }
 .src-index { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0 0 8px; font-size: 16px; }
 .src-index a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--indigo); }
 .src-index a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
-.src-index .count { margin-left: 6px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .rl-index { margin: -32px 0 32px; }
 .rl-group { scroll-margin-top: 24px; }
 
