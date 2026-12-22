@@ -147,3 +147,11 @@ olaf-next-release:
   published: 2026-12-21
   accessed: 2026-12-21
   note: My own repo. An experimental pre-release with a lossy index format, not byte-identical to the original.
+
+olaf-demo:
+  author: Casper Hildebrand
+  title: Olaf in your browser
+  category: post
+  url: https://olaf.cashil.dev
+  accessed: 2026-12-22
+  note: My own demo site, built from olaf-rs's browser modules.
