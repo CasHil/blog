@@ -11,7 +11,7 @@ import { enter, useClickTimeline } from '../visuals'
 const rows = [
   { label: "Upstream's ESP32 settings", recall: 72.5, note: '', kind: 'orig', at: 0 },
   { label: 'Triplets instead of pairs', recall: 81.4, note: '', kind: 'rust', at: 1 },
-  { label: '+ 60 fingerprints per frame', recall: 92.8, note: 'false alarms', kind: 'bad', at: 1 },
+  { label: '+ 60 fingerprints per frame', recall: 92.8, note: 'false positives', kind: 'bad', at: 1 },
   { label: '+ at least 5 must match', recall: 91.9, note: '', kind: 'rust', at: 1 },
   { label: '+ candidates kept 4 s', recall: 89.2, note: 'for RAM', kind: 'rust', at: 2 },
   { label: '+ store 20 per frame', recall: 85.3, note: 'for flash', kind: 'rust', at: 2 },
@@ -64,7 +64,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 <style>
 .vis-stage.vis-narrow .climb .row { grid-template-columns: 1fr; gap: 2px; }
 .vis-stage.vis-narrow .climb .lab { text-align: left; font-size: 17px; }
-.vis-stage.vis-narrow .climb .track { margin-right: 165px; height: 22px; }
+.vis-stage.vis-narrow .climb .track { margin-right: 190px; height: 22px; }
 .vis-stage.vis-narrow .climb .bar { height: 22px; }
 .vis-stage.vis-narrow .climb .head { font-size: 16px; }
 </style>

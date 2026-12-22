@@ -238,6 +238,8 @@ main { padding-bottom: 48px; }
 .slides h2 { margin-top: 56px; }
 .slides p { color: var(--muted); font-size: 16px; }
 .deck-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--indigo); }
+/* Tab into the deck moves the focus to its own page, where :focus-visible can't see it. */
+.deck-frame.in-use { outline: 3px solid var(--indigo); outline-offset: 2px; }
 .deck-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .cite { font-size: 0.68em; line-height: 0; margin-left: 1px; color: var(--muted); font-variant-numeric: tabular-nums; }

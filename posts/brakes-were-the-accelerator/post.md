@@ -46,6 +46,7 @@ You'll write each of them again next week, because the agent that reads your nex
 
 <!-- own -->
 ::: vis CommentCards 3
+buttons: each comment has its own answer to read
 props: {"showAct": true}
 step: "Remove this comment": a lint rule can refuse it.
 step: "Why a second date library?": decide once which one you use, and a lint rule refuses the other.
@@ -61,8 +62,6 @@ Lauren Tan ranks the places a correction can live from strongest to weakest: the
 
 ::: vis LayerLadder 2
 props: {"stop": 1, "label": "the rule from the review comment", "stuck": "Often still at the bottom: \u201cupdate the changelog\u201d"}
-step: A rule starts as something a person has to remember.
-step: As a lint rule, CI enforces it and nobody has to remember it.
 caption: Move a rule up until a machine enforces it, and nobody has to remember it. Where a correction can live, strongest first, after Lauren Tan [@tan-slop].
 :::
 
@@ -86,9 +85,6 @@ Then the agent proves its work before you look. Simon Willison: "Eyeballing ever
 Review works best in layers, cheapest first: checks cost CPU, an AI reviewer costs tokens, and a person costs attention, so a person only sees what the cheaper layers let through [@pocock-pr]. Cap the AI rounds, though: an early review loop at Anthropic ran more than 50 rounds overnight [@anthropic-ci].
 
 ::: vis ReviewLayers 3
-step: Checks catch what a machine can.
-step: An AI reviewer catches more, for tokens.
-step: A person only sees what's left.
 caption: The cheap layers filter first, so a person only reviews what's left. After Matt Pocock [@pocock-pr]. The dots are an illustration.
 :::
 
