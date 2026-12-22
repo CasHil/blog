@@ -113,9 +113,6 @@ main { padding-bottom: 48px; }
 .hero { max-width: 1040px; margin: 0 auto; padding: 72px 20px 0; }
 .hero h1 { color: var(--cream); font-size: clamp(44px, 6.4vw, 80px); line-height: 0.98; letter-spacing: -0.025em; max-width: 9em; }
 .hero .lead { color: rgb(251 247 236 / 0.86); font-size: 20px; line-height: 1.5; max-width: 30em; margin: 24px 0 0; }
-.hero .actions { margin-top: 32px; }
-.band .button.line { border-color: rgb(251 247 236 / 0.5); color: var(--cream); }
-.band .button.line:hover { background: rgb(251 247 236 / 0.08); }
 .band a { text-decoration-color: var(--sunflower); }
 /* The latest three posts, each with its key idea: what it says, and a live figure when the post
    has one (`figure:` in its frontmatter). A sample of what the blog is (NN/g homepage
@@ -126,7 +123,6 @@ main { padding-bottom: 48px; }
 .idea + .idea { padding-top: 40px; }
 @media (min-width: 960px) { .idea.has-fig { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 48px; align-items: center; } }
 .idea .when { margin: 0 0 10px; font-size: 16px; color: var(--muted); }
-.idea .when a { color: var(--muted); white-space: nowrap; }
 .idea:last-child { border-bottom: 0; }
 .idea h3 { margin: 0; font-size: 32px; line-height: 1.1; }
 .idea h3 a { color: var(--indigo); text-decoration: none; }
