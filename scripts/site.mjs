@@ -191,7 +191,7 @@ function aiPage() {
     path: '/ai/',
     content: `<section class="intro-panel">
 <h1>How much AI</h1>
-<p class="lead">Every post carries a label that says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>, which names them after Unix file permissions: can the AI read the work, write it, or does it run the whole thing.</p>
+<p class="lead">Every post says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>.</p>
 </section>
 <ul class="ai-levels">
 ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name">${esc(aiLevels[k].label)}</p><p>${esc(aiLevels[k].means)}</p></div></li>`).join('\n')}
@@ -244,7 +244,7 @@ function reading() {
     path: '/reading/',
     content: `<section class="intro-panel">
 <h1>Reading list</h1>
-<p class="lead">Articles and talks I found worth reading, mostly about building software with AI agents, grouped by topic and newest first.</p>
+<p class="lead">Articles and talks I found worth reading, mostly about building software with AI agents.</p>
 </section>
 ${readingGroups()}`,
   }))
@@ -264,7 +264,6 @@ function seriesPages() {
       description: s.description,
       path: `/series/${k}/`,
       content: `<section class="intro-panel">
-<p class="meta">Series</p>
 <h1>${esc(s.title)}</h1>
 <p class="lead">${esc(s.description)}</p>
 </section>
