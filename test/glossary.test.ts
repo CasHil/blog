@@ -14,6 +14,11 @@ test('terms come in the order the post introduces them', () => {
   assert.deepEqual(terms(post({ body: 'No words.', glossary: undefined })), [])
 })
 
+test('a word the glossary lacks still comes back, with empty term and meaning', () => {
+  assert.deepEqual(terms(post({ glossary: { peak } })), [{ id: 'recall', term: '', means: '' }, { id: 'peak', ...peak }])
+  assert.deepEqual(terms(post({ glossary: { recall, peak: { term: 'Peak' } } }))[1], { id: 'peak', term: 'Peak', means: '' })
+})
+
 test('a glossary with each word linked once has no errors', () => {
   assert.deepEqual(glossaryErrors(post()), [])
   assert.deepEqual(glossaryErrors(post({ body: '', glossary: undefined })), [])
