@@ -37,7 +37,7 @@ export const homeFigures = {
 ${raceLane('c', 'C, the original')}
 ${raceLane('rust', 'Rust')}
 <p class="race-result is-in"><b>${raceTimes(RACE[0])}</b> ${RACE[0].note}</p>
-<figcaption id="race-cap-${p.slug}">Porting a C program to Rust gave the same speed. The gains came from the steps after it, and a step only counted if the output stayed the same, byte for byte. Measured times for indexing 12 minutes of audio, played ten times slower. The last two steps come from a later run, so C’s time differs a little.</figcaption>
+<figcaption id="race-cap-${p.slug}">Measured times for indexing 12 minutes of audio, played ten times slower. The last two steps come from a later run, so C’s time differs a little.</figcaption>
 </figure>
 <script>${stripTypeScriptTypes(readFileSync(join(root, 'scripts', 'race.ts'), 'utf8'))}</script>`,
 }
@@ -46,22 +46,20 @@ ${raceLane('rust', 'Rust')}
 export const DRAFT_TAG = '<span class="draft-tag">Draft</span>'
 const draftTag = (p) => (p.draft ? ` ${DRAFT_TAG}` : '')
 
-// A post in a plain list (earlier posts, a series): title, summary, then date, series, slides
-// and AI label.
-export const postRowFor = (config) => (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}" data-post="${p.slug}">${longDate(p.date)}</time>${p.series ? ` · ${esc(config.series[p.series].title)}` : ''}${p.deck ? ' · slides' : ''} · ${esc(config.ai.levels[p.ai].label)}${draftTag(p)}</span></a></li>`
+// A post in a plain list (earlier posts, a series): title, summary and date. Its series, slides and
+// AI label are on the post itself.
+export const postRow = (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${draftTag(p)}</span></a></li>`
 
-// One of the latest posts: date, series and AI label, the title, the summary, the buttons, and
-// the figure beside it when the post has one.
-export function ideaRow(p, config) {
+// One of the latest posts: date, title, summary, one button, and the figure beside it when the post
+// has one.
+export function ideaRow(p) {
   const fig = homeFigures[p.figure]?.(p) ?? ''
-  const series = p.series ? ` · <a href="/series/${p.series}/">${esc(config.series[p.series].title)}</a>` : ''
-  const slides = p.deck ? `<a class="button line" href="/slides/${p.slug}/">Slides</a>` : ''
   return `<article class="${fig ? 'idea has-fig' : 'idea'}">
 <div class="idea-text">
-<p class="when"><time datetime="${p.date}" data-post="${p.slug}">${longDate(p.date)}</time>${series} · <a href="/ai/">${esc(config.ai.levels[p.ai].label)}</a>${draftTag(p)}</p>
+<p class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${draftTag(p)}</p>
 <h3><a href="/posts/${p.slug}/">${esc(p.title)}</a></h3>
 <p class="sub">${esc(p.summary)}</p>
-<div class="actions"><a class="button fill" href="/posts/${p.slug}/">Read the post</a>${slides}</div>
+<div class="actions"><a class="button fill" href="/posts/${p.slug}/">Read the post</a></div>
 </div>
 ${fig}</article>`
 }
@@ -70,19 +68,17 @@ ${fig}</article>`
 export function homeParts(posts, config) {
   const latest = posts.slice(0, LATEST)
   const label = latest.length > 1 ? 'Latest posts' : 'Latest post'
-  const buttons = latest.length ? `<div class="actions"><a class="button fill" href="#latest">${label}</a><a class="button line" href="/reading/">Reading list</a></div>` : ''
   return {
     older: posts.slice(LATEST),
     band: `<section class="hero" aria-labelledby="hero-title">
 <div class="hero-text">
 <h1 id="hero-title">${esc(config.hero.title)}</h1>
 <p class="lead">${esc(config.hero.lead)}</p>
-${buttons}
 </div>
 </section>`,
     featured: latest.length ? `<section class="latest" aria-labelledby="latest">
 <h2 id="latest">${label}</h2>
-${latest.map((p) => ideaRow(p, config)).join('\n')}
+${latest.map((p) => ideaRow(p)).join('\n')}
 </section>` : '<p class="under">The first post is on its way.</p>',
   }
 }

@@ -59,9 +59,10 @@ for (const width of [360, 390, 1366]) {
   }
   await page.close()
 }
-// The race moves: on four cores Rust is done while C still runs.
+// The race moves: on four cores Rust is done while C still runs. It only runs in view.
 const moving = await browser.newPage({ viewport: { width: 390, height: 900 } })
 await moving.goto(`http://127.0.0.1:${server.address().port}/`)
+await moving.locator('.race-fig').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
 await moving.click('.race-fig [data-mode=cores]')
 await moving.waitForSelector('[data-lane=rust][data-done=true]', { timeout: 10_000 }).then(async () => {
   if (await moving.locator('[data-lane=c]').getAttribute('data-done') === 'true') problems.push('race: C was done before Rust on four cores')

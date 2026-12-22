@@ -20,9 +20,8 @@ export const notFound = (config) => ({
   path: NOT_FOUND,
   head: '<meta name="robots" content="noindex">\n',
   content: `<section class="intro-panel">
-<p class="meta">Error 404</p>
 <h1>This page doesn't exist</h1>
-<p class="lead">The link may be old, or the address may have a typo. Everything I’ve written is under Posts, and the articles I found worth reading are on the reading list.</p>
-<div class="actions"><a class="button fill" href="/">Go to the posts</a><a class="button line" href="/reading/">Reading list</a></div>
+<p class="lead">The link may be old, or the address may have a typo.</p>
+<div class="actions"><a class="button fill" href="/">Go to the posts</a></div>
 </section>`,
 })
