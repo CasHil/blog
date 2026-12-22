@@ -5,6 +5,16 @@
 # The first entries came from the research for the December 2026 talk: read and liked,
 # but they didn't make it into the talk.
 
+- title: "The path to an AI-native SDLC: where and how to start"
+  author: Louis Claxton, Reshmi Krishna and Bernard Park (Anthropic)
+  category: teams
+  url: https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start
+  published: 2026-12-17
+  added: 2026-12-21
+  tags: [practice, review]
+  # note: Claude's summary of the article (checked against it 2026-12-21), not Casper's words.
+  note: Faster coding moves the queue to review and release. Measure how long work waits at each stage, fix the longest wait first, and let an agent run in shadow mode before it acts on its own.
+
 - title: Staying state machine pilled in our LLM future
   author: Devin Fitzsimons
   category: code
