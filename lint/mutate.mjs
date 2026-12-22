@@ -2,8 +2,8 @@
 // Mutation testing on the changed lines of the blog's and informatica's scripts: StrykerJS
 // breaks each changed line in small ways (a flipped condition, a removed call) and the
 // project's tests (node:test files in test/) must fail for every mutant. A survivor fails
-// and names the line: write a test in test/ that catches it. Same rule as cashil.dev's
-// scripts/mutate-changed.mjs.
+// and names the line: write a test in test/ that catches it. CI runs it once a week
+// (.github/workflows/mutation.yml), on the lines changed since the last run that passed.
 //   node mutate.mjs [--base <ref>]   default base: origin/main
 // Only scripts/**/*.mjs, *.js, *.ts and *.mts count (not Vue components or the site's own browser code
 // under scripts/vis or scripts/article). A truly equivalent mutant gets

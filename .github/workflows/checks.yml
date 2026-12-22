@@ -58,14 +58,10 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm run ratchet ${BASE:+-- --base "$BASE"}
 
-      # StrykerJS breaks each changed line in scripts/ and a test must fail for every mutant.
-      - name: Tests and mutation testing
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+      - name: Tests
         run: |
           node --test "test/**/*.test.{mjs,ts,mts}"
           (cd lint && node --test "test/**/*.test.{mjs,ts,mts}")
-          if [ -n "$BASE" ]; then (cd lint && pnpm run mutate -- --base "$BASE"); fi
 
       # Every page, drafts included, keeps the typography and voice rules (lint/prose-check.mjs)
       # and passes axe (WCAG 2.2 AA and best practices) and the phone
