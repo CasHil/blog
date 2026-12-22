@@ -76,8 +76,10 @@ async function focusRings(tab, fromTop = true) {
     const step = await tab.evaluate(() => {
       const el = document.activeElement
       if (!el || el === document.body) return null
-      const s = getComputedStyle(el)
-      const hasRing = el.matches(':focus-visible') && ((s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none')
+      // In an iframe the focus is on the embedded page, so its frame here has to show the ring
+      const embedded = el.tagName === 'IFRAME'
+      const s = getComputedStyle(embedded ? el.parentElement : el)
+      const hasRing = (embedded || el.matches(':focus-visible')) && ((s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none')
       const href = el.getAttribute('href')
       return { name: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40), id: el.outerHTML.slice(0, 200), hasRing, ring: `${s.outlineStyle} ${s.outlineWidth} +${s.outlineOffset}`, href, target: href?.startsWith('#') ? Boolean(document.getElementById(href.slice(1))) : false }
     })

@@ -151,7 +151,6 @@ export function measure() {
   }
   return {
     step: Number(document.querySelector('.vis-wrap')?.getAttribute('data-step') ?? 0),
-    dead: [...document.querySelectorAll('.vis-btn:not(.fill), .vis-count, .vis-step')].filter((e) => e.checkVisibility({ visibilityProperty: true })).map((e) => e.className),
     controls: { back: rectOf('.vis-btn:not(.fill)'), next: rectOf('.vis-btn.fill') },
     elements,
     problems: [...new Set(problems)],

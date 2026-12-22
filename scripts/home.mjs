@@ -2,6 +2,7 @@
 // its key idea. Kept out of site.mjs so the tests can call it (site.mjs builds the whole site
 // when imported).
 import { readFileSync } from 'node:fs'
+import { stripTypeScriptTypes } from 'node:module'
 import { join } from 'node:path'
 import { root } from './posts.mjs'
 import { esc, longDate } from './sources-list.mjs'
@@ -9,16 +10,36 @@ import { esc, longDate } from './sources-list.mjs'
 // How many posts the home page shows with their key idea. Older ones go in a plain list.
 export const LATEST = 3
 
+// The race in the Olaf post's figure: milliseconds to index 12 minutes of audio, C next to Rust, from
+// olaf-rs's benchmarks. The post states the same three ratios with their sources.
+export const RACE = [
+  { id: 'port', label: 'Port it', c: 334, rust: 338, cores: 1, note: 'The same work takes the same time in either language.' },
+  { id: 'work', label: 'Remove work', c: 379, rust: 214, cores: 1, note: 'No copies, scans that stop early, cached lookups.' },
+  { id: 'cores', label: 'Use 4 cores', c: 379, rust: 60, cores: 4, note: 'Four recordings at a time, and one thread writes the index in order.' },
+]
+export const raceRatio = ({ c, rust }) => `${(rust / c).toFixed(2)}×`
+const raceTimes = (r) => `${raceRatio(r)} C’s time.`
+const raceButton = (r, i) => `<button type="button" data-mode="${r.id}" data-c="${r.c}" data-rust="${r.rust}" data-cores="${r.cores}" data-times="${raceTimes(r)}" data-note="${r.note}" aria-pressed="${i === 0}">${r.label}</button>`
+const raceLane = (id, name) => `<div class="race-lane" data-lane="${id}"><span class="race-name">${name}</span><span class="race-time">${RACE[0][id]} ms</span><span class="race-track" aria-hidden="true">${'<span class="race-core"><span class="race-run"></span></span>'.repeat(id === 'rust' ? 4 : 1)}</span></div>`
+
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
 // posts.mjs). Each returns the figure and the script that draws it.
 export const homeFigures = {
   gate: (p) => `<figure class="gate-fig" aria-labelledby="gate-cap-${p.slug}">
-<div class="gate-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>
+<div class="fig-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>
 <canvas aria-hidden="true"></canvas>
 <p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>
 <figcaption id="gate-cap-${p.slug}">AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?</figcaption>
 </figure>
 <script>${readFileSync(join(root, 'scripts', 'hero.js'))}</script>`,
+  race: (p) => `<figure class="race-fig" data-cores="1" aria-labelledby="race-cap-${p.slug}">
+<div class="fig-modes" role="group" aria-label="What changed in the Rust version">${RACE.map(raceButton).join('')}</div>
+${raceLane('c', 'C, the original')}
+${raceLane('rust', 'Rust')}
+<p class="race-result is-in"><b>${raceTimes(RACE[0])}</b> ${RACE[0].note}</p>
+<figcaption id="race-cap-${p.slug}">Porting a C program to Rust gave the same speed. The gains came from the steps after it, and a step only counted if the output stayed the same, byte for byte. Measured times for indexing 12 minutes of audio, played ten times slower. The last two steps come from a later run, so C’s time differs a little.</figcaption>
+</figure>
+<script>${stripTypeScriptTypes(readFileSync(join(root, 'scripts', 'race.ts'), 'utf8'))}</script>`,
 }
 
 // A draft shows on preview builds only, and says so wherever it's listed.

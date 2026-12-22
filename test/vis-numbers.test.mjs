@@ -45,8 +45,8 @@ test('checkPost flags a figure number the figure doesn\'t show and a mixed speed
   try {
     mkdirSync(join(dir, 'components'))
     writeFileSync(join(dir, 'components', 'Bars.vue'), '<template><b>1.56×</b></template>')
-    const body = 'It took 0.64× C\'s time [@a].\n\n<!-- own -->\nIt was 2× faster.\n\n::: vis Bars 2\nprops: {"value": 0.64}\nstep: The start.\nstep: Down to 0.64×, 56% longer, 0.7×.\ncaption: A figure [@a].\n:::\n'
-    const post = { slug: 'demo', map: dir, offset: 0, body, sources: { a: { author: 'A', title: 'T', category: 'research', url: 'https://example.org', accessed: '2026-12-20' } }, title: 'Demo', summary: 'A demo', date: '2026-12-20', ai: 'W', series: null }
+    const body = 'It took 0.64× C\'s time [@a].\n\n<!-- own -->\nIt was 2× faster.\n\n::: vis Bars 2\nprops: {"value": 0.64}\nbuttons: each step adds a bar\nstep: The start.\nstep: Down to 0.64×, 56% longer, 0.7×.\ncaption: A figure [@a].\n:::\n'
+    const post = { slug: 'demo', map: dir, offset: 0, body, sources: { a: { author: 'A', title: 'T', category: 'research', url: 'https://example.org', accessed: '2026-12-20' } }, title: 'Demo', summary: 'A demo', date: '2026-12-20', ai: 'W', figure: 'gate', series: null }
     assert.deepEqual(checkPost(post), [
       'posts/demo/post.md:3: "2× faster": this post gives speeds as time relative to the original (0.64× C\'s time), so give this one that way too',
       'posts/demo/post.md:6: figure Bars says 0.7×, which the figure doesn\'t show: use a value from its props or its component, or list it in a numbers: line',

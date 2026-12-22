@@ -4,20 +4,25 @@ import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { LINT, THEME, checkPost, checkReadingList, parseVis, uncommitted, visErrors, weakClaims } from '../scripts/posts.mjs'
+import { homeFigures } from '../scripts/home.mjs'
+import { HOME_FIGURES, LINT, THEME, checkPost, checkReadingList, parseVis, uncommitted, visErrors, weakClaims } from '../scripts/posts.mjs'
 
 test('a ::: vis block gives its props, step labels and caption', () => {
   const vis = parseVis('Ladder', '3', 'props: {"rungs": 4}\nstep: first\nstep: second\ncaption: The ladder\nnumbers: 1.56, 40 2\nxstep: not a step\nstep:tight\nignored line')
-  assert.deepEqual(vis, { name: 'Ladder', steps: 3, props: { rungs: 4 }, labels: ['first', 'second', 'tight'], caption: 'The ladder', numbers: [1.56, 40, 2] })
+  assert.deepEqual(vis, { name: 'Ladder', steps: 3, props: { rungs: 4 }, labels: ['first', 'second', 'tight'], caption: 'The ladder', numbers: [1.56, 40, 2], buttons: '' })
+})
+
+test('buttons: keeps the reason stepping helps', () => {
+  assert.equal(parseVis('X', '2', 'buttons: each stage builds on the last').buttons, 'each stage builds on the last')
 })
 
 test('a ::: vis block without steps or fields gets empty defaults', () => {
-  assert.deepEqual(parseVis('Still', undefined, ''), { name: 'Still', steps: 0, props: {}, labels: [], caption: '', numbers: [] })
+  assert.deepEqual(parseVis('Still', undefined, ''), { name: 'Still', steps: 0, props: {}, labels: [], caption: '', numbers: [], buttons: '' })
 })
 
 const post = (body, sources = {}) => ({
   slug: 'demo', map: '/nowhere', offset: 0, body, sources,
-  title: 'Demo', summary: 'A demo post', date: '2026-12-18', ai: 'W', series: null,
+  title: 'Demo', summary: 'A demo post', date: '2026-12-18', ai: 'W', series: null, figure: 'gate',
 })
 const paper = { author: 'A. Author', title: 'A paper', category: 'research', url: 'https://example.org/paper', accessed: '2026-12-18' }
 
@@ -67,24 +72,27 @@ test('uncommitted lists a new file in porcelain form', () => {
   }
 })
 
-const vis = (steps, labels, caption = 'C') => ({ name: 'F', steps, props: {}, labels, caption })
+const vis = (steps, labels, extra = {}) => ({ name: 'F', steps, props: {}, labels, caption: 'C', buttons: 'why', ...extra })
 
-test('a figure needs a caption, and step lines that match its steps', () => {
+test('a figure with buttons needs a caption, two steps and a line for each step', () => {
   assert.deepEqual(visErrors(vis(3, ['a', 'b', 'c'])), [])
-  assert.deepEqual(visErrors(vis(3, [])), [])
-  assert.deepEqual(visErrors(vis(0, [], '')), ['figure F needs a caption'])
+  assert.deepEqual(visErrors(vis(2, ['a', 'b'], { caption: '' })), ['figure F needs a caption'])
   assert.deepEqual(visErrors(vis(3, ['a', 'b'])), ['figure F has 3 steps but 2 step lines'])
   assert.deepEqual(visErrors(vis(2, ['a', 'b', 'c'])), ['figure F has 2 steps but 3 step lines'])
+  const few = ['figure F has buttons, so it needs at least two steps and a step line for each']
+  assert.deepEqual(visErrors(vis(1, ['a'])), few)
+  assert.deepEqual(visErrors(vis(3, [])), few)
 })
 
-test('a one-step figure has no step line: its caption says what it shows', () => {
-  assert.deepEqual(visErrors(vis(1, [])), [])
-  assert.deepEqual(visErrors(vis(1, ['The same as the caption'])), ['figure F has one step, so it shows no step line: say it in the caption and remove the step: line'])
+test('a figure without buttons plays by itself, so it has no step lines', () => {
+  assert.deepEqual(visErrors(vis(3, [], { buttons: '' })), [])
+  assert.deepEqual(visErrors(vis(0, [], { buttons: '' })), [])
+  assert.deepEqual(visErrors(vis(2, ['a', 'b'], { buttons: '' })), ['figure F plays by itself, so it shows no step line: say it in the caption and remove the step: lines, or add buttons: with what the reader learns from stepping'])
 })
 
 test('checkPost names the line of a figure that is wrong', () => {
   const errors = checkPost(post('Intro.\n\n::: vis Bars 1\nstep: Same as the caption.\ncaption: Bars.\n:::\n'))
-  assert.ok(errors.includes('posts/demo/post.md:3: figure Bars has one step, so it shows no step line: say it in the caption and remove the step: line'), errors.join('\n'))
+  assert.ok(errors.some((e) => e.startsWith('posts/demo/post.md:3: figure Bars plays by itself')), errors.join('\n'))
 })
 
 test('checkPost accepts a known home page figure and flags an unknown one', () => {
@@ -115,6 +123,16 @@ test('weakClaims gives the claim before each citation that has only weak sources
 test('weak must be a boolean', () => {
   const errors = checkPost(post('See [@paper].\n', { paper: { ...paper, weak: 'yes' } }))
   assert.deepEqual(errors, ['posts/demo/sources.yaml: paper: weak must be true or false'])
+})
+
+test('checkPost wants a key idea figure on every published post, not on a draft', () => {
+  // Casper, 22 December 2026: the Olaf post went live without one.
+  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: undefined }), ['posts/demo/post.md: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.mjs), add it to HOME_FIGURES in scripts/posts.mjs and name it here'])
+  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: undefined, draft: true }), [])
+})
+
+test('every home page figure in HOME_FIGURES is drawn, and the other way round', () => {
+  assert.deepEqual(Object.keys(homeFigures), HOME_FIGURES)
 })
 
 test('a figure\'s step count and props are not numbers a weak source has to back', () => {
