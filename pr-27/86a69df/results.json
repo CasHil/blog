@@ -1,0 +1,19 @@
+{
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The post links the demo",
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "steps": [
+        "When click \"olaf.cashil.dev\"",
+        "Then see \"Olaf\""
+      ],
+      "ok": true,
+      "error": null,
+      "clip": "1.gif"
+    }
+  ]
+}
