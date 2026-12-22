@@ -18,7 +18,7 @@ import { buildArticleVis } from './article-build.mjs'
 import { rewriteDeckIndex } from './deck-page.mjs'
 import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.mjs'
 import { DECK_INPUTS, publicSlides } from './deck-public.mjs'
-import { homeParts, postRowFor } from './home.mjs'
+import { homeParts, postRow } from './home.mjs'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.mjs'
 import { smartQuotes } from './prose.mjs'
 import { terms } from './glossary.ts'
@@ -201,8 +201,6 @@ ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name
 
 // ---------- home, reading list, feed ----------
 
-const postRow = postRowFor(config)
-
 function home() {
   const { older, featured, band } = homeParts(posts, config)
   write('/', page({
@@ -215,7 +213,7 @@ ${seriesKeys().length > 1 ? `<section class="block">\n<h2>Series</h2>\n<ul class
 <section class="block">
 <h2>From my reading list</h2>
 <ul class="list">
-${list.slice(0, 5).map(readingRow).join('\n')}
+${list.slice(0, 5).map((r) => readingRow({ ...r, note: '' })).join('\n')}
 </ul>
 <p><a href="/reading/">The whole reading list</a></p>
 </section>`,
