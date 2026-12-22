@@ -69,10 +69,10 @@ test('the links under a title: badge, slides when there is a deck, and the sourc
   assert.equal(postLinks({ slug: 'x', deck: false }, 3, ''), '<p class="post-links"><a href="#sources">3 sources</a></p>')
 })
 
-test('topicIndex puts each count inside its link, so it never wraps away from its topic', () => {
+test('topicIndex links each topic to its group', () => {
   const groups = [{ c: 'tools', items: [1, 2, 3, 4, 5] }, { c: 'teams', items: [1] }]
   assert.equal(topicIndex(groups, { tools: 'Harnesses & tools', teams: 'Teams' }),
-    '<nav class="src-index rl-index" aria-label="Topics"><a href="#tools">Harnesses &amp; tools<span class="count">5</span></a><a href="#teams">Teams<span class="count">1</span></a></nav>')
+    '<nav class="src-index rl-index" aria-label="Topics"><a href="#tools">Harnesses &amp; tools</a><a href="#teams">Teams</a></nav>')
 })
 
 test('a note shows `code` in the code face, without its backticks', () => {

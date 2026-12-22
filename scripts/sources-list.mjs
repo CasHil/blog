@@ -54,10 +54,9 @@ export function postLinks(post, sourceCount, badge) {
   return `<p class="post-links">${badge}${slides}<a href="#sources">${sourceCount} sources</a></p>`
 }
 
-// The topics of the reading list, each a link to its group with the number of items inside the
-// link, so the count can't wrap away from its name and the whole line is one 44px target.
+// The topics of the reading list, each a link to its group.
 export function topicIndex(groups, labels) {
-  return `<nav class="src-index rl-index" aria-label="Topics">${groups.map((g) => `<a href="#${g.c}">${esc(labels[g.c])}<span class="count">${g.items.length}</span></a>`).join('')}</nav>`
+  return `<nav class="src-index rl-index" aria-label="Topics">${groups.map((g) => `<a href="#${g.c}">${esc(labels[g.c])}</a>`).join('')}</nav>`
 }
 
 // Replace [@a; @b] with numbered links to the sources list, numbered by first use. The spaces
