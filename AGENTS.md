@@ -21,7 +21,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/shell.mjs` | The page around the content: the fonts preloaded first (the serif only on posts), the skip link, and `404.html`, which Cloudflare Pages serves with status 404 for any unknown address, tested in `test/` |
 | `scripts/menu.mjs`, `scripts/menu.js` | The header: the name and the links, which on phones (under 640px) fold into a Menu button that opens them as full-size rows (Casper, 20 December 2026); without JavaScript they stay visible. Markup tested in `test/`, behaviour in a browser by `lint/menu-check.mjs` (in CI) |
 | `scripts/prose.mjs` | Typography and voice on every built page: curly quotes, a citation attached to the word before it, a pull quote's speaker in a `<cite>`, no semicolons, no filler words ("very", "just") outside a quote, names spelled one way (Unix, Rust Anything). The build stops on any of them, and `pnpm run check` runs the word rules on source notes and slides. Other people's titles go in a `<cite>` and keep their own wording, tested in `test/` |
-| `scripts/glossary.ts`, `scripts/glossary-html.ts`, `scripts/progress.ts` | The words a post explains: their rules, the card for each word, and the browser script that opens it and remembers in localStorage which posts a reader finished. Rules and HTML tested in `test/`, behaviour in a browser by `lint/glossary-check.ts` (in CI) |
+| `scripts/glossary.ts`, `scripts/glossary-html.ts`, `scripts/glossary-card.ts` | The words a post explains: their rules, the card for each word, and the browser script that opens it. Rules and HTML tested in `test/`, behaviour in a browser by `lint/glossary-check.ts` (in CI) |
 | `scripts/sources-list.mjs` | HTML helpers and a post's sources list (in citation order) and title links, tested in `test/` |
 | `scripts/deck-public.mjs`, `scripts/deck/` | What a public deck changes from Slidev's speaker defaults: the post's title without " - Slidev", the site's favicon (inlined), no pen, recorder or presenter sync, and (the Slidev addon in `scripts/deck/`) the nav in a strip under the slide instead of over it, hidden inside the post's frame. Tested in `test/` |
 | `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
@@ -37,7 +37,7 @@ Every number or quote on a slide must also be in the post with its source; the s
 
 ## AI labels
 
-Every post says how much AI went into it, with the [0rwx.com](https://0rwx.com) levels (chosen by Casper on 17 December 2026): `0` hand made, `R` AI inspired, `W` AI collaboration, `X` AI made. The plain-words meaning of each is in `site.json` (`ai.levels`) and on the site's `/ai/` page. `pnpm run check` fails on a missing or unknown `ai`. Pick honestly: a post an agent drafted and I edited is `W`, never `0` or `R`. The badge links to `/ai/`, and the post list shows the label.
+Every post says how much AI went into it, with the [0rwx.com](https://0rwx.com) levels (chosen by Casper on 17 December 2026): `0` hand made, `R` AI inspired, `W` AI collaboration, `X` AI made. The plain-words meaning of each is in `site.json` (`ai.levels`) and on the site's `/ai/` page. `pnpm run check` fails on a missing or unknown `ai`. Pick honestly: a post an agent drafted and I edited is `W`, never `0` or `R`. The badge under a post's title links to `/ai/`; lists of posts show the date only.
 
 ## The key idea
 
@@ -74,8 +74,6 @@ Before adding or changing a figure or a data slide, run the checklist in [prompt
 A post that introduces its own words can have a `glossary.yaml` (`<id>: { term, means }`). `post.md` links each word once, where it's introduced: `[peaks](#term-peak)`. That word is highlighted from the start, and hovering or tapping it shows what it means on a card.
 
 That is all of it. No list of the words, no button for one, no words that unlock, no motion in the text: Casper tried that on 22 December 2026 and it was overstimulating. Keep a meaning to one or two sentences, in the sense this post uses, and pick only words that come back later or that a developer may not know.
-
-The home page and the series pages mark a post "Read" once its end was reached after half a minute. That is kept in the reader's browser, and nothing is sent anywhere.
 
 ## Writing a post
 
