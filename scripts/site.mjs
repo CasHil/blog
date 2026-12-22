@@ -204,7 +204,7 @@ function home() {
   const { older, featured, band } = homeParts(posts, config)
   write('/', page({
     title: config.title,
-    description: 'Posts by Casper Hildebrand, with a source for every claim and slides where a post comes from a talk.',
+    description: 'Posts by Casper Hildebrand about building software with AI agents.',
     band,
     content: `${featured}
 ${older.length ? `<section class="block">\n<h2>Earlier posts</h2>\n<ul class="list">\n${older.map(postRow).join('\n')}\n</ul>\n</section>` : ''}

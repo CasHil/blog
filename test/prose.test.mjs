@@ -60,6 +60,15 @@ test('wordProblems: semicolons, filler and misspelt names, but not inside a quot
   assert.equal(wordProblems('I think so, probably, maybe, basically, actually, really, just, very').length, 8)
 })
 
+test('the retired "looks right" line fails in every form, but not inside a quote', () => {
+  for (const line of ['their code looks right far more often than it is right', 'Agent code looks right more often than it is right', 'They Look right more than they are']) {
+    const found = wordProblems(line)
+    assert.equal(found.length, 1)
+    assert.match(found[0], /^a retired line: say what goes wrong, such as "it can pass every test and still be wrong": "…/)
+  }
+  assert.deepEqual(wordProblems('The figure looks right. It is faster than C. “looks right more than it is”'), [])
+})
+
 test('every misspelt name has its right spelling', () => {
   assert.deepEqual(NAMES, { unix: 'Unix', unicode: 'Unicode', github: 'GitHub', javascript: 'JavaScript', typescript: 'TypeScript', 'rust-anything': 'Rust Anything' })
   for (const [wrong, right] of Object.entries(NAMES)) assert.deepEqual(wordProblems(`use ${wrong} here`), [`write ${right}, not ${wrong}: "…use ${wrong} here…"`])
