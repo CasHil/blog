@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { retryOnce, retrySyncOnce } from '../retry.mjs'
 import { assetsOf, samePage, stripInjected } from '../same-page.mjs'
-import { promote } from '../staging.mjs'
+import { promote, stage } from '../staging.mjs'
 
 const timeout = () => Object.assign(new Error('page.goto: Timeout 30000ms exceeded.\nCall log: …'), { name: 'TimeoutError' })
 const quiet = () => {}
@@ -76,6 +76,24 @@ test('promote: an upload that fails twice is reported, not retried a third time'
   const wrangler = () => { calls++; return { status: 1, stdout: '', stderr: '' } }
   assert.deepEqual(promote({ wrangler, dist: stagedDist(sha), project: 'blog', sha, label: 'blog' }), { ok: false, message: 'uploading to production failed' })
   assert.equal(calls, 2)
+})
+
+test('stage: a failed upload stops before anything is compared', (t) => {
+  t.mock.method(console, 'warn', quiet)
+  const sha = 'c'.repeat(40)
+  const calls = []
+  const wrangler = (args) => { calls.push(args); return { status: 1, stdout: '', stderr: '' } }
+  assert.deepEqual(stage({ wrangler, dist: stagedDist(sha), project: 'blog', sha, label: 'blog', live: 'https://blog.example' }), { ok: false, message: 'uploading to staging failed' })
+  assert.equal(calls.length, 2)
+  assert.ok(calls.every((a) => a.includes('staging')))
+})
+
+test('stage: an upload that prints no staging URL is reported', (t) => {
+  t.mock.method(process.stdout, 'write', () => true)
+  const sha = 'd'.repeat(40)
+  const wrangler = () => ({ status: 0, stdout: 'Deployment complete: https://abc.blog.pages.dev', stderr: '' })
+  const r = stage({ wrangler, dist: stagedDist(sha), project: 'blog', sha, label: 'blog', live: 'https://blog.example' })
+  assert.deepEqual(r, { ok: false, message: 'staging is up, but wrangler printed no staging URL to compare' })
 })
 
 // samePage: skip the screenshot when nothing about the page changed
