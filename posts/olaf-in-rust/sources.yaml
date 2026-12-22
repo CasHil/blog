@@ -111,6 +111,15 @@ olaf-rs-bench-2:
   accessed: 2026-12-20
   note: My own repo, commit 59408b0. Same method as the first run, on a 4-core Intel Xeon VM.
 
+olaf-rs-tuned:
+  author: Casper Hildebrand
+  title: olaf-rs, the Rust port against C built with stronger flags
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/f60a1073780ecdb5d916645cbdadc50c761ab81c/rust/bench/results-tuned-c/README.md
+  published: 2026-12-22
+  accessed: 2026-12-22
+  note: My own repo, commit f60a107. Median of 25 interleaved runs per program on a 4-core Intel Xeon VM, one core each, outputs compared before every timing.
+
 olaf-rs-pr23:
   author: Casper Hildebrand
   title: "olaf-rs pull request 23: faster engine, Gabor and browser module, same output"
