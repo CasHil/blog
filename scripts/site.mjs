@@ -18,11 +18,11 @@ import { buildArticleVis } from './article-build.mjs'
 import { rewriteDeckIndex } from './deck-page.mjs'
 import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.mjs'
 import { DECK_INPUTS, publicSlides } from './deck-public.mjs'
-import { homeParts, postRowFor } from './home.mjs'
+import { homeParts, postRow } from './home.mjs'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.mjs'
 import { smartQuotes } from './prose.mjs'
 import { terms } from './glossary.ts'
-import { glossaryCards, progressScript } from './glossary-html.ts'
+import { cardScript, glossaryCards } from './glossary-html.ts'
 import { siteHeader } from './menu.mjs'
 
 const require = createRequire(join(root, 'package.json'))
@@ -129,11 +129,11 @@ function visFigures(post, body) {
 
 function postPage(post, vis) {
   const figs = visFigures(post, post.body)
-  const { body, order, uses } = cite(post, figs.body)
+  const { body, order } = cite(post, figs.body)
   const env = { toc: [] }
+  const words = terms(post)
   const html = md.render(body, env)
   const toc = env.toc.length > 2 ? `<nav class="toc" aria-label="Contents">
-<p class="toc-title">Contents</p>
 <ol>
 ${env.toc.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join('\n')}
 ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
@@ -143,7 +143,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
   const deck = post.deck ? `<section class="slides" id="slides">
 <h2>The slides</h2>
 <div class="deck-frame"><iframe src="/slides/${post.slug}/" title="Slides: ${esc(post.title)}" loading="lazy" allowfullscreen></iframe></div>
-<div class="deck-bar"><div class="deck-step"><button type="button" data-key="ArrowLeft" aria-label="Previous step">←</button><span class="deck-at" aria-live="polite">1</span><button type="button" data-key="ArrowRight" aria-label="Next step">→</button></div><div class="deck-links"><a class="button fill" href="/slides/${post.slug}/">Full screen</a><a class="button line" href="/slides/${post.slug}/#/presenter/1">Presenter view</a></div></div>
+<div class="deck-bar"><div class="deck-step"><button type="button" data-key="ArrowLeft" aria-label="Previous step">←</button><span class="deck-at" aria-live="polite">1</span><button type="button" data-key="ArrowRight" aria-label="Next step">→</button></div><div class="deck-links"><a class="button fill" href="/slides/${post.slug}/">Full screen</a></div></div>
 <script>${DECK_BAR}</script>
 </section>` : ''
   // Marks the section in view in the contents.
@@ -160,19 +160,18 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 <p class="lead">${esc(post.summary)}</p>
 ${postLinks(post, order.length, aiBadge(post.ai))}
 </section>
-<div class="post-grid" data-slug="${post.slug}">
+<div class="post-grid">
 ${toc}
 <div class="post-main">
 <article class="post">
 ${html}
 </article>
 ${deck}
-${sourcesSection(post, order, uses)}
+${sourcesSection(post, order)}
 </div>
 </div>
-${glossaryCards(terms(post))}
-${spy}
-${progressScript()}`,
+${words.length ? `${glossaryCards(words)}\n${cardScript()}` : ''}
+${spy}`,
   }))
 }
 
@@ -191,7 +190,7 @@ function aiPage() {
     path: '/ai/',
     content: `<section class="intro-panel">
 <h1>How much AI</h1>
-<p class="lead">Every post carries a label that says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>, which names them after Unix file permissions: can the AI read the work, write it, or does it run the whole thing.</p>
+<p class="lead">Every post says how much AI was involved in writing it. The ideas and the opinions are always mine. The labels come from <a href="${config.ai.about}">0rwx.com</a>.</p>
 </section>
 <ul class="ai-levels">
 ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name">${esc(aiLevels[k].label)}</p><p>${esc(aiLevels[k].means)}</p></div></li>`).join('\n')}
@@ -200,8 +199,6 @@ ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name
 }
 
 // ---------- home, reading list, feed ----------
-
-const postRow = postRowFor(config)
 
 function home() {
   const { older, featured, band } = homeParts(posts, config)
@@ -215,11 +212,10 @@ ${seriesKeys().length > 1 ? `<section class="block">\n<h2>Series</h2>\n<ul class
 <section class="block">
 <h2>From my reading list</h2>
 <ul class="list">
-${list.slice(0, 5).map(readingRow).join('\n')}
+${list.slice(0, 5).map((r) => readingRow({ ...r, note: '' })).join('\n')}
 </ul>
 <p><a href="/reading/">The whole reading list</a></p>
-</section>
-${progressScript()}`,
+</section>`,
   }))
 }
 
@@ -244,7 +240,7 @@ function reading() {
     path: '/reading/',
     content: `<section class="intro-panel">
 <h1>Reading list</h1>
-<p class="lead">Articles and talks I found worth reading, mostly about building software with AI agents, grouped by topic and newest first.</p>
+<p class="lead">Articles and talks I found worth reading, mostly about building software with AI agents.</p>
 </section>
 ${readingGroups()}`,
   }))
@@ -264,14 +260,12 @@ function seriesPages() {
       description: s.description,
       path: `/series/${k}/`,
       content: `<section class="intro-panel">
-<p class="meta">Series</p>
 <h1>${esc(s.title)}</h1>
 <p class="lead">${esc(s.description)}</p>
 </section>
 <ul class="list">
 ${posts.filter((p) => p.series === k).map(postRow).join('\n')}
-</ul>
-${progressScript()}`,
+</ul>`,
     }))
   }
 }
@@ -327,7 +321,7 @@ const shared = hashDir(theme, createHash('sha256')).update(readFileSync(join(roo
 
 // The controls under an embedded deck. The deck is on the same site, so the buttons send it the
 // arrow keys (that keeps Slidev's clicks), Slidev's own bar is hidden inside the frame, and the
-// counter follows the deck's address. Full screen and presenter view open the deck itself.
+// counter follows the deck's address. Full screen opens the deck itself.
 const DECK_BAR = `(()=>{const f=document.querySelector('.deck-frame iframe'),at=document.querySelector('.deck-at');if(!f)return;let total='';const ring=()=>f.parentElement.classList.toggle('in-use',document.activeElement===f);addEventListener('blur',ring);addEventListener('focus',ring);document.addEventListener('focusin',ring);const show=()=>{try{const w=f.contentWindow,m=w.location.hash.match(/^#\\/(\\d+)/);if(!total){const t=w.document.querySelector('nav')?.textContent.match(/\\/\\s*(\\d+)/);if(t)total=t[1]}at.textContent=(m?m[1]:'1')+(total?' / '+total:'')}catch(e){}};f.addEventListener('load',()=>{const d=f.contentDocument,st=d.createElement('style');st.textContent='.slidev-slide-container>.absolute.bottom-0.left-0{display:none!important}';d.head.append(st);f.contentWindow.addEventListener('hashchange',show);setTimeout(show,400)});document.querySelectorAll('.deck-step button').forEach((b)=>b.addEventListener('click',()=>{const w=f.contentWindow;for(const t of['keydown','keyup'])w.dispatchEvent(new w.KeyboardEvent(t,{key:b.dataset.key,code:b.dataset.key,bubbles:true}));setTimeout(show,150)}))})()`
 
 function buildDeck(post) {
