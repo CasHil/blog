@@ -1,0 +1,46 @@
+name: Mutation testing
+
+# Once a week, not on every PR: StrykerJS breaks each line of scripts/ changed since the
+# last run that passed, and a test must fail for every mutant. Mutants that survive go into
+# one issue, which a green run closes. Locally: cd lint && pnpm run mutate.
+on:
+  schedule:
+    - cron: '57 4 * * 1'
+  workflow_dispatch:
+
+jobs:
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: lint/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir lint install --frozen-lockfile
+      - id: since
+        uses: CasHil/cashil.dev/.github/actions/mutation-since@main
+      - name: Mutate the lines changed since then
+        id: mutate
+        working-directory: lint
+        shell: bash
+        env:
+          BASE: ${{ steps.since.outputs.base }}
+        run: pnpm run mutate -- --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/mutation.txt"
+      - if: always()
+        uses: CasHil/cashil.dev/.github/actions/mutation-issue@main
+        with:
+          outcome: ${{ steps.mutate.outcome }}
+          report: ${{ runner.temp }}/mutation.txt
