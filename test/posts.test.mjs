@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { LINT, THEME, checkPost, parseVis, uncommitted, visErrors, weakClaims } from '../scripts/posts.mjs'
+import { LINT, THEME, checkPost, checkReadingList, parseVis, uncommitted, visErrors, weakClaims } from '../scripts/posts.mjs'
 
 test('a ::: vis block gives its props, step labels and caption', () => {
   const vis = parseVis('Ladder', '3', 'props: {"rungs": 4}\nstep: first\nstep: second\ncaption: The ladder\nnumbers: 1.56, 40 2\nxstep: not a step\nstep:tight\nignored line')
@@ -148,4 +148,31 @@ test('a figure caption with a number on a weak source fails, quoting the caption
 test('an empty source entry gets errors, not a crash', () => {
   const errors = checkPost(post('See [@paper].\n', { paper: null }))
   assert.ok(errors.includes('posts/demo/sources.yaml: paper: needs author and title'))
+})
+
+const item = { title: 'An article', author: 'A. Author', url: 'https://example.org/a', added: '2026-12-21', category: 'code' }
+
+test('checkReadingList accepts a complete item and an empty list', () => {
+  assert.deepEqual(checkReadingList([item]), [])
+  assert.deepEqual(checkReadingList([]), [])
+})
+
+test('checkReadingList names the item and each missing field', () => {
+  const errors = checkReadingList([item, { ...item, title: 'Second', author: '', added: undefined }])
+  assert.deepEqual(errors, [
+    'reading-list.yaml item 2 (Second): needs author',
+    'reading-list.yaml item 2 (Second): needs added',
+  ])
+})
+
+test('checkReadingList wants an https url and a known category', () => {
+  const [url, category] = checkReadingList([{ ...item, url: 'http://example.org/a', category: 'nope' }])
+  assert.match(url, /^reading-list\.yaml item 1 \(An article\): url must start with https:\/\/$/)
+  assert.match(category, /^reading-list\.yaml item 1 \(An article\): category must be one of .*code/)
+})
+
+test('checkReadingList survives an empty entry', () => {
+  const errors = checkReadingList([null])
+  assert.equal(errors.filter((e) => e.startsWith('reading-list.yaml item 1: needs ')).length, 4)
+  assert.ok(errors.some((e) => /category must be one of/.test(e)))
 })
