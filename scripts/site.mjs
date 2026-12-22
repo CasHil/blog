@@ -22,7 +22,7 @@ import { homeParts, postRowFor } from './home.mjs'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.mjs'
 import { smartQuotes } from './prose.mjs'
 import { terms } from './glossary.ts'
-import { glossarySection, progressScript, sideColumn } from './glossary-html.ts'
+import { glossaryCards, progressScript } from './glossary-html.ts'
 import { siteHeader } from './menu.mjs'
 
 const require = createRequire(join(root, 'package.json'))
@@ -140,7 +140,6 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 <li><a href="#sources">Sources</a></li>
 </ol>
 </nav>` : ''
-  const words = terms(post)
   const deck = post.deck ? `<section class="slides" id="slides">
 <h2>The slides</h2>
 <div class="deck-frame"><iframe src="/slides/${post.slug}/" title="Slides: ${esc(post.title)}" loading="lazy" allowfullscreen></iframe></div>
@@ -162,7 +161,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 ${postLinks(post, order.length, aiBadge(post.ai))}
 </section>
 <div class="post-grid" data-slug="${post.slug}">
-${sideColumn(toc, words)}
+${toc}
 <div class="post-main">
 <article class="post">
 ${html}
@@ -170,8 +169,8 @@ ${html}
 ${deck}
 ${sourcesSection(post, order, uses)}
 </div>
-${glossarySection(words)}
 </div>
+${glossaryCards(terms(post))}
 ${spy}
 ${progressScript()}`,
   }))
