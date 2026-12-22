@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { glossaryErrors, terms } from '../scripts/glossary.ts'
-import { glossaryCards, progressScript } from '../scripts/glossary-html.ts'
+import { glossaryCards, cardScript } from '../scripts/glossary-html.ts'
 
 const peak = { term: 'Peak', means: 'A loud point.' }
 const recall = { term: 'Recall', means: 'Clips named <right>.' }
@@ -47,7 +47,7 @@ test('a post without a glossary gets no cards', () => {
 })
 
 test('the script is plain JavaScript in a script tag', () => {
-  const script = progressScript()
+  const script = cardScript()
   assert.match(script, /^<script type="module">[\s\S]*<\/script>$/)
   assert.doesNotThrow(() => new Function(script.slice('<script type="module">'.length, -'</script>'.length)))
 })
