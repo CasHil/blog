@@ -56,4 +56,4 @@ Every figure gets Back and Next in this check, so each step can be measured. A p
 
 ## Glossary
 
-`glossary-check.ts <dist-dir>` opens every post with a glossary at 390, 1100 and 1440 px and fails when a word isn't highlighted from the start, when anything opens by itself while scrolling, when a word opens anything but its own meaning, when hovering doesn't show it on a card beside the word or leaving doesn't close it, when Escape doesn't close it, when a post isn't marked "Read" on the home page after half a minute at its end (or is before that), and when a word doesn't show its meaning without JavaScript. The blog's CI runs it after the menu check.
+`glossary-check.ts <dist-dir>` opens every post with a glossary at 390, 1100 and 1440 px and fails when a word isn't highlighted from the start, when anything opens by itself while scrolling, when a word opens anything but its own meaning, when hovering doesn't show it on a card beside the word or leaving doesn't close it, when Escape doesn't close it, and when a word doesn't show its meaning without JavaScript. The blog's CI runs it after the menu check.

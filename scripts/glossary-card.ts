@@ -1,37 +1,5 @@
-// Stryker disable all: browser code (scrolling, localStorage, a popover), which node:test can't
-// run. lint/glossary-check.ts tests it in a browser; the markup is tested in test/glossary.test.ts.
-// Two things: the card with a word's meaning, and which posts a reader finished, kept in this
-// browser only (localStorage, nothing is sent):
-//   blog.progress = { "<slug>": { "read": true } }
-// A post counts as read at its end after half a minute, so following a link to the sources doesn't
-// count. The home page and the series pages mark the posts that were read.
-type Progress = Record<string, { read?: boolean }>
-const KEY = 'blog.progress', READ_AFTER = 30_000
-
-// Storage can be off or full (private windows): then no post gets marked.
-const load = (): Progress => {
-  try { return JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {} } catch { return {} }
-}
-function save(slug: string) {
-  try { localStorage.setItem(KEY, JSON.stringify({ ...load(), [slug]: { read: true } })) } catch { /* not marked */ }
-}
-
-function markRead() {
-  const all = load()
-  for (const time of document.querySelectorAll<HTMLElement>('time[data-post]')) {
-    if (all[time.dataset.post ?? '']?.read) time.insertAdjacentHTML('afterend', ' · <span class="read-mark">Read</span>')
-  }
-}
-
-function follow(slug: string, article: HTMLElement) {
-  const check = () => {
-    if (performance.now() <= READ_AFTER || article.getBoundingClientRect().bottom >= innerHeight) return
-    save(slug)
-    removeEventListener('scroll', check)
-  }
-  addEventListener('scroll', check, { passive: true })
-  setTimeout(check, READ_AFTER + 1)
-}
+// Stryker disable all: browser code (a popover, the pointer), which node:test can't run.
+// lint/glossary-check.ts tests it in a browser; the markup is tested in test/glossary.test.ts.
 
 // Puts a card right under its word, or above it near the bottom of the window. It scrolls along with
 // the page. On a phone it's at the bottom of the screen (site.css).
@@ -77,9 +45,4 @@ function setUpCard(word: HTMLAnchorElement) {
   word.addEventListener('pointerleave', leave)
 }
 
-const slug = document.querySelector<HTMLElement>('.post-grid')?.dataset.slug
-const article = document.querySelector<HTMLElement>('article.post')
-if (slug && article) {
-  document.querySelectorAll<HTMLAnchorElement>('.post a[href^="#term-"]').forEach(setUpCard)
-  follow(slug, article)
-} else markRead()
+document.querySelectorAll<HTMLAnchorElement>('.post a[href^="#term-"]').forEach(setUpCard)
