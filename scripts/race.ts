@@ -1,31 +1,31 @@
 // Stryker disable all: browser code (DOM and animation frames), like scripts/hero.js. Its markup is
 // tested in test/home.test.mjs and its behaviour in lint/figure-check.mjs.
 // The home page figure of "Rust didn't make it faster by itself" (`figure: race`): C and Rust index
-// the same 12 minutes of audio, at their measured speeds, ten times slower than real. First the
+// the same 12 minutes of audio, each in its measured time relative to C. First the
 // straight port, which finishes together with C, then the port with work removed, then on four
 // cores. It plays the three once when it comes into view and stops. A click picks one and replays
 // it. With reduced motion it shows each one finished. The times come from RACE in scripts/home.mjs.
 ;(() => {
   const fig = document.querySelector<HTMLElement>('.race-fig')
   if (!fig) return
-  const SLOWER = 10, HOLD = 1800
+  const C_RUNS = 3600, HOLD = 1800
   const buttons = [...fig.querySelectorAll<HTMLButtonElement>('[data-mode]')]
   const lanes = [...fig.querySelectorAll<HTMLElement>('.race-lane')]
   const result = fig.querySelector<HTMLElement>('.race-result')
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   let mode = 0, clock = 0, last = 0, auto = true, visible = false, frame = 0
 
-  const total = (lane: HTMLElement) => Number(buttons[mode].dataset[lane.dataset.lane ?? ''])
-  const longest = () => Math.max(...lanes.map(total)) * SLOWER
+  const total = (lane: HTMLElement) => parseFloat(buttons[mode].dataset[lane.dataset.lane ?? ''] ?? '') * C_RUNS
+  const longest = () => Math.max(...lanes.map(total))
 
   function draw() {
     for (const lane of lanes) {
-      const ms = Math.min(clock / SLOWER, total(lane))
+      const ms = Math.min(clock, total(lane))
       const done = ms >= total(lane)
       lane.dataset.done = String(done)
       for (const bar of lane.querySelectorAll<HTMLElement>('.race-run')) bar.style.transform = `scaleX(${ms / total(lane)})`
       const time = lane.querySelector('.race-time')
-      if (time) time.textContent = `${Math.round(ms)} ms`
+      if (time) time.textContent = `${(ms / C_RUNS).toFixed(2)}×`
     }
     result?.classList.toggle('is-in', clock >= longest())
   }

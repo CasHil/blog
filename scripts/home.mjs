@@ -11,16 +11,18 @@ import { esc, longDate } from './sources-list.mjs'
 export const LATEST = 3
 
 // The race in the Olaf post's figure: milliseconds to index 12 minutes of audio, C next to Rust, from
-// olaf-rs's benchmarks. The post states the same three ratios with their sources.
+// olaf-rs's benchmarks. The figure shows them relative to C, so its lane is the same in every step.
+// The post states the same three ratios with their sources.
 export const RACE = [
   { id: 'port', label: 'Port it', c: 334, rust: 338, cores: 1, note: 'The same work takes the same time in either language.' },
   { id: 'work', label: 'Remove work', c: 379, rust: 214, cores: 1, note: 'No copies, scans that stop early, cached lookups.' },
   { id: 'cores', label: 'Use 4 cores', c: 379, rust: 60, cores: 4, note: 'Four recordings at a time, and one thread writes the index in order.' },
 ]
 export const raceRatio = ({ c, rust }) => `${(rust / c).toFixed(2)}×`
+const LANE_TIME = { c: () => '1.00×', rust: raceRatio }
 const raceTimes = (r) => `${raceRatio(r)} C’s time.`
-const raceButton = (r, i) => `<button type="button" data-mode="${r.id}" data-c="${r.c}" data-rust="${r.rust}" data-cores="${r.cores}" data-times="${raceTimes(r)}" data-note="${r.note}" aria-pressed="${i === 0}">${r.label}</button>`
-const raceLane = (id, name) => `<div class="race-lane" data-lane="${id}"><span class="race-name">${name}</span><span class="race-time">${RACE[0][id]} ms</span><span class="race-track" aria-hidden="true">${'<span class="race-core"><span class="race-run"></span></span>'.repeat(id === 'rust' ? 4 : 1)}</span></div>`
+const raceButton = (r, i) => `<button type="button" data-mode="${r.id}" data-c="${LANE_TIME.c(r)}" data-rust="${LANE_TIME.rust(r)}" data-cores="${r.cores}" data-times="${raceTimes(r)}" data-note="${r.note}" aria-pressed="${i === 0}">${r.label}</button>`
+const raceLane = (id, name) => `<div class="race-lane" data-lane="${id}"><span class="race-name">${name}</span><span class="race-time">${LANE_TIME[id](RACE[0])}</span><span class="race-track" aria-hidden="true">${'<span class="race-core"><span class="race-run"></span></span>'.repeat(id === 'rust' ? 4 : 1)}</span></div>`
 
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
 // posts.mjs). Each returns the figure and the script that draws it.
@@ -37,7 +39,7 @@ export const homeFigures = {
 ${raceLane('c', 'C, the original')}
 ${raceLane('rust', 'Rust')}
 <p class="race-result is-in"><b>${raceTimes(RACE[0])}</b> ${RACE[0].note}</p>
-<figcaption id="race-cap-${p.slug}">Measured times for indexing 12 minutes of audio, played ten times slower. The last two steps come from a later run, so C’s time differs a little.</figcaption>
+<figcaption id="race-cap-${p.slug}">Time to index 12 minutes of audio, relative to C.</figcaption>
 </figure>
 <script>${stripTypeScriptTypes(readFileSync(join(root, 'scripts', 'race.ts'), 'utf8'))}</script>`,
 }
