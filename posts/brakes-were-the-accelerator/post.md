@@ -29,8 +29,6 @@ The code that gets through costs you later. Researchers at Carnegie Mellon follo
 
 So reviewing harder doesn't scale. You'd be reading more code, more slowly, and more of it would be wrong in ways that look right.
 
-And reviewing all day wears you out. Bryan Bonnet argues that agents turn writing code into something closer to reviewing and debugging it, that every agent that finishes switches your task, and that an answer that's 90% correct is a near miss whose uncertain payoff works like a variable reward: one more prompt might do it. He calls it an informed hypothesis, not a study [@bonnet].
-
 ## Three comments, three brakes
 
 <!-- own -->
