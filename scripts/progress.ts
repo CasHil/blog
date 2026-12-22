@@ -107,6 +107,7 @@ function follow(slug: string, article: HTMLElement) {
   check()
 }
 
-const article = document.querySelector<HTMLElement>('article.post[data-slug]')
-if (article?.dataset.slug) follow(article.dataset.slug, article)
+const slug = document.querySelector<HTMLElement>('.post-grid')?.dataset.slug
+const article = document.querySelector<HTMLElement>('article.post')
+if (slug && article) follow(slug, article)
 else markRead()

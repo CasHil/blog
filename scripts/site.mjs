@@ -161,10 +161,10 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 <p class="lead">${esc(post.summary)}</p>
 ${postLinks(post, order.length, aiBadge(post.ai))}
 </section>
-<div class="post-grid">
+<div class="post-grid" data-slug="${post.slug}">
 ${sideColumn(toc, words)}
 <div class="post-main">
-<article class="post" data-slug="${post.slug}">
+<article class="post">
 ${html}
 </article>
 ${glossarySection(words)}
