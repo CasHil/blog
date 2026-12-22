@@ -25,6 +25,8 @@ A finding names its fix. Never raise the baseline to get green; the config files
 
 Four deploys on 18 December 2026 stopped on a step that passed when run again: a slide that took over 30 s to load in `site-check.mjs`, a screenshot that timed out in `site-compare.mjs`, and a Cloudflare upload that dropped its connection. Each of those is now tried once more (`retry.mjs`), with a warning. A screenshot that fails twice puts the page under "Not compared" in the before/after report instead of stopping it. `site-check.mjs` opens 4 decks at a time instead of 6.
 
+For a while after an upload, Cloudflare serves a mix of old and new files. On 22 December 2026 the before/after list showed 1 changed page instead of 7 because of that. So `wait-served.ts` first waits until staging serves every built file as built, three times in a row, and stops the deploy after 5 minutes if it doesn't.
+
 `site-compare.mjs` skips the screenshot of a page whose HTML (apart from Cloudflare's injected script) and every file it loads from the site are byte for byte the same on staging and live (`same-page.mjs`). That removes pages from the list that only differed by animation or font timing.
 
 ## Accessibility on phones
