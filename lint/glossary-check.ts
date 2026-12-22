@@ -70,13 +70,30 @@ async function panel(tab: Page, ids: string[], phone: boolean, say: Say) {
   await tab.click(`.post a[href="#term-${ids[0]}"]`)
   const one = await look(tab)
   say(!one.open || one.meanings !== 1, `the word "${ids[0]}" shows ${one.meanings} meanings, not its own only`)
-  say(!phone && one.covers, 'the panel covers the text')
   await tab.keyboard.press('Escape')
   say((await look(tab)).open, 'Escape does not close the panel')
   await tab.click('.glossary-bar button')
   const all = await look(tab)
+  say(!phone && all.covers, 'the panel covers the text')
   say(all.meanings !== all.count, `the button shows ${all.meanings} meanings for ${all.count} unlocked words`)
   await tab.keyboard.press('Escape')
+}
+
+// Hovering a word shows its meaning beside it, not over it, and moving away closes it.
+async function hovering(tab: Page, id: string, say: Say) {
+  const word = `.post a[href="#term-${id}"]`
+  await tab.mouse.move(1, 1)
+  await tab.hover(word)
+  await tab.clock.runFor(200)
+  const over = await look(tab)
+  say(!over.open || over.meanings !== 1, `hovering "${id}" shows ${over.meanings} meanings, not its own`)
+  say(await tab.evaluate((s) => {
+    const [a, b] = [s, '#glossary'].map((x) => document.querySelector(x)?.getBoundingClientRect())
+    return !a || !b || (a.top < b.bottom && b.top < a.bottom) || b.left < 0 || b.right > innerWidth || b.top < 0 || b.bottom > innerHeight
+  }, word), `the card of "${id}" covers its word or leaves the window`)
+  await tab.mouse.move(1, 1)
+  await tab.clock.runFor(400)
+  say((await look(tab)).open, `the card of "${id}" stays after the pointer left`)
 }
 
 async function remembering(tab: Page, origin: string, path: string, ids: string[], say: Say) {
@@ -116,6 +133,7 @@ async function checkPost(browser: Browser, origin: string, path: string, ids: st
   await tab.goto(`${origin}${path}`, { waitUntil: 'load' })
   await unlocking(tab, ids, phone, say)
   await panel(tab, ids, phone, say)
+  if (!phone) await hovering(tab, ids[0], say)
   await remembering(tab, origin, path, ids, say)
   await context.close()
   if (phone) await withoutScript(browser, `${origin}${path}`, ids, say)

@@ -12,8 +12,8 @@ index:
 recall:
   term: Recall
   means: "The share of clips a system names correctly. Higher is better."
-false-alarm:
-  term: False alarm
+false-positive:
+  term: False positive
   means: "A clip of music that isn't in the index, named as a song that is."
 byte-identical:
   term: Byte-identical

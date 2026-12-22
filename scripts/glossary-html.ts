@@ -13,7 +13,7 @@ export function glossaryBar(terms: Term[]): string {
   if (!terms.length) return ''
   const words = terms.map((t) => `<li data-term="${t.id}"><a href="#term-${t.id}">${esc(t.term)}</a></li>`)
   return `<div class="glossary-bar" hidden>
-<button type="button" popovertarget="glossary">Glossary <span class="count"><span data-unlocked>0</span> of ${terms.length}</span></button>
+<button type="button" aria-haspopup="dialog" aria-controls="glossary">Glossary <span class="count"><span data-unlocked>0</span> of ${terms.length}</span></button>
 <ul class="glossary-words" aria-label="Words so far">
 ${words.join('\n')}
 </ul>
@@ -31,7 +31,6 @@ export function glossarySection(terms: Term[]): string {
   const items = terms.map((t) => `<div id="term-${t.id}" data-term="${t.id}"><dt>${esc(t.term)}</dt><dd>${esc(t.means)}</dd></div>`)
   return `<section class="glossary" id="glossary" aria-labelledby="glossary-title">
 <div class="glossary-head"><h2 id="glossary-title">Glossary</h2><button type="button" popovertarget="glossary" popovertargetaction="hide" hidden>Close</button></div>
-<p class="glossary-left" hidden></p>
 <dl>
 ${items.join('\n')}
 </dl>

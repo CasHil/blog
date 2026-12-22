@@ -33,7 +33,7 @@ step: The clip's fingerprints agree on one offset, so the clip is that song, 12 
 caption: How Olaf names a clip: peaks, then fingerprints, then one offset that many fingerprints agree on. An illustration with made-up peaks [@olaf-joss].
 :::
 
-Two words come back later. [Recall](#term-recall) is the share of clips a system names correctly. A [false alarm](#term-false-alarm) is a clip of music that isn't in the index, named as something that is. A system that wants more recall can accept weaker agreement, but then it starts naming songs it never heard.
+Two words come back later. [Recall](#term-recall) is the share of clips a system names correctly. A [false positive](#term-false-positive) is a clip of music that isn't in the index, named as something that is. A system that wants more recall can accept weaker agreement, but then it starts naming songs it never heard.
 
 ## Why Rust, and why this rule
 

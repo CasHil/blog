@@ -38,7 +38,7 @@ test('an entry needs a term and a meaning, without numbers or quotes', () => {
 test('the bar starts hidden, counts the words and links each one', () => {
   const html = glossaryBar(terms(post()))
   assert.match(html, /^<div class="glossary-bar" hidden>/)
-  assert.match(html, /popovertarget="glossary">Glossary <span class="count"><span data-unlocked>0<\/span> of 2</)
+  assert.match(html, /aria-controls="glossary">Glossary <span class="count"><span data-unlocked>0<\/span> of 2</)
   assert.match(html, /<li data-term="recall"><a href="#term-recall">Recall<\/a><\/li>\n<li data-term="peak">/)
 })
 

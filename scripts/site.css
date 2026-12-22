@@ -217,15 +217,15 @@ main { padding-bottom: 48px; }
 
 .post-main { max-width: 720px; }
 
-/* The glossary (scripts/glossary-html.ts, progress.ts). A word it explains has a dotted line where
-   the post introduces it. The panel lies over the contents on a wide screen, never over the text,
-   and at the bottom of a phone. */
-.post a[href^="#term-"] { color: inherit; text-decoration: underline dotted var(--muted) 1.5px; text-underline-offset: 4px; }
-.post a[href^="#term-"]:hover { text-decoration-color: var(--indigo); }
+/* The glossary (scripts/glossary-html.ts, progress.ts). A word it explains is marked where the post
+   introduces it. Its meaning shows on a card at the word, on a phone at the bottom. The whole list
+   lies over the contents on a wide screen, never over the text. */
+.post a[href^="#term-"] { padding: 0 2px; margin: 0 -2px; border-radius: 3px; color: inherit; text-decoration: none; background: linear-gradient(rgb(242 183 5 / 0.38), rgb(242 183 5 / 0.38)) 0 0 / 100% 100% no-repeat; box-decoration-break: clone; }
+.post a[href^="#term-"]:hover { background-color: rgb(242 183 5 / 0.3); }
+.post a[href^="#term-"].is-locked { background-size: 0 100%; }
 .glossary { margin-top: 56px; }
 .glossary-head { display: flex; align-items: center; justify-content: space-between; }
 .glossary-head h2 { margin: 0; }
-.glossary-left { margin: 0; color: var(--muted); }
 .glossary dl { margin: 12px 0 0; font-size: 16px; line-height: 1.5; }
 .glossary dl > div { padding: 10px 0; border-top: 1px solid var(--rule); scroll-margin-top: 24px; }
 .glossary dt { font-weight: 700; color: var(--indigo); }
@@ -233,7 +233,7 @@ main { padding-bottom: 48px; }
 .glossary[popover] { position: fixed; inset: auto 0 0; width: 100%; max-height: 60vh; margin: 0; padding: 12px 20px 24px; overflow-y: auto; border: 0; border-top: 1px solid var(--rule); background: var(--cream); color: var(--body); font-size: 16px; box-shadow: 0 -8px 32px rgb(31 29 82 / 0.16); outline: none; }
 .glossary[popover] h2 { font-size: 21px; }
 .glossary[popover] .glossary-head { position: sticky; top: -12px; background: var(--cream); }
-.glossary[popover] .is-locked, .glossary.is-one .glossary-left, .glossary.is-one dl > div:not(.is-asked) { display: none; }
+.glossary[popover] .is-locked, .glossary.is-one dl > div:not(.is-asked) { display: none; }
 .glossary.is-one dl { margin-top: 0; }
 .glossary-head button, .glossary-bar button { min-height: 44px; border: 0; background: none; color: var(--indigo); font: 700 16px/1.35 var(--sans); cursor: pointer; }
 .glossary-head button { margin-right: -12px; padding: 0 12px; }
@@ -251,6 +251,14 @@ main { padding-bottom: 48px; }
   .glossary-bar { flex: none; margin-top: 16px; padding-left: 16px; border-left: 1px solid var(--rule); }
   .glossary-bar button { padding: 0; text-align: left; }
 }
+/* One meaning, on a card at its word (progress.ts sets where). It scrolls with the page. */
+@media (min-width: 640px) {
+  .glossary[popover].is-one { position: absolute; inset: auto; width: 320px; padding: 6px 16px; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 32px rgb(31 29 82 / 0.16); }
+  .glossary[popover].is-one .glossary-head { display: none; }
+  .glossary.is-one dl > div { border-top: 0; }
+}
+.glossary-hop { position: fixed; z-index: 6; padding: 0 6px; border-radius: 4px; background: var(--sunflower); color: var(--indigo); font: 600 18px/1.5 var(--sans); white-space: nowrap; pointer-events: none; }
+.glossary-bar .count { display: inline-block; }
 /* The words so far, where the window is tall enough for them under the contents. A locked word
    keeps its place, so nothing moves when it appears. */
 @media (min-width: 1200px) and (min-height: 860px) {
@@ -261,7 +269,7 @@ main { padding-bottom: 48px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .glossary-bar { transition: opacity 200ms var(--soft); }
-  .glossary-words li { transition: opacity 600ms var(--soft); }
+  .post a.is-new { animation: mark 450ms var(--soft) var(--delay, 0ms) backwards; }
 }
 .post { font: 400 20px/1.7 var(--serif); color: #2e2c55; }
 .post h2 { margin-top: 56px; scroll-margin-top: 24px; }
@@ -335,6 +343,7 @@ html:has(.band) { scrollbar-gutter: auto; }
   .hero-text > :nth-child(2) { animation-delay: 80ms; }
   .hero-text > :nth-child(3) { animation-delay: 200ms; }
 }
+@keyframes mark { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .deck-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 14px; }
 .deck-step { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--track); }

@@ -72,7 +72,7 @@ Before adding or changing a figure or a data slide, run the checklist in [prompt
 
 A post that introduces its own words can have a `glossary.yaml` (`<id>: { term, means }`). `post.md` links each word once, where it's introduced: `[peaks](#term-peak)`. A word unlocks when the reader gets there, the end of the article unlocks the rest, and what's unlocked stays unlocked in that browser. The home page and the series pages mark a post "Read" once its end was reached. Nothing is sent anywhere.
 
-It stays quiet: a dotted line under the word, one line under the contents on a wide screen (the words too when the window is tall enough), and on a phone a button that only shows when scrolling back up or at the end. Nothing pops up by itself. Without JavaScript the whole glossary is a section after the article. Keep a meaning to one or two sentences, in the sense this post uses, and pick only words that come back later or that a developer may not know.
+It stays quiet: a marker over the word, whose meaning shows on hover or tap, one line under the contents on a wide screen (the words too when the window is tall enough), and on a phone a button that only shows when scrolling back up or at the end. Nothing pops up by itself. When a word unlocks, the marker strokes over it and on a wide screen a copy hops to the glossary (Casper, 22 December 2026: a fun little animation). Reduced motion gets neither. Without JavaScript the whole glossary is a section after the article. Keep a meaning to one or two sentences, in the sense this post uses, and pick only words that come back later or that a developer may not know.
 
 ## Writing a post
 
