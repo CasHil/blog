@@ -129,12 +129,11 @@ function visFigures(post, body) {
 
 function postPage(post, vis) {
   const figs = visFigures(post, post.body)
-  const { body, order, uses } = cite(post, figs.body)
+  const { body, order } = cite(post, figs.body)
   const env = { toc: [] }
   const words = terms(post)
   const html = md.render(body, env)
   const toc = env.toc.length > 2 ? `<nav class="toc" aria-label="Contents">
-<p class="toc-title">Contents</p>
 <ol>
 ${env.toc.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join('\n')}
 ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
@@ -144,7 +143,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
   const deck = post.deck ? `<section class="slides" id="slides">
 <h2>The slides</h2>
 <div class="deck-frame"><iframe src="/slides/${post.slug}/" title="Slides: ${esc(post.title)}" loading="lazy" allowfullscreen></iframe></div>
-<div class="deck-bar"><div class="deck-step"><button type="button" data-key="ArrowLeft" aria-label="Previous step">←</button><span class="deck-at" aria-live="polite">1</span><button type="button" data-key="ArrowRight" aria-label="Next step">→</button></div><div class="deck-links"><a class="button fill" href="/slides/${post.slug}/">Full screen</a><a class="button line" href="/slides/${post.slug}/#/presenter/1">Presenter view</a></div></div>
+<div class="deck-bar"><div class="deck-step"><button type="button" data-key="ArrowLeft" aria-label="Previous step">←</button><span class="deck-at" aria-live="polite">1</span><button type="button" data-key="ArrowRight" aria-label="Next step">→</button></div><div class="deck-links"><a class="button fill" href="/slides/${post.slug}/">Full screen</a></div></div>
 <script>${DECK_BAR}</script>
 </section>` : ''
   // Marks the section in view in the contents.
@@ -168,7 +167,7 @@ ${toc}
 ${html}
 </article>
 ${deck}
-${sourcesSection(post, order, uses)}
+${sourcesSection(post, order)}
 </div>
 </div>
 ${words.length ? `${glossaryCards(words)}\n${cardScript()}` : ''}
@@ -323,7 +322,7 @@ const shared = hashDir(theme, createHash('sha256')).update(readFileSync(join(roo
 
 // The controls under an embedded deck. The deck is on the same site, so the buttons send it the
 // arrow keys (that keeps Slidev's clicks), Slidev's own bar is hidden inside the frame, and the
-// counter follows the deck's address. Full screen and presenter view open the deck itself.
+// counter follows the deck's address. Full screen opens the deck itself.
 const DECK_BAR = `(()=>{const f=document.querySelector('.deck-frame iframe'),at=document.querySelector('.deck-at');if(!f)return;let total='';const ring=()=>f.parentElement.classList.toggle('in-use',document.activeElement===f);addEventListener('blur',ring);addEventListener('focus',ring);document.addEventListener('focusin',ring);const show=()=>{try{const w=f.contentWindow,m=w.location.hash.match(/^#\\/(\\d+)/);if(!total){const t=w.document.querySelector('nav')?.textContent.match(/\\/\\s*(\\d+)/);if(t)total=t[1]}at.textContent=(m?m[1]:'1')+(total?' / '+total:'')}catch(e){}};f.addEventListener('load',()=>{const d=f.contentDocument,st=d.createElement('style');st.textContent='.slidev-slide-container>.absolute.bottom-0.left-0{display:none!important}';d.head.append(st);f.contentWindow.addEventListener('hashchange',show);setTimeout(show,400)});document.querySelectorAll('.deck-step button').forEach((b)=>b.addEventListener('click',()=>{const w=f.contentWindow;for(const t of['keydown','keyup'])w.dispatchEvent(new w.KeyboardEvent(t,{key:b.dataset.key,code:b.dataset.key,bubbles:true}));setTimeout(show,150)}))})()`
 
 function buildDeck(post) {
