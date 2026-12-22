@@ -6,7 +6,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 
 | Path | What |
 | --- | --- |
-| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags`, `figure` (optional: a live figure of the post's key idea on the home page, one of `HOME_FIGURES` in `scripts/posts.mjs`; the home page shows the latest three posts, each with its figure) |
+| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags`, `figure` (required once published: an animation of the post's key idea on the home page, one of `HOME_FIGURES` in `scripts/posts.mjs`, see [the key idea](#the-key-idea); the home page shows the latest three posts, each with its figure) |
 | `ai-badges/` | The four [0rwx.com](https://0rwx.com) badges (public domain, CC0), inlined so they follow the text colour |
 | `posts/<slug>/sources.yaml` | Every source the post cites, by key (fields in the file's header) |
 | `posts/<slug>/slides.md`, `components/`, `visuals.ts`, `style.css` | Optional Slidev deck in my brand (`slidev-brand/theme`; `slidev-brand` is a submodule of [CasHil/slidev-brand](https://github.com/CasHil/slidev-brand)) |
@@ -16,7 +16,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/check.mjs` | `pnpm run check`: the source rules only |
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, with Back and Next for its clicks (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
-| `scripts/home.mjs`, `scripts/hero.js` | The home page: the hook in the indigo band, then the latest three posts on the cream page with their key idea (a live figure when the post sets `figure:`; `hero.js` draws the merge gate), tested in `test/`; the drawn figure is checked in Chromium by `lint/figure-check.mjs` |
+| `scripts/home.mjs`, `scripts/hero.js`, `scripts/race.ts` | The home page: the hook in the indigo band, then the latest three posts on the cream page with their key idea (its `figure:`: `hero.js` draws the merge gate, `race.ts` the race between C and Rust), tested in `test/`; the drawn figures are checked in Chromium by `lint/figure-check.mjs` |
 | `scripts/shell.mjs` | The page around the content: the fonts preloaded first (the serif only on posts), the skip link, and `404.html`, which Cloudflare Pages serves with status 404 for any unknown address, tested in `test/` |
 | `scripts/menu.mjs`, `scripts/menu.js` | The header: the name and the links, which on phones (under 640px) fold into a Menu button that opens them as full-size rows (Casper, 20 December 2026); without JavaScript they stay visible. Markup tested in `test/`, behaviour in a browser by `lint/menu-check.mjs` (in CI) |
 | `scripts/prose.mjs` | Typography and voice on every built page: curly quotes, a citation attached to the word before it, a pull quote's speaker in a `<cite>`, no semicolons, no filler words ("very", "just") outside a quote, names spelled one way (Unix, Rust Anything). The build stops on any of them, and `pnpm run check` runs the word rules on source notes and slides. Other people's titles go in a `<cite>` and keep their own wording, tested in `test/` |
@@ -36,6 +36,12 @@ Every number or quote on a slide must also be in the post with its source; the s
 ## AI labels
 
 Every post says how much AI went into it, with the [0rwx.com](https://0rwx.com) levels (chosen by Casper on 17 December 2026): `0` hand made, `R` AI inspired, `W` AI collaboration, `X` AI made. The plain-words meaning of each is in `site.json` (`ai.levels`) and on the site's `/ai/` page. `pnpm run check` fails on a missing or unknown `ai`. Pick honestly: a post an agent drafted and I edited is `W`, never `0` or `R`. The badge links to `/ai/`, and the post list shows the label.
+
+## The key idea
+
+Every post has an animation that shows its key idea without reading the post (Casper, 22 December 2026). It sits next to the post on the home page. `pnpm run check` fails on a published post without one, so draw it before `draft: false`: add it to `homeFigures` in `scripts/home.mjs` and `HOME_FIGURES` in `scripts/posts.mjs`, and give it a check in `lint/figure-check.mjs`.
+
+What the check can't see: it shows one idea, the reader can switch between before and after, it moves by itself when it comes into view, reduced motion gets a finished frame, and any number in it is real and also in the post with its source.
 
 ## How a post looks
 

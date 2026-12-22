@@ -4,7 +4,8 @@ import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { LINT, THEME, checkPost, checkReadingList, parseVis, uncommitted, visErrors, weakClaims } from '../scripts/posts.mjs'
+import { homeFigures } from '../scripts/home.mjs'
+import { HOME_FIGURES, LINT, THEME, checkPost, checkReadingList, parseVis, uncommitted, visErrors, weakClaims } from '../scripts/posts.mjs'
 
 test('a ::: vis block gives its props, step labels and caption', () => {
   const vis = parseVis('Ladder', '3', 'props: {"rungs": 4}\nstep: first\nstep: second\ncaption: The ladder\nnumbers: 1.56, 40 2\nxstep: not a step\nstep:tight\nignored line')
@@ -17,7 +18,7 @@ test('a ::: vis block without steps or fields gets empty defaults', () => {
 
 const post = (body, sources = {}) => ({
   slug: 'demo', map: '/nowhere', offset: 0, body, sources,
-  title: 'Demo', summary: 'A demo post', date: '2026-12-18', ai: 'W', series: null,
+  title: 'Demo', summary: 'A demo post', date: '2026-12-18', ai: 'W', series: null, figure: 'gate',
 })
 const paper = { author: 'A. Author', title: 'A paper', category: 'research', url: 'https://example.org/paper', accessed: '2026-12-18' }
 
@@ -115,6 +116,16 @@ test('weakClaims gives the claim before each citation that has only weak sources
 test('weak must be a boolean', () => {
   const errors = checkPost(post('See [@paper].\n', { paper: { ...paper, weak: 'yes' } }))
   assert.deepEqual(errors, ['posts/demo/sources.yaml: paper: weak must be true or false'])
+})
+
+test('checkPost wants a key idea figure on every published post, not on a draft', () => {
+  // Casper, 22 December 2026: the Olaf post went live without one.
+  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: undefined }), ['posts/demo/post.md: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.mjs), add it to HOME_FIGURES in scripts/posts.mjs and name it here'])
+  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: undefined, draft: true }), [])
+})
+
+test('every home page figure in HOME_FIGURES is drawn, and the other way round', () => {
+  assert.deepEqual(Object.keys(homeFigures), HOME_FIGURES)
 })
 
 test('a figure\'s step count and props are not numbers a weak source has to back', () => {
