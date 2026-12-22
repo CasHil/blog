@@ -1,7 +1,10 @@
 # The reading list on blog.cashil.dev: articles Casper found interesting.
 # Newest first. Fields: title, author, category (a key of categories.reading in site.json: the
 # page groups the list by it), url, published (YYYY-MM-DD or YYYY-MM), added (when it
-# went on the list), tags, note (one or two sentences: what it says, or why it's worth reading).
+# went on the list), tags, note (the gist in two to four sentences, about
+# 60 words, so someone who doesn't open the article still gets its main points).
+# The notes are Claude's summaries, not Casper's words. Each was checked against the full
+# article on 2026-12-22. Write a new one from the article itself, never from memory.
 # The first entries came from the research for the December 2026 talk: read and liked,
 # but they didn't make it into the talk.
 
@@ -12,8 +15,7 @@
   published: 2026-12-17
   added: 2026-12-21
   tags: [practice, review]
-  # note: Claude's summary of the article (checked against it 2026-12-21), not Casper's words.
-  note: Faster coding moves the queue to review and release. Measure how long work waits at each stage, fix the longest wait first, and let an agent run in shadow mode before it acts on its own.
+  note: "Faster coding moves the queue to code review and release, so speeding up one stage isn't enough. Pick one target for speed and one for quality, find the stage where work waits longest, fix it with one team and move on to the next. Run new agents in shadow mode first and compare their output with the team's decisions."
 
 - title: Staying state machine pilled in our LLM future
   author: Devin Fitzsimons
@@ -22,8 +24,7 @@
   published: 2026-12-13
   added: 2026-12-17
   tags: [practice]
-  # note: Claude's summary of the article (checked against it 2026-12-17), not Casper's words.
-  note: LLM-written React piles up useState flags that nobody can follow. He bans useState with a lint rule so the agent writes explicit state machines (useReducer, then XState) instead.
+  note: "AI-written React piles up useState flags (uploading, uploaded, cancelling) until the code is hard to follow. As an experiment he bans useState with a lint rule, so the agent has to write explicit state machines with useReducer or XState. His reason: even if we stop reviewing pull requests, people still need to understand the system to steer it."
 
 - title: A Language For Nobody
   author: Armin Ronacher
@@ -32,6 +33,7 @@
   published: 2026-12-13
   added: 2026-12-17
   tags: [languages]
+  note: "Agents now build programming languages and compilers for other agents, helped by test suites and existing implementations they can check themselves against. The code suits agents and looks repulsive to people. What he wonders about is the community: languages used to come with people who took responsibility and mentored each other, and a language you generate yourself may have a community of one."
 
 - title: The case for AI systems engineering
   author: swyx
@@ -40,6 +42,7 @@
   published: 2026-12-06
   added: 2026-12-17
   tags: [practice]
+  note: "Talk about AI engineering runs on vibes, so swyx proposes AI Systems Engineering, which borrows from systems thinking. Start with what holds a task back: intelligence, cost, context or compute. Most constraints turn out to be policies such as handoffs and org charts, and tuning skills and harnesses pays off less than changing goals and structure."
 
 - title: Bob's Company
   author: Armin Ronacher
@@ -48,6 +51,7 @@
   published: 2026-11-28
   added: 2026-12-17
   tags: [practice]
+  note: "Bob owns a small niche software company, gets hooked on AI coding tools and fires all but three of his engineers, who now review what he and his agent produce. He loves building again. But his niche was never crowded because it took special knowledge, and the models now have most of it. He may end up with a leaner company, or with no business at all."
 
 - title: Macro trends in the tech industry, November 2026
   author: Chris Ford (Thoughtworks)
@@ -56,7 +60,7 @@
   published: 2026-11
   added: 2026-12-17
   tags: [harness]
-  note: "A cheaper model with a good harness will outperform an expensive model with a bad one."
+  note: "Once a whole organisation works with agents, new problems show up: shared context, token costs, the limits of human review, security and who owns the platform. Give context an owner, count the cost per finished task instead of per token, and plan review as real capacity. A cheaper model with a good harness beats an expensive one with a bad harness."
 
 - title: The Decoherence Trap
   author: Kristen Maevyn
@@ -65,7 +69,7 @@
   published: 2026-10-14
   added: 2026-12-17
   tags: [decoherence, essay]
-  note: Names the tech debt agents grow fastest, two ways of doing the same thing that don't fit together, and how to get out of it.
+  note: "Decoherence is what builds up when a system collects several ways of doing the same thing that each work but don't fit together. Maevyn calls it the worst form of tech debt and warns that AI adds it at a rate we can't sustain, which could lock us into systems that keep getting worse. It grows with change and not with time, so we can always stop and back out, even if that takes years."
 
 - title: Codemode
   author: Armin Ronacher
@@ -74,6 +78,7 @@
   published: 2026-10-06
   added: 2026-12-17
   tags: [tools]
+  note: "Instead of calling tools one at a time, the model writes a small script that runs inside the harness and calls them, including tools from MCP servers. That keeps intermediate results out of the context and makes loops and parallel calls easy. Bash still works well for combining programs, but it can't reach what only the harness can do, such as showing the model an image."
 
 - title: The Counting House
   author: Steve Yegge
@@ -82,6 +87,7 @@
   published: 2026-10
   added: 2026-12-17
   tags: [essay]
+  note: "A pattern for AI in high-volume work such as customer service and claims: cheap, stateless model sessions that each handle one case and never write to the real systems. A separate program checks and carries out the changes they ask for. Each type of request earns its autonomy step by step, by scoring well against cases people handled. Overall accuracy hides expensive mistakes, so weigh errors by what they cost and own your evals."
 
 - title: Fences, not sandboxes
   author: Steve Yegge
@@ -90,6 +96,7 @@
   published: 2026-08
   added: 2026-12-17
   tags: [security]
+  note: "The industry tries to control AI with sandboxes and guardrails. Yegge expects that to work against you as models get smarter, and governs his own agents with rules instead: a fence politely turns an agent away from what it isn't supposed to do. His fifty or so agents have no memory of their own, so rulings are written down as law, and over time programs enforce them."
 
 - title: Software Factories, Light and Dark
   author: Addy Osmani
@@ -98,7 +105,7 @@
   published: 2026-07-20
   added: 2026-12-17
   tags: [loops, review]
-  note: Every loop in a software factory has its own switch between lit and dark, and deciding where to put each one is the skilled part.
+  note: "A software factory is many agent loops, fed by a queue of work and checked at a review gate. It's dark when code ships that nobody has read, and lit when a person reads it first. Human review is the expensive step, but without it people stop understanding their software. So a loop earns the dark only when its check is cheap, frequent and hard to fake."
 
 - title: '"It''s hard to eval" is a product smell'
   author: Hamel Husain
@@ -107,7 +114,7 @@
   published: 2026-06
   added: 2026-12-17
   tags: [evals]
-  note: Look at your data before you write evals.
+  note: "When an AI product is hard to evaluate, the product is the problem: what's hard for you to check is often hard for your users too. Fix that before you build evals. Show where facts come from, compare the output with something people already trust, and split it into pieces they can accept, edit or reject. Evals get easier as well, because there's less to test."
 
 - title: Harness engineering
   author: Birgitta Böckeler
@@ -116,4 +123,4 @@
   published: 2026-04
   added: 2026-12-17
   tags: [harness]
-  note: Guides and sensors around a coding agent.
+  note: "A harness is everything around the model that lets you trust a coding agent with less supervision. Guides steer the agent before it acts, sensors check the result so it can correct itself, and you need both. Run fast checks such as tests and types early, and improve the harness when the same mistake keeps coming back. Checking that the software does the right thing is still an open problem."
