@@ -216,14 +216,13 @@ main { padding-bottom: 48px; }
 
 .post-main { max-width: 720px; }
 
-/* The words a post explains (scripts/glossary-html.ts, progress.ts). A word is marked where the post
+/* The words a post explains (scripts/glossary-html.ts, glossary-card.ts). A word is marked where the post
    introduces it, and its meaning shows on a card at the word, on a phone at the bottom. */
 .post a[href^="#term-"] { padding: 0 2px; margin: 0 -2px; border-radius: 3px; color: inherit; text-decoration: underline dotted var(--muted) 1px; text-underline-offset: 4px; background: rgb(242 183 5 / 0.32); box-decoration-break: clone; }
 .post a[href^="#term-"]:hover { background: rgb(242 183 5 / 0.48); }
 .glossary-card { position: fixed; inset: auto 0 0; width: 100%; max-height: 60vh; margin: 0; padding: 12px 20px 24px; overflow-y: auto; border: 0; border-top: 1px solid var(--rule); background: var(--cream); color: var(--body); font-size: 16px; line-height: 1.45; box-shadow: 0 -8px 32px rgb(31 29 82 / 0.16); outline: none; }
 .glossary-card :is(dl, dd) { margin: 0; }
 .glossary-card dt { font-weight: 700; color: var(--indigo); }
-.read-mark { font-weight: 600; }
 @media (min-width: 640px) {
   .glossary-card { position: absolute; inset: auto; width: 320px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 32px rgb(31 29 82 / 0.16); }
 }

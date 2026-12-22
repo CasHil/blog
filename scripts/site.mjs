@@ -22,7 +22,7 @@ import { homeParts, postRowFor } from './home.mjs'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.mjs'
 import { smartQuotes } from './prose.mjs'
 import { terms } from './glossary.ts'
-import { glossaryCards, progressScript } from './glossary-html.ts'
+import { cardScript, glossaryCards } from './glossary-html.ts'
 import { siteHeader } from './menu.mjs'
 
 const require = createRequire(join(root, 'package.json'))
@@ -131,6 +131,7 @@ function postPage(post, vis) {
   const figs = visFigures(post, post.body)
   const { body, order, uses } = cite(post, figs.body)
   const env = { toc: [] }
+  const words = terms(post)
   const html = md.render(body, env)
   const toc = env.toc.length > 2 ? `<nav class="toc" aria-label="Contents">
 <p class="toc-title">Contents</p>
@@ -160,7 +161,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 <p class="lead">${esc(post.summary)}</p>
 ${postLinks(post, order.length, aiBadge(post.ai))}
 </section>
-<div class="post-grid" data-slug="${post.slug}">
+<div class="post-grid">
 ${toc}
 <div class="post-main">
 <article class="post">
@@ -170,9 +171,8 @@ ${deck}
 ${sourcesSection(post, order, uses)}
 </div>
 </div>
-${glossaryCards(terms(post))}
-${spy}
-${progressScript()}`,
+${words.length ? `${glossaryCards(words)}\n${cardScript()}` : ''}
+${spy}`,
   }))
 }
 
@@ -218,8 +218,7 @@ ${seriesKeys().length > 1 ? `<section class="block">\n<h2>Series</h2>\n<ul class
 ${list.slice(0, 5).map(readingRow).join('\n')}
 </ul>
 <p><a href="/reading/">The whole reading list</a></p>
-</section>
-${progressScript()}`,
+</section>`,
   }))
 }
 
@@ -270,8 +269,7 @@ function seriesPages() {
 </section>
 <ul class="list">
 ${posts.filter((p) => p.series === k).map(postRow).join('\n')}
-</ul>
-${progressScript()}`,
+</ul>`,
     }))
   }
 }
