@@ -145,10 +145,18 @@ async function checkSteps(tab, f, state, ctx) {
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
-const problems = []
-for (const [i, f] of figures.entries()) {
-  for (const width of f.where === 'post' ? [390, 1280] : [1280]) problems.push(...await checkFigure(browser, f, i, width))
-}
+// Four at a time: every figure has its own page on its own fake clock, so they can't slow each
+// other into a different frame. Problems are listed in the figures' order.
+const work = figures.flatMap((f, i) => (f.where === 'post' ? [390, 1280] : [1280]).map((width) => ({ f, i, width })))
+const found = work.map(() => [])
+const queue = [...work.entries()]
+await Promise.all(Array.from({ length: 4 }, async () => {
+  for (let next = queue.shift(); next; next = queue.shift()) {
+    const [n, { f, i, width }] = next
+    found[n] = await checkFigure(browser, f, i, width)
+  }
+}))
+const problems = found.flat()
 await browser.close()
 server.close()
 
