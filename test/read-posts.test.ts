@@ -24,7 +24,7 @@ test('readPosts lists the posts newest first with plain-string dates', () => {
     assert.match(p.file, /posts\/[^/]+\/post\.md$/)
   }
   const dates = posts.map((p) => p.date)
-  assert.deepEqual(dates, [...dates].sort().reverse())
+  assert.deepEqual(dates, dates.toSorted().toReversed())
 })
 
 test('readPosts turns source dates into strings and the ai level into capitals', () => {
