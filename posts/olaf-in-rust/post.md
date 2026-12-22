@@ -167,4 +167,7 @@ The bigger lesson is about the judge. An agent climbs whatever you measure, quic
 ## Try it
 
 <!-- own -->
+The quickest way is in your browser, at [olaf.cashil.dev](https://olaf.cashil.dev), which runs the Rust port's browser module. You can watch it pick peaks and match a noisy clip, record your own, or play a song and let the Listen page follow it through your microphone. The Listen page can run Olaf, olaf-next, or both side by side on the same sound, so you can compare which one finds the song first [@olaf-demo].
+
+<!-- own -->
 There are two releases. olaf-rs 0.2.0 is the exact one: the whole port, byte for byte the same output as the original, with the speed climb and the opt-in ESP32 library settings [@olaf-rs-release]. olaf-next 0.2.0-next.1 is the experimental one, with the changed index format that fits a day of music on a 4 MB board [@olaf-next-release]. Neither has run on a real ESP32 yet, so that's my next step: a board, a microphone, and a judge that measures what it hears in a real room.
