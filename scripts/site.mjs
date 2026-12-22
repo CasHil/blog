@@ -167,10 +167,10 @@ ${sideColumn(toc, words)}
 <article class="post">
 ${html}
 </article>
-${glossarySection(words)}
 ${deck}
 ${sourcesSection(post, order, uses)}
 </div>
+${glossarySection(words)}
 </div>
 ${spy}
 ${progressScript()}`,

@@ -31,107 +31,102 @@ function markRead() {
 const idOf = (a: HTMLAnchorElement) => a.hash.slice('#term-'.length)
 
 // Puts the card with one meaning right under its word, or above it near the bottom of the window.
-// It scrolls along with the page.
+// It scrolls along with the page. On a phone it's at the bottom of the screen (site.css).
 const CARD = 320, GAP = 8
-function place(panel: HTMLElement, word: HTMLElement) {
+function place(card: HTMLElement, word: HTMLElement) {
+  card.removeAttribute('style')
+  if (!matchMedia('(min-width: 640px)').matches) return
   const rect = word.getClientRects()[0] ?? word.getBoundingClientRect()
-  const height = panel.offsetHeight
+  const height = card.offsetHeight
   const below = rect.bottom + GAP + height < innerHeight || rect.top < height + GAP
-  panel.style.left = `${Math.max(16, Math.min(rect.left, document.documentElement.clientWidth - CARD - 16)) + scrollX}px`
-  panel.style.top = `${(below ? rect.bottom + GAP : rect.top - GAP - height) + scrollY}px`
+  card.style.left = `${Math.max(16, Math.min(rect.left, document.documentElement.clientWidth - CARD - 16)) + scrollX}px`
+  card.style.top = `${(below ? rect.bottom + GAP : rect.top - GAP - height) + scrollY}px`
 }
 
-// The section after the article becomes the panel. A word opens its own meaning only, the bar's
-// button every word so far. Hovering opens it until the pointer leaves the word and the panel, a
-// click or tap until it's dismissed.
-function setUpPanel(panel: HTMLElement, bar: HTMLElement, unlock: (term: string) => void) {
+// Opens a popover while the pointer is on what it belongs to or on the popover itself. A click or
+// tap keeps it open until it's dismissed.
+function opens(popup: HTMLElement, sources: HTMLElement[], open: (source: HTMLElement) => void) {
   let pinned = false, timer = 0
   const later = (what: () => void, ms: number) => { clearTimeout(timer); timer = setTimeout(what, ms) }
-  const open = (source: HTMLElement) => {
-    const id = source instanceof HTMLAnchorElement ? idOf(source) : ''
-    if (id) unlock(id)
-    for (const el of panel.querySelectorAll('dl > div')) el.classList.toggle('is-asked', el.id === `term-${id}`)
-    panel.classList.toggle('is-one', Boolean(id))
-    panel.removeAttribute('style')
-    if (!panel.matches(':popover-open')) panel.showPopover({ source } as ShowPopoverOptions)
-    if (id && matchMedia('(min-width: 640px)').matches) place(panel, source)
-  }
-  const pin = (source: HTMLElement) => {
-    clearTimeout(timer)
+  const present = (source: HTMLElement) => {
+    if (!popup.matches(':popover-open')) popup.showPopover({ source } as ShowPopoverOptions)
     open(source)
-    pinned = true
-    panel.focus({ preventScroll: true })
   }
-  const leave = () => later(() => { if (!pinned) panel.hidePopover() }, 250)
-
-  panel.popover = 'auto'
-  panel.tabIndex = -1
-  panel.addEventListener('beforetoggle', (e) => { if ((e as ToggleEvent).newState === 'closed') pinned = false })
-  panel.addEventListener('pointerenter', () => clearTimeout(timer))
-  panel.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') leave() })
-  for (const el of [bar, ...panel.querySelectorAll<HTMLElement>('[hidden]')]) el.hidden = false
-  for (const el of document.querySelectorAll<HTMLElement>('.post a[href^="#term-"], .glossary-words a, .glossary-bar button')) {
-    el.addEventListener('click', (e) => { e.preventDefault(); pin(el) })
-    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !pinned) later(() => open(el), 150) })
-    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') leave() })
+  const leave = (e: PointerEvent) => { if (e.pointerType === 'mouse') later(() => { if (!pinned && popup.popover) popup.hidePopover() }, 250) }
+  popup.addEventListener('beforetoggle', (e) => { if ((e as ToggleEvent).newState === 'closed') pinned = false })
+  popup.addEventListener('pointerenter', () => clearTimeout(timer))
+  popup.addEventListener('pointerleave', leave)
+  for (const el of sources) {
+    el.addEventListener('click', (e) => {
+      e.preventDefault()
+      clearTimeout(timer)
+      present(el)
+      pinned = true
+      popup.focus({ preventScroll: true })
+    })
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !pinned) later(() => present(el), 150) })
+    el.addEventListener('pointerleave', leave)
   }
 }
 
-function show(unlocked: Set<string>) {
+// The card a word opens: its own meaning only, copied from the list.
+function setUpCard(list: HTMLElement, links: HTMLAnchorElement[], unlock: (term: string) => void) {
+  const card = document.createElement('div')
+  card.className = 'glossary-card'
+  card.popover = 'auto'
+  card.tabIndex = -1
+  card.setAttribute('role', 'dialog')
+  card.setAttribute('aria-label', 'What this word means')
+  document.body.append(card)
+  opens(card, links, (source) => {
+    const id = idOf(source as HTMLAnchorElement)
+    unlock(id)
+    const meaning = document.createElement('dl')
+    for (const el of list.querySelectorAll(`#term-${id} > *`)) meaning.append(el.cloneNode(true))
+    card.replaceChildren(meaning)
+    place(card, source)
+  })
+}
+
+// The list: beside the text where there's room (the same width as in site.css), else a panel that
+// the button opens.
+function setUpList(list: HTMLElement, bar: HTMLElement) {
+  const wide = matchMedia('(min-width: 1360px)')
+  const fit = () => {
+    list.popover = wide.matches ? null : 'auto'
+    list.tabIndex = wide.matches ? 0 : -1
+  }
+  wide.addEventListener('change', fit)
+  fit()
+  for (const el of [bar, ...list.querySelectorAll<HTMLElement>('[hidden]')]) el.hidden = false
+  opens(list, [...bar.querySelectorAll('button')], () => {})
+}
+
+function show(unlocked: Set<string>, links: HTMLAnchorElement[]) {
   for (const el of document.querySelectorAll<HTMLElement>('[data-term]')) el.classList.toggle('is-locked', !unlocked.has(el.dataset.term ?? ''))
-  for (const a of document.querySelectorAll<HTMLAnchorElement>('.post a[href^="#term-"]')) a.classList.toggle('is-locked', !unlocked.has(idOf(a)))
-  const n = document.querySelectorAll('#glossary [data-term]:not(.is-locked)').length
+  for (const a of links) a.classList.toggle('is-locked', !unlocked.has(idOf(a)))
+  const n = document.querySelectorAll('[data-term]:not(.is-locked)').length
   for (const el of document.querySelectorAll('[data-unlocked]')) el.textContent = String(n)
-  document.querySelector('.glossary-bar')?.classList.toggle('is-empty', n === 0)
-}
-
-// A word unlocks: a marker strokes over it (is-new, in site.css), and beside the contents a copy
-// hops over to the glossary, which bounces when it lands. On a phone the button is out of sight,
-// so there it's the stroke only.
-const HOP = 800
-function celebrate(word: HTMLAnchorElement, delay: number) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  word.style.setProperty('--delay', `${delay}ms`)
-  word.classList.add('is-new')
-  const count = document.querySelector<HTMLElement>('.glossary-bar .count')
-  const listed = document.querySelector<HTMLElement>(`.glossary-words [data-term="${idOf(word)}"]`)
-  if (!count || !matchMedia('(min-width: 1200px)').matches) return
-  const from = word.getBoundingClientRect(), to = (listed?.offsetWidth ? listed : count).getBoundingClientRect()
-  const copy = document.createElement('span')
-  copy.className = 'glossary-hop'
-  copy.setAttribute('aria-hidden', 'true')
-  copy.textContent = word.textContent
-  copy.style.left = `${from.left}px`
-  copy.style.top = `${from.top}px`
-  document.body.append(copy)
-  const x = to.left - from.left, y = to.top - from.top
-  const timing = { duration: HOP, delay: delay + 350, fill: 'backwards' } as const
-  copy.animate([
-    { transform: 'none', opacity: 0, easing: 'ease-out' },
-    { transform: `translate(${x * 0.4}px, ${Math.min(0, y) - 70}px) rotate(-8deg)`, opacity: 1, offset: 0.45, easing: 'ease-in' },
-    { transform: `translate(${x}px, ${y}px) scale(0.8)`, opacity: 1 },
-  ], { ...timing, fill: 'both' }).finished.finally(() => copy.remove())
-  listed?.animate([{ opacity: 0 }, { opacity: 0 }], timing)
-  const bounce = [{ transform: 'none' }, { transform: 'scale(1.25) rotate(-3deg)' }, { transform: 'scale(0.95)' }, { transform: 'none' }]
-  for (const el of [listed, count]) el?.animate(bounce, { duration: 350, delay: delay + 350 + HOP, easing: 'ease-out' })
+  for (const el of document.querySelectorAll('.glossary-bar, .glossary')) el.classList.toggle('is-empty', n === 0)
 }
 
 // Returns what unlocks the words the reader has reached.
 function glossary(unlocked: Set<string>): (all: boolean) => void {
-  const panel = document.querySelector<HTMLElement>('#glossary')
+  const list = document.querySelector<HTMLElement>('#glossary')
   const bar = document.querySelector<HTMLElement>('.glossary-bar')
-  // A browser without popovers keeps the plain section after the article.
-  if (!panel || !bar || !('popover' in HTMLElement.prototype)) return () => {}
+  // A browser without popovers keeps the whole list.
+  if (!list || !bar || !('popover' in HTMLElement.prototype)) return () => {}
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.post a[href^="#term-"]')]
-  setUpPanel(panel, bar, (term) => { unlocked.add(term); show(unlocked) })
-  show(unlocked)
+  setUpCard(list, links, (term) => { unlocked.add(term); show(unlocked, links) })
+  setUpList(list, bar)
+  show(unlocked, links)
   return (all) => {
-    const fresh = links.filter((a) => !unlocked.has(idOf(a)) && (all || a.getBoundingClientRect().bottom < innerHeight * 0.8))
-    if (!fresh.length) return
-    for (const a of fresh) unlocked.add(idOf(a))
-    show(unlocked)
-    // Words that went by in one jump unlock without a show.
-    fresh.filter((a) => a.getBoundingClientRect().top > 0).forEach((a, i) => celebrate(a, i * 180))
+    const before = unlocked.size
+    for (const a of links) if (all || a.getBoundingClientRect().bottom < innerHeight * 0.8) unlocked.add(idOf(a))
+    if (unlocked.size === before) return
+    show(unlocked, links)
+    // The newest word is the last in the list: keep it in view, unless the reader is in the list.
+    if (!list.matches(':hover, :focus-within')) list.scrollTop = list.scrollHeight
   }
 }
 

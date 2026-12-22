@@ -35,11 +35,9 @@ test('an entry needs a term and a meaning, without numbers or quotes', () => {
   for (const means of ['One of 12 points.', 'A “loud” point.', 'A "loud" point.']) assert.match(errors({ term: 'Peak', means })[0], /^posts\/olaf\/glossary.yaml: peak: means states a number or a quote/)
 })
 
-test('the bar starts hidden, counts the words and links each one', () => {
+test('the button starts hidden and counts the words', () => {
   const html = glossaryBar(terms(post()))
-  assert.match(html, /^<div class="glossary-bar" hidden>/)
-  assert.match(html, /aria-controls="glossary">Glossary <span class="count"><span data-unlocked>0<\/span> of 2</)
-  assert.match(html, /<li data-term="recall"><a href="#term-recall">Recall<\/a><\/li>\n<li data-term="peak">/)
+  assert.match(html, /^<div class="glossary-bar" hidden><button type="button" aria-haspopup="dialog" aria-controls="glossary">Glossary <span class="count"><span data-unlocked>0<\/span> of 2<\/span><\/button><\/div>$/)
 })
 
 test('the contents come first beside the article, then the bar', () => {

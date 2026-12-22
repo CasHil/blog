@@ -25,16 +25,18 @@ const server = createServer((req, res) => {
 // Everything a reader can see of the glossary right now.
 const look = (tab: Page) => tab.evaluate(() => {
   const shown = (el: Element | null) => Boolean(el?.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
-  const panel = document.querySelector('#glossary')
-  const box = panel?.getBoundingClientRect()
+  const list = document.querySelector('#glossary')
+  const box = list?.getBoundingClientRect()
   const text = document.querySelector('.post > p')?.getBoundingClientRect()
+  const last = [...document.querySelectorAll('#glossary [data-term]')].filter(shown).at(-1)?.getBoundingClientRect()
   return {
-    count: Number(document.querySelector('[data-unlocked]')?.textContent),
     unlocked: [...document.querySelectorAll('#glossary [data-term]:not(.is-locked)')].map((el) => el.getAttribute('data-term')),
     meanings: [...document.querySelectorAll('#glossary dd')].filter(shown).length,
-    open: shown(panel),
+    open: Boolean(document.querySelector(':popover-open')),
+    card: document.querySelectorAll('.glossary-card:popover-open dd').length,
     button: shown(document.querySelector('.glossary-bar button')),
-    covers: Boolean(box && text && box.width && box.right > text.left),
+    covers: Boolean(box && text && box.width && box.right > text.left && box.left < text.right),
+    newestInView: !last || last.bottom <= innerHeight,
   }
 })
 
@@ -51,32 +53,39 @@ const scrollTo = async (tab: Page, selector: string, share: number) => {
 
 type Say = (when: boolean, problem: string) => void
 
-async function unlocking(tab: Page, ids: string[], phone: boolean, say: Say) {
+const WIDE = 1360
+
+async function unlocking(tab: Page, ids: string[], width: number, say: Say) {
   const start = await look(tab)
-  say(start.count > 0 || start.open, `at the top ${start.count} words are unlocked and the panel is ${start.open ? 'open' : 'closed'}: nothing may show yet`)
+  say(start.unlocked.length > 0 || start.open, `at the top ${start.unlocked.length} words are unlocked and something is ${start.open ? 'open' : 'closed'}: nothing may show yet`)
   for (const [i, id] of ids.entries()) {
     await scrollTo(tab, `.post a[href="#term-${id}"]`, 0.5)
     const now = await look(tab)
     say(!ids.slice(0, i + 1).every((x) => now.unlocked.includes(x)), `"${id}" is halfway up the window but not unlocked`)
-    say(now.open, `the panel opened by itself at "${id}"`)
-    say(phone && now.button, `the button shows while scrolling down to "${id}"`)
+    say(now.open, `something opened by itself at "${id}"`)
+    say(width < 640 && now.button, `the button shows while scrolling down to "${id}"`)
+    say(width >= WIDE && (now.meanings !== now.unlocked.length || !now.newestInView || now.covers), `at "${id}" the list beside the text shows ${now.meanings} of ${now.unlocked.length} meanings, or not the newest, or lies over the text`)
   }
 }
 
-async function panel(tab: Page, ids: string[], phone: boolean, say: Say) {
+async function tapping(tab: Page, ids: string[], say: Say) {
   await scrollBy(tab, -200)
   await scrollTo(tab, `.post a[href="#term-${ids[0]}"]`, 0.4)
-  say(!(await look(tab)).button, 'the button is hidden after scrolling back up')
   await tab.click(`.post a[href="#term-${ids[0]}"]`)
-  const one = await look(tab)
-  say(!one.open || one.meanings !== 1, `the word "${ids[0]}" shows ${one.meanings} meanings, not its own only`)
+  say((await look(tab)).card !== 1, `the word "${ids[0]}" does not open its own meaning`)
   await tab.keyboard.press('Escape')
-  say((await look(tab)).open, 'Escape does not close the panel')
+  say((await look(tab)).open, 'Escape does not close the card')
+}
+
+// Where there's no room beside the text, the button opens every meaning so far.
+async function panel(tab: Page, phone: boolean, say: Say) {
+  if (!(await look(tab)).button) { say(true, 'the button is hidden after scrolling back up'); return }
   await tab.click('.glossary-bar button')
   const all = await look(tab)
   say(!phone && all.covers, 'the panel covers the text')
-  say(all.meanings !== all.count, `the button shows ${all.meanings} meanings for ${all.count} unlocked words`)
+  say(all.meanings !== all.unlocked.length, `the button shows ${all.meanings} meanings for ${all.unlocked.length} unlocked words`)
   await tab.keyboard.press('Escape')
+  say((await look(tab)).open, 'Escape does not close the panel')
 }
 
 // Hovering a word shows its meaning beside it, not over it, and moving away closes it.
@@ -86,9 +95,9 @@ async function hovering(tab: Page, id: string, say: Say) {
   await tab.hover(word)
   await tab.clock.runFor(200)
   const over = await look(tab)
-  say(!over.open || over.meanings !== 1, `hovering "${id}" shows ${over.meanings} meanings, not its own`)
+  say(over.card !== 1, `hovering "${id}" shows ${over.card} meanings, not its own`)
   say(await tab.evaluate((s) => {
-    const [a, b] = [s, '#glossary'].map((x) => document.querySelector(x)?.getBoundingClientRect())
+    const [a, b] = [s, '.glossary-card'].map((x) => document.querySelector(x)?.getBoundingClientRect())
     return !a || !b || (a.top < b.bottom && b.top < a.bottom) || b.left < 0 || b.right > innerWidth || b.top < 0 || b.bottom > innerHeight
   }, word), `the card of "${id}" covers its word or leaves the window`)
   await tab.mouse.move(1, 1)
@@ -101,12 +110,12 @@ async function remembering(tab: Page, origin: string, path: string, ids: string[
     await tab.goto(origin, { waitUntil: 'load' })
     return tab.locator(`time[data-post="${path.split('/')[2]}"] + .read-mark`).count()
   }
-  const before = (await look(tab)).count
+  const before = (await look(tab)).unlocked.length
   await tab.reload({ waitUntil: 'load' })
-  say((await look(tab)).count < before, 'a reload locks words again')
+  say((await look(tab)).unlocked.length < before, 'a reload locks words again')
   await tab.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
   await scrollTo(tab, '#sources', 0.5)
-  say((await look(tab)).count !== ids.length, `at the end ${(await look(tab)).count} of ${ids.length} words are unlocked`)
+  say((await look(tab)).unlocked.length !== ids.length, `at the end ${(await look(tab)).unlocked.length} of ${ids.length} words are unlocked`)
   say(await readMarks() > 0, 'the post is marked Read right after jumping to its end')
   await tab.goto(`${origin}${path}`, { waitUntil: 'load' })
   await scrollTo(tab, '#sources', 0.5)
@@ -131,8 +140,9 @@ async function checkPost(browser: Browser, origin: string, path: string, ids: st
   tab.setDefaultTimeout(5000)
   await tab.clock.install()
   await tab.goto(`${origin}${path}`, { waitUntil: 'load' })
-  await unlocking(tab, ids, phone, say)
-  await panel(tab, ids, phone, say)
+  await unlocking(tab, ids, width, say)
+  await tapping(tab, ids, say)
+  if (width < WIDE) await panel(tab, phone, say)
   if (!phone) await hovering(tab, ids[0], say)
   await remembering(tab, origin, path, ids, say)
   await context.close()
