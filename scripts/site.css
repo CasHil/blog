@@ -10,7 +10,7 @@
   --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --soft: cubic-bezier(0.4, 0, 0.2, 1); --glide: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 * { box-sizing: border-box; }
 :where(h1, h2, h3, li, p) { overflow-wrap: break-word; }
@@ -205,7 +205,8 @@ main { padding-bottom: 48px; }
 }
 .toc { display: none; }
 @media (min-width: 1200px) {
-  .toc { display: block; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 16px; line-height: 1.35; border-left: 1px solid var(--rule); padding-left: 16px; }
+  .side { position: sticky; top: 24px; display: flex; flex-direction: column; max-height: calc(100vh - 48px); }
+  .toc { display: block; min-height: 0; overflow-y: auto; font-size: 16px; line-height: 1.35; border-left: 1px solid var(--rule); padding-left: 16px; }
 }
 .toc-title { margin: 0 0 8px; font-weight: 700; color: var(--indigo); }
 .toc ol { list-style: none; margin: 0; padding: 0; }
@@ -215,6 +216,72 @@ main { padding-bottom: 48px; }
 .toc a[aria-current] { font-weight: 700; }
 
 .post-main { max-width: 720px; }
+
+/* The glossary (scripts/glossary-html.ts, progress.ts). A word it explains is marked where the post
+   introduces it, and its meaning shows on a card at the word, on a phone at the bottom. The list has
+   every meaning so far: beside the text from 1200px, below that in a panel that grows out of its
+   button. */
+.post a[href^="#term-"] { padding: 0 2px; margin: 0 -2px; border-radius: 3px; color: inherit; text-decoration: underline dotted var(--muted) 1px; text-underline-offset: 4px; background: linear-gradient(rgb(242 183 5 / 0.32), rgb(242 183 5 / 0.32)) 0 0 / 100% 100% no-repeat; box-decoration-break: clone; }
+.post a[href^="#term-"]:hover { background-color: rgb(242 183 5 / 0.24); }
+.post a[href^="#term-"].is-locked { background-size: 0 100%; }
+.glossary { margin-top: 56px; }
+.glossary-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; background: var(--cream); }
+.glossary-head h2 { margin: 0; font-size: 21px; }
+/* The space below the last meaning is where a new one rises from (glossary-rise), so the list doesn't
+   scroll for a moment. */
+.glossary dl { margin: 8px 0 0; padding-bottom: 16px; }
+.glossary dl, .glossary-card dl { font-size: 16px; line-height: 1.45; }
+.glossary dl > div { padding: 10px 0; border-top: 1px solid var(--rule); }
+.glossary dt, .glossary-card dt { font-weight: 700; color: var(--indigo); }
+.glossary dd, .glossary-card dd { margin: 0; }
+.glossary .is-locked { display: none; }
+.glossary-head button, .glossary-bar button { min-height: 44px; border: 0; background: none; color: var(--indigo); font: 700 16px/1.35 var(--sans); cursor: pointer; }
+.glossary-head button { margin-right: -12px; padding: 0 12px; }
+.glossary-bar .count { margin-left: 4px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.glossary[popover], .glossary-card { position: fixed; inset: auto 0 0; width: 100%; max-height: 60vh; margin: 0; padding: 12px 20px 24px; overflow-y: auto; border: 0; border-top: 1px solid var(--rule); background: var(--cream); color: var(--body); box-shadow: 0 -8px 32px rgb(31 29 82 / 0.16); outline: none; }
+.glossary[popover] .glossary-head { top: -12px; }
+.glossary-card dl { margin: 0; }
+.read-mark { font-weight: 600; }
+@media (min-width: 640px) {
+  .glossary-card { position: absolute; inset: auto; width: 320px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 32px rgb(31 29 82 / 0.16); }
+}
+.glossary-bar { position: fixed; right: 16px; bottom: 16px; z-index: 5; border-radius: 999px; background: var(--cream); box-shadow: 0 0 0 1px var(--rule), 0 4px 16px rgb(31 29 82 / 0.16); }
+.glossary-bar button { padding: 0 18px; border-radius: 999px; }
+.glossary-bar.is-empty { visibility: hidden; }
+@media (max-width: 639px) { .glossary-bar.is-away:not(:focus-within) { opacity: 0; pointer-events: none; } }
+/* A window without room for the column: the panel stands on its button, which closes it again. */
+@media (min-width: 640px) {
+  .glossary[popover] { inset: auto 16px 72px auto; width: 340px; max-height: min(560px, 100vh - 96px); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 8px 32px rgb(31 29 82 / 0.16); }
+}
+/* Room for three columns: the contents, the text, the glossary. The header and the footer widen
+   with them, so the left edge stays one line. */
+@media (min-width: 1200px) {
+  body:has(.glossary) :is(.top, main, .foot) { max-width: 1332px; }
+  .post-grid:has(.glossary) { grid-template-columns: 180px minmax(0, 720px) 245px; gap: 40px; justify-content: space-between; }
+  .post-grid:has(.glossary) .post figure.vis { margin-left: -20px; margin-right: -20px; }
+  .glossary { grid-column: 3; grid-row: 1; position: sticky; top: 24px; max-height: calc(100vh - 48px); margin: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+  .glossary.is-empty { visibility: hidden; }
+  .glossary-head button, .glossary-bar { display: none; }
+}
+@media (min-width: 1360px) { .post-grid:has(.glossary) { grid-template-columns: 200px 720px 260px; gap: 56px; } }
+/* Two motions, both one easing. A word arrives: the marker strokes over it, then its meaning rises
+   into the list under a line that draws itself in the same yellow and settles. The panel grows out
+   of the button's corner, on a phone it slides up, and it leaves the same way, quicker. */
+@media (prefers-reduced-motion: no-preference) {
+  .post a.is-new { animation: glossary-mark 520ms var(--glide) var(--after) backwards; }
+  /* Only beside the text: a panel opens with its meanings already there. */
+  .glossary:not([popover]) .is-new { position: relative; animation: glossary-rise 620ms var(--glide) calc(var(--after) + 260ms) backwards; }
+  .glossary:not([popover]) .is-new::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--sunflower); transform-origin: left; opacity: 0; animation: glossary-line 1500ms var(--glide) calc(var(--after) + 260ms); }
+  .glossary-bar { transition: opacity 200ms var(--soft); }
+  .glossary[popover], .glossary-card { --from: translateY(32px); opacity: 0; transform: var(--from); transition: opacity 160ms var(--soft), transform 160ms var(--soft), overlay 160ms allow-discrete, display 160ms allow-discrete; }
+  .glossary[popover]:popover-open, .glossary-card:popover-open { opacity: 1; transform: none; transition-duration: 320ms; transition-timing-function: var(--glide); }
+  @starting-style { .glossary[popover]:popover-open, .glossary-card:popover-open { opacity: 0; transform: var(--from); } }
+  @media (min-width: 640px) {
+    .glossary[popover] { --from: translateY(8px) scale(0.92); transform-origin: calc(100% - 60px) 100%; }
+    .glossary-card { --from: translateY(4px); }
+    .glossary-card:popover-open { transition-duration: 180ms; }
+  }
+}
 .post { font: 400 20px/1.7 var(--serif); color: #2e2c55; }
 .post h2 { margin-top: 56px; scroll-margin-top: 24px; }
 .post h3 { scroll-margin-top: 24px; }
@@ -289,6 +356,9 @@ html:has(.band) { scrollbar-gutter: auto; }
   .hero-text > :nth-child(2) { animation-delay: 80ms; }
   .hero-text > :nth-child(3) { animation-delay: 200ms; }
 }
+@keyframes glossary-mark { from { background-size: 0 100%; } }
+@keyframes glossary-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes glossary-line { from { opacity: 1; transform: scaleX(0); } 45% { opacity: 1; transform: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .deck-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 14px; }
 .deck-step { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--track); }

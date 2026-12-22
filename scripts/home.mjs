@@ -48,7 +48,7 @@ const draftTag = (p) => (p.draft ? ` ${DRAFT_TAG}` : '')
 
 // A post in a plain list (earlier posts, a series): title, summary, then date, series, slides
 // and AI label.
-export const postRowFor = (config) => (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${p.series ? ` · ${esc(config.series[p.series].title)}` : ''}${p.deck ? ' · slides' : ''} · ${esc(config.ai.levels[p.ai].label)}${draftTag(p)}</span></a></li>`
+export const postRowFor = (config) => (p) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}" data-post="${p.slug}">${longDate(p.date)}</time>${p.series ? ` · ${esc(config.series[p.series].title)}` : ''}${p.deck ? ' · slides' : ''} · ${esc(config.ai.levels[p.ai].label)}${draftTag(p)}</span></a></li>`
 
 // One of the latest posts: date, series and AI label, the title, the summary, the buttons, and
 // the figure beside it when the post has one.
@@ -58,7 +58,7 @@ export function ideaRow(p, config) {
   const slides = p.deck ? `<a class="button line" href="/slides/${p.slug}/">Slides</a>` : ''
   return `<article class="${fig ? 'idea has-fig' : 'idea'}">
 <div class="idea-text">
-<p class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${series} · <a href="/ai/">${esc(config.ai.levels[p.ai].label)}</a>${draftTag(p)}</p>
+<p class="when"><time datetime="${p.date}" data-post="${p.slug}">${longDate(p.date)}</time>${series} · <a href="/ai/">${esc(config.ai.levels[p.ai].label)}</a>${draftTag(p)}</p>
 <h3><a href="/posts/${p.slug}/">${esc(p.title)}</a></h3>
 <p class="sub">${esc(p.summary)}</p>
 <div class="actions"><a class="button fill" href="/posts/${p.slug}/">Read the post</a>${slides}</div>
