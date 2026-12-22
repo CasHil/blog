@@ -1,18 +1,16 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DRAFT_TAG, LATEST, RACE, homeFigures, homeParts, ideaRow, postRowFor, raceRatio } from '../scripts/home.mjs'
+import { DRAFT_TAG, LATEST, RACE, homeFigures, homeParts, ideaRow, postRow, raceRatio } from '../scripts/home.mjs'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
-  series: { agentic: { title: 'Agentic & co' } },
-  ai: { levels: { W: { label: 'AI collaboration' } } },
 }
 const post = (n, extra = {}) => ({ slug: `p${n}`, title: `Post ${n}`, summary: `Idea ${n}`, date: `2026-12-1${n}`, ai: 'W', series: null, deck: false, ...extra })
 
 test('ideaRow without a figure, series or slides', () => {
-  assert.equal(ideaRow(post(1), config), `<article class="idea">
+  assert.equal(ideaRow(post(1)), `<article class="idea">
 <div class="idea-text">
-<p class="when"><time datetime="2026-12-11" data-post="p1">11 December 2026</time> · <a href="/ai/">AI collaboration</a></p>
+<p class="when"><time datetime="2026-12-11">11 December 2026</time></p>
 <h3><a href="/posts/p1/">Post 1</a></h3>
 <p class="sub">Idea 1</p>
 <div class="actions"><a class="button fill" href="/posts/p1/">Read the post</a></div>
@@ -20,17 +18,16 @@ test('ideaRow without a figure, series or slides', () => {
 </article>`)
 })
 
-test('ideaRow with a series, slides and the gate figure', () => {
-  const row = ideaRow(post(2, { series: 'agentic', deck: true, figure: 'gate', title: 'A <b>', summary: 'x & y' }), config)
+test('ideaRow with the gate figure, without its series or slides', () => {
+  const row = ideaRow(post(2, { series: 'agentic', deck: true, figure: 'gate', title: 'A <b>', summary: 'x & y' }))
   assert.ok(row.startsWith('<article class="idea has-fig">\n<div class="idea-text">\n'))
-  assert.ok(row.includes('2026</time> · <a href="/series/agentic/">Agentic &amp; co</a> · <a href="/ai/">'))
   assert.ok(row.includes('<h3><a href="/posts/p2/">A &lt;b&gt;</a></h3>\n<p class="sub">x &amp; y</p>'))
-  assert.ok(row.includes('Read the post</a><a class="button line" href="/slides/p2/">Slides</a></div>\n</div>\n<figure class="gate-fig"'))
+  assert.ok(row.includes('Read the post</a></div>\n</div>\n<figure class="gate-fig"'))
   assert.ok(row.endsWith('</script></article>'))
 })
 
 test('an unknown figure draws nothing', () => {
-  assert.ok(ideaRow(post(3, { figure: 'nope' }), config).startsWith('<article class="idea">'))
+  assert.ok(ideaRow(post(3, { figure: 'nope' })).startsWith('<article class="idea">'))
 })
 
 test('the gate figure has its controls, its caption tied to the post, and the script', () => {
@@ -69,25 +66,23 @@ test('the home page shows the latest three posts and leaves the rest as older', 
 <div class="hero-text">
 <h1 id="hero-title">Hook &amp; more</h1>
 <p class="lead">The &lt;line&gt;.</p>
-<div class="actions"><a class="button fill" href="#latest">Latest posts</a><a class="button line" href="/reading/">Reading list</a></div>
 </div>
 </section>`)
   assert.equal(featured, `<section class="latest" aria-labelledby="latest">
 <h2 id="latest">Latest posts</h2>
-${posts.slice(0, 3).map((p) => ideaRow(p, config)).join('\n')}
+${posts.slice(0, 3).map((p) => ideaRow(p)).join('\n')}
 </section>`)
 })
 
 test('one post says "Latest post"', () => {
-  const { older, band, featured } = homeParts([post(1)], config)
+  const { older, featured } = homeParts([post(1)], config)
   assert.deepEqual(older, [])
-  assert.ok(band.includes('href="#latest">Latest post</a>'))
   assert.ok(featured.includes('<h2 id="latest">Latest post</h2>'))
 })
 
-test('no posts: no buttons and a line that the first is coming', () => {
+test('no posts: a line that the first is coming', () => {
   const { band, featured } = homeParts([], config)
-  assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n\n</div>'))
+  assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n</div>'))
   assert.equal(featured, '<p class="under">The first post is on its way.</p>')
 })
 
@@ -101,16 +96,15 @@ test('the hook has no decoration above or under the headline', async () => {
   assert.match(band, /^<section class="hero" aria-labelledby="hero-title">\n<div class="hero-text">\n<h1 id="hero-title">/)
 })
 
-test('a draft says so on its home card, after the AI label', () => {
+test('a draft says so on its home card, after the date', () => {
   assert.equal(DRAFT_TAG, '<span class="draft-tag">Draft</span>')
-  assert.ok(ideaRow(post(5, { draft: true }), config).includes('<a href="/ai/">AI collaboration</a> <span class="draft-tag">Draft</span></p>'))
-  assert.ok(!ideaRow(post(5, { draft: false }), config).includes('draft-tag'))
+  assert.ok(ideaRow(post(5, { draft: true })).includes('2026</time> <span class="draft-tag">Draft</span></p>'))
+  assert.ok(!ideaRow(post(5, { draft: false })).includes('draft-tag'))
 })
 
-test('a post in a list: title, summary, date, series, slides, AI label, and Draft for a draft', () => {
-  const row = postRowFor(config)
-  assert.equal(row(post(1, { series: 'agentic', deck: true, draft: true, title: 'A <b>', summary: 'x & y' })),
-    '<li><a href="/posts/p1/"><span class="name">A &lt;b&gt;</span><span class="sub">x &amp; y</span><span class="when"><time datetime="2026-12-11" data-post="p1">11 December 2026</time> · Agentic &amp; co · slides · AI collaboration <span class="draft-tag">Draft</span></span></a></li>')
-  assert.equal(row(post(2)),
-    '<li><a href="/posts/p2/"><span class="name">Post 2</span><span class="sub">Idea 2</span><span class="when"><time datetime="2026-12-12" data-post="p2">12 December 2026</time> · AI collaboration</span></a></li>')
+test('a post in a list: title, summary, date, and Draft for a draft', () => {
+  assert.equal(postRow(post(1, { series: 'agentic', deck: true, draft: true, title: 'A <b>', summary: 'x & y' })),
+    '<li><a href="/posts/p1/"><span class="name">A &lt;b&gt;</span><span class="sub">x &amp; y</span><span class="when"><time datetime="2026-12-11">11 December 2026</time> <span class="draft-tag">Draft</span></span></a></li>')
+  assert.equal(postRow(post(2)),
+    '<li><a href="/posts/p2/"><span class="name">Post 2</span><span class="sub">Idea 2</span><span class="when"><time datetime="2026-12-12">12 December 2026</time></span></a></li>')
 })

@@ -18,12 +18,12 @@ jobs:
       pull-requests: write
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           submodules: recursive
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: pnpm
@@ -41,6 +41,11 @@ jobs:
       - name: No new JavaScript files
         if: github.event_name == 'pull_request'
         run: python3 lint/no_new_js.py "origin/${{ github.base_ref }}" HEAD
+
+      # Actions by commit, tools by version. A line that should follow the newest
+      # release says "# latest on purpose: <reason>".
+      - name: Everything installed has a fixed version
+        uses: CasHil/cashil.dev/.github/actions/pinned@57889c76b8804b686eebcfe7238774256e6ed6ed # main
 
       # Every claim is cited, every source has author, url and accessed date, every
       # post has an AI label, every figure is valid.
@@ -110,11 +115,11 @@ jobs:
       # Chrome refuses to load a deck on localhost inside an iframe.
       CHROMIUM_PATH: ${{ matrix.chromium }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: pnpm

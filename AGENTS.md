@@ -21,11 +21,11 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/shell.mjs` | The page around the content: the fonts preloaded first (the serif only on posts), the skip link, and `404.html`, which Cloudflare Pages serves with status 404 for any unknown address, tested in `test/` |
 | `scripts/menu.mjs`, `scripts/menu.js` | The header: the name and the links, which on phones (under 640px) fold into a Menu button that opens them as full-size rows (Casper, 20 December 2026); without JavaScript they stay visible. Markup tested in `test/`, behaviour in a browser by `lint/menu-check.mjs` (in CI) |
 | `scripts/prose.mjs` | Typography and voice on every built page: curly quotes, a citation attached to the word before it, a pull quote's speaker in a `<cite>`, no semicolons, no filler words ("very", "just") outside a quote, names spelled one way (Unix, Rust Anything). The build stops on any of them, and `pnpm run check` runs the word rules on source notes and slides. Other people's titles go in a `<cite>` and keep their own wording, tested in `test/` |
-| `scripts/glossary.ts`, `scripts/glossary-html.ts`, `scripts/progress.ts` | The words a post explains: their rules, the card for each word, and the browser script that opens it and remembers in localStorage which posts a reader finished. Rules and HTML tested in `test/`, behaviour in a browser by `lint/glossary-check.ts` (in CI) |
+| `scripts/glossary.ts`, `scripts/glossary-html.ts`, `scripts/glossary-card.ts` | The words a post explains: their rules, the card for each word, and the browser script that opens it. Rules and HTML tested in `test/`, behaviour in a browser by `lint/glossary-check.ts` (in CI) |
 | `scripts/sources-list.mjs` | HTML helpers and a post's sources list (in citation order) and title links, tested in `test/` |
 | `scripts/deck-public.mjs`, `scripts/deck/` | What a public deck changes from Slidev's speaker defaults: the post's title without " - Slidev", the site's favicon (inlined), no pen, recorder or presenter sync, and (the Slidev addon in `scripts/deck/`) the nav in a strip under the slide instead of over it, hidden inside the post's frame. Tested in `test/` |
 | `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
-| `scripts/publish.mjs` | `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
+| `scripts/publish.mjs` | The fallback for `publish.yml`, from my own machine. `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
 
 ## Sources
 
@@ -37,7 +37,7 @@ Every number or quote on a slide must also be in the post with its source; the s
 
 ## AI labels
 
-Every post says how much AI went into it, with the [0rwx.com](https://0rwx.com) levels (chosen by Casper on 17 December 2026): `0` hand made, `R` AI inspired, `W` AI collaboration, `X` AI made. The plain-words meaning of each is in `site.json` (`ai.levels`) and on the site's `/ai/` page. `pnpm run check` fails on a missing or unknown `ai`. Pick honestly: a post an agent drafted and I edited is `W`, never `0` or `R`. The badge links to `/ai/`, and the post list shows the label.
+Every post says how much AI went into it, with the [0rwx.com](https://0rwx.com) levels (chosen by Casper on 17 December 2026): `0` hand made, `R` AI inspired, `W` AI collaboration, `X` AI made. The plain-words meaning of each is in `site.json` (`ai.levels`) and on the site's `/ai/` page. `pnpm run check` fails on a missing or unknown `ai`. Pick honestly: a post an agent drafted and I edited is `W`, never `0` or `R`. The badge under a post's title links to `/ai/`; lists of posts show the date only.
 
 ## The key idea
 
@@ -75,8 +75,6 @@ A post that introduces its own words can have a `glossary.yaml` (`<id>: { term, 
 
 That is all of it. No list of the words, no button for one, no words that unlock, no motion in the text: Casper tried that on 22 December 2026 and it was overstimulating. Keep a meaning to one or two sentences, in the sense this post uses, and pick only words that come back later or that a developer may not know.
 
-The home page and the series pages mark a post "Read" once its end was reached after half a minute. That is kept in the reader's browser, and nothing is sent anywhere.
-
 ## Writing a post
 
 1. Follow [me/voice.md](../../../me/voice.md): it's published under my name. British spelling, colons not dashes, no semicolons, no "I think" or "probably".
@@ -95,12 +93,13 @@ pnpm run check
 pnpm run site --drafts       # preview build with drafts; --no-decks for a quick look
 pnpm dlx serve dist/site     # or any static server
 pnpm run deploy --preview    # deploy a preview (needs pnpm exec wrangler login once)
+# Merging to main publishes. The two below are the fallback from my own machine:
 pnpm run deploy              # staging + before/after list, only from a clean main level with origin
 pnpm run deploy -- --promote # the staged build goes live, after checking dist/changes/index.html
 ```
 
-Every PR gets the cashil.dev proof in GitHub Actions (`.github/workflows/proof.yml`, the shared workflow in CasHil/cashil.dev): a preview on the Pages project as `pr-<n>`, a comment with the views that changed (main next to the PR) and a clip per criterion in the PR description. Previews leave drafts out, and a draft doesn't block a PR (Casper, 20 December 2026): a PR that only changes a draft post writes `None: <slug> is a draft, visitors see nothing until it is published` under Criteria. The PR that publishes it plays its criteria. The repo is public, so Actions minutes are free. `.github/workflows/checks.yml` runs the checks, the lint ratchet, the tests and the secret scan on every PR, and next to them the accessibility, figure and deck checks as a job each; `mutation.yml` runs mutation testing once a week and keeps what no test catches in one issue. Going live stays on my machine (`pnpm run deploy`). Decks are cached in `dist/deck-cache.json` and only rebuilt when the post folder, the theme or the lock file changed. Each deck is built with hash routing and one JavaScript bundle (`site-deck.mjs`, same as informatica), so a deck is about ten files.
+Every PR gets the cashil.dev proof in GitHub Actions (`.github/workflows/proof.yml`, the shared workflow in CasHil/cashil.dev): a preview on the Pages project as `pr-<n>`, a comment with the views that changed (main next to the PR) and a clip per criterion in the PR description. Previews leave drafts out, and a draft doesn't block a PR (Casper, 20 December 2026): a PR that only changes a draft post writes `None: <slug> is a draft, visitors see nothing until it is published` under Criteria. The PR that publishes it plays its criteria. The repo is public, so Actions minutes are free. `.github/workflows/checks.yml` runs the checks, the lint ratchet, the tests and the secret scan on every PR, and next to them the accessibility, figure and deck checks as a job each; `mutation.yml` runs mutation testing once a week and keeps what no test catches in one issue. Merging to `main` puts the blog live: `.github/workflows/publish.yml` builds it without drafts, checks it, uploads it and waits until the live site serves it. No machine of mine is needed, and running that workflow by hand puts `main` live again. Decks are cached in `dist/deck-cache.json` and only rebuilt when the post folder, the theme or the lock file changed. Each deck is built with hash routing and one JavaScript bundle (`site-deck.mjs`, same as informatica), so a deck is about ten files.
 
 The project uses pnpm (Casper, 17 December 2026), never npm: `pnpm-lock.yaml` is the lockfile, and `pnpm-workspace.yaml` allows the build scripts of esbuild and workerd (wrangler).
 
-Deploying is a reversible step inside my own Cloudflare account, so an agent may run `pnpm run deploy` from my Mac once a post's PR is merged and I've asked for it. DNS stays with me. The Pages project `blog` serves blog.cashil.dev.
+Merging is publishing, so an agent merges a change readers see only once I've asked for it to go live. `pnpm run deploy` from my Mac is the fallback for when GitHub Actions is down. DNS stays with me. The Pages project `blog` serves blog.cashil.dev.
