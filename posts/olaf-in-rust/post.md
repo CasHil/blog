@@ -61,6 +61,8 @@ So the first pull request had the same output as C, at the same speed. I asked t
 
 Rust's own homepage makes two promises: it's "blazingly fast and memory-efficient", and its type system and ownership model "guarantee memory-safety and thread-safety" [@rust-lang]. Fast here means as fast as C, not faster than C. The same instructions in the same order take the same time in either language, and the rule I'd set, same bytes out, even forbids the compiler from reordering the floating point maths.
 
+C's speed here is the speed of the build Olaf ships, made with gcc at a moderate optimisation level (`-O2`). Rust's release build optimises harder. Built with clang and settings like Rust's (`-O3` and link-time optimisation), C indexes the same audio in 0.82× the time of Olaf's own build. Next to that C, the first port takes 1.22× as long [@olaf-rs-tuned].
+
 The big gains those other ports report mostly come from somewhere else. Rust Anything's own showcase has the Rust Prettier take 0.20 s where the original took 3.63 s, and its README says straight away that "most of that gain came from avoiding Node startup" [@rust-anything]. Porting from JavaScript or Python gets you away from a runtime. Porting from good C doesn't.
 
 ## What Rust did make cheap
@@ -110,7 +112,7 @@ Two days later I asked a simple question: "How can we make this faster while sti
 
 Three checks make that safe. The recorded cases show whether the output is still byte-identical, the mutation tests show whether the tests would notice if the new code broke, and the benchmark shows whether the change is worth keeping. My part was the direction, in one-line messages, some sent right before I went back to sleep.
 
-The first round found peak picking at about half the time and the FFT at about a third. Most of the gain came from doing less: no copies of columns, a scan that stops at the first larger value, cached lookups, and no memory allocated per FFT. The [engine](#term-engine), the part that makes and matches the fingerprints, went from 4.30 to 3.11 billion instructions for the same output. [Gabor](#term-gabor), a second and slower fingerprinting method in Olaf and the one place Rust still lost to C, went from slightly behind C (1.04× to 1.07×) to well ahead of it (0.75× to 0.83×) [@olaf-rs-pr23; @olaf-rs-bench-2].
+The first round found peak picking at about half the time and the FFT at about a third. Most of the gain came from doing less: no copies of columns, a scan that stops at the first larger value, cached lookups, and no memory allocated per FFT. The [engine](#term-engine), the part that makes and matches the fingerprints, went from 4.30 to 3.11 billion instructions for the same output. [Gabor](#term-gabor), a second and slower fingerprinting method in Olaf and the one place Rust still lost to C, went from slightly behind C (1.04× to 1.07×) to well ahead of it (0.75× to 0.83×) [@olaf-rs-pr23; @olaf-rs-bench-2]. That last lead is compiler settings: once C gets settings like Rust's, Gabor takes the same time in both, while the engine still takes 0.64× C's time [@olaf-rs-tuned].
 
 ::: vis Experiments 5
 caption: Every change gets the same two questions: is the output still the same, and is it worth keeping? Time is relative to the build before the change [@olaf-rs-experiments; @olaf-rs-pr25].
@@ -166,7 +168,7 @@ The evidence that the port is right is the automated comparison with the origina
 
 ## What this says beyond Olaf
 
-Indexing the same 12 minutes of audio took the first pull request 1.01× C's time. The current release takes 0.56× on one core and 0.16× on four [@olaf-rs-first; @olaf-rs-bench-2]. If you're tempted by the numbers online, ask what the original was paying for, a runtime or a slow startup. Good C has neither.
+Indexing the same 12 minutes of audio took the first pull request 1.01× C's time. The current release takes 0.56× on one core and 0.16× on four [@olaf-rs-first; @olaf-rs-bench-2]. Against C with settings like Rust's, one core takes 0.64× [@olaf-rs-tuned]. If you're tempted by the numbers online, ask what the original was paying for, a runtime or a slow startup. Good C has neither.
 
 The bigger lesson is about what you measure. An agent improves whatever number you give it, so the checks have to cover everything you care about. Here that meant byte-identical recordings, mutation tests, false positives next to recall, and clips no setting was tuned on. Those last clips caught an idea that gained 3 points on the tuning clips and lost 2 on the others. The benchmark did miss something: the 12-hour library passed it, but didn't fit the memory the firmware had set aside [@olaf-rs-experiments]. Most of my work was deciding what counted as better.
 
