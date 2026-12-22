@@ -1,0 +1,42 @@
+# Every source this post cites. The post refers to a source as [@key].
+# Fields: see posts/olaf-in-rust/sources.yaml.
+
+aoc-day5:
+  author: Yorek
+  title: "AoC 2026, Day 5: Rhythmic Factory"
+  category: post
+  url: https://dev.to/yorek/aoc-2026-day-5-rhythmic-factory-321c
+  accessed: 2026-12-22
+  note: Someone else's walkthrough of the puzzle, with the buttons and both parts explained. It gives away the solution.
+
+stockwell-alpert:
+  author: Erica Stockwell-Alpert
+  title: Post on LinkedIn about debugging by hand
+  category: post
+  where: LinkedIn, December 2026
+  accessed: 2026-12-22
+
+bastani:
+  author: Hamsa Bastani, Osbert Bastani, Alp Sungu, Haosen Ge, Özge Kabakcı and Rei Mariman
+  title: "Generative AI without guardrails can harm learning: Evidence from high school mathematics"
+  category: research
+  url: https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html
+  published: 2025
+  accessed: 2026-12-22
+  note: Published in PNAS 122(26). The numbers are from the abstract.
+
+wharton:
+  author: Knowledge at Wharton
+  title: Without Guardrails, Generative AI Can Harm Education
+  category: article
+  url: https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education
+  accessed: 2026-12-22
+
+vygotsky:
+  author: Lev Vygotsky
+  title: Mind in Society, page 86
+  category: book
+  url: https://www.simplypsychology.org/zone-of-proximal-development.html
+  published: 1978
+  accessed: 2026-12-22
+  note: Read through Simply Psychology, which quotes the definition.

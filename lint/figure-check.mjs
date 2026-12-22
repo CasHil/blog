@@ -10,6 +10,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import { gateProblems } from './gate-figure.mjs'
+import { mazeProblems } from './maze-figure.ts'
 import { raceProblems } from './race-figure.ts'
 
 const dist = resolve(process.argv[2] ?? '')
@@ -38,6 +39,20 @@ const readRace = (page) => page.locator('.race-fig').evaluate((fig) => {
   }
 })
 
+// One finished way through the maze: how many places are lit, and any text outside the figure.
+const readMaze = (page) => page.locator('.maze-fig').evaluate((fig) => {
+  const edge = fig.getBoundingClientRect()
+  const nodes = [...fig.querySelectorAll('.maze-node')]
+  return {
+    mode: fig.dataset.mode,
+    done: fig.dataset.done === 'true',
+    lit: nodes.filter((n) => n.classList.contains('is-lit')).length,
+    nodes: nodes.length,
+    goalLit: fig.querySelector('.maze-goal').classList.contains('is-lit'),
+    outside: [...fig.querySelectorAll('button, .maze-result, .maze-node')].filter((t) => { const r = t.getBoundingClientRect(); return r.left < edge.left - 0.5 || r.right > edge.right + 0.5 }).map((t) => t.textContent || t.getAttribute('class')),
+  }
+})
+
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 const problems = []
 for (const width of [360, 390, 1366]) {
@@ -56,6 +71,11 @@ for (const width of [360, 390, 1366]) {
   else for (const button of await race.locator('[data-mode]').all()) {
     await button.click()
     problems.push(...raceProblems(`${width}px, ${await button.textContent()}`, await readRace(page)))
+  }
+  // The maze is only there once its post is (a preview with drafts, or after publishing).
+  for (const button of await page.locator('.maze-fig button').all()) {
+    await button.click()
+    problems.push(...mazeProblems(`${width}px, ${await button.textContent()}`, await readMaze(page)))
   }
   await page.close()
 }
