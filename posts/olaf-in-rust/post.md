@@ -57,7 +57,7 @@ caption: The original is the answer key. A Rust version that prints a single dif
 ## The same speed as C
 
 <!-- own -->
-So the first pull request had the same output as C, at the same speed. I asked the agent why there was no gain, when so many Rust ports report a big one.
+So the first pull request had the same output as C, at the same speed: indexing took 1.01× C's time [@olaf-rs-first]. I asked the agent why there was no gain, when so many Rust ports report a big one.
 
 Rust's own homepage makes two promises: it's "blazingly fast and memory-efficient", and its type system and ownership model "guarantee memory-safety and thread-safety" [@rust-lang]. Fast here means as fast as C, not faster than C. The same instructions in the same order take the same time in either language, and the rule I'd set, same bytes out, even forbids the compiler from reordering the floating point maths.
 
@@ -73,7 +73,7 @@ Thread safety paid off first. Olaf's C tool runs on one thread. In Rust the comp
 caption: The cores finish in any order, and one writer puts the recordings back in the original one. That's why four cores give the same index as one. An illustration.
 :::
 
-You can do this in other languages too, and Olaf already does: its desktop CLI, written in Zig, indexes on several threads. With both on four threads, the current port takes 0.52× that CLI's time. Against the C tool, on its one thread, it takes 0.16× [@olaf-rs-bench-2]. What Rust adds is a compiler that checks the agent's threaded code for data races.
+You can do this in other languages too, and Olaf already does: its desktop CLI, written in Zig, indexes on several threads. With both on four threads, the current port takes 0.52× that CLI's time. Against the C tool, on its one thread, it takes 0.16×, or 0.56× on a single core [@olaf-rs-bench-2]. What Rust adds is a compiler that checks the agent's threaded code for data races.
 
 After that came four smaller changes, measured one by one, that let the processor handle several values in one instruction. Two of them only give the same bytes as C for normal numbers, so audio that produces a NaN or a negative zero falls back to the original code. Together they brought one core to 0.64× C's time [@olaf-rs].
 
@@ -120,8 +120,6 @@ caption: Every change gets the same two questions: is the output still the same,
 
 Nothing on that list needs Rust. You could do the same work in C, so these gains come from having checks that let an agent try one idea after another, not from the language.
 
-The second round went after compiler tricks, and most of them were measured and dropped. Profile-guided optimisation and BOLT, two tools that rearrange a program based on how it runs, each took the time to 0.98× and needed a two-stage build. Building for newer CPUs only took it to 0.93×, but the program wouldn't start on older ones. So the two busiest loops are now compiled twice, once for newer CPUs, and the program picks the right copy when it starts. Halving the engine's size would have needed the nightly Rust compiler, and I chose to stay on stable. So Rust still loses on size: its engine is 619 KiB and C's is 230 KiB [@olaf-rs-pr25; @olaf-rs-experiments; @olaf-rs-bench-2].
-
 ::: vis RatioBars 1
 props: {"max": 1.5, "steps": 1, "groups": [{"title": "Engine: fingerprint 12 min of audio", "rows": [{"label": "C, olaf_c", "value": 1.0, "note": "392 ms", "kind": "orig"}, {"label": "Rust, day one", "value": 0.68, "kind": "was"}, {"label": "Rust, less work", "value": 0.54, "note": "211 ms", "kind": "rust", "at": 1}, {"label": "Rust, newer CPUs' loops", "value": 0.5, "kind": "rust", "at": 1}]}, {"title": "Gabor: index with gabor-pair", "rows": [{"label": "C", "value": 1.0, "note": "1.15 s", "kind": "orig"}, {"label": "Rust, day one", "value": 1.07, "kind": "was"}, {"label": "Rust, after the climb", "value": 0.75, "note": "868 ms", "kind": "rust", "at": 1}]}, {"title": "Browser module: match 12 min of audio live", "rows": [{"label": "C, olaf.wasm", "value": 1.0, "note": "509 ms", "kind": "orig"}, {"label": "Rust, day one", "value": 1.1, "kind": "was"}, {"label": "Rust, after the climb", "value": 0.91, "note": "464 ms", "kind": "rust", "at": 1}]}]}
 numbers: 0.64, 0.92
@@ -133,7 +131,7 @@ The tests had a gap too. Before the first round could merge, the mutation tests 
 ## Back to what Olaf was for
 
 <!-- own -->
-For the last climb I asked the agent to find Olaf's original purpose and see whether the speed and size gains could serve it better. The paper is clear about it: Olaf is meant to run on microcontrollers such as the ESP32, with "at least 250 kB memory" [@olaf-joss]. Upstream's ESP32 build holds one recording, at most 17.5 minutes long [@olaf-rs-embedded].
+For the last climb I asked the agent to find Olaf's original purpose and see whether the speed gains could serve it better. The paper is clear about it: Olaf is meant to run on microcontrollers such as the ESP32, with "at least 250 kB memory" [@olaf-joss]. Upstream's ESP32 build holds one recording, at most 17.5 minutes long [@olaf-rs-embedded].
 
 Speed is easy to measure. For this goal the agent had to build a benchmark first: a library of 12 recordings padded to between 10 minutes and 24 hours, 360 ten-second clips that should match, played clean, with noise, under speech and through a small speaker in a room, and 192 clips of music that isn't in the library, which must not match. The goal was more recall with no false positives, in an index and a memory budget that fit the chip [@olaf-rs-embedded].
 
@@ -168,9 +166,7 @@ The evidence that the port is right is the automated comparison with the origina
 
 ## What this says beyond Olaf
 
-Indexing the same 12 minutes of audio took the first pull request 1.01× C's time. The current release takes 0.56× on one core and 0.16× on four [@olaf-rs-first; @olaf-rs-bench-2]. If you're tempted by the numbers online, ask what the original was paying for, a runtime or a slow startup. Good C has neither.
-
-The bigger lesson is about what you measure. An agent improves whatever number you give it, so the checks have to cover everything you care about. Here that meant byte-identical recordings, mutation tests, false positives next to recall, and clips no setting was tuned on. Those last clips caught an idea that gained 3 points on the tuning clips and lost 2 on the others. The benchmark did miss something: the 12-hour library passed it, but didn't fit the memory the firmware had set aside [@olaf-rs-experiments]. Most of my work was deciding what counted as better.
+The lesson is about what you measure. An agent improves whatever number you give it, so the checks have to cover everything you care about. Here that meant byte-identical recordings, mutation tests, false positives next to recall, and clips no setting was tuned on. Those last clips caught an idea that gained 3 points on the tuning clips and lost 2 on the others. The benchmark did miss something: the 12-hour library passed it, but didn't fit the memory the firmware had set aside [@olaf-rs-experiments]. Most of my work was deciding what counted as better.
 
 ## Try it
 

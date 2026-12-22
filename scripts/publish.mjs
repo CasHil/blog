@@ -11,8 +11,8 @@
 //   pnpm run deploy --dry               build and check only, no upload
 // Every build is checked before upload: no dead links and no slide overflow (lint/site-check.mjs).
 // Needs `pnpm exec wrangler login` once on the machine (wrangler is a dev dependency). The Pages project name comes from site.json;
-// the script creates the project when it doesn't exist yet. Publishing runs locally; CI only
-// deploys PR previews for the proof.
+// the script creates the project when it doesn't exist yet. This is the fallback: every merge to
+// main is published by .github/workflows/publish.yml.
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
