@@ -1,0 +1,140 @@
+{
+  "version": 2,
+  "sha": "48674531d0805b787e2aa01a7d25fc5b5bab078e",
+  "baseSha": "5c0b7030331a8642630dd898925be3a79b3e31cc",
+  "preview": "https://pr-47.blog-dz9.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "A source with a date of its own doesn't add when it was checked",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "When scroll to \"Trust is the binding constraint\"",
+        "Then not see \"Checked 16 December 2026\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Expected not to see \"Checked 16 December 2026\", but it is on the page."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "The slides offer full screen only",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "When scroll to \"Full screen\"",
+        "Then not see \"Presenter view\""
+      ],
+      "before": {
+        "clip": "2-before.gif",
+        "held": false,
+        "error": "Expected not to see \"Presenter view\", but it is on the page."
+      },
+      "after": {
+        "clip": "2-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
