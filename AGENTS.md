@@ -16,7 +16,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/posts.mjs` | Reads posts, sources and the reading list, and holds the source rules |
 | `scripts/check.mjs` | `pnpm run check`: the source rules only |
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
-| `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, with Back and Next for its clicks (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
+| `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, played by itself or with Back and Next for its clicks (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
 | `scripts/home.mjs`, `scripts/hero.js`, `scripts/race.ts` | The home page: the hook in the indigo band, then the latest three posts on the cream page with their key idea (its `figure:`: `hero.js` draws the merge gate, `race.ts` the race between C and Rust), tested in `test/`; the drawn figures are checked in Chromium by `lint/figure-check.mjs` |
 | `scripts/shell.mjs` | The page around the content: the fonts preloaded first (the serif only on posts), the skip link, and `404.html`, which Cloudflare Pages serves with status 404 for any unknown address, tested in `test/` |
 | `scripts/menu.mjs`, `scripts/menu.js` | The header: the name and the links, which on phones (under 640px) fold into a Menu button that opens them as full-size rows (Casper, 20 December 2026); without JavaScript they stay visible. Markup tested in `test/`, behaviour in a browser by `lint/menu-check.mjs` (in CI) |
@@ -51,6 +51,7 @@ A post is a long essay in the style of [maevyn.codes/decoherence](https://maevyn
 
 ```
 ::: vis Decoherence 3
+buttons: each state is a different problem
 step: One model: every screen reads from one store.
 step: Half migrated: the same order exists twice.
 step: One change has to happen in both places.
@@ -58,11 +59,11 @@ caption: Decoherence in a half-finished migration. An illustration [@maevyn].
 :::
 ```
 
-The number is the slide's `clicks`; `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match. It also fails when a step or caption states a multiple or percentage the figure doesn't show (in its props, its component's text, or a `numbers:` line), and when a post that gives speeds as time relative to the original (0.64× C's time) also says "N× faster" or "N% slower" (`scripts/vis-numbers.mjs`).
+The number is the slide's `clicks`, and `buttons:` is optional (below); `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match. It also fails when a step or caption states a multiple or percentage the figure doesn't show (in its props, its component's text, or a `numbers:` line), and when a post that gives speeds as time relative to the original (0.64× C's time) also says "N× faster" or "N% slower" (`scripts/vis-numbers.mjs`).
 
 `lint/vis-check.mjs` (`pnpm run check:figures` in `lint/`, after `pnpm run site --no-decks`, and in CI) plays every figure and every deck visual click by click on a fake clock, on a phone and a desktop, and fails on text that doesn't fit its pill or covers other text, buttons that move between steps, an element that flashes up during a step change (a blip), and Next on the last step that doesn't go straight to step 0. Its errors say what to fix; `--only <Name>` checks one, `--frames <dir>` saves every frame.
 
-A figure with one step shows only a Replay button, so it has no `step:` line (the check fails on one): its caption says what it shows.
+A figure has no buttons by default: it plays its steps once when it scrolls into view and stays finished, and its caption says what it shows. Graphs never need buttons. Add `buttons: <what the reader learns from stepping>` with a `step:` line per step only when stepping really adds something (Casper, 22 December 2026). The check fails on step lines without a reason, and the reason is there for the reviewer: it isn't shown on the site.
 
 `lint/deck-check.mjs` (`pnpm run check:deck` in `lint/`, after `pnpm run site`, and in CI) opens every built deck slide by slide at its last click, on a desktop, a phone in landscape and a phone, and fails on Slidev's defaults (the " - Slidev" title, its CDN favicon, a request to another host), speaker tools in the nav, the nav over the slide, a number written with the letter x instead of ×, and text outside the slide.
 

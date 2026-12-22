@@ -26,13 +26,13 @@ data-race:
   means: "Two threads use the same memory at the same time, at least one of them writes, and nothing decides who goes first."
 gabor:
   term: Gabor
-  means: "A slower and more robust way of fingerprinting that Olaf also has."
+  means: "A second and slower fingerprinting method in Olaf."
 mutation-test:
   term: Mutation test
   means: "A tool breaks the code on purpose, one small change at a time, and checks that some test notices."
 hillclimbing:
   term: Agent hillclimbing
   means: "An agent changes one thing, keeps it if the measurement gets better, drops it if not, and repeats."
-judge:
-  term: Judge
-  means: "Whatever decides if a change stays: here the recorded cases, the mutation tests and the benchmark together."
+engine:
+  term: Engine
+  means: "The part of Olaf that makes and matches the fingerprints, without the tools around it."
