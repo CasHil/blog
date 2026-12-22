@@ -37,9 +37,27 @@ olaf-rs:
   author: Casper Hildebrand
   title: olaf-rs, a Rust port of Olaf
   category: post
-  url: https://github.com/CasHil/olaf-rs
-  accessed: 2026-12-18
-  note: My own repo. The README has the first benchmark (16 recordings, 20 runs each, a 4-core VM) and how the speed got there. Earlier runs, such as 338 ms after the hot loops were tuned, are in the history of rust/bench/results/summary.md.
+  url: https://github.com/CasHil/olaf-rs/tree/a01957e
+  accessed: 2026-12-22
+  note: My own repo, commit a01957e. The README tells how the speed got there, and rust/bench/results/summary.md has the first benchmark (16 recordings, 20 runs each, a 4-core VM).
+
+olaf-rs-first:
+  author: Casper Hildebrand
+  title: olaf-rs, benchmark of the straight port
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/f1c5922/rust/bench/results/summary.md
+  published: 2026-12-18
+  accessed: 2026-12-22
+  note: My own repo, commit f1c5922. Mean of 20 runs, 338 ms against C's 341 to fingerprint and 338 against 334 to index.
+
+olaf-rs-day:
+  author: Casper Hildebrand
+  title: olaf-rs, the pull requests of 18 December 2026
+  category: post
+  url: https://github.com/CasHil/olaf-rs/pulls?q=is%3Apr+created%3A2026-12-18+sort%3Acreated-asc
+  published: 2026-12-18
+  accessed: 2026-12-22
+  note: My own repo. The first one opened at 09:57 UTC and number 18, the last of the 19, was merged at 22:46. Two small ones followed that night.
 
 olaf-rs-parallel:
   author: Casper Hildebrand
@@ -69,11 +87,20 @@ olaf-rs-bench:
 
 olaf-rs-ci:
   author: Casper Hildebrand
-  title: olaf-rs, Rust CI workflow
+  title: olaf-rs, Rust CI workflow with mutation tests on every pull request
   category: post
-  url: https://github.com/CasHil/olaf-rs/blob/master/.github/workflows/rust.yml
-  accessed: 2026-12-18
-  note: My own repo.
+  url: https://github.com/CasHil/olaf-rs/blob/d95d80e/.github/workflows/rust.yml
+  accessed: 2026-12-22
+  note: My own repo, commit d95d80e, the last day it ran this way.
+
+olaf-rs-weekly:
+  author: Casper Hildebrand
+  title: olaf-rs, weekly mutation tests
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/a01957e/.github/workflows/mutants.yml
+  published: 2026-12-22
+  accessed: 2026-12-22
+  note: My own repo, commit a01957e.
 
 olaf-rs-bench-2:
   author: Casper Hildebrand

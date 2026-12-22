@@ -142,7 +142,7 @@ test('checkSlides fails a quote when only part of it is in the post', () => {
 test('checkPost checks the deck of a post that has one', () => {
   withDir((dir) => {
     writeFileSync(join(dir, 'slides.md'), '---\ntheme: x\n---\n\n# 9 lines\n')
-    const post = { slug: 'demo', map: dir, offset: 0, body: 'Text.\n', sources: {}, title: 'Demo', summary: 'A demo', date: '2026-12-18', ai: 'W', series: null }
+    const post = { slug: 'demo', map: dir, offset: 0, body: 'Text.\n', sources: {}, title: 'Demo', summary: 'A demo', date: '2026-12-18', ai: 'W', figure: 'gate', series: null }
     assert.deepEqual(checkPost({ ...post, deck: true }), [`posts/demo/slides.md: slide 1 shows 9 lines, ${HOW}`])
     assert.deepEqual(checkPost({ ...post, deck: false }), [])
   })

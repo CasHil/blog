@@ -137,14 +137,31 @@ main { padding-bottom: 48px; }
    unreadable on cream, so the labels are indigo and the gate itself stays sunflower. */
 .gate-fig { margin: 0; min-width: 0; --fig-pr: #1f1d52; --fig-pr-text: #fbf7ec; --fig-main: #1f1d52; --fig-gate: #f2b705; --fig-label: #1f1d52; --fig-muted: #5f5d84; --fig-bad: #b8322a; --fig-line: rgb(31 29 82 / 0.2); }
 .gate-fig canvas { display: block; width: 100%; height: 300px; }
-.gate-modes { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; background: var(--track); margin-bottom: 12px; max-width: 100%; }
-.gate-modes button { font: 600 16px/1.2 var(--sans); min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--indigo); cursor: pointer; transition: background-color 220ms var(--soft); }
-.gate-modes button[aria-pressed="true"] { background: var(--sunflower); }
+.fig-modes { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; background: var(--track); margin-bottom: 12px; max-width: 100%; }
+.fig-modes button { font: 600 16px/1.2 var(--sans); min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--indigo); cursor: pointer; transition: background-color 220ms var(--soft); }
+.fig-modes button[aria-pressed="true"] { background: var(--sunflower); }
 .gate-counts { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 8px 0 0; font-size: 16px; color: var(--muted); }
 .gate-counts b { font: 800 24px/1 var(--display); color: var(--indigo); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .gate-counts .bad b { color: #b8322a; }
 .gate-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
+/* The race figure (scripts/race.ts): two recordings' waveforms filling at the speed each program
+   indexed them. Indigo is C, sunflower is Rust, as in the post's own figures. On four cores the
+   Rust lane fills from four places at once. */
+.race-fig { margin: 0; min-width: 0; }
+.race-lane { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 16px; margin-top: 14px; font-size: 16px; color: var(--indigo); font-weight: 600; }
+.race-time { font: 800 24px/1 var(--display); font-variant-numeric: tabular-nums; opacity: 0.6; }
+.race-lane[data-done="true"] .race-time { opacity: 1; }
+.race-track { grid-column: 1 / -1; display: flex; height: 64px; background: rgb(31 29 82 / 0.16); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 40' preserveAspectRatio='none'%3E%3Cpath d='M2.5 17.2v5.6M7.5 8.9v22.2M12.5 11.0v18.0M17.5 7.8v24.5M22.5 17.2v5.6M27.5 9.6v20.7M32.5 10.5v19.0M37.5 7.8v24.5M42.5 14.5v10.9M47.5 11.2v17.7M52.5 12.1v15.7M57.5 6.4v27.2M62.5 17.2v5.6M67.5 11.7v16.7M72.5 10.5v19.1M77.5 7.7v24.6M82.5 9.6v20.8M87.5 14.3v11.3M92.5 14.0v12.1M97.5 5.8v28.4M102.5 16.4v7.2M107.5 13.5v12.9M112.5 10.8v18.4M117.5 8.7v22.7M122.5 5.6v28.8M127.5 17.2v5.6M132.5 16.4v7.2M137.5 6.2v27.6M142.5 14.3v11.3M147.5 15.0v9.9M152.5 11.2v17.5M157.5 10.4v19.2M162.5 2.9v34.2M167.5 17.2v5.6M172.5 17.2v5.6M177.5 7.9v24.3M182.5 12.2v15.6M187.5 16.1v7.9M192.5 11.7v16.7M197.5 12.6v14.9M202.5 1.7v36.6M207.5 13.7v12.5M212.5 17.2v5.6M217.5 10.7v18.6M222.5 10.4v19.3M227.5 16.6v6.8M232.5 11.9v16.1M237.5 14.8v10.4M242.5 2.0v36.0M247.5 10.2v19.6M252.5 14.3v11.3M257.5 14.6v10.9M262.5 9.3v21.5M267.5 16.7v6.6M272.5 12.0v16.0M277.5 16.7v6.5M282.5 3.6v32.8M287.5 7.4v25.2M292.5 11.5v17.0M297.5 17.2v5.6M302.5 9.2v21.7M307.5 16.6v6.8M312.5 11.9v16.1M317.5 17.2v5.6M322.5 6.3v27.5M327.5 5.6v28.8M332.5 9.3v21.5M337.5 15.7v8.5M342.5 10.2v19.5M347.5 16.5v7.0M352.5 11.8v16.4M357.5 17.2v5.6M362.5 9.6v20.8M367.5 4.8v30.4M372.5 7.8v24.4M377.5 10.8v18.4M382.5 12.5v14.9M387.5 16.6v6.7M392.5 11.9v16.3M397.5 17.2v5.6M402.5 13.1v13.8M407.5 5.1v29.9M412.5 7.3v25.4M417.5 6.4v27.2M422.5 15.9v8.2M427.5 17.2v5.6M432.5 12.2v15.5M437.5 17.2v5.6M442.5 16.4v7.2M447.5 6.2v27.7M452.5 7.7v24.7M457.5 3.0v34.0M462.5 17.2v5.6M467.5 17.2v5.6M472.5 13.1v13.7M477.5 16.3v7.4' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.race-core { flex: 1; overflow: hidden; }
+.race-run { display: block; height: 100%; transform-origin: left; background: var(--indigo); }
+[data-lane="rust"] .race-run { background: var(--sunflower); }
+.race-fig[data-cores="1"] .race-core + .race-core { display: none; }
+.race-result { min-height: 3em; margin: 16px 0 0; font-size: 16px; line-height: 1.5; color: var(--muted); opacity: 0; transition: opacity 220ms var(--soft); }
+.race-result.is-in { opacity: 1; }
+.race-result b { color: var(--indigo); }
+.race-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
 @media (max-width: 639px) {
+  .race-track { height: 52px; }
   .hero { padding-top: 32px; }
   .hero .lead { font-size: 18px; }
   .band { padding-bottom: 40px; margin-bottom: 40px; }
@@ -152,8 +169,8 @@ main { padding-bottom: 48px; }
   .idea h3 { font-size: 26px; }
   .idea .sub { font-size: 18px; }
   .gate-fig canvas { height: 240px; }
-  .gate-modes { display: flex; }
-  .gate-modes button { flex: 1 1 auto; padding: 0 8px; font-size: 16px; text-wrap: balance; }
+  .fig-modes { display: flex; }
+  .fig-modes button { flex: 1 1 auto; padding: 0 8px; font-size: 16px; text-wrap: balance; }
 }
 @media (max-width: 639px) { .intro-panel { padding-top: 16px; margin-bottom: 40px; } .intro-panel h1, .hero h1 { font-size: 36px; } }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -221,6 +238,8 @@ main { padding-bottom: 48px; }
 .slides h2 { margin-top: 56px; }
 .slides p { color: var(--muted); font-size: 16px; }
 .deck-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--indigo); }
+/* Tab into the deck moves the focus to its own page, where :focus-visible can't see it. */
+.deck-frame.in-use { outline: 3px solid var(--indigo); outline-offset: 2px; }
 .deck-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .cite { font-size: 0.68em; line-height: 0; margin-left: 1px; color: var(--muted); font-variant-numeric: tabular-nums; }
