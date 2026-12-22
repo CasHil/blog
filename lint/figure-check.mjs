@@ -31,7 +31,7 @@ const readRace = (page) => page.locator('.race-fig').evaluate((fig) => {
   return {
     times: dataset.times,
     result: fig.querySelector('.race-result').textContent,
-    lanes: [...fig.querySelectorAll('.race-lane')].map((l) => ({ time: l.querySelector('.race-time').textContent, expected: `${dataset[l.dataset.lane]} ms`, done: l.dataset.done === 'true' })),
+    lanes: [...fig.querySelectorAll('.race-lane')].map((l) => ({ time: l.querySelector('.race-time').textContent, expected: dataset[l.dataset.lane], done: l.dataset.done === 'true' })),
     cores: [...fig.querySelectorAll('[data-lane=rust] .race-core')].filter((c) => c.getBoundingClientRect().width > 0).length,
     expectedCores: Number(dataset.cores),
     outside: texts.filter((t) => { const r = t.getBoundingClientRect(); return r.left < edge.left - 0.5 || r.right > edge.right + 0.5 || t.scrollWidth > t.clientWidth + 1 }).map((t) => t.textContent),
