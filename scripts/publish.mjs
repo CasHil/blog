@@ -80,6 +80,6 @@ if (preview) {
     '--commit-hash', sha, '--commit-message', `blog ${sha.slice(0, 7)}`, '--commit-dirty', String(Boolean(dirty))], { stdio: 'inherit' })
   process.exit(deploy.status ?? 1)
 }
-const staged = stage({ wrangler, dist, project, sha, label: 'blog', live: config.domain, skip: '/slides/' })
+const staged = stage({ wrangler, dist, project, sha, label: 'blog', skip: '/slides/' })
 if (!staged.ok) stop(staged.message)
 console.log(`Staged at ${staged.url}. Nothing is live yet: check the pages listed above, then pnpm run deploy -- --promote`)

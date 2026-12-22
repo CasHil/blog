@@ -27,7 +27,7 @@ Four deploys on 18 December 2026 stopped on a step that passed when run again: a
 
 For a while after an upload, Cloudflare serves a mix of old and new files. On 22 December 2026 the before/after list showed 1 changed page instead of 7 because of that. So `wait-served.ts` first waits until staging serves every built file as built, three times in a row, and stops the deploy after 5 minutes if it doesn't.
 
-`site-compare.mjs` skips the screenshot of a page whose HTML (apart from Cloudflare's injected script) and every file it loads from the site are byte for byte the same on staging and live (`same-page.mjs`). That removes pages from the list that only differed by animation or font timing.
+`site-compare.mjs` skips the screenshot of a page whose HTML (apart from Cloudflare's injected script) and every file it loads from the site are byte for byte the same on staging and live (`same-page.mjs`). "Live" is the project's own Pages address, not the custom domain: on 22 December 2026 Cloudflare's bot check answered every script on one network there, and all 7 pages were listed as new. A page counts as new only when live answers 404. Any other failure puts it under "Not compared". That removes pages from the list that only differed by animation or font timing.
 
 ## Accessibility on phones
 
