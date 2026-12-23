@@ -1,12 +1,12 @@
 // Stryker disable all: browser code (canvas and DOM), which node:test can't run, like the site's
 // other browser code in scripts/vis and scripts/article. Its markup is tested in test/home.test.ts
-// and its drawing in lint/figure-check.mjs.
+// and its drawing in lint/figure-check.ts.
 // The home page figure of "The brakes were the accelerator" (`figure: gate`): agent pull requests
 // flowing into main. First every one waits for me: they pile up, and a bug that looks right slips
 // through. Then the checks go first and bounce the broken ones, and I only see green pull requests
 // and decide one thing, whether this is what we want. Plain canvas, no dependencies. With reduced
 // motion it draws one still frame per mode. The figure publishes its layout as data attributes
-// (gates, labels, clipped pills) so lint/figure-check.mjs can check it in a browser.
+// (gates, labels, clipped pills) so lint/figure-check.ts can check it in a browser.
 ;(() => {
   const found = document.querySelector<HTMLElement>('.gate-fig')
   const drawing = found?.querySelector('canvas')

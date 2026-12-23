@@ -1,4 +1,4 @@
-// External links for site-check.mjs: does each one still answer?
+// External links for site-check.ts: does each one still answer?
 // A link to a host in BOT_BLOCKED that fails is a warning, not a dead link: those hosts put
 // automated requests behind a bot challenge, so the check can't tell a dead page from a
 // blocked request and a deploy shouldn't depend on getting through. The link is still

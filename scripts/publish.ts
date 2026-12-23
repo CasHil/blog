@@ -9,7 +9,7 @@
 //   pnpm run deploy --preview            builds with drafts and deploys to a preview URL
 //                                       (<hash>.<project>.pages.dev); any branch is allowed
 //   pnpm run deploy --dry               build and check only, no upload
-// Every build is checked before upload: no dead links and no slide overflow (lint/site-check.mjs).
+// Every build is checked before upload: no dead links and no slide overflow (lint/site-check.ts).
 // Needs `pnpm exec wrangler login` once on the machine (wrangler is a dev dependency). The Pages project name comes from site.json;
 // the script creates the project when it doesn't exist yet. This is the fallback: every merge to
 // main is published by .github/workflows/publish.yml.
@@ -59,10 +59,10 @@ if (promoting) {
 
 const build = run(process.execPath, [join(root, 'scripts', 'site.ts'), ...(preview ? ['--drafts'] : [])], { stdio: 'inherit' })
 if (build.status !== 0) stop('build failed; nothing was published')
-// Gate: no dead link and no overflowing slide goes live (lint/site-check.mjs).
+// Gate: no dead link and no overflowing slide goes live (lint/site-check.ts).
 const lint = LINT
 if (run('pnpm', ['install', '--frozen-lockfile', '--silent'], { cwd: lint, stdio: 'inherit' }).status !== 0) stop('installing tooling/lint failed')
-const check = run(process.execPath, [join(lint, 'site-check.mjs'), join(root, 'dist', 'site'), '--decks', '/slides/'], { stdio: 'inherit' })
+const check = run(process.execPath, [join(lint, 'site-check.ts'), join(root, 'dist', 'site'), '--decks', '/slides/'], { stdio: 'inherit' })
 if (check.status !== 0) stop('site check failed; nothing was published')
 if (dry) process.exit(0)
 
