@@ -7,7 +7,7 @@ ai: W
 figure: gate
 draft: false
 tags: [review, ci, loops, decoherence]
-read: "694f8331e3"
+read: "1e5fc3da1f"
 ---
 
 An agent has three small pull requests for you, for a web shop. Would you merge them?
@@ -55,7 +55,7 @@ Boris Cherny, who created Claude Code, used to keep all of his review comments i
 The first thing most of us do instead is write it down, in the instructions we give the agent. That helps a bit. But Dex Horthy, who builds tools for coding agents, estimates that even the best models can only follow about 150 to 200 instructions [@horthy-mlops], and yours aren't the only ones in there. An agent can skip a sentence, but not a build that fails, as long as it isn't allowed to change the check.
 
 ::: vis LayerLadder 2
-props: {"stop": 1, "label": "“don't write comments that say nothing”", "stuck": "Stays with a person: “do we want this at all?”"}
+props: {"stop": 1, "label": "“no empty comments”", "stuck": "Stays with a person: “do we want this at all?”"}
 caption: Move a rule up until a machine enforces it, and nobody has to remember it. The higher it sits, the harder it is to skip. AGENTS.md is the file with instructions for the agent. After Lauren Tan [@tan-slop].
 :::
 
@@ -94,7 +94,7 @@ props: {"brakes": true}
 caption: Another made-up pull request, this time with the checks in place.
 :::
 
-That's what lets an agent go fast. It can make a change, run the checks, read what's wrong and try again, ten times if it has to, while you do something else. Without the checks it would go round just as fast, and hand you a bigger pile.
+That's what lets an agent go fast. It can make a change, run the checks, read what's wrong and try again, ten times if it has to, while you do something else. Without the checks it would go round at the same speed and hand you a bigger pile.
 
 You do need to read the code that comes out. Dex Horthy tried it without: "We tried not reading the code for like six months. Uh, it did not end well" [@horthy-mlops]. But a second agent can review it before you do, and by the time you read it, the small things are gone and you can look at whether it does the right thing.
 

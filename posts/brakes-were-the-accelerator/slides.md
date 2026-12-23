@@ -246,7 +246,7 @@ clicks: 2
 
 # Put each rule where nobody has to remember it
 
-<LayerLadder :stop="1" label="“don’t write comments that say nothing”" stuck="Stays with a person: “do we want this at all?”" />
+<LayerLadder :stop="1" label="“no empty comments”" stuck="Stays with a person: “do we want this at all?”" />
 
 <!--
 Lauren Tan's ladder, strongest first. A fix in a higher layer doesn't depend on anyone remembering it, human or agent. Prose is the weakest layer: her /no-prose turns every claim in AGENTS.md into a type, test or lint, and deletes the prose.

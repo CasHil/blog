@@ -102,5 +102,5 @@ onBeforeUnmount(stop)
 <style>
 .vis-stage.vis-narrow .listen .sound img { height: 250px; object-fit: fill; }
 .vis-stage.vis-narrow .listen .answers { grid-template-columns: 1fr; gap: 12px; }
-.vis-stage.vis-narrow .listen .play { flex: 1; min-width: 180px; padding: 0 16px; }
+.vis-stage.vis-narrow .listen .play { height: 76px; flex: 1; min-width: 180px; padding: 0 16px; }
 </style>

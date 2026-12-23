@@ -116,4 +116,5 @@ function next() {
 .vis-stage.vis-narrow .desk .rd-line code { padding: 5px 12px; font-size: 16.5px; }
 .vis-stage.vis-narrow .desk .rd-note { margin: 8px 12px 12px; }
 .vis-stage.vis-narrow .desk .rd-foot { display: grid; }
+.vis-stage.vis-narrow .desk .rd-buttons button { height: 76px; }
 </style>

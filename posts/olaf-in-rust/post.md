@@ -6,10 +6,10 @@ series: agentic
 ai: W
 figure: race
 tags: [rust, porting, benchmarks, olaf]
-read: "75500ab32e"
+read: "4e1db3dee7"
 ---
 
-There's music in this clip, under noise that's just as loud. Do you know the tune?
+There's music in this clip, under noise that's as loud as the music. Do you know the tune?
 
 ::: vis NoisyClip 0
 caption: Ten seconds of music with noise added, played to Olaf's version for a small chip, before and after this project. Both times it had 12 hours of music to search [@olaf-clip].
@@ -20,7 +20,7 @@ It's the Dance of the Sugar Plum Fairy, from Tchaikovsky's ballet The Nutcracker
 Now it does, after 3.6 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here it picks the right one out of 12 hours of music [@olaf-clip]. I wasn't even trying to do that at first. I wanted to see what Rust would do.
 
 <!-- own -->
-I kept reading about people who had an AI agent port their code to Rust and got something much faster. So I tried it on a program I knew: Joren Six wrote Olaf in C [@olaf], and I wrote my bachelor's thesis on it. In every case we recorded, the agent's port gave the same answer as the original, down to the last byte. It also took just as long.
+I kept reading about people who had an AI agent port their code to Rust and got something much faster. So I tried it on a program I knew: Joren Six wrote Olaf in C [@olaf], and I wrote my bachelor's thesis on it. In every case we recorded, the agent's port gave the same answer as the original, down to the last byte. It also took the same time.
 
 <!-- own -->
 But to compare those answers, the agent had built a set of checks, so now it could try one idea after another and see straight away which ones were any good. That made Olaf faster than it was in C. Then the agent built a second set, which counts how many clips Olaf gets right, and that's how it came to recognise the clip you played. The strangest step on the way there made it worse: Olaf went from 87% of the clips right to 79%, and the change stayed [@olaf-rs-climb].
