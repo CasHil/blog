@@ -10,8 +10,7 @@ for (const name of SCRIPTS) {
     const js = browserScript(name)
     assert.ok(js.trim().length > 0)
     assert.doesNotMatch(js, /^\s*(import|export)\s/m, 'a browser script has no imports or exports')
-    // Parses as a classic script, so a type annotation left behind would throw here.
-    assert.doesNotThrow(() => new Script(js, { filename: name }))
+    assert.doesNotThrow(() => new Script(js, { filename: name }), 'it parses as a classic script, with no type annotation left')
   })
 }
 
