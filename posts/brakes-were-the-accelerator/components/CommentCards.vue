@@ -11,9 +11,9 @@ import { enter, useClickTimeline } from '../visuals'
  * joins the card and the pile behind it goes away, because nobody writes that comment again.
  */
 const all = [
-  { id: 'comments', file: 'users.ts', code: '// loop over the users', text: 'Remove this comment, it doesn’t do anything.', act: 'A lint rule', how: 'It refuses comments: names and tests explain the code.' },
-  { id: 'library', file: 'package.json', code: '+ "moment": "^2.30.1"', text: 'Why a second date library?', act: 'A banned import', how: 'Pick one library and CI refuses the rest.' },
-  { id: 'tests', file: 'retry.test.ts', code: 'expect(retry()).toBeDefined()', text: 'Do we really need this test?', act: 'Mutation tests', how: 'They show if it can catch a bug.' },
+  { id: 'comments', file: 'users.ts', code: '// loop over the users', text: 'Remove this comment, it doesn’t do anything.', act: 'A lint rule', how: 'It refuses comments, so names and tests have to explain the code.' },
+  { id: 'library', file: 'arrival.ts', code: "import moment from 'moment'", text: 'Why a second date library?', act: 'A banned import', how: 'Import moment and the build stops.' },
+  { id: 'tests', file: 'retry.test.ts', code: 'expect(retry()).toBeDefined()', text: 'Do we really need this test?', act: 'Mutation tests', how: 'They show which bugs your tests miss.' },
 ]
 const props = withDefaults(defineProps<{ only?: string; at?: number; showAct?: boolean }>(), { at: 1, showAct: false })
 const items = props.only ? all.filter(c => c.id === props.only) : all

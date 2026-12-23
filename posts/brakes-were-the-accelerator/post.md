@@ -1,24 +1,34 @@
 ---
 title: The brakes were the accelerator
-summary: Why my agents can merge their own pull requests, and the checks that stop the bad ones.
+summary: Three pull requests from an agent, the same three comments every time, and the checks that mean you never have to write them again.
 date: 2026-12-17
 series: agentic
 ai: W
 figure: gate
 draft: false
 tags: [review, ci, loops, decoherence]
-read: "ff94f7e0ed"
+read: "694f8331e3"
 ---
 
-<!-- own -->
-My agents are allowed to merge their own pull requests into my home repo, which holds my notes and the code behind this blog. That only works because of what stops them. A merge gate refuses any pull request whose checks aren't green, and any pull request that changes the checks themselves: those I merge by hand. The gate is what lets me hand over the merge button at all.
+An agent has three small pull requests for you, for a web shop. Would you merge them?
 
 <!-- own -->
-I didn't start there. Before a talk to my team I read what the people at the front of agentic engineering had been saying, and I went in looking for ways to go faster. What I kept finding was that the people I learned the most from had built brakes first: checks that stop bad work before a person spends any attention on it.
+::: vis ReviewDesk 0
+caption: Three pull requests I made up, with mistakes that agents make all the time.
+:::
 
-## Typing got cheap, checking didn't
+<!-- own -->
+None of them is terrible. The code works, and it wouldn't take long to put right. But by the third one you're typing the same three comments again: “Remove this comment, it doesn't do anything.” “Why a second date library?” “Do we really need this test?” And next week you'll type them once more, because the agent that opens the next pull request never saw your last review.
 
-By September 2026, more than 40% of pull requests on GitHub started as an agent's draft, up from 17% in March [@octoverse]. All that code goes to review. Anthropic says code output per engineer there grew 200% in a year, and that "code review has become a bottleneck" [@anthropic-code-review]. Fiona Chen and James Stratton looked at 655 companies and found that coding agents raised lines of code by 44%, while the effect on finished work was small and only borderline significant, and the time from pull request to merge grew by 56% [@chen-stratton].
+<!-- own -->
+I was preparing a talk and wanted to know how to go faster with agents, so I read what people who work with them all day had to say. The ones I learned the most from kept describing what they'd built to stop their agents.
+
+<!-- own -->
+You only dare to drive fast in a car that can stop. I keep my notes and tools in one repo, and my agents now merge their own pull requests there. I only dare to allow that because of the checks: every one has to be green, and the agent may not touch the checks themselves.
+
+## You can't read faster than an agent writes
+
+By September 2026, more than 40% of the pull requests on GitHub started as an agent's draft, up from 17% in March [@octoverse]. A study of 655 companies found that coding agents brought 44% more code, but hardly any more finished work [@chen-stratton]. Meanwhile the pull requests sat waiting for longer.
 
 ::: vis MergeBars 1
 caption: In one study of 655 companies, not yet peer reviewed, pull requests took 56% longer to merge once coding agents came in [@chen-stratton].
@@ -26,22 +36,9 @@ caption: In one study of 655 companies, not yet peer reviewed, pull requests too
 
 <p class="pull">“Teams accumulate code faster than they accumulate trust.” <cite>Kent Beck [@beck-trust]</cite></p>
 
-The code that gets through costs you later. Researchers at Carnegie Mellon followed 806 projects that adopted Cursor, a code editor with an AI agent built in: commits went up 55% in the first month and the gain was gone after two months, while code complexity went up 42% and stayed there [@he-cursor]. Kristen Maevyn has a word for one kind of mess: decoherence [@maevyn]. One codebase ends up with two ways of doing the same thing, and each works fine by itself. Picture a frontend halfway through moving its state to a new library, where every change has to be made twice, once the old way and once the new way. Agents make that worse in a predictable way: they copy whichever of the two patterns they read first.
+And more code has a price. Researchers at Carnegie Mellon followed 806 projects that started using Cursor, a code editor with an agent built in. In the first month the number of commits went up by 55%. Two months later that gain was gone, but the code had become 42% more complex, and it stayed that way [@he-cursor].
 
-So reviewing harder doesn't scale. There's more code to read, and it's already waiting longer.
-
-## Three comments, three brakes
-
-<!-- own -->
-These three comments come back again and again on agents' pull requests:
-
-<!-- own -->
-1. "Remove this comment, it doesn't do anything."
-2. "Why a second date library?"
-3. "Do we really need this test?"
-
-<!-- own -->
-Each of them comes back next week, because the agent that reads your next ticket never saw your last review. Each one needs a different brake: a check for the first, a decision made earlier for the second, and evidence from CI, the checks that run on every pull request, for the third.
+So reading faster won't save you, but there is something you can stop doing: writing those same three comments. Two of them need a lint rule and the third needs something else, but all three can run in CI, the server that checks every pull request.
 
 <!-- own -->
 ::: vis CommentCards 3
@@ -49,64 +46,68 @@ props: {"showAct": true}
 caption: Three common review comments, and the brake that makes each one unnecessary.
 :::
 
-## A comment you write twice becomes a check
+## The comment that says nothing
 
-One useless comment leads to more, because an agent learns your conventions from the code around it and copies them. Fixing it in review once doesn't help: it has to be stopped before it's merged.
+`// get the date`, right above the line that gets the date. It's harmless, so it's tempting to let it go. But an agent learns how you work from the code around it, and with one of these in there, the next one looks like your style.
 
-Lauren Tan ranks the places a correction can live from strongest to weakest: the code itself, through its architecture, types, lint rules and tests, then verification, and only then prose such as agent instructions [@tan-slop]. Below all of that sits a rule nobody wrote down, which works only while someone remembers it. Instructions sit low for a reason: Dex Horthy, who builds tools for coding agents, estimates that the best models can only follow about 150 to 200 instructions [@horthy-mlops], so every line in your instructions file spends that budget, and the agent can still skip it.
+Boris Cherny, who created Claude Code, used to keep all of his review comments in a spreadsheet. Once a row had "more than three or four instances", he wrote a lint rule for it [@cherny-pe]. A lint rule is a small program that reads the code and complains. A lint rule can't tell a useless comment from a useful one, so mine refuses new ones altogether. That costs a useful one now and then, and in your project you might want to allow the ones that link to an issue.
+
+The first thing most of us do instead is write it down, in the instructions we give the agent. That helps a bit. But Dex Horthy, who builds tools for coding agents, estimates that even the best models can only follow about 150 to 200 instructions [@horthy-mlops], and yours aren't the only ones in there. An agent can skip a sentence, but not a build that fails, as long as it isn't allowed to change the check.
 
 ::: vis LayerLadder 2
-props: {"stop": 1, "label": "the rule from the review comment", "stuck": "Often still at the bottom: \u201cupdate the changelog\u201d"}
-caption: Move a rule up until a machine enforces it, and nobody has to remember it. Where a correction can live, strongest first, adapted from Lauren Tan [@tan-slop].
+props: {"stop": 1, "label": "“don't write comments that say nothing”", "stuck": "Stays with a person: “do we want this at all?”"}
+caption: Move a rule up until a machine enforces it, and nobody has to remember it. The higher it sits, the harder it is to skip. AGENTS.md is the file with instructions for the agent. After Lauren Tan [@tan-slop].
 :::
 
-Boris Cherny, who created Claude Code, kept every review comment in a spreadsheet, and when a row had "more than three or four instances" he wrote a lint rule for it [@cherny-pe]. Matt Pocock, who teaches TypeScript and working with agents, calls it "never write the same comment twice" [@pocock-pr]. A mistake a linter can spot gets a lint rule and not another line in the coding standards, "because a check can fail and a sentence in a standards file can't" [@pocock-retro].
-
-A new rule usually meets hundreds of old violations, and that's where Pocock's ratchet comes in: the files that break the rule go on an exception list, and a daily job takes one file off it, fixes it and opens a small pull request, so "the check only ever gets stricter" [@pocock-ratchet]. The same trick handles decoherence. A rule that forbids new imports of the old store stops agents from copying the old pattern, and the ratchet finishes the migration one file at a time. That's Kristen Maevyn's way out too: finish the transition, or back out of it. If agents turn out unable to do that repair work, she warns, we're "locked into a development model that slowly degrades our systems" [@maevyn].
+If you turn on a rule like that today, it will find hundreds of old mistakes, and nobody has a week to fix them all. Matt Pocock, who teaches developers to work with agents, has a neat answer: put every file that breaks the rule on a list of exceptions, and let an agent take one file off that list each day. Nothing new may go on the list, so "the check only ever gets stricter" [@pocock-ratchet].
 
 <!-- own -->
-I now run my own repos this way. The second time I make the same correction, the agent has to propose a check that catches the mistake next time. The lint setup for this blog keeps a baseline of every existing finding, fails a pull request that adds one, and only lets the baseline go down.
+I have a rule for myself now, too: the second time I correct an agent for the same thing, it has to come up with a check that would have caught it.
 
-## Decide early, so review is cheap
+## The second date library
 
-No lint rule can tell whether a change was wanted. That's a decision only a person can make, but it doesn't have to be made at the end, reading a diff. Make it before the agent starts, and a machine can hold the agent to it.
+This one is sneakier. `moment` works, the tests pass, and in a small pull request it looks fine. But the shop already used `date-fns`, and now it has two ways to write a date. The next agent can copy either one. Kristen Maevyn calls this decoherence: every part of the code makes sense by itself, and together they no longer do [@maevyn].
 
-Pocock settles what and why before the agent builds anything: grill the idea, write a spec, cut it into tickets, each in a fresh session [@pocock-skills]. You review the plan, which is much shorter than the diff. A second date library is the costly kind of mistake: it compiles, the tests pass, and now the codebase has two ways to format a date, which is decoherence again. WordPress.com's new dashboard chose date-fns, and its lint config fails any import of moment with "Please use date-fns instead of moment." [@calypso-lint]. The rest of the codebase still lists both libraries, so the rule is what keeps new code on one. Its message is the review comment, written once, and the agent reads it before you do.
+The team behind WordPress.com's dashboard picked date-fns. If you import the other one in there, the build stops with "Please use date-fns instead of moment." [@calypso-lint]. That's a review comment, written once, and the agent reads it before you ever see the pull request.
 
-Package managers have started building brakes like this in. Since pnpm 11, a package version that's less than a day old isn't installed by default, because malware on the registry is usually found and pulled within hours [@pnpm-11; @pnpm-supply-chain]. That helps with agents too, when they reach for the newest version.
+But a machine can only hold an agent to a choice that somebody has made. Which library, which screen, whether you want the feature at all: that's up to you, and the best moment is before there's any code. Matt Pocock lets the agent question him about an idea first, then they write a short plan, and only then does it start building [@pocock-skills]. Saying no to a line in a plan takes you a second. Saying no to a finished pull request means throwing the work away.
 
-Then the agent proves its work before you look. Simon Willison, a developer who writes a lot about working with AI: "Eyeballing every line of code has never been the most effective way to validate a change to a piece of software" [@willison-review]. Thorsten Ball, who works on the coding agent Amp, asks agents for "irrefutable proof" [@ball-105], and Willison has them record video demos of their changes [@willison-video]. But a check only proves the change if it fails without it. On my own site, each pull request lists its acceptance criteria, which CI plays in a browser on the preview, and then plays again on the live site: a criterion that already passes there fails the build with "Already holds on main", because it says nothing about this change [@cashil-dev-proof].
+## The test that's always green
 
-Review works best in layers, cheapest first: checks cost CPU, an AI reviewer costs tokens, and a person costs attention, so a person only sees what the cheaper layers let through [@pocock-pr]. Cap the AI rounds, though: an early review loop at Anthropic ran more than 50 rounds overnight [@anthropic-ci].
+`expect(remind(basket)).toBeDefined()` asks whether the function gave back anything at all. A reminder on the wrong day passes. So does one for the wrong basket. The test is green, and so are all the others, and that's how you end up trusting them.
+
+You can catch these by breaking the code on purpose. It's called mutation testing: a tool turns a `<` into a `>`, or deletes a line, and runs your tests again. If they all still pass, no test checks that line.
+
+I tried it on [my Rust port of Olaf](/posts/olaf-in-rust/), a program that recognises music. It replays 63 recorded cases on every pull request, and it was all green. Then a tool broke two of its files in 127 small ways, and 29 of those went unnoticed [@olaf-rs]. Eleven were in one line that only decides whether to use more than one core, so the answers stay the same and I'd leave those. But for the other 18 nothing told me that the code was broken, and I'd never have found those by looking at green ticks.
+
+Breaking everything takes a while, so let the tool break only the code that changed [@stryker-incremental]. Slow checks add up once agents run them all day: Anthropic went to 25 times as many CI jobs in six months, and now runs only the tests that a change could break [@anthropic-ci].
+
+No tool can tell you about a test that nobody thought of, though. For another post I made [a tea shop where every test passes and nobody can pay](/posts/doubletake/).
+
+## What's left for you
+
+With those checks in place, a pull request looks different by the time it reaches you. The agent has had your three comments already, from a machine, and dealt with them. So you can start with the question that no check can answer: is this what we meant?
+
+<!-- own -->
+::: vis ReviewDesk 0
+props: {"brakes": true}
+caption: Another made-up pull request, this time with the checks in place.
+:::
+
+That's what lets an agent go fast. It can make a change, run the checks, read what's wrong and try again, ten times if it has to, while you do something else. Without the checks it would go round just as fast, and hand you a bigger pile.
+
+You do need to read the code that comes out. Dex Horthy tried it without: "We tried not reading the code for like six months. Uh, it did not end well" [@horthy-mlops]. But a second agent can review it before you do, and by the time you read it, the small things are gone and you can look at whether it does the right thing.
 
 ::: vis ReviewLayers 3
 caption: The cheap layers filter first, so a person only reviews what's left. After Matt Pocock [@pocock-pr]. The dots are an illustration.
 :::
 
-None of this means you stop reading. Horthy: "Please please read the code. We tried not reading the code for like six months. Uh, it did not end well" [@horthy-mlops]. It means the code you read has already passed everything a machine can check, against a plan you already agreed with.
+How much you leave to the agent depends on what a mistake costs [@osmani-factories]. The team behind Amp, a coding agent, has no mandatory code review at all, but their changes are small, go live within minutes, and anyone can roll one back [@amp]. In my notes a mistake costs little, so the agent may merge. But it can't change the checks, because the easiest way to pass a check is to switch it off.
 
-## Let CI show which tests you need
-
-Agents write a lot of tests, and a test that catches nothing still turns CI green. Mutation testing gives you evidence for "do we need this test?": a tool such as StrykerJS changes the code on purpose, flipping a condition or deleting a line, and reruns the tests. A change that no test notices often points at a missing test. A test that catches none of the changes is worth a second look, because it may be checking nothing. It takes time, so StrykerJS has an incremental mode that only tests the code that changed [@stryker-incremental].
-
-A green suite can hide a lot. My Rust port of Joren Six's audio fingerprinting tool Olaf has to print exactly the same bytes as the C original, and every pull request replays 63 cases recorded from the C version, plus the unit tests. All of it passes. When cargo-mutants broke `main.rs` and `processor.rs` in 127 small ways that still compiled, 29 went unnoticed, among them eleven variants of the one line that decides whether to run in parallel [@olaf-rs]. That line changes the speed and not the output, so I wouldn't write a test for it. The other 18 are the ones to look at.
-
-Every check costs CI time, and slow checks get skipped, by people and by agents. Anthropic ran 25 times as many CI jobs after six months, and their answer was test impact analysis: use the history of every run to pick the tests a pull request needs [@anthropic-ci].
-
-## Then the accelerator
-
-With those brakes in place, an agent can keep going without you, and that's the accelerator. It works in a loop: it makes a change, runs the checks and goes again until they pass. You read the result, not every step. A loop needs an end state, a stopping condition, and a judge that isn't the agent grading its own work [@osmani-practical]. The judge is everything above: the lint rules, the tests that can fail, and CI fast enough to run on every attempt. Without a judge like that, the loop only makes bad code faster. In my home repo the loop ends at the merge gate: if the checks are green and the pull request doesn't touch the checks, the agent merges it.
-
-Addy Osmani's test for when a loop can run unwatched: its check is cheap, runs often and is hard to fake, and when a wrong answer is expensive, a person stays in it [@osmani-factories]. The ratchet comes close, because a lint rule is cheap and runs every time. It does need one more rule: the agent can't pass by switching the lint rule off.
-
-Nobody agrees yet on how far to take this. Amp has no mandatory code review: its changes are small, go live within minutes, and anyone can roll one back [@amp], while Horthy tried skipping review and wrote that "Shipping unread code spells disaster within months" [@horthy-pe].
-
-## A good place to start
+## Start with one comment
 
 <!-- own -->
-If you want to start next week, this is the order I'd do it in:
+You don't need a platform team for this. Look through the reviews you wrote this month and pick the comment you typed most often. Ask an agent to turn it into a lint rule, with a list of exceptions for the code you already have. Then take one file off that list every day, in a pull request you can read in a minute.
 
 <!-- own -->
-1. Pick the review comment you wrote most often this month.
-2. Turn it into a lint rule, with a baseline for the existing cases so it only fails on new ones.
-3. Let a daily job fix one old case at a time, in a pull request small enough to review in a minute.
+Next month you'll have a different comment at the top, and that one can go too.

@@ -246,14 +246,14 @@ clicks: 2
 
 # Put each rule where nobody has to remember it
 
-<LayerLadder :stop="1" label="the rule from the review comment" stuck="Often still at the bottom: “update the changelog”" />
+<LayerLadder :stop="1" label="“don’t write comments that say nothing”" stuck="Stays with a person: “do we want this at all?”" />
 
 <!--
 Lauren Tan's ladder, strongest first. A fix in a higher layer doesn't depend on anyone remembering it, human or agent. Prose is the weakest layer: her /no-prose turns every claim in AGENTS.md into a type, test or lint, and deletes the prose.
 
 Dex Horthy on why prose fails: frontier models "could only follow about 150 to 200 instructions" (MLOps Community, March 2026). Every line in AGENTS.md spends that budget.
 
-On the last click, the hollow dot shows a rule many teams still keep at the bottom: "update the changelog", which only works when someone remembers.
+On the last click, the hollow dot shows what stays with a person: "do we want this at all?" No check can answer that, so it moves to before the agent starts.
 
 Our comment stops at the lint layer, one below types, and that is where the dot stops: a rule against new comments that don't carry information. The old ones go later, a few at a time.
 -->
