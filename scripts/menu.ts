@@ -2,7 +2,7 @@
 // into a Menu button that opens them as a list under the header (Casper, 20 December 2026: the
 // row of links was too small to read and tap). Without JavaScript the list simply stays open.
 // Kept out of site.ts so the tests can call it; the button's behaviour is in menu-button.ts and is
-// checked in a browser by lint/menu-check.mjs.
+// checked in a browser by lint/menu-check.ts.
 import { browserScript } from './browser-script.ts'
 import { esc } from './sources-list.ts'
 

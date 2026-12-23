@@ -4,8 +4,8 @@
 // project's tests (node:test files in test/) must fail for every mutant. A survivor fails
 // and names the line: write a test in test/ that catches it. CI runs it once a week
 // (.github/workflows/mutation.yml), on the lines changed since the last run that passed.
-//   node mutate.mjs [--base <ref>]   default base: origin/main
-// Only scripts/**/*.mjs, *.js, *.ts and *.mts count (not Vue components or the site's own browser code
+//   node mutate.ts [--base <ref>]   default base: origin/main
+// Only scripts/**/*.ts counts (not Vue components or the site's own browser code
 // under scripts/vis or scripts/article). A truly equivalent mutant gets
 // `// Stryker disable next-line <mutator>: <reason>`.
 import { spawnSync } from 'node:child_process'
@@ -16,14 +16,14 @@ import { fileURLToPath } from 'node:url'
 const here = dirname(fileURLToPath(import.meta.url))
 const repo = resolve(here, '..')
 const TARGETS = ['.']
-const SOURCE = /^scripts\/(?!vis\/|article\/)[^/]+\.m?[jt]s$/
+const SOURCE = /^scripts\/(?!vis\/|article\/)[^/]+\.ts$/
 const base = process.argv.includes('--base') ? process.argv[process.argv.indexOf('--base') + 1] : 'origin/main'
 
-function changedRanges(target) {
+function changedRanges(target: string) {
   const diff = spawnSync('git', ['diff', '--unified=0', `${base}...HEAD`, '--', target], { cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
   if (diff.status !== 0) { console.error(diff.stderr); process.exit(2) }
-  const ranges = []
-  let file = null
+  const ranges: string[] = []
+  let file: string | null = null
   for (const line of diff.stdout.split('\n')) {
     const name = line.match(/^\+\+\+ b\/(.+)$/)?.[1]
     if (name !== undefined) { file = target === '.' ? name : name.slice(target.length + 1); continue }
@@ -35,12 +35,12 @@ function changedRanges(target) {
   return ranges
 }
 
-function mutate(target, ranges) {
+function mutate(target: string, ranges: string[]) {
   const config = join(here, 'node_modules/.cache/stryker', target, 'stryker.config.json')
   mkdirSync(dirname(config), { recursive: true })
   writeFileSync(config, JSON.stringify({
     testRunner: 'command',
-    commandRunner: { command: 'node --test "test/**/*.test.{mjs,ts,mts}"' },
+    commandRunner: { command: 'node --test "test/**/*.test.ts"' },
     mutate: ranges,
     ignorePatterns: ['/*', '!/scripts', '!/test', '!/package.json', '!/site.json',
       // The paths the scripts point at, so a test can see that they exist.

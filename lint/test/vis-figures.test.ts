@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { allFigures, deckFigures, slideProps } from '../vis-figures.mjs'
+import { allFigures, deckFigures, slideProps } from '../vis-figures.ts'
 
 test('slide props: bound values are parsed, plain ones are strings, bare ones true, names camelCased', () => {
   assert.deepEqual(slideProps(' :filled="40" label="the rule" show-act'), { filled: 40, label: 'the rule', showAct: true })
