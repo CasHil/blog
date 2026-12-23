@@ -7,7 +7,7 @@ ai: W
 figure: gate
 draft: false
 tags: [review, ci, loops, decoherence]
-read: "d358007fde"
+read: "d85e5ea1d3"
 ---
 
 An agent made this small change to a web shop, and three things about it aren't right. Can you find them?
@@ -18,7 +18,7 @@ caption: I made up this shop and its pull requests.
 :::
 
 <!-- own -->
-The checks found all three in about a millisecond. You needed a bit longer, and then you had to type it all out: “Remove this comment, it doesn't do anything.” “Why moment again? We're moving to date-fns.” “Do we really need this test?” The agent fixes all of it. But the next one starts without having seen your review, and makes the same three mistakes.
+The checks found all three in about a millisecond. You needed a bit longer, and in a real review you'd have to type it all out too: “Remove this comment, it doesn't do anything.” “Why moment again? We're moving to date-fns.” “Do we really need this test?” The agent fixes all of it. But the next one starts without having seen your review, and makes the same three mistakes.
 
 <!-- own -->
 I was preparing a talk and wanted to know how to go faster with agents, so I read what people who work with them all day had to say. The ones I learned the most from kept talking about brakes: the things they'd built to stop their agents.
@@ -70,7 +70,7 @@ A shop doesn't end up with two date libraries because somebody wanted two. Someb
 
 Now an agent has to show a date in that shop. It opens a file nearby to see how that's done here, and copies it. If that file never moved, you get moment again, and there's one more file to move. Kristen Maevyn calls this decoherence: every part of the code makes sense by itself, and together they no longer do. Her way out is to finish the move, or to go back [@maevyn].
 
-Finishing takes a while, but you can stop it from growing today. The code of WordPress.com still has both libraries, but if you import the old one in its new dashboard, the build stops with "Please use date-fns instead of moment." [@calypso-lint]. That's a review comment, written once, and the agent reads it before you ever see the pull request. The files that haven't moved yet go on the same kind of list as the comments.
+Finishing takes a while, but you can stop it from growing today. The code of WordPress.com still has both libraries, but if you import `moment` in its new dashboard, the build stops with "Please use date-fns instead of moment." [@calypso-lint]. That's a review comment, written once, and the agent reads it before you ever see the pull request. The files that haven't moved yet go on the same kind of list as the comments.
 
 ## The test that's always green
 
