@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { glossaryErrors, terms } from '../scripts/glossary.ts'
-import { glossaryCards, progressScript } from '../scripts/glossary-html.ts'
+import { glossaryCards, cardScript } from '../scripts/glossary-html.ts'
 
 const peak = { term: 'Peak', means: 'A loud point.' }
 const recall = { term: 'Recall', means: 'Clips named <right>.' }
@@ -12,6 +12,11 @@ const errors = (entry: unknown) => glossaryErrors(post({ glossary: { recall, pea
 test('terms come in the order the post introduces them', () => {
   assert.deepEqual(terms(post()), [{ id: 'recall', ...recall }, { id: 'peak', ...peak }])
   assert.deepEqual(terms(post({ body: 'No words.', glossary: undefined })), [])
+})
+
+test('a word the glossary lacks still comes back, with empty term and meaning', () => {
+  assert.deepEqual(terms(post({ glossary: { peak } })), [{ id: 'recall', term: '', means: '' }, { id: 'peak', ...peak }])
+  assert.deepEqual(terms(post({ glossary: { recall, peak: { term: 'Peak' } } }))[1], { id: 'peak', term: 'Peak', means: '' })
 })
 
 test('a glossary with each word linked once has no errors', () => {
@@ -47,7 +52,7 @@ test('a post without a glossary gets no cards', () => {
 })
 
 test('the script is plain JavaScript in a script tag', () => {
-  const script = progressScript()
+  const script = cardScript()
   assert.match(script, /^<script type="module">[\s\S]*<\/script>$/)
   assert.doesNotThrow(() => new Function(script.slice('<script type="module">'.length, -'</script>'.length)))
 })
