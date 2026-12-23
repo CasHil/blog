@@ -42,7 +42,7 @@ clicks: 3
 WHAT IS, made concrete. These are examples, not a measured top three: we have no numbers on how often each comes up. Ask the room before clicking: which comment do you type most? Then show these, one per click.
 
 1. A comment that explains nothing and can't run. Lauren Tan's pstack even ships a "comment-sicko" agent that hunts them down.
-2. A new dependency nobody asked for: the agent needed to format a date and pulled in a second date library. It compiles and the tests pass, and now there are two ways to do it: decoherence, the slide after next. WordPress.com's dashboard has a real lint rule for exactly this (act 2). The same goes for a refactor or a config change nobody asked for.
+2. A half-finished migration: the codebase is moving from moment to date-fns, the agent copied a file that hasn't moved yet, and moment is back. It compiles and the tests pass, and the move got one file longer: decoherence, the slide after next. WordPress.com's dashboard has a real lint rule for exactly this (act 2). The same goes for a refactor or a config change nobody asked for.
 3. A test nobody needs: it repeats another test, checks a constant, or only checks the mock. Agents write a lot of tests, and more tests isn't better tests.
 
 These three are the thread of the talk, as examples. Each one opens an act. They show up in every stack: web, mobile, backend.
@@ -246,7 +246,7 @@ clicks: 2
 
 # Put each rule where nobody has to remember it
 
-<LayerLadder :stop="1" label="“no empty comments”" stuck="Stays with a person: “do we want this at all?”" />
+<LayerLadder :stop="1" label="“no comments”" stuck="Stays with a person: “do we want this at all?”" />
 
 <!--
 Lauren Tan's ladder, strongest first. A fix in a higher layer doesn't depend on anyone remembering it, human or agent. Prose is the weakest layer: her /no-prose turns every claim in AGENTS.md into a type, test or lint, and deletes the prose.
@@ -303,7 +303,7 @@ layout: divider
 
 # 2. Decide early, so review is cheap
 
-The comment: “Why a second date library?”
+The comment: “Why moment again? We’re moving to date-fns.”
 
 ---
 
@@ -330,7 +330,7 @@ layout: statement
 # Building got cheap. Deciding <Marker>what and why</Marker> is our job
 
 <!--
-The human part moves to the start. Agents build fast, so the expensive mistake is no longer slow code: it's the wrong thing, built well. A second date library is a small version of that.
+The human part moves to the start. Agents build fast, so the expensive mistake is no longer slow code: it's the wrong thing, built well. A file written in the library you're moving away from is a small version of that.
 
 So we align on intent before the agent builds: what we want, why, and what must stay as it is. Then we stay critical of what actually got built, not only whether it works.
 

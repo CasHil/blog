@@ -12,7 +12,7 @@ import { enter, useClickTimeline } from '../visuals'
  */
 const all = [
   { id: 'comments', file: 'users.ts', code: '// loop over the users', text: 'Remove this comment, it doesn’t do anything.', act: 'A lint rule', how: 'It refuses comments, so names and tests have to explain the code.' },
-  { id: 'library', file: 'arrival.ts', code: "import moment from 'moment'", text: 'Why a second date library?', act: 'A banned import', how: 'Import moment and the build stops.' },
+  { id: 'library', file: 'arrival.ts', code: "import moment from 'moment'", text: 'Why moment again? We’re moving to date-fns.', act: 'A banned import', how: 'Import moment and the build stops.' },
   { id: 'tests', file: 'retry.test.ts', code: 'expect(retry()).toBeDefined()', text: 'Do we really need this test?', act: 'Mutation tests', how: 'They show which bugs your tests miss.' },
 ]
 const props = withDefaults(defineProps<{ only?: string; at?: number; showAct?: boolean }>(), { at: 1, showAct: false })

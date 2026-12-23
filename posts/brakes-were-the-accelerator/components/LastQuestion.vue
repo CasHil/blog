@@ -14,7 +14,7 @@ const answer = ref('')
 <template>
   <div ref="root" class="last">
     <PullCard :pull="paused" by="From an agent, on its third try">
-      <ul class="last-checks"><li>No comments in the code</li><li>No second date library</li><li>The tests catch planted bugs</li></ul>
+      <ul class="last-checks"><li>No comments in the code</li><li>No new imports of moment</li><li>The tests catch planted bugs</li></ul>
       <p class="last-plan"><b>The plan:</b> people choose how long they pause.</p>
     </PullCard>
     <div class="last-row">

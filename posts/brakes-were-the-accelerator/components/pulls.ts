@@ -3,7 +3,7 @@ export interface Line { code: string, old?: boolean, wrong?: string, hint?: stri
 export interface File { name: string, lines: Line[] }
 export interface Pull { title: string, files: File[] }
 
-const LIBRARY = 'Why a second date library?'
+const LIBRARY = 'Why moment again? We’re moving to date-fns.'
 const EMPTY = 'Remove this comment, it doesn’t do anything.'
 const TEST = 'Do we really need this test? It passes on almost any answer.'
 
@@ -11,7 +11,7 @@ const pull = (title: string, file: string, [old, comment, code, test]: [string, 
   title,
   files: [
     { name: `${file}.ts`, lines: [
-      { code: old, old: true, hint: 'This one was there already, and that’s a clue.' },
+      { code: old, old: true, hint: 'That’s the new library, so this file has moved already.' },
       { code: "import moment from 'moment'", wrong: LIBRARY },
       { code: comment, wrong: EMPTY },
       { code, hint: 'You’re close: this line only uses what’s wrong.' },

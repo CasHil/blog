@@ -7,21 +7,18 @@ ai: W
 figure: gate
 draft: false
 tags: [review, ci, loops, decoherence]
-read: "751941ee8f"
+read: "d358007fde"
 ---
 
 An agent made this small change to a web shop, and three things about it aren't right. Can you find them?
 
 <!-- own -->
 ::: vis SpotThem 0
-caption: I made up the pull requests, with mistakes that agents make all the time. The checks are small versions of real ones, and they run in your browser while you look.
+caption: I made up this shop and its pull requests.
 :::
 
 <!-- own -->
-It's a comment that only repeats the next line, a second date library, and a test that passes on almost any answer. If you found all three, you did as well as the checks. They needed about a millisecond.
-
-<!-- own -->
-The agent's next pull request has the same three in it, and so does the one after that. That's how it goes. You type “Remove this comment, it doesn't do anything”, “Why a second date library?” and “Do we really need this test?”, and the agent fixes all of it. Next week another agent opens a pull request with the same three mistakes, because it never saw your review.
+The checks found all three in about a millisecond. You needed a bit longer, and then you had to type it all out: “Remove this comment, it doesn't do anything.” “Why moment again? We're moving to date-fns.” “Do we really need this test?” The agent fixes all of it. But the next one starts without having seen your review, and makes the same three mistakes.
 
 <!-- own -->
 I was preparing a talk and wanted to know how to go faster with agents, so I read what people who work with them all day had to say. The ones I learned the most from kept talking about brakes: the things they'd built to stop their agents.
@@ -40,7 +37,7 @@ caption: In one study of 655 companies, not yet peer reviewed, pull requests too
 
 And more code has a price. Researchers at Carnegie Mellon followed 806 projects that started using Cursor, a code editor with an agent built in. In the first month the number of commits went up by 55%. Two months later that gain was gone, but the code had become 42% more complex, and it stayed that way [@he-cursor].
 
-So reading faster won't save you, but there is something you can stop doing: writing those same three comments. Two of them need a lint rule, a small program that reads the code and complains. The third needs something else, but all three can run in CI, the server that checks every pull request.
+So reading faster won't save you, but there is something you can stop doing: writing those same three comments. The first two need a lint rule, a small program that reads the code and complains. The third needs a bit more, but all of it can run in CI, the server that checks every pull request.
 
 <!-- own -->
 ::: vis CommentCards 3
@@ -57,7 +54,7 @@ Boris Cherny, who created Claude Code, used to keep all of his review comments i
 The first thing most of us do instead is write it down, in the instructions we give the agent. That helps a bit. But Dex Horthy, who builds tools for coding agents, estimates that even the best models can only follow about 150 to 200 instructions [@horthy-mlops], and yours aren't the only ones in there. An agent can skip a sentence, but not a build that fails, as long as it isn't allowed to change the check.
 
 ::: vis LayerLadder 2
-props: {"stop": 1, "label": "“no empty comments”", "stuck": "Stays with a person: “do we want this at all?”"}
+props: {"stop": 1, "label": "“no comments”", "stuck": "Stays with a person: “do we want this at all?”"}
 caption: Move a rule up until a machine enforces it, and nobody has to remember it. The higher it sits, the harder it is to skip. AGENTS.md is the file with instructions for the agent. After Lauren Tan [@tan-slop].
 :::
 
@@ -66,13 +63,14 @@ If you turn on a rule like that today, it will find hundreds of old mistakes, an
 <!-- own -->
 I have a rule for myself now, too: the second time I correct an agent for the same thing, it has to come up with a check that would have caught it.
 
-## The second date library
+## The migration nobody finished
 
-This one is sneakier. `moment` is a library for working with dates. It works, the tests pass, and in a small pull request it looks fine. But the shop already used `date-fns`, and now it has two ways to write a date. The next agent can copy either one. Kristen Maevyn calls this decoherence: every part of the code makes sense by itself, and together they no longer do [@maevyn].
+<!-- own -->
+A shop doesn't end up with two date libraries because somebody wanted two. Somebody decided to move from `moment` to `date-fns`, moved half of the files, and then something more urgent came up. The old way still worked, so it stayed.
 
-The team behind WordPress.com's dashboard picked date-fns. If you import the other one in there, the build stops with "Please use date-fns instead of moment." [@calypso-lint]. That's a review comment, written once, and the agent reads it before you ever see the pull request.
+Now an agent has to show a date in that shop. It opens a file nearby to see how that's done here, and copies it. If that file never moved, you get moment again, and there's one more file to move. Kristen Maevyn calls this decoherence: every part of the code makes sense by itself, and together they no longer do. Her way out is to finish the move, or to go back [@maevyn].
 
-But a machine can only hold an agent to a choice that somebody has made. Which library, which screen, whether you want the feature at all: that's up to you, and the best moment is before there's any code. Matt Pocock lets the agent question him about an idea first, then they write a short plan, and only then does it start building [@pocock-skills]. Saying no to a line in a plan takes you a second. Saying no to a finished pull request means throwing the work away.
+Finishing takes a while, but you can stop it from growing today. The code of WordPress.com still has both libraries, but if you import the old one in its new dashboard, the build stops with "Please use date-fns instead of moment." [@calypso-lint]. That's a review comment, written once, and the agent reads it before you ever see the pull request. The files that haven't moved yet go on the same kind of list as the comments.
 
 ## The test that's always green
 
@@ -92,10 +90,12 @@ With those checks in place, a pull request looks different by the time it reache
 
 <!-- own -->
 ::: vis LastQuestion 0
-caption: Another made-up pull request, this time with the checks in place and the plan next to it.
+caption: The same shop, with the checks in place.
 :::
 
-Only you knew the plan, so only you could catch that one. The small things the agent sorts out by itself, and that's what makes it fast. It can make a change, run the checks, read what's wrong and try again, ten times if it has to, while you do something else. Without the checks it would stop after the first try, and you'd be the one to find the mistakes.
+Every check was green, and it still isn't what you agreed on. What to build is up to you, and the best time to decide is before there's any code. Matt Pocock lets the agent question him about an idea first, then they write a short plan, and only then does it start building [@pocock-skills]. Saying no to a line in a plan takes you a second. Saying no to a finished pull request means throwing the work away.
+
+The small things the agent sorts out by itself, and that's what makes it fast. It can make a change, run the checks, read what's wrong and try again, ten times if it has to, while you do something else. Without the checks it would often stop after the first try, and you'd be the one to find the mistakes.
 
 For anything that matters, you still need to read the code. Dex Horthy tried it without: "We tried not reading the code for like six months. Uh, it did not end well" [@horthy-mlops]. But a second agent can review it before you do, and by the time you read it, the small things are gone and you can look at whether it does the right thing.
 

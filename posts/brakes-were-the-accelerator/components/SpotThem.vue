@@ -74,7 +74,9 @@ onBeforeUnmount(stop)
 
 <template>
   <div ref="root" class="spot">
-    <PullCard :pull="pull" :by="`From an agent, ${at + 1} of ${pulls.length}`" :pick="looking" :covered="!machine" :open="open" @pick="pick" />
+    <PullCard :pull="pull" :by="`From an agent, ${at + 1} of ${pulls.length}`" :pick="looking" :covered="!machine" :open="open" @pick="pick">
+      <p class="spot-moving">This shop is moving from one date library, <b>moment</b>, to another: <b>date-fns</b>.</p>
+    </PullCard>
     <dl class="spot-score">
       <div><dt>You</dt><dd>{{ you }}</dd></div>
       <div><dt>The checks</dt><dd>{{ checks }}</dd></div>
@@ -92,6 +94,7 @@ onBeforeUnmount(stop)
 
 <style scoped>
 .spot { display: grid; gap: 20px; max-width: 800px; margin: 0 auto; font-size: 22px; color: var(--c-indigo); }
+.spot-moving { margin: 0; padding: 0 26px 18px; font-size: 21px; line-height: 1.35; }
 .spot-score { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 0; }
 .spot-score div { min-height: 72px; padding-top: 10px; border-top: 2px solid var(--c-border); }
 .spot-score dt { font-size: 20px; color: var(--c-slate); }
@@ -103,6 +106,7 @@ onBeforeUnmount(stop)
 </style>
 
 <style>
+.vis-stage.vis-narrow .spot-moving { padding: 0 16px 16px; }
 .vis-stage.vis-narrow .spot-score { gap: 16px; }
 .vis-stage.vis-narrow .spot-score dd { font-size: 20px; }
 .vis-stage.vis-narrow .spot-row { display: grid; justify-content: stretch; min-height: 150px; align-content: start; }
