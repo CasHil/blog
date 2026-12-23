@@ -1,6 +1,6 @@
 // Mounts every deck visual in an article. A figure is <figure class="vis" data-vis="<slug>/<Name>"
 // data-steps="3" data-buttons data-props="{...}" data-labels="[...]"> with an empty .vis-mount inside
-// (scripts/site.mjs writes them from the ::: vis blocks in post.md).
+// (scripts/site.ts writes them from the ::: vis blocks in post.md).
 import { createApp, h } from 'vue'
 import '../../slidev-brand/theme/styles/tokens.css'
 import './article.css'

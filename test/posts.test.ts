@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { homeFigures } from '../scripts/home.mjs'
+import { homeFigures } from '../scripts/home.ts'
 import { HOME_FIGURES, LINT, THEME, checkPost, checkReadingList, parseVis, uncommitted, visErrors, weakClaims, type Post } from '../scripts/posts.ts'
 
 test('a ::: vis block gives its props, step labels and caption', () => {
@@ -97,7 +97,7 @@ test('checkPost names the line of a figure that is wrong', () => {
 
 test('checkPost accepts a known home page figure and flags an unknown one', () => {
   assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'gate' }), [])
-  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'nope' }), ['posts/demo/post.md: figure must be a home page figure (HOME_FIGURES in scripts/posts.ts, drawn by scripts/home.mjs)'])
+  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: 'nope' }), ['posts/demo/post.md: figure must be a home page figure (HOME_FIGURES in scripts/posts.ts, drawn by scripts/home.ts)'])
 })
 
 test('a ::: vis step line gets curly quotes, as the page shows it', () => {
@@ -127,7 +127,7 @@ test('weak must be a boolean', () => {
 
 test('checkPost wants a key idea figure on every published post, not on a draft', () => {
   // Casper, 22 December 2026: the Olaf post went live without one.
-  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: undefined }), ['posts/demo/post.md: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.mjs), add it to HOME_FIGURES in scripts/posts.ts and name it here'])
+  assert.deepEqual(checkPost({ ...post('Text.\n'), figure: undefined }), ['posts/demo/post.md: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.ts), add it to HOME_FIGURES in scripts/posts.ts and name it here'])
   assert.deepEqual(checkPost({ ...post('Text.\n'), figure: undefined, draft: true }), [])
 })
 

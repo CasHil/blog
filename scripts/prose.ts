@@ -1,6 +1,6 @@
 // Typography and voice on every page. smartQuotes curls the quotes and apostrophes in the text
 // of a built page (never inside code, scripts or attributes); pageProblems lists what a built
-// page may not show, and the site build stops on any of them. Kept out of site.mjs so the tests
+// page may not show, and the site build stops on any of them. Kept out of site.ts so the tests
 // can call it.
 
 // Elements whose text is left exactly as written.

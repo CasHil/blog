@@ -1,4 +1,4 @@
-// The public version of a post's deck, as scripts/site.mjs builds it for /slides/<slug>/.
+// The public version of a post's deck, as scripts/site.ts builds it for /slides/<slug>/.
 // Slidev's defaults are for a speaker on their own laptop: a tab title that ends in " - Slidev",
 // its logo as the favicon (loaded from a CDN), and pen, recording and sync tools in the nav.
 // A reader gets the post's own title, the site's favicon, and a nav with only what moves through
@@ -57,7 +57,7 @@ export function publicSlides(post: Pick<Post, 'map' | 'title'>) {
 
 // What a cached deck depends on besides its post and the theme: the build script, this file, the
 // rewrite of the built index.html (deck-page.ts) and the addon. A change to any of them rebuilds
-// every deck (scripts/site.mjs hashes it with them).
-export const DECK_FILES = ['scripts/site-deck.mjs', 'scripts/deck-public.ts', 'scripts/deck-page.ts', 'scripts/deck/package.json', 'scripts/deck/styles/index.css', 'scripts/deck/setup/main.ts', 'scripts/deck/favicon.png']
+// every deck (scripts/site.ts hashes it with them).
+export const DECK_FILES = ['scripts/site-deck.ts', 'scripts/deck-public.ts', 'scripts/deck-page.ts', 'scripts/deck/package.json', 'scripts/deck/styles/index.css', 'scripts/deck/setup/main.ts', 'scripts/deck/favicon.png']
 export const DECK_INPUTS = DECK_FILES.reduce((h, f) => h.update(f).update(readFileSync(join(root, f))), createHash('sha256')).digest('hex')
 

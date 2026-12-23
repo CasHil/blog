@@ -1,5 +1,5 @@
 // Build the JavaScript for the figures in the articles: one small entry (scripts/article/) plus a
-// chunk per deck visual, loaded only by the posts that use it. Called by scripts/site.mjs.
+// chunk per deck visual, loaded only by the posts that use it. Called by scripts/site.ts.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Manifest } from 'vite'

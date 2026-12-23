@@ -7,8 +7,8 @@
     "dev": "node scripts/deck.ts",
     "check": "node scripts/check.ts",
     "test": "node --test \"test/**/*.test.{mjs,ts,mts}\"",
-    "site": "node scripts/site.mjs",
-    "deploy": "node scripts/publish.mjs"
+    "site": "node scripts/site.ts",
+    "deploy": "node scripts/publish.ts"
   },
   "dependencies": {
     "@slidev/cli": "53.1.0"

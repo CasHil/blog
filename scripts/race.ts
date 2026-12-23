@@ -1,10 +1,10 @@
-// Stryker disable all: browser code (DOM and animation frames), like scripts/hero.js. Its markup is
-// tested in test/home.test.mjs and its behaviour in lint/figure-check.mjs.
+// Stryker disable all: browser code (DOM and animation frames), like scripts/hero.ts. Its markup is
+// tested in test/home.test.ts and its behaviour in lint/figure-check.mjs.
 // The home page figure of "Rust didn't make it faster by itself" (`figure: race`): C and Rust index
 // the same 12 minutes of audio, each in its measured time relative to C. First the
 // straight port, which finishes together with C, then the port with work removed, then on four
 // cores. It plays the three once when it comes into view and stops. A click picks one and replays
-// it. With reduced motion it shows each one finished. The times come from RACE in scripts/home.mjs.
+// it. With reduced motion it shows each one finished. The times come from RACE in scripts/home.ts.
 ;(() => {
   const fig = document.querySelector<HTMLElement>('.race-fig')
   if (!fig) return
