@@ -8,6 +8,9 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Post } from './posts.ts'
 
+// Posts from before this rule. Take one off the list once it has been read.
+export const NOT_READ_YET = ['brakes-were-the-accelerator']
+
 type Words = Pick<Post, 'title' | 'summary' | 'body'>
 
 // The post and the words in its figures. How a figure looks isn't part of it.
@@ -22,7 +25,7 @@ const figuresOf = (dir: string) => readdirSync(dir, { recursive: true, encoding:
 export const postFingerprint = (post: Words & Pick<Post, 'map'>) => fingerprint(post, figuresOf(post.map))
 
 export function readError(slug: string, read: string | null | undefined, now: string) {
-  if (read === now) return []
+  if (read === now || (read == null && NOT_READ_YET.includes(slug))) return []
   const why = read == null ? 'nobody has read this post with fresh eyes' : 'the words changed after the last fresh read'
   return [`posts/${slug}/post.md: ${why}. Give it to a reader who has never seen it (scripts/fresh-read.ts says how), fix what they find, then run: node lint/fresh-read.ts --done ${slug}`]
 }

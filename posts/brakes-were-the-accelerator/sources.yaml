@@ -14,6 +14,14 @@ octoverse:
   published: 2026-10-28
   accessed: 2026-12-15
 
+anthropic-code-review:
+  author: Anthropic
+  title: Bringing Code Review to Claude Code
+  category: article
+  url: https://claude.com/blog/code-review
+  published: 2026-03-09
+  accessed: 2026-12-20
+
 osmani-factories:
   author: Addy Osmani
   title: Software Factories, Light and Dark
@@ -71,7 +79,7 @@ tan-slop:
   published: 2026-11
   accessed: 2026-12-20
   weak: true
-  note: Quoted from an automatic transcript of the talk.
+  note: Quoted from an automatic transcript of the talk. She doesn't define the inner and outer loop exactly.
 
 horthy-mlops:
   author: Dex Horthy
@@ -80,6 +88,14 @@ horthy-mlops:
   url: https://youtu.be/YwZR6tc7qYg
   published: 2026-03-24
   accessed: 2026-12-16
+
+horthy-pe:
+  author: Dex Horthy
+  title: Context engineering with Dex Horthy (The Pragmatic Engineer)
+  category: talk
+  url: https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy
+  published: 2026-07-15
+  accessed: 2026-12-15
 
 cherny-pe:
   author: Boris Cherny
@@ -105,6 +121,13 @@ pocock-skills:
   published: 2026
   accessed: 2026-12-15
 
+pocock-retro:
+  author: Matt Pocock
+  title: "The /retro skill, in mattpocock/skills"
+  category: docs
+  url: https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/docs/engineering/retro.md
+  accessed: 2026-12-23
+
 pocock-ratchet:
   author: Matt Pocock
   title: "Migrating to a stricter automated check, in mattpocock/skills"
@@ -119,6 +142,38 @@ stryker-incremental:
   category: docs
   url: https://stryker-mutator.io/docs/stryker-js/incremental/
   accessed: 2026-12-23
+
+willison-review:
+  author: Simon Willison
+  title: More than just code review
+  category: article
+  url: https://simonwillison.net/2026/Aug/22/more-than-just-code-review/
+  published: 2026-08-22
+  accessed: 2026-12-15
+
+willison-video:
+  author: Simon Willison
+  title: shot-scraper video
+  category: article
+  url: https://simonwillison.net/2026/Dec/13/shot-scraper-video/
+  published: 2026-12-13
+  accessed: 2026-12-15
+
+ball-105:
+  author: Thorsten Ball
+  title: "Joy & Curiosity #105"
+  category: article
+  url: https://registerspill.thorstenball.com/p/joy-and-curiosity-105
+  published: 2026-11-08
+  accessed: 2026-12-15
+
+osmani-practical:
+  author: Addy Osmani
+  title: Practical loop engineering
+  category: article
+  url: https://www.oreilly.com/radar/practical-loop-engineering/
+  published: 2026-11-02
+  accessed: 2026-12-15
 
 amp:
   author: Quinn Slack and Thorsten Ball (Amp)
@@ -136,6 +191,28 @@ calypso-lint:
   url: https://github.com/Automattic/wp-calypso/blob/9c7f60aeba943693c0223a01c17ef3e5ede1b6e1/client/dashboard/eslint.config.mjs#L199-L200
   accessed: 2026-12-20
   note: The no-restricted-imports rule, lines 199 and 200. Both libraries are in client/package.json at the same commit.
+
+pnpm-11:
+  author: pnpm
+  title: pnpm 11.0
+  category: docs
+  url: https://pnpm.io/blog/releases/11.0
+  accessed: 2026-12-18
+
+pnpm-supply-chain:
+  author: pnpm
+  title: Mitigating supply chain attacks
+  category: docs
+  url: https://pnpm.io/supply-chain-security
+  accessed: 2026-12-18
+
+cashil-dev-proof:
+  author: Casper Hildebrand
+  title: The criteria check in cashil.dev (proof/record.ts)
+  category: post
+  url: https://github.com/CasHil/cashil.dev/blob/e988cbcc0bc8b58f246a93a13cfe891261436389/proof/record.ts
+  accessed: 2026-12-18
+  note: My own code, commit e988cbc. The rule is in the function failIfAlreadyOnMain.
 
 olaf-rs:
   author: Casper Hildebrand

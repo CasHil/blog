@@ -8,7 +8,7 @@ date: December 2026
 
 # The brakes were the <Marker>accelerator</Marker>
 
-Why my agents can merge their own pull requests, and the checks that stop the bad ones.
+Why the teams that go fastest with coding agents build their checks first.
 
 <!--
 STORY. One story any team that reviews agent PRs will recognise: agents write the first draft, and the same three review comments keep coming back. No numbers behind that: ask the room rather than claim it. Three acts (checks, review, CI), ending on the five-second moment: the brakes were the accelerator. Don't give that away here. The title sets up the expectation, speed, that the talk turns around.
@@ -192,7 +192,7 @@ layout: statement
 build: words
 ---
 
-# The people I learned from first build <Marker>brakes</Marker>: checks that stop mistakes
+# The fastest teams first build <Marker>brakes</Marker>: checks that stop mistakes
 
 <!--
 THEREFORE. Matt Pocock (mattpocock/skills): "Accelerators without brakes make a slop cannon." His brakes are automated checks, automated review and human review, and he only opens the throttle as they earn trust.
@@ -246,14 +246,14 @@ clicks: 2
 
 # Put each rule where nobody has to remember it
 
-<LayerLadder :stop="1" label="“no empty comments”" stuck="Stays with a person: “do we want this at all?”" />
+<LayerLadder :stop="1" label="the rule from the review comment" stuck="Often still at the bottom: “update the changelog”" />
 
 <!--
 Lauren Tan's ladder, strongest first. A fix in a higher layer doesn't depend on anyone remembering it, human or agent. Prose is the weakest layer: her /no-prose turns every claim in AGENTS.md into a type, test or lint, and deletes the prose.
 
 Dex Horthy on why prose fails: frontier models "could only follow about 150 to 200 instructions" (MLOps Community, March 2026). Every line in AGENTS.md spends that budget.
 
-On the last click, the hollow dot shows what stays with a person: "do we want this at all?" No check can answer that, so it moves to before the agent starts.
+On the last click, the hollow dot shows a rule many teams still keep at the bottom: "update the changelog", which only works when someone remembers.
 
 Our comment stops at the lint layer, one below types, and that is where the dot stops: a rule against new comments that don't carry information. The old ones go later, a few at a time.
 -->
