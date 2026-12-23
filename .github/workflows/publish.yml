@@ -20,6 +20,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.event_name != 'pull_request' && 'main-only' || '' }}
+      deployment: false
     permissions:
       contents: read
     timeout-minutes: 20
