@@ -1,15 +1,16 @@
 <script setup lang="ts">
 // One visual from a deck, in the article: the component on a 980px stage scaled to the column,
-// with Back and Next buttons in place of the presenter's clicks, and a line per step.
+// playing its steps by itself when it scrolls into view. A figure that says stepping helps
+// (`buttons:` in post.md) also lists its steps under it: the list follows along while the figure
+// plays, and tapping a line plays that step again.
 // On a phone a 980px stage would shrink the text to 6px, so a column under 600px gets a 440px
 // stage with the class vis-narrow, and each visual lays itself out for that width
 // (`:global(.vis-narrow)` rules in the component).
-import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, type Component } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, provide, ref, type Component } from 'vue'
 import { RENDER, STEP } from './slidev-client'
 
-const props = defineProps<{ comp: Component; attrs: Record<string, unknown>; steps: number; labels: string[] }>()
-// Open on the last step, so the figure reads finished before anyone clicks (and in the feed, in
-// print, for skimmers). The buttons replay how it builds.
+const props = defineProps<{ comp: Component; attrs: Record<string, unknown>; steps: number; buttons: boolean; labels: string[] }>()
+// Finished until it is known to play: with reduced motion and in print it stays that way.
 const step = ref(props.steps)
 provide(STEP, step)
 const render = ref('slide')
@@ -37,27 +38,57 @@ onMounted(() => {
 })
 onBeforeUnmount(() => ro?.disconnect())
 
-const label = computed(() => props.labels[step.value] ?? '')
-const go = (d: number) => { step.value = Math.max(0, Math.min(props.steps, step.value + d)) }
-// Next on the last step starts over: straight to step 0, the way the figure looks before its
-// first click, without playing every step backwards on the way there.
-async function forward() {
-  if (step.value < props.steps) return go(1)
+// Jumps to a step without animating there.
+async function show(to: number) {
   render.value = 'reset'
-  step.value = 0
+  step.value = to
   await nextTick()
   render.value = 'slide'
-}
-// A figure with one step has nothing to step through: its caption says what it shows, and one
-// button plays it again from the start.
-async function replay() {
-  render.value = 'reset'
-  step.value = 0
   await nextTick()
-  render.value = 'slide'
-  await new Promise((done) => requestAnimationFrame(done))
-  step.value = 1
 }
+
+// Below the window the figure waits at its start, so the reader never sees it finished first and
+// then starting over. Once half of it (or half of the window) is in view it plays through, once.
+const PAUSE = 1500
+// With a line to read at every step.
+const PAUSE_READING = 2800
+let watcher: IntersectionObserver | undefined
+let timer = 0
+function playOn() {
+  if (step.value >= props.steps) return
+  step.value += 1
+  timer = window.setTimeout(playOn, props.buttons ? PAUSE_READING : PAUSE)
+}
+function stop() {
+  watcher?.disconnect()
+  clearTimeout(timer)
+}
+async function play() {
+  if (step.value > 0) await show(0)
+  timer = window.setTimeout(playOn, 500)
+}
+// A tapped line plays its own step, from the end of the step before it.
+async function playStep(s: number) {
+  stop()
+  if (step.value !== s - 1) await show(s - 1)
+  step.value = s
+}
+function finish() {
+  stop()
+  void show(props.steps)
+}
+onMounted(() => {
+  if (!props.steps || !outer.value || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  watcher = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && entry.boundingClientRect.top > 0 && step.value > 0) void show(0)
+    if (entry.intersectionRatio < 0.5 && entry.intersectionRect.height < innerHeight / 2) return
+    watcher?.disconnect()
+    void play()
+  }, { threshold: [0, 0.1, 0.25, 0.5, 0.75] })
+  watcher.observe(outer.value)
+  addEventListener('beforeprint', finish)
+})
+onBeforeUnmount(() => { stop(); removeEventListener('beforeprint', finish) })
 </script>
 
 <template>
@@ -67,18 +98,12 @@ async function replay() {
         <component :is="comp" v-bind="attrs" />
       </div>
     </div>
-    <div v-if="steps === 1" class="vis-controls single">
-      <button type="button" class="vis-btn fill" @click="replay">Replay</button>
-    </div>
-    <div v-else-if="steps > 1" class="vis-controls">
-      <button type="button" class="vis-btn" :disabled="step === 0" @click="go(-1)">Back</button>
-      <p class="vis-step">
-        <span v-for="i in steps + 1" :key="i" :class="{ off: i - 1 !== step }" aria-hidden="true"><span class="vis-count">{{ i - 1 }}/{{ steps }}</span> {{ labels[i - 1] }}</span>
-        <span class="vis-said" aria-live="polite">{{ step }}/{{ steps }} {{ label }}</span>
-      </p>
-      <button type="button" class="vis-btn fill" @click="forward">
-        <span class="vis-labels"><span :class="{ off: step === steps }">Next</span><span :class="{ off: step < steps }">Start over</span></span>
-      </button>
-    </div>
+    <ol v-if="buttons" class="vis-steps">
+      <li v-for="i in steps" :key="i">
+        <button type="button" class="vis-btn" :aria-current="i === step ? 'step' : undefined" @click="playStep(i)">
+          <span class="vis-num" aria-hidden="true">{{ i }}</span><span>{{ labels[i] }}</span>
+        </button>
+      </li>
+    </ol>
   </div>
 </template>

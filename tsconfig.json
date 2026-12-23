@@ -1,0 +1,21 @@
+{
+  // `pnpm --dir lint run types`: every script, check and test. Node runs the .ts files as they are,
+  // so nothing is built. The Vue figures (scripts/article/, posts/)
+  // and the decks' addon (scripts/deck/) are compiled by Vite.
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "esnext",
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "types": ["node"],
+    "module": "nodenext",
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true
+  },
+  "include": ["scripts/**/*.ts", "lint/**/*.ts", "test/**/*.ts"],
+  "exclude": ["scripts/article", "scripts/deck", "**/node_modules"]
+}

@@ -1,4 +1,4 @@
-/* Stylesheet of blog.cashil.dev. scripts/site.mjs puts the @font-face rules above it.
+/* Stylesheet of blog.cashil.dev. scripts/site.ts puts the @font-face rules above it.
    Same brand as cashil.dev and informatica.cashil.dev: cream page, indigo text, one sunflower
    for the filled button and markers; Bricolage Grotesque 800 for headings and Figtree for
    text; full pills for buttons, hairline lists. Posts read in one serif column. No boxes:
@@ -10,7 +10,7 @@
   --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --soft: cubic-bezier(0.4, 0, 0.2, 1); --glide: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 * { box-sizing: border-box; }
 :where(h1, h2, h3, li, p) { overflow-wrap: break-word; }
@@ -21,7 +21,7 @@ body { margin: 0; background: var(--cream); color: var(--body); font: 400 18px/1
 a { color: var(--indigo); text-decoration-color: var(--sunflower); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: text-decoration-color 150ms var(--soft); }
 a:hover { text-decoration-color: var(--indigo); }
 /* One focus ring for every link and button: 3px indigo, 2px clear of it; sunflower on the
-   indigo band, where indigo wouldn't show (lint/a11y-check.mjs fails on any other ring). */
+   indigo band, where indigo wouldn't show (lint/a11y-check.ts fails on any other ring). */
 :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 .band :focus-visible { outline-color: var(--sunflower); }
 /* The skip link: out of sight until Tab reaches it, then the first thing on the page. */
@@ -113,9 +113,6 @@ main { padding-bottom: 48px; }
 .hero { max-width: 1040px; margin: 0 auto; padding: 72px 20px 0; }
 .hero h1 { color: var(--cream); font-size: clamp(44px, 6.4vw, 80px); line-height: 0.98; letter-spacing: -0.025em; max-width: 9em; }
 .hero .lead { color: rgb(251 247 236 / 0.86); font-size: 20px; line-height: 1.5; max-width: 30em; margin: 24px 0 0; }
-.hero .actions { margin-top: 32px; }
-.band .button.line { border-color: rgb(251 247 236 / 0.5); color: var(--cream); }
-.band .button.line:hover { background: rgb(251 247 236 / 0.08); }
 .band a { text-decoration-color: var(--sunflower); }
 /* The latest three posts, each with its key idea: what it says, and a live figure when the post
    has one (`figure:` in its frontmatter). A sample of what the blog is (NN/g homepage
@@ -126,25 +123,41 @@ main { padding-bottom: 48px; }
 .idea + .idea { padding-top: 40px; }
 @media (min-width: 960px) { .idea.has-fig { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 48px; align-items: center; } }
 .idea .when { margin: 0 0 10px; font-size: 16px; color: var(--muted); }
-.idea .when a { color: var(--muted); white-space: nowrap; }
 .idea:last-child { border-bottom: 0; }
 .idea h3 { margin: 0; font-size: 32px; line-height: 1.1; }
 .idea h3 a { color: var(--indigo); text-decoration: none; }
 .idea h3 a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
 .idea .sub { margin: 12px 0 0; font-size: 20px; line-height: 1.45; max-width: 30em; }
 .idea .actions { margin-top: 20px; }
-/* The merge gate figure, drawn for the cream page. hero.js reads these colours. Yellow text is
+/* The merge gate figure, drawn for the cream page. hero.ts reads these colours. Yellow text is
    unreadable on cream, so the labels are indigo and the gate itself stays sunflower. */
 .gate-fig { margin: 0; min-width: 0; --fig-pr: #1f1d52; --fig-pr-text: #fbf7ec; --fig-main: #1f1d52; --fig-gate: #f2b705; --fig-label: #1f1d52; --fig-muted: #5f5d84; --fig-bad: #b8322a; --fig-line: rgb(31 29 82 / 0.2); }
 .gate-fig canvas { display: block; width: 100%; height: 300px; }
-.gate-modes { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; background: var(--track); margin-bottom: 12px; max-width: 100%; }
-.gate-modes button { font: 600 16px/1.2 var(--sans); min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--indigo); cursor: pointer; transition: background-color 220ms var(--soft); }
-.gate-modes button[aria-pressed="true"] { background: var(--sunflower); }
+.fig-modes { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; background: var(--track); margin-bottom: 12px; max-width: 100%; }
+.fig-modes button { font: 600 16px/1.2 var(--sans); min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--indigo); cursor: pointer; transition: background-color 220ms var(--soft); }
+.fig-modes button[aria-pressed="true"] { background: var(--sunflower); }
 .gate-counts { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 8px 0 0; font-size: 16px; color: var(--muted); }
 .gate-counts b { font: 800 24px/1 var(--display); color: var(--indigo); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .gate-counts .bad b { color: #b8322a; }
 .gate-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
+/* The race figure (scripts/race.ts): two recordings' waveforms filling at the speed each program
+   indexed them. Indigo is C, sunflower is Rust, as in the post's own figures. On four cores the
+   Rust lane fills from four places at once. */
+.race-fig { margin: 0; min-width: 0; }
+.race-lane { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 16px; margin-top: 14px; font-size: 16px; color: var(--indigo); font-weight: 600; }
+.race-time { font: 800 24px/1 var(--display); font-variant-numeric: tabular-nums; opacity: 0.6; }
+.race-lane[data-done="true"] .race-time { opacity: 1; }
+.race-track { grid-column: 1 / -1; display: flex; height: 64px; background: rgb(31 29 82 / 0.16); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 40' preserveAspectRatio='none'%3E%3Cpath d='M2.5 17.2v5.6M7.5 8.9v22.2M12.5 11.0v18.0M17.5 7.8v24.5M22.5 17.2v5.6M27.5 9.6v20.7M32.5 10.5v19.0M37.5 7.8v24.5M42.5 14.5v10.9M47.5 11.2v17.7M52.5 12.1v15.7M57.5 6.4v27.2M62.5 17.2v5.6M67.5 11.7v16.7M72.5 10.5v19.1M77.5 7.7v24.6M82.5 9.6v20.8M87.5 14.3v11.3M92.5 14.0v12.1M97.5 5.8v28.4M102.5 16.4v7.2M107.5 13.5v12.9M112.5 10.8v18.4M117.5 8.7v22.7M122.5 5.6v28.8M127.5 17.2v5.6M132.5 16.4v7.2M137.5 6.2v27.6M142.5 14.3v11.3M147.5 15.0v9.9M152.5 11.2v17.5M157.5 10.4v19.2M162.5 2.9v34.2M167.5 17.2v5.6M172.5 17.2v5.6M177.5 7.9v24.3M182.5 12.2v15.6M187.5 16.1v7.9M192.5 11.7v16.7M197.5 12.6v14.9M202.5 1.7v36.6M207.5 13.7v12.5M212.5 17.2v5.6M217.5 10.7v18.6M222.5 10.4v19.3M227.5 16.6v6.8M232.5 11.9v16.1M237.5 14.8v10.4M242.5 2.0v36.0M247.5 10.2v19.6M252.5 14.3v11.3M257.5 14.6v10.9M262.5 9.3v21.5M267.5 16.7v6.6M272.5 12.0v16.0M277.5 16.7v6.5M282.5 3.6v32.8M287.5 7.4v25.2M292.5 11.5v17.0M297.5 17.2v5.6M302.5 9.2v21.7M307.5 16.6v6.8M312.5 11.9v16.1M317.5 17.2v5.6M322.5 6.3v27.5M327.5 5.6v28.8M332.5 9.3v21.5M337.5 15.7v8.5M342.5 10.2v19.5M347.5 16.5v7.0M352.5 11.8v16.4M357.5 17.2v5.6M362.5 9.6v20.8M367.5 4.8v30.4M372.5 7.8v24.4M377.5 10.8v18.4M382.5 12.5v14.9M387.5 16.6v6.7M392.5 11.9v16.3M397.5 17.2v5.6M402.5 13.1v13.8M407.5 5.1v29.9M412.5 7.3v25.4M417.5 6.4v27.2M422.5 15.9v8.2M427.5 17.2v5.6M432.5 12.2v15.5M437.5 17.2v5.6M442.5 16.4v7.2M447.5 6.2v27.7M452.5 7.7v24.7M457.5 3.0v34.0M462.5 17.2v5.6M467.5 17.2v5.6M472.5 13.1v13.7M477.5 16.3v7.4' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.race-core { flex: 1; overflow: hidden; }
+.race-run { display: block; height: 100%; transform-origin: left; background: var(--indigo); }
+[data-lane="rust"] .race-run { background: var(--sunflower); }
+.race-fig[data-cores="1"] .race-core + .race-core { display: none; }
+.race-result { min-height: 3em; margin: 16px 0 0; font-size: 16px; line-height: 1.5; color: var(--muted); opacity: 0; transition: opacity 220ms var(--soft); }
+.race-result.is-in { opacity: 1; }
+.race-result b { color: var(--indigo); }
+.race-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
 @media (max-width: 639px) {
+  .race-track { height: 52px; }
   .hero { padding-top: 32px; }
   .hero .lead { font-size: 18px; }
   .band { padding-bottom: 40px; margin-bottom: 40px; }
@@ -152,8 +165,8 @@ main { padding-bottom: 48px; }
   .idea h3 { font-size: 26px; }
   .idea .sub { font-size: 18px; }
   .gate-fig canvas { height: 240px; }
-  .gate-modes { display: flex; }
-  .gate-modes button { flex: 1 1 auto; padding: 0 8px; font-size: 16px; text-wrap: balance; }
+  .fig-modes { display: flex; }
+  .fig-modes button { flex: 1 1 auto; padding: 0 8px; font-size: 16px; text-wrap: balance; }
 }
 @media (max-width: 639px) { .intro-panel { padding-top: 16px; margin-bottom: 40px; } .intro-panel h1, .hero h1 { font-size: 36px; } }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -190,7 +203,6 @@ main { padding-bottom: 48px; }
 @media (min-width: 1200px) {
   .toc { display: block; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 16px; line-height: 1.35; border-left: 1px solid var(--rule); padding-left: 16px; }
 }
-.toc-title { margin: 0 0 8px; font-weight: 700; color: var(--indigo); }
 .toc ol { list-style: none; margin: 0; padding: 0; }
 .toc li { margin: 0; }
 .toc a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; transition: color 150ms var(--soft); }
@@ -198,6 +210,30 @@ main { padding-bottom: 48px; }
 .toc a[aria-current] { font-weight: 700; }
 
 .post-main { max-width: 720px; }
+
+/* The words a post explains (scripts/glossary-html.ts, glossary-card.ts). A word is marked where the post
+   introduces it, and its meaning shows on a card at the word, on a phone at the bottom. */
+.post a[href^="#term-"] { padding: 0 2px; margin: 0 -2px; border-radius: 3px; color: inherit; text-decoration: underline dotted var(--muted) 1px; text-underline-offset: 4px; background: rgb(242 183 5 / 0.32); box-decoration-break: clone; }
+.post a[href^="#term-"]:hover { background: rgb(242 183 5 / 0.48); }
+.glossary-card { position: fixed; inset: auto 0 0; width: 100%; max-height: 60vh; margin: 0; padding: 12px 20px 24px; overflow-y: auto; border: 0; border-top: 1px solid var(--rule); background: var(--cream); color: var(--body); font-size: 16px; line-height: 1.45; box-shadow: 0 -8px 32px rgb(31 29 82 / 0.16); outline: none; }
+.glossary-card :is(dl, dd) { margin: 0; }
+.glossary-card dt { font-weight: 700; color: var(--indigo); }
+@media (min-width: 640px) {
+  .glossary-card { position: absolute; inset: auto; width: 320px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 32px rgb(31 29 82 / 0.16); }
+}
+/* Without JavaScript a word is a plain link to its card, which then shows in the corner. */
+@media (scripting: none) {
+  .glossary-card:target { display: block; position: fixed; inset: auto 0 0 auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glossary-card { --from: translateY(32px); opacity: 0; transform: var(--from); transition: opacity 160ms var(--soft), transform 160ms var(--soft), overlay 160ms allow-discrete, display 160ms allow-discrete; }
+  .glossary-card:is(:popover-open, :target) { opacity: 1; transform: none; transition-duration: 320ms; transition-timing-function: var(--glide); }
+  @starting-style { .glossary-card:popover-open { opacity: 0; transform: var(--from); } }
+  @media (min-width: 640px) {
+    .glossary-card { --from: translateY(4px); }
+    .glossary-card:popover-open { transition-duration: 180ms; }
+  }
+}
 .post { font: 400 20px/1.7 var(--serif); color: #2e2c55; }
 .post h2 { margin-top: 56px; scroll-margin-top: 24px; }
 .post h3 { scroll-margin-top: 24px; }
@@ -221,13 +257,15 @@ main { padding-bottom: 48px; }
 .slides h2 { margin-top: 56px; }
 .slides p { color: var(--muted); font-size: 16px; }
 .deck-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--indigo); }
+/* Tab into the deck moves the focus to its own page, where :focus-visible can't see it. */
+.deck-frame.in-use { outline: 3px solid var(--indigo); outline-offset: 2px; }
 .deck-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .cite { font-size: 0.68em; line-height: 0; margin-left: 1px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cite a { text-decoration: none; padding: 0 1px; font-weight: 700; }
 .cite a:hover { text-decoration: underline; }
 :target { scroll-margin-top: 24px; }
-.post .cite a:target, .sources li:target { background: rgb(242 183 5 / 0.35); border-radius: 4px; }
+.sources li:target { background: rgb(242 183 5 / 0.35); border-radius: 4px; }
 
 .sources { border-top: 1px solid var(--rule); margin-top: 56px; font-size: 16px; }
 .sources h2 { margin-bottom: 16px; }
@@ -237,18 +275,12 @@ main { padding-bottom: 48px; }
 .src-n { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .sources p { margin: 0; line-height: 1.5; }
 .sources .src-extra { margin-top: 4px; color: var(--muted); font-size: 16px; }
-/* The arrows back to the text are underlined like every link: their grey alone was too close to the
-   text around them (axe link-in-text-block). */
-.sources .back { display: inline-block; min-width: 24px; text-align: center; color: var(--muted); }
-/* The arrows back to the text stay on one line together. */
-.sources .backs { white-space: nowrap; }
 .sources cite { font-style: normal; color: var(--indigo); }
 /* A command in a source note: the code face at the note's own size, so it stays 16px on a phone. */
 .sources code { font-size: 1em; overflow-wrap: anywhere; }
 .src-index { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0 0 8px; font-size: 16px; }
 .src-index a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--indigo); }
 .src-index a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
-.src-index .count { margin-left: 6px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .rl-index { margin: -32px 0 32px; }
 .rl-group { scroll-margin-top: 24px; }
 
@@ -278,5 +310,3 @@ html:has(.band) { scrollbar-gutter: auto; }
 .deck-at { min-width: 4.5em; text-align: center; font-weight: 700; color: var(--indigo); font-variant-numeric: tabular-nums; }
 .deck-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .deck-links .button { min-height: 44px; padding: 10px 20px; font-size: 16px; }
-/* Presenter view needs a second screen next to the one you present on: not something a phone has. */
-@media (max-width: 599px) { .deck-links a[href*="/presenter/"] { display: none; } }

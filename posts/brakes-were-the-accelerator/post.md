@@ -27,9 +27,7 @@ caption: With coding agents, pull requests wait 56% longer to merge. Time from p
 
 The code that gets through costs you later. Researchers at Carnegie Mellon followed 806 projects that adopted Cursor: commits went up 55% in the first month and the gain was gone after two months, while code complexity went up 42% and stayed there [@he-cursor]. Kristen Maevyn calls the worst kind of that debt decoherence: "locally valid but mutually incompatible or redundant models within a system" [@maevyn]. Picture a frontend halfway through moving its state to a new library, where every change has to land in both the old store and the new cache. Agents make that worse in a predictable way: they copy whichever of the two patterns they read first.
 
-So reviewing harder doesn't scale. You'd be reading more code, more slowly, and more of it would be wrong in ways that look right.
-
-And reviewing all day wears you out. Bryan Bonnet argues that agents turn writing code into something closer to reviewing and debugging it, that every agent that finishes switches your task, and that an answer that's 90% correct is a near miss whose uncertain payoff works like a variable reward: one more prompt might do it. He calls it an informed hypothesis, not a study [@bonnet].
+So reviewing harder doesn't scale. You'd be reading more code, more slowly, and more mistakes would slip past you.
 
 ## Three comments, three brakes
 
@@ -47,9 +45,6 @@ You'll write each of them again next week, because the agent that reads your nex
 <!-- own -->
 ::: vis CommentCards 3
 props: {"showAct": true}
-step: "Remove this comment": a lint rule can refuse it.
-step: "Why a second date library?": decide once which one you use, and a lint rule refuses the other.
-step: "Do we really need this test?": mutation tests can answer it.
 caption: Three review comments every agent PR reviewer knows, and the brake that makes each one unnecessary.
 :::
 
@@ -61,8 +56,6 @@ Lauren Tan ranks the places a correction can live from strongest to weakest: the
 
 ::: vis LayerLadder 2
 props: {"stop": 1, "label": "the rule from the review comment", "stuck": "Often still at the bottom: \u201cupdate the changelog\u201d"}
-step: A rule starts as something a person has to remember.
-step: As a lint rule, CI enforces it and nobody has to remember it.
 caption: Move a rule up until a machine enforces it, and nobody has to remember it. Where a correction can live, strongest first, after Lauren Tan [@tan-slop].
 :::
 
@@ -86,9 +79,6 @@ Then the agent proves its work before you look. Simon Willison: "Eyeballing ever
 Review works best in layers, cheapest first: checks cost CPU, an AI reviewer costs tokens, and a person costs attention, so a person only sees what the cheaper layers let through [@pocock-pr]. Cap the AI rounds, though: an early review loop at Anthropic ran more than 50 rounds overnight [@anthropic-ci].
 
 ::: vis ReviewLayers 3
-step: Checks catch what a machine can.
-step: An AI reviewer catches more, for tokens.
-step: A person only sees what's left.
 caption: The cheap layers filter first, so a person only reviews what's left. After Matt Pocock [@pocock-pr]. The dots are an illustration.
 :::
 
