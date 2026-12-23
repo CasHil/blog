@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Plays every figure of a built site click by click and fails on what a reader would see as a
-// rough edge. Each figure (lint/vis-figures.mjs: the ::: vis blocks of a post, and the deck
+// rough edge. Each figure (lint/vis-figures.ts: the ::: vis blocks of a post, and the deck
 // visuals that are only on a slide) gets a page of its own with the post's styles, on a fake clock,
 // so every frame is the same on every run.
-//   node lint/vis-check.mjs <dist-site-dir> [--only <Name>] [--frames <dir>]
+//   node lint/vis-check.ts <dist-site-dir> [--only <Name>] [--frames <dir>]
 // At every settled step:
 // - text that sticks out of its pill or box, or out of the stage, or covers other text
 // - the step lines in another place than at the other steps
@@ -19,25 +19,28 @@
 import { createServer } from 'node:http'
 import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
-import { chromium } from 'playwright-core'
-import { allFigures } from './vis-figures.mjs'
-import { measure } from './vis-measure.mjs'
+import { chromium, type Browser, type Page } from 'playwright-core'
+import { listen } from './listen.ts'
+import { allFigures, type Figure } from './vis-figures.ts'
+import { measure } from './vis-measure.ts'
+
+declare global { var stepsSeen: number[] }
 
 const args = process.argv.slice(2)
-const flag = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null)
+const flag = (n: string) => (args.includes(n) ? args[args.indexOf(n) + 1] : null)
 const dist = resolve(args[0] ?? 'dist/site')
 const only = flag('--only')
 const framesDir = flag('--frames')
 const root = resolve(import.meta.dirname, '..')
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.jpg': 'image/jpeg' }
+const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.jpg': 'image/jpeg' }
 const FRAME = 1000 / 60
 const SETTLE = 1600
 
 const figures = allFigures(root).filter((f) => existsSync(join(dist, 'posts', f.slug, 'index.html')) && (!only || f.name === only))
 if (!figures.length) { console.error(`vis-check: no figures found in ${dist}. Build the site first: pnpm run site --no-decks`); process.exit(2) }
 
-const attr = (v) => JSON.stringify(v).replaceAll('&', '&amp;').replaceAll('"', '&quot;')
-function figurePage(f, asRead) {
+const attr = (v: unknown) => JSON.stringify(v).replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+function figurePage(f: Figure, asRead: boolean) {
   const post = readFileSync(join(dist, 'posts', f.slug, 'index.html'), 'utf8')
   const labels = ['', ...(f.labels.length ? f.labels : Array.from({ length: f.steps }, (_, i) => `Step ${i + 1}`))]
   const fig = `<figure class="vis" data-vis="${f.slug}/${f.name}" data-steps="${f.steps}"${asRead && !f.buttons ? '' : ' data-buttons'} data-props="${attr(f.props)}" data-labels="${attr(labels)}"><div class="vis-mount"></div><figcaption>${f.name}</figcaption></figure>`
@@ -45,27 +48,33 @@ function figurePage(f, asRead) {
 }
 
 const server = createServer((req, res) => {
-  const path = decodeURIComponent(req.url.split(/[?#]/)[0])
+  const path = decodeURIComponent((req.url ?? '/').split(/[?#]/)[0])
   const fig = path.match(/^\/__vis\/(\d+)\/(read\/)?$/)
   if (fig) { res.writeHead(200, { 'content-type': 'text/html' }).end(figurePage(figures[Number(fig[1])], Boolean(fig[2]))); return }
   const file = [join(dist, path), join(dist, path, 'index.html')].find((p) => p.startsWith(dist) && existsSync(p) && statSync(p).isFile())
   if (!file) { res.writeHead(404).end(); return }
   res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file))
 })
-await new Promise((r) => server.listen(0, '127.0.0.1', r))
-const origin = `http://127.0.0.1:${server.address().port}`
+const origin = await listen(server)
 
-async function shot(tab, name) {
+type State = ReturnType<typeof measure>
+// The figure being checked: its problems so far, and where its step lines were at the first step.
+interface Context {
+  where: string, problems: Set<string>, tag: string, change?: string
+  controls: State['controls'] | null, controlsStep: number | null
+}
+
+async function shot(tab: Page, name: string) {
   if (!framesDir) return
   mkdirSync(framesDir, { recursive: true })
   await tab.locator('.vis-wrap').screenshot({ path: join(framesDir, `${name}.png`) })
 }
 
-const note = (seen, what, i) => seen.set(what, [seen.get(what)?.[0] ?? i, i])
+const note = (seen: Map<string, [first: number, last: number]>, what: string, i: number) => seen.set(what, [seen.get(what)?.[0] ?? i, i])
 
 // One step change: click, then sample every frame until it settles. Returns the settled state.
-async function change(tab, button, before, ctx) {
-  const frames = []
+async function change(tab: Page, button: string, before: State, ctx: Context) {
+  const frames: State[] = []
   await tab.click(button)
   for (let t = 0; t < SETTLE; t += FRAME) {
     await tab.clock.runFor(FRAME)
@@ -74,7 +83,7 @@ async function change(tab, button, before, ctx) {
   }
   await tab.clock.runFor(400)
   const after = await tab.evaluate(measure)
-  const seen = new Map()
+  const seen = new Map<string, [number, number]>()
   frames.forEach((frame, i) => {
     for (const [k, e] of frame.elements.entries()) {
       if (!e.visible) continue
@@ -86,14 +95,14 @@ async function change(tab, button, before, ctx) {
   return after
 }
 
-function settledProblems(state, ctx) {
+function settledProblems(state: State, ctx: Context) {
   for (const p of state.problems) ctx.problems.add(`${ctx.where} at step ${state.step}: ${p}`)
   if (ctx.controls && JSON.stringify(state.controls) !== JSON.stringify(ctx.controls)) ctx.problems.add(`${ctx.where}: the step lines move between steps (${JSON.stringify(ctx.controls)} at step ${ctx.controlsStep}, ${JSON.stringify(state.controls)} at step ${state.step})`)
   ctx.controls ??= state.controls
   ctx.controlsStep ??= state.step
 }
 
-async function checkFigure(browser, f, i, width) {
+async function checkFigure(browser: Browser, f: Figure, i: number, width: number) {
   const where = `${f.slug}/${f.name}${f.where === 'deck' ? ' (deck only)' : ''} at ${width}px`
   const tab = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 })
   await tab.clock.install()
@@ -103,7 +112,7 @@ async function checkFigure(browser, f, i, width) {
   await tab.evaluate(() => document.fonts.ready)
   // Scrolled into view it still is at step 0: the fake clock holds it there until a click.
   await scrollTo(tab)
-  const ctx = { where, problems: new Set(), controls: null, controlsStep: null, tag: '' }
+  const ctx: Context = { where, problems: new Set(), controls: null, controlsStep: null, tag: '' }
   let state = await tab.evaluate(measure)
   settledProblems(state, ctx)
   const tag = `${f.name}-${width}`
@@ -114,8 +123,8 @@ async function checkFigure(browser, f, i, width) {
 
 // Scrolls to the figure like a reader. The browser reports it in view on its own time, not on the
 // fake clock, so this waits for a report of its own, which comes after the figure's.
-async function scrollTo(tab) {
-  await tab.locator('.vis-outer').evaluate((el) => new Promise((done) => {
+async function scrollTo(tab: Page) {
+  await tab.locator('.vis-outer').evaluate((el) => new Promise<void>((done) => {
     el.scrollIntoView({ block: 'center', behavior: 'instant' })
     new IntersectionObserver(([entry]) => entry.isIntersecting && done()).observe(el)
   }))
@@ -123,7 +132,7 @@ async function scrollTo(tab) {
 
 // A figure as a reader sees it: below the window it waits at its start, so nobody sees it finished
 // before it plays. In view it plays every step and stays finished.
-async function checkPlays(browser, f, i) {
+async function checkPlays(browser: Browser, f: Figure, i: number) {
   if (f.where !== 'post' || !f.steps) return []
   const tab = await browser.newPage({ viewport: { width: 390, height: 900 } })
   await tab.clock.install()
@@ -131,7 +140,7 @@ async function checkPlays(browser, f, i) {
   await tab.addInitScript(() => {
     globalThis.stepsSeen = []
     new MutationObserver((changes) => {
-      for (const { target } of changes) globalThis.stepsSeen.push(Number(target.getAttribute('data-step')))
+      for (const { target } of changes) if (target instanceof Element) globalThis.stepsSeen.push(Number(target.getAttribute('data-step')))
     }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-step'] })
   })
   await tab.goto(`${origin}/__vis/${i}/read/`, { waitUntil: 'load' })
@@ -149,10 +158,10 @@ async function checkPlays(browser, f, i) {
 }
 
 // Every step line in order, then the earlier ones from the end back to the first.
-async function checkSteps(tab, f, start, ctx) {
+async function checkSteps(tab: Page, f: Figure, start: State, ctx: Context) {
   const { tag } = ctx
   const settled = [start]
-  const play = async (s, what) => {
+  const play = async (s: number, what: string) => {
     Object.assign(ctx, { change: `${what} step ${s}`, tag: `${tag}-${what}${s}` })
     settled[s] = await change(tab, `.vis-steps li:nth-child(${s}) .vis-btn`, settled[s - 1], ctx)
     settledProblems(settled[s], ctx)
@@ -166,7 +175,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 // Four at a time: every figure has its own page on its own fake clock, so they can't slow each
 // other into a different frame. Problems are listed in the figures' order.
 const work = figures.flatMap((f, i) => (f.where === 'post' ? [390, 1280] : [1280]).map((width) => ({ f, i, width })))
-const found = work.map(() => [])
+const found: string[][] = work.map(() => [])
 const queue = [...work.entries()]
 await Promise.all(Array.from({ length: 4 }, async () => {
   for (let next = queue.shift(); next; next = queue.shift()) {

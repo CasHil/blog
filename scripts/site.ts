@@ -60,7 +60,7 @@ function page({ title, content, description = '', path = '/', head = '', band = 
 }
 
 function shell({ title, content, description, path, head, band }: Required<Page>) {
-  // Stryker disable next-line all: site.ts builds the whole site when imported; the header itself is tested in test/menu.test.ts, and lint/menu-check.mjs fails on every page without it.
+  // Stryker disable next-line all: site.ts builds the whole site when imported; the header itself is tested in test/menu.test.ts, and lint/menu-check.ts fails on every page without it.
   const header = siteHeader({ title: config.title, portfolio: config.portfolio, path })
   return `<!doctype html>
 <html lang="en">

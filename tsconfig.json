@@ -4,7 +4,6 @@
   // and the decks' addon (scripts/deck/) are compiled by Vite.
   "compilerOptions": {
     "strict": true,
-    "allowJs": true,
     "noEmit": true,
     "target": "esnext",
     "lib": ["esnext", "dom", "dom.iterable"],
