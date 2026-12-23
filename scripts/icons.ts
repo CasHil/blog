@@ -17,6 +17,8 @@ export const BOOK_ICONS: Record<string, string> = {
   daily: svg(64, `<path d="M55 26A24 24 0 0 0 11 21M9 38a24 24 0 0 0 44 5"/><path d="M11 9v12h12M53 55V43H41"/><circle cx="32" cy="32" r="9" ${SUN}/>`),
   // One line out of place moves back in line with the rest.
   tidy: svg(64, `<rect x="8" y="8" width="30" height="10" rx="2"/><rect x="26" y="27" width="30" height="10" rx="2" ${SUN}/><path d="M18 32H8M13 27l-5 5 5 5"/><rect x="8" y="46" width="30" height="10" rx="2"/>`),
+  // A seam in old code: the wall is cracked open at one place, and a new part slots in there.
+  seam: svg(64, `<path d="M24 8H9a3 3 0 0 0-3 3v42a3 3 0 0 0 3 3h15M40 8h15a3 3 0 0 1 3 3v42a3 3 0 0 1-3 3H40"/><path d="M14 20h10M14 32h6M14 44h10M40 20h10M44 32h6M40 44h10"/><path d="M32 6v10M32 48v10" stroke-dasharray="3 5"/><rect x="26" y="23" width="12" height="18" rx="2" ${SUN}/>`),
 }
 
 export const TOPIC_ICONS: Record<string, string> = {

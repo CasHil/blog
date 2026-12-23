@@ -49,3 +49,10 @@
   url: https://martinfowler.com/books/refactoring.html
   icon: tidy
   note: "About seventy small changes that improve code without changing what it does, and the code smells that tell you when to make them."
+
+- title: Working Effectively with Legacy Code
+  author: Michael Feathers
+  year: 2004
+  url: https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055
+  icon: seam
+  note: "To Feathers, legacy code is code without tests. Before you change it, get tests around it, and to get those in, look for a seam: a place where you can change what the program does without editing the code there."

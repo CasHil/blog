@@ -346,6 +346,7 @@ main { padding-bottom: 48px; }
 .reading li:first-child .sub { font-size: 18px; max-width: 46em; }
 @media (min-width: 900px) {
   .books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .books-small { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
   .books-large li { grid-template-columns: 1fr; }
   .books-large .rl-icon { width: 88px; height: 88px; margin-left: -8px; }
   .reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
