@@ -11,7 +11,7 @@ pnpm run ratchet               # check
 pnpm run ratchet -- --update   # after fixing findings: lower baseline.json and commit it
 ```
 
-A finding names its fix. A rule that is new in `.oxlintrc.json` may enter the baseline once, in the same PR. Never raise the baseline to get green; the config files and `ratchet.ts` are doors in `tooling/scripts/merge_gate.py`, so Casper merges changes to them.
+A finding names its fix. A rule that the base branch didn't enforce yet may enter the baseline once, in the same PR. Never raise the baseline to get green; the config files and `ratchet.ts` are doors in `tooling/scripts/merge_gate.py`, so Casper merges changes to them.
 
 ## Site check before a deploy
 
