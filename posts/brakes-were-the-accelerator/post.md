@@ -7,7 +7,7 @@ ai: W
 figure: gate
 draft: false
 tags: [review, ci, loops, decoherence]
-read: "d85e5ea1d3"
+read: "df5a84230e"
 ---
 
 An agent made this small change to a web shop, and three things about it aren't right. Can you find them?
@@ -97,7 +97,9 @@ Every check was green, and it still isn't what you agreed on. What to build is u
 
 The small things the agent sorts out by itself, and that's what makes it fast. It can make a change, run the checks, read what's wrong and try again, ten times if it has to, while you do something else. Without the checks it would often stop after the first try, and you'd be the one to find the mistakes.
 
-For anything that matters, you still need to read the code. Dex Horthy tried it without: "We tried not reading the code for like six months. Uh, it did not end well" [@horthy-mlops]. But a second agent can review it before you do, and by the time you read it, the small things are gone and you can look at whether it does the right thing.
+Do you still read the code, then? Dex Horthy tried it without, and warns against it: "Please please read the code. We tried not reading the code for like six months. Uh, it did not end well" [@horthy-mlops].
+
+In my own projects I don't read it. They're small and have no customers, so I'm the only one who has to be happy with them. A pull request has been through all the checks by the time I open it, and if a second agent has reviewed it too, I don't have much to add. So I look at the proof: does it now do what I expected, and can I see that it does? If it's as good as I want it to be, I approve it.
 
 ::: vis ReviewLayers 3
 caption: The cheap layers filter first, so a person only reviews what's left. After Matt Pocock [@pocock-pr]. The dots are an illustration.
