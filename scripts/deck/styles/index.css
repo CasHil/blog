@@ -1,7 +1,7 @@
 /* Slidev's nav sits in the bottom left corner of a full-screen deck, over the slide: hidden until
    the pointer comes near (nobody finds it on a phone), or on top of the slide's own text (the name
    on the first and last slide). So the deck leaves a strip under the slide, and the nav sits in
-   that strip: always visible and never over the slide. lint/deck-check.mjs holds it there. */
+   that strip: always visible and never over the slide. lint/deck-check.ts holds it there. */
 html:not(.in-frame) #slide-container { padding-bottom: 48px; }
 html:not(.in-frame) #slide-content { top: calc(50% - 24px) !important; }
 html:not(.in-frame) #slide-container > .absolute.bottom-0.left-0 {

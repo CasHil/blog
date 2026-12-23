@@ -1,0 +1,95 @@
+name: Preview
+
+# Every PR that changes a post gets a link to read it as it will look live, drafts included, at
+# https://draft-<n>.blog-dz9.pages.dev. The link is in a comment on the PR and stays the same
+# after every push. Preview addresses are not indexed by search engines (Cloudflare Pages adds
+# noindex), and the live site still leaves drafts out (publish.yml).
+# By hand, for any open PR: run this workflow with its number.
+on:
+  pull_request:
+    paths:
+      - 'posts/**'
+      - '.github/workflows/preview.yml'
+      - 'scripts/preview-comment.ts'
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Number of the PR to preview
+        type: number
+        required: true
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # A PR from a fork gets no secrets, so it has no preview.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    timeout-minutes: 15
+    env:
+      NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: The PR, and that it comes from this repo
+        id: pr
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" > "$RUNNER_TEMP/pr.json"
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.head.repo.full_name == $repo' "$RUNNER_TEMP/pr.json"
+          echo "sha=$(jq -r .head.sha "$RUNNER_TEMP/pr.json")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.pr.outputs.sha }}
+          fetch-depth: 0
+          submodules: recursive
+      # The PR merged into main: what readers get once it's published. Not GitHub's own
+      # refs/pull/<n>/merge: that one can be behind main when the PR is older.
+      - name: Merge main into it
+        run: |
+          git config user.name preview
+          git config user.email preview@localhost
+          if ! git merge --no-edit origin/main; then
+            echo "::error::This PR conflicts with main. Merge main into it first."
+            exit 1
+          fi
+          git submodule update --init
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Build the site with drafts
+        run: |
+          pnpm install --frozen-lockfile
+          (cd slidev-brand/theme && npm ci)
+          pnpm run site --drafts
+
+      - name: Put it on the PR's preview address
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler pages deploy dist/site --project-name blog --branch "draft-$NUMBER"
+
+      # The comment appears only once the link shows this version.
+      - name: Wait until the preview serves it
+        run: node lint/wait-served.ts dist/site "https://draft-$NUMBER.blog-dz9.pages.dev"
+
+      - name: Link the posts on the PR
+        env:
+          SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files" --jq '.[].filename' \
+            | node scripts/preview-comment.ts "https://draft-$NUMBER.blog-dz9.pages.dev" "$SHA" > "$RUNNER_TEMP/comment.md"
+          cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
+          old=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- blog-preview -->"))) | .id' | head -1)
+          if [ -n "$old" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$old" -F body=@"$RUNNER_TEMP/comment.md" --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" -F body=@"$RUNNER_TEMP/comment.md" --silent
+          fi

@@ -1,10 +1,10 @@
 // Stryker disable all: browser code (DOM and animation frames), like scripts/race.ts. Its markup is
-// tested in test/home.test.mjs and its behaviour in lint/figure-check.mjs.
+// tested in test/home.test.ts and its behaviour in lint/figure-check.ts.
 // The home page figure of "If you want to learn, you need the friction" (`figure: maze`): one puzzle
 // solved twice. Asking jumps straight from the question to the answer. Working it out searches
 // step by step, so every place on the way lights up before the answer does. It plays both once
 // when it comes into view and stops. A click picks one and replays it. With reduced motion it shows
-// each one finished. The graph and its steps come from MAZE in scripts/home.mjs.
+// each one finished. The graph and its steps come from MAZE in scripts/home.ts.
 const mazeStep = (el: SVGElement) => Number(el.dataset.step)
 ;(() => {
   const fig = document.querySelector<HTMLElement>('.maze-fig')

@@ -1,5 +1,5 @@
 // What the maze figure (scripts/maze.ts) must show once it has played, read from the page by
-// figure-check.mjs. Tested in test/maze-figure.test.ts.
+// figure-check.ts. Tested in test/maze-figure.test.ts.
 type Maze = { mode: string; done: boolean; lit: number; nodes: number; goalLit: boolean; outside: string[] }
 
 /** Problems with one finished way through the maze: `where` names it in the message. */
