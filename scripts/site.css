@@ -33,7 +33,7 @@ h1 { font-size: 40px; margin: 0; }
 h2 { font-size: 28px; margin: 48px 0 12px; }
 h3 { font-size: 21px; margin: 28px 0 8px; }
 code { font-family: var(--mono); font-size: 0.9em; background: var(--track); padding: 0.08em 0.3em; border-radius: 4px; color: var(--indigo); }
-pre { background: var(--indigo); color: var(--cream); padding: 16px 18px; border-radius: 8px; overflow-x: auto; }
+pre { background: var(--indigo); color: var(--cream); padding: 16px 18px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre code { background: none; color: inherit; padding: 0; }
 blockquote { margin: 20px 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--sunflower); color: var(--indigo); }
 
@@ -140,6 +140,21 @@ main { padding-bottom: 48px; }
 .gate-counts b { font: 800 24px/1 var(--display); color: var(--indigo); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .gate-counts .bad b { color: #b8322a; }
 .gate-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
+/* The two takes figure (scripts/takes.ts): each check with its mark on the old and new version.
+   Every word that changes stays on one line, so nothing moves. */
+.takes-fig { margin: 0; min-width: 0; }
+.take { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); color: var(--indigo); }
+.take p { margin: 0; }
+.take-check { grid-column: 1 / -1; font-weight: 700; font-size: 18px; line-height: 1.35; }
+.take-side { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.take-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #2a7547; color: #fff; font-size: 17px; line-height: 1; transition: background-color 220ms var(--soft); }
+.take[data-counts="true"] .take-mark.old { background: #b8322a; }
+.takes-fig[data-shown="new"] .take .take-mark.old { background: var(--track); color: var(--indigo); }
+.take-verdict { grid-column: 1 / -1; justify-self: start; padding: 5px 14px; border-radius: 999px; background: var(--track); font-weight: 600; font-size: 16px; line-height: 1.4; transition: background-color 220ms var(--soft); }
+.take[data-counts="true"] .take-verdict { background: var(--sunflower); }
+.takes-fig[data-shown="new"] .take .take-verdict { background: #d9ecdf; }
+.takes-fig figcaption { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+
 /* The race figure (scripts/race.ts): two recordings' waveforms filling at the speed each program
    indexed them. Indigo is C, sunflower is Rust, as in the post's own figures. On four cores the
    Rust lane fills from four places at once. */
@@ -210,6 +225,8 @@ main { padding-bottom: 48px; }
 .toc a[aria-current] { font-weight: 700; }
 
 .post-main { max-width: 720px; }
+/* A short post has no contents list beside it, so its text starts in the first column and runs on. */
+.post-main:only-child { grid-column: 1 / -1; }
 
 /* The words a post explains (scripts/glossary-html.ts, glossary-card.ts). A word is marked where the post
    introduces it, and its meaning shows on a card at the word, on a phone at the bottom. */

@@ -1,0 +1,60 @@
+# Every source this post cites. The post refers to a source as [@key].
+# Fields: see the header of posts/olaf-in-rust/sources.yaml.
+
+pr-master:
+  author: Casper Hildebrand
+  title: "cashil.dev pull request 26: the proof with its two clips"
+  category: post
+  url: https://github.com/CasHil/cashil.dev/pull/26#issuecomment-7834386355
+  published: 2026-12-18
+  accessed: 2026-12-23
+  note: The check in the post is the one that was played. Merged at 08:12 UTC, and the deploy finished at 08:14.
+
+pr-prerender:
+  author: Casper Hildebrand
+  title: "cashil.dev pull request 2: three checks, three green ticks"
+  category: post
+  url: https://github.com/CasHil/cashil.dev/pull/2#issuecomment-7810648170
+  published: 2026-12-17
+  accessed: 2026-12-23
+  note: The third check is the one from the post. Its title says that the pages look the same as before.
+
+pr-rule:
+  author: Casper Hildebrand
+  title: "cashil.dev pull request 12: criteria must fail on main"
+  category: post
+  url: https://github.com/CasHil/cashil.dev/pull/12
+  published: 2026-12-17
+  accessed: 2026-12-23
+
+cashil-prs:
+  author: Casper Hildebrand
+  title: cashil.dev, all pull requests
+  category: post
+  url: https://github.com/CasHil/cashil.dev/pulls?q=is%3Apr+sort%3Acreated-asc
+  accessed: 2026-12-23
+  note: Pull requests 1 to 100 were opened from 17 to 21 December 2026. By title, more than 50 of them are about the proof, the checks in the description or the review app.
+
+pr-none:
+  author: Casper Hildebrand
+  title: "cashil.dev pull request 150: 0 of 17 compared pages look different"
+  category: post
+  url: https://github.com/CasHil/cashil.dev/pull/150#issuecomment-7965295830
+  published: 2026-12-22
+  accessed: 2026-12-23
+
+doubletake:
+  author: Casper Hildebrand
+  title: Doubletake, README and changelog of version 0.1.1
+  category: docs
+  url: https://github.com/CasHil/doubletake/tree/v0.1.1
+  published: 2026-12-23
+  accessed: 2026-12-23
+
+doubletake-security:
+  author: Casper Hildebrand
+  title: "Doubletake: security and limits"
+  category: docs
+  url: https://github.com/CasHil/doubletake/blob/v0.1.1/docs/pages/security.md
+  published: 2026-12-23
+  accessed: 2026-12-23
