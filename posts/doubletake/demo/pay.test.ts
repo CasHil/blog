@@ -9,10 +9,10 @@ for (const version of ['old', 'new']) {
   test(`you can pay in the ${version} shop`, async () => {
     const html = readFileSync(new URL(`${version}/index.html`, import.meta.url), 'utf8')
     const { document } = new JSDOM(html, { runScripts: 'dangerously' }).window
-    const page = within(document.body)
+    const screen = within(document.body)
     const user = userEvent.setup({ document })
 
-    await user.click(page.getByRole('button', { name: 'Pay €17' }))
-    assert.ok(page.getByText('Thank you for your order'))
+    await user.click(screen.getByRole('button', { name: 'Pay €17' }))
+    assert.ok(screen.getByText('Thank you for your order'))
   })
 }
