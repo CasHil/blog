@@ -10,7 +10,7 @@ import { enter, useClickTimeline } from '../visuals'
 const rows = [
   { change: 'Skip work nobody needs', same: true, time: '0.79×', kept: true, why: 'kept' },
   { change: 'Multiply and add in one step', same: false, time: 'not timed', kept: false, why: 'dropped' },
-  { change: 'Rearrange the code to fit how it runs', same: true, time: '0.98×', kept: false, why: 'dropped: too little' },
+  { change: 'Reorder code by what runs most', same: true, time: '0.98×', kept: false, why: 'dropped: too little' },
   { change: 'Build for newer CPUs only', same: true, time: '0.93×', kept: false, why: 'dropped: fails on older ones' },
   { change: 'Two loops built twice, for old and new', same: true, time: '0.92×', kept: true, why: 'kept' },
 ]
