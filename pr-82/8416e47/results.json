@@ -10,8 +10,8 @@
     {
       "path": "/",
       "options": {},
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
@@ -20,8 +20,8 @@
       "options": {
         "dark": true
       },
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
@@ -30,16 +30,16 @@
       "options": {
         "phone": true
       },
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
     {
       "path": "/ai/",
       "options": {},
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
@@ -48,8 +48,8 @@
       "options": {
         "dark": true
       },
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
@@ -58,16 +58,16 @@
       "options": {
         "phone": true
       },
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
     {
       "path": "/reading/",
       "options": {},
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
@@ -76,8 +76,8 @@
       "options": {
         "dark": true
       },
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
@@ -86,16 +86,16 @@
       "options": {
         "phone": true
       },
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
     {
       "path": "/posts/doubletake/",
       "options": {},
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
@@ -104,16 +104,16 @@
       "options": {
         "phone": true
       },
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
     {
       "path": "/posts/olaf-in-rust/",
       "options": {},
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
@@ -122,16 +122,16 @@
       "options": {
         "phone": true
       },
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
     {
       "path": "/posts/brakes-were-the-accelerator/",
       "options": {},
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     },
@@ -140,8 +140,8 @@
       "options": {
         "phone": true
       },
-      "look": "unchecked",
-      "reason": "The base branch couldn't run: The app at https://blog.cashil.dev/ wasn't ready within 30 seconds: it answered 403.",
+      "look": "same",
+      "reason": null,
       "before": null,
       "after": null
     }
