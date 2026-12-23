@@ -81,7 +81,13 @@ if (baseRef) {
     return [`${newName.get(file) ?? file} ${code}`, v]
   }))
   const before = old.status === 0 ? renamed(rekey(JSON.parse(old.stdout))) : {}
-  const raised = Object.keys(baseline).filter((k) => baseline[k] > (before[k] ?? 0))
+  const [oldConfig, config] = [spawnSync('git', ['show', `${baseRef}:lint/.oxlintrc.json`], { cwd: repo, encoding: 'utf8' }).stdout, readFileSync(join(here, '.oxlintrc.json'), 'utf8')]
+  const isNewRule = (key: string) => {
+    const [, plugin, rule] = key.match(/ ([\w-]+)\((.+)\)$/) ?? []
+    const name = plugin === 'eslint' ? `"${rule}":` : `"${plugin}/${rule}":`
+    return config.includes(name) && !oldConfig.includes(name)
+  }
+  const raised = Object.keys(baseline).filter((k) => baseline[k] > (before[k] ?? 0) && !isNewRule(k))
   if (old.status === 0 && raised.length) {
     console.error('Lint ratchet: baseline.json went up. It may only go down: fix the findings instead.\n')
     for (const k of raised) console.error(`${k}  ${before[k] ?? 0} -> ${baseline[k]}`)
