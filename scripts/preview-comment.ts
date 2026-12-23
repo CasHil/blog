@@ -3,11 +3,11 @@
 // Prints Markdown. .github/workflows/preview.yml posts it and replaces it after every push.
 // Tested in test/preview-comment.test.ts.
 import { readFileSync } from 'node:fs'
-import { readPosts } from './posts.mjs'
+import { readPosts } from './posts.ts'
 
 export const MARKER = '<!-- blog-preview -->'
 
-export interface PreviewPost { slug: string, title: string, draft: boolean }
+export interface PreviewPost { slug: string, title: string, draft?: boolean }
 
 /** The posts a PR touches. When it touches none (only the preview itself changed), every draft. */
 export function toRead<T extends PreviewPost>(posts: T[], files: string[]): T[] {

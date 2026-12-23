@@ -4,7 +4,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { root } from './posts.mjs'
+import { root } from './posts.ts'
 
 const [slug, ...rest] = process.argv.slice(2)
 const entry = slug && join(root, 'posts', slug, 'slides.md')

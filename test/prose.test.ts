@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { FILLER, NAMES, markupProblems, pageProblems, slideText, smartQuotes, smartText, textProblems, visibleText, wordProblems } from '../scripts/prose.ts'
-import { checkPost, readIfThere } from '../scripts/posts.mjs'
+import { checkPost, readIfThere } from '../scripts/posts.ts'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'

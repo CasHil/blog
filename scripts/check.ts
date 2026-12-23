@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Check every post's sources and the reading list (see posts.mjs for the rules).
+// Check every post's sources and the reading list (see posts.ts for the rules).
 //   pnpm run check
-import { checkAll } from './posts.mjs'
+import { checkAll } from './posts.ts'
 
 const { posts, list, errors } = checkAll()
 if (errors.length) {

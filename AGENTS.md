@@ -6,7 +6,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 
 | Path | What |
 | --- | --- |
-| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags`, `figure` (required once published: an animation of the post's key idea on the home page, one of `HOME_FIGURES` in `scripts/posts.mjs`, see [the key idea](#the-key-idea); the home page shows the latest three posts, each with its figure) |
+| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags`, `figure` (required once published: an animation of the post's key idea on the home page, one of `HOME_FIGURES` in `scripts/posts.ts`, see [the key idea](#the-key-idea); the home page shows the latest three posts, each with its figure) |
 | `ai-badges/` | The four [0rwx.com](https://0rwx.com) badges (public domain, CC0), inlined so they follow the text colour |
 | `posts/<slug>/sources.yaml` | Every source the post cites, by key (fields in the file's header) |
 | `posts/<slug>/glossary.yaml` | Optional: the post's own words, each with one meaning, see [the glossary](#the-glossary) |
@@ -14,28 +14,28 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `reading-list.yaml` | The reading list, newest first, each item with a `category` (fields in the file's header) |
 | `site.json` | Title, domain, author, the home page hook (`hero`: the headline and the line under it), licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), the source and reading-list categories, Cloudflare project `blog` |
 | `tsconfig.json` | The type check of every script, check and test: `pnpm --dir lint run types` (in CI). Node runs the `.ts` files as they are, so there is no build step |
-| `scripts/posts.mjs` | Reads posts, sources and the reading list, and holds the source rules |
-| `scripts/check.mjs` | `pnpm run check`: the source rules only |
+| `scripts/posts.ts` | Reads posts, sources and the reading list, and holds the source rules |
+| `scripts/check.ts` | `pnpm run check`: the source rules only |
 | `scripts/site.mjs`, `site-deck.mjs`, `site.css` | `pnpm run site`: the site in `dist/site/` |
-| `scripts/article-build.mjs`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, played by itself, with a line per step to tap where that helps (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
+| `scripts/article-build.ts`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, played by itself, with a line per step to tap where that helps (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
 | `scripts/home.mjs`, `scripts/hero.js`, `scripts/race.ts` | The home page: the hook in the indigo band, then the latest three posts on the cream page with their key idea (its `figure:`: `hero.js` draws the merge gate, `race.ts` the race between C and Rust), tested in `test/`; the drawn figures are checked in Chromium by `lint/figure-check.mjs` |
 | `scripts/shell.ts` | The page around the content: the fonts preloaded first (the serif only on posts), the skip link, and `404.html`, which Cloudflare Pages serves with status 404 for any unknown address, tested in `test/` |
 | `scripts/menu.mjs`, `scripts/menu.js` | The header: the name and the links, which on phones (under 640px) fold into a Menu button that opens them as full-size rows (Casper, 20 December 2026); without JavaScript they stay visible. Markup tested in `test/`, behaviour in a browser by `lint/menu-check.mjs` (in CI) |
 | `scripts/prose.ts` | Typography and voice on every built page: curly quotes, a citation attached to the word before it, a pull quote's speaker in a `<cite>`, no semicolons, no filler words ("very", "just") outside a quote, no retired line (`RETIRED`), names spelled one way (Unix, Rust Anything). The build stops on any of them, and `pnpm run check` runs the word rules on source notes and slides. Other people's titles go in a `<cite>` and keep their own wording, tested in `test/` |
 | `scripts/glossary.ts`, `scripts/glossary-html.ts`, `scripts/glossary-card.ts` | The words a post explains: their rules, the card for each word, and the browser script that opens it. Rules and HTML tested in `test/`, behaviour in a browser by `lint/glossary-check.ts` (in CI) |
-| `scripts/sources-list.mjs` | HTML helpers and a post's sources list (in citation order) and title links, tested in `test/` |
-| `scripts/deck-public.mjs`, `scripts/deck/` | What a public deck changes from Slidev's speaker defaults: the post's title without " - Slidev", the site's favicon (inlined), no pen, recorder or presenter sync, and (the Slidev addon in `scripts/deck/`) the nav in a strip under the slide instead of over it, hidden inside the post's frame. Tested in `test/` |
-| `scripts/deck.mjs` | `pnpm run dev <slug>`: Slidev dev server for one deck |
+| `scripts/sources-list.ts` | HTML helpers and a post's sources list (in citation order) and title links, tested in `test/` |
+| `scripts/deck-public.ts`, `scripts/deck/` | What a public deck changes from Slidev's speaker defaults: the post's title without " - Slidev", the site's favicon (inlined), no pen, recorder or presenter sync, and (the Slidev addon in `scripts/deck/`) the nav in a strip under the slide instead of over it, hidden inside the post's frame. Tested in `test/` |
+| `scripts/deck.ts` | `pnpm run dev <slug>`: Slidev dev server for one deck |
 | `scripts/preview-comment.ts` | The PR comment that links the changed posts on their preview (`preview.yml`), tested in `test/` |
 | `scripts/publish.mjs` | The fallback for `publish.yml`, from my own machine. `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
 
 ## Sources
 
-The point of this blog is that a reader can check everything. `pnpm run check` (and every site build) enforces the source rules in `scripts/posts.mjs`: every `[@key]` resolves and every source is cited, sources have author, title, `url` or `where`, `accessed` and a known `category`, a block that states a number or a quote cites something (an own example starts with `<!-- own -->`), and a number never rests only on sources marked `weak: true`. Its errors say what to fix.
+The point of this blog is that a reader can check everything. `pnpm run check` (and every site build) enforces the source rules in `scripts/posts.ts`: every `[@key]` resolves and every source is cited, sources have author, title, `url` or `where`, `accessed` and a known `category`, a block that states a number or a quote cites something (an own example starts with `<!-- own -->`), and a number never rests only on sources marked `weak: true`. Its errors say what to fix.
 
 Judgment calls: give every source a `url` when one exists, even for a book. A quote that reached us through another page gets `via: <key>`. Mark a source `weak: true` when it isn't the primary source or wasn't checked against it (a paraphrase, someone else's write-up, an automatic transcript), and say why in `note:`. Look for the primary source first: a number may not rest on a weak source alone. A preprint is a primary source: say in `note:` that it isn't peer reviewed. Never cite my private notes or files: readers don't have them.
 
-Every number or quote on a slide must also be in the post with its source; the site adds a last slide that points readers to the post's sources. `pnpm run check` holds the deck to it (`scripts/slide-claims.mjs`): a percentage, a multiple, money, a count with a unit or a quote of four words or more on a slide (in its text, a component's text or props) must appear in `post.md`. A slide whose numbers are made up says so with `illustration: <why>` in its frontmatter. Claims that aren't numbers or quotes, such as who someone is or what they argue, still need a person's eye.
+Every number or quote on a slide must also be in the post with its source; the site adds a last slide that points readers to the post's sources. `pnpm run check` holds the deck to it (`scripts/slide-claims.ts`): a percentage, a multiple, money, a count with a unit or a quote of four words or more on a slide (in its text, a component's text or props) must appear in `post.md`. A slide whose numbers are made up says so with `illustration: <why>` in its frontmatter. Claims that aren't numbers or quotes, such as who someone is or what they argue, still need a person's eye.
 
 ## AI labels
 
@@ -43,7 +43,7 @@ Every post says how much AI went into it, with the [0rwx.com](https://0rwx.com) 
 
 ## The key idea
 
-Every post has an animation that shows its key idea without reading the post (Casper, 22 December 2026). It sits next to the post on the home page. `pnpm run check` fails on a published post without one, so draw it before `draft: false`: add it to `homeFigures` in `scripts/home.mjs` and `HOME_FIGURES` in `scripts/posts.mjs`, and give it a check in `lint/figure-check.mjs`.
+Every post has an animation that shows its key idea without reading the post (Casper, 22 December 2026). It sits next to the post on the home page. `pnpm run check` fails on a published post without one, so draw it before `draft: false`: add it to `homeFigures` in `scripts/home.mjs` and `HOME_FIGURES` in `scripts/posts.ts`, and give it a check in `lint/figure-check.mjs`.
 
 What the check can't see: it shows one idea, the reader can switch between before and after, it moves by itself when it comes into view, reduced motion gets a finished frame, and any number in it is real and also in the post with its source.
 
@@ -61,7 +61,7 @@ caption: Decoherence in a half-finished migration. An illustration [@maevyn].
 :::
 ```
 
-The number is the slide's `clicks`, and `buttons:` is optional (below); `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match. It also fails when a step or caption states a multiple or percentage the figure doesn't show (in its props, its component's text, or a `numbers:` line), and when a post that gives speeds as time relative to the original (0.64× C's time) also says "N× faster" or "N% slower" (`scripts/vis-numbers.mjs`).
+The number is the slide's `clicks`, and `buttons:` is optional (below); `props:` takes the props the slide passes, as JSON. The check fails on an unknown component, a missing caption or a step count that doesn't match. It also fails when a step or caption states a multiple or percentage the figure doesn't show (in its props, its component's text, or a `numbers:` line), and when a post that gives speeds as time relative to the original (0.64× C's time) also says "N× faster" or "N% slower" (`scripts/vis-numbers.ts`).
 
 `lint/vis-check.mjs` (`pnpm run check:figures` in `lint/`, after `pnpm run site --no-decks`, and in CI) plays every figure and every deck visual click by click on a fake clock, on a phone and a desktop, and fails on text that doesn't fit its pill or covers other text, step lines that move, an element that flashes up during a step change (a blip), and a figure that shows its last step before it plays. Its errors say what to fix; `--only <Name>` checks one, `--frames <dir>` saves every frame.
 

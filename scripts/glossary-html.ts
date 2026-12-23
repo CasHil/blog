@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import type { Term } from './glossary.ts'
-import { esc } from './sources-list.mjs'
+import { esc } from './sources-list.ts'
 
 export const cardScript = () => `<script type="module">${stripTypeScriptTypes(readFileSync(new URL('./glossary-card.ts', import.meta.url), 'utf8'))}</script>`
 
