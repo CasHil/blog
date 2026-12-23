@@ -1,5 +1,5 @@
-// The home page: the hook in the indigo band, then the latest posts on the cream page, each with
-// its key idea. Kept out of site.ts so the tests can call it (site.ts builds the whole site
+// The home page: the hook and the latest post in the indigo band, then the two before it on the
+// cream page, each with its key idea. Kept out of site.ts so the tests can call it (site.ts builds the whole site
 // when imported).
 import { browserScript } from './browser-script.ts'
 import type { Post, SiteConfig } from './posts.ts'
@@ -44,14 +44,36 @@ export function searchSteps({ nodes, edges }: { nodes: unknown[]; edges: Point[]
   return steps
 }
 
+/** The nodes on a shortest way from the first node to the last, walking back one step at a time. */
+export function mazeRoute(maze: typeof MAZE) {
+  const steps = searchSteps(maze)
+  const route = [maze.nodes.length - 1]
+  while (route[0] !== 0) {
+    const [at] = route
+    const back = maze.edges.find((e) => e.includes(at) && e.some((n) => steps[n] === steps[at] - 1)) ?? [0, 0]
+    route.unshift(back[0] === at ? back[1] : back[0])
+  }
+  return route
+}
+
 function mazeSvg() {
   const steps = searchSteps(MAZE)
+  const route = mazeRoute(MAZE)
+  const onRoute = (e: Point) => (Math.abs(route.indexOf(e[0]) - route.indexOf(e[1])) === 1 && e.every((n) => route.includes(n)) ? ' on-route' : '')
   const last = MAZE.nodes.length - 1
-  const line = ([a, b]: Point) => `<path class="maze-edge" data-step="${Math.max(steps[a], steps[b])}" d="M${MAZE.nodes[a].join(' ')}L${MAZE.nodes[b].join(' ')}"/>`
+  const line = ([a, b]: Point) => `<path class="maze-edge${onRoute([a, b])}" data-step="${Math.max(steps[a], steps[b])}" d="M${MAZE.nodes[a].join(' ')}L${MAZE.nodes[b].join(' ')}"/>`
   const kind = (i: number) => ({ 0: ' maze-start', [last]: ' maze-goal' } as Record<number, string>)[i] ?? ''
   const dot = ([x, y]: Point, i: number) => `<circle class="maze-node${kind(i)}" data-step="${steps[i]}" cx="${x}" cy="${y}" r="${kind(i) ? 17 : 10}"/>`
   return `<svg viewBox="0 -35 480 295" aria-hidden="true">${MAZE.edges.map(line).join('')}<path class="maze-short" pathLength="1" d="M30 113C130 -70 350 -70 450 113"/>${MAZE.nodes.map(dot).join('')}<path class="maze-mark" d="M26 126a5 5 0 1 1 6.5 4.8q-2.5 1-2.5 3.7M30 139v.1"/><path class="maze-mark maze-tick" d="M442.5 130.5l5 5 10-11"/></svg>`
 }
+
+// Who presses Pay in the Doubletake post's figure, and whether it works in the old and the new shop.
+// The post has both versions and the test (posts/doubletake/demo/).
+export const PAY = [
+  { who: 'Its test', old: '✓ Passed', new: '✓ Passed' },
+  { who: 'You', old: '✓ Paid', new: '✕ Nothing happens' },
+]
+const payRow = (p: typeof PAY[number]) => `<p class="pay-row"><span>${p.who}</span> <b data-old="${p.old}" data-new="${p.new}">${p.new}</b></p>`
 
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
 // posts.ts). Each returns the figure and the script that draws it.
@@ -72,12 +94,19 @@ ${raceLane('rust', 'Rust')}
 </figure>
 <script>${browserScript('race.ts')}</script>`,
   maze: (p) => `<figure class="maze-fig" data-mode="ask" aria-labelledby="maze-cap-${p.slug}">
-<div class="fig-modes" role="group" aria-label="How you get to the answer"><button type="button" data-mode="ask" data-note="You have the answer." aria-pressed="true">Ask for the answer</button><button type="button" data-mode="work" data-note="You have the same answer, and everything you found on the way." aria-pressed="false">Work it out</button></div>
+<div class="fig-modes" role="group" aria-label="How you get to the answer"><button type="button" data-mode="ask" data-note="You have the answer, but you don’t know how to get there." aria-pressed="true">Ask AI</button><button type="button" data-mode="work" data-note="You have the same answer, and you know the way, dead ends included." aria-pressed="false">Work it out</button></div>
 ${mazeSvg()}
-<p class="maze-result">You have the answer.</p>
-<figcaption id="maze-cap-${p.slug}">The same puzzle, solved two ways. An illustration.</figcaption>
+<p class="maze-result">You have the answer, but you don’t know how to get there.</p>
+<figcaption id="maze-cap-${p.slug}">One puzzle, two ways to get the answer. An example, not the puzzle from the post.</figcaption>
 </figure>
 <script>${browserScript('maze.ts')}</script>`,
+  pay: (p) => `<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-${p.slug}">
+<div class="fig-modes" role="group" aria-label="Which version of the shop"><button type="button" data-mode="old" aria-pressed="false">Old shop</button><button type="button" data-mode="new" aria-pressed="true">With a glow</button></div>
+<div class="pay-shop" aria-hidden="true"><p class="pay-title">Your basket</p><p class="pay-tea"><span>Sencha, 100 g</span><span>€9</span></p><p class="pay-tea"><span>Assam, 100 g</span><span>€8</span></p><p class="pay-button">Pay €17</p><p class="pay-thanks">Thank you for your order</p><span class="pay-glow"></span><span class="pay-press"></span></div>
+${PAY.map(payRow).join('\n')}
+<figcaption id="pay-cap-${p.slug}">The new glow lies on top of the button. The test can’t see that, but you notice it at once.</figcaption>
+</figure>
+<script>${browserScript('pay.ts')}</script>`,
 }
 
 type Listed = Pick<Post, 'slug' | 'title' | 'summary' | 'date' | 'draft' | 'figure'>
@@ -91,23 +120,25 @@ const draftTag = (p: Listed) => (p.draft ? ` ${DRAFT_TAG}` : '')
 export const postRow = (p: Listed) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${draftTag(p)}</span></a></li>`
 
 // One of the latest posts: date, title, summary, one button, and the figure beside it when the post
-// has one.
-export function ideaRow(p: Listed) {
+// has one. The newest one is in the band, where the date line says it's the latest and no heading
+// stands above it, so its title is an h2.
+export function ideaRow(p: Listed, newest = false) {
+  const heading = newest ? 'h2' : 'h3'
   const fig = homeFigures[p.figure ?? '']?.(p) ?? ''
   return `<article class="${fig ? 'idea has-fig' : 'idea'}">
 <div class="idea-text">
-<p class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${draftTag(p)}</p>
-<h3><a href="/posts/${p.slug}/">${esc(p.title)}</a></h3>
+<p class="when">${newest ? 'Latest post, ' : ''}<time datetime="${p.date}">${longDate(p.date)}</time>${draftTag(p)}</p>
+<${heading}><a href="/posts/${p.slug}/">${esc(p.title)}</a></${heading}>
 <p class="sub">${esc(p.summary)}</p>
 <div class="actions"><a class="button fill" href="/posts/${p.slug}/">Read the post</a></div>
 </div>
 ${fig}</article>`
 }
 
-// The band and the latest posts. `older` is what's left for the "Earlier posts" list.
+// The band with the newest post, and the posts after it. `older` is what's left for the "Earlier
+// posts" list.
 export function homeParts(posts: Listed[], config: Pick<SiteConfig, 'hero'>) {
-  const latest = posts.slice(0, LATEST)
-  const label = latest.length > 1 ? 'Latest posts' : 'Latest post'
+  const [newest, ...more] = posts.slice(0, LATEST)
   return {
     older: posts.slice(LATEST),
     band: `<section class="hero" aria-labelledby="hero-title">
@@ -115,10 +146,11 @@ export function homeParts(posts: Listed[], config: Pick<SiteConfig, 'hero'>) {
 <h1 id="hero-title">${esc(config.hero.title)}</h1>
 <p class="lead">${esc(config.hero.lead)}</p>
 </div>
+${newest ? ideaRow(newest, true) : '<p class="under">The first post is on its way.</p>'}
 </section>`,
-    featured: latest.length ? `<section class="latest" aria-labelledby="latest">
-<h2 id="latest">${label}</h2>
-${latest.map((p) => ideaRow(p)).join('\n')}
-</section>` : '<p class="under">The first post is on its way.</p>',
+    featured: more.length ? `<section class="latest" aria-labelledby="more">
+<h2 id="more">More posts</h2>
+${more.map((p) => ideaRow(p)).join('\n')}
+</section>` : '',
   }
 }

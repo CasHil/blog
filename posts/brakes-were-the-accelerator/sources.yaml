@@ -71,15 +71,6 @@ he-cursor:
   published: 2025-11
   accessed: 2026-12-16
 
-pocock-course:
-  author: Matt Pocock
-  title: Software Factories for Real Engineers (cohort 005)
-  category: book
-  url: https://www.aihero.dev
-  published: 2026-11
-  accessed: 2026-12-15
-  note: A paid course. Details come from its lesson pages and office hours.
-
 tan-slop:
   author: Lauren Tan
   title: All Code Is Slop (Except Mine), AI Engineer
@@ -129,6 +120,28 @@ pocock-skills:
   url: https://github.com/mattpocock/skills
   published: 2026
   accessed: 2026-12-15
+
+pocock-retro:
+  author: Matt Pocock
+  title: "The /retro skill, in mattpocock/skills"
+  category: docs
+  url: https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/docs/engineering/retro.md
+  accessed: 2026-12-23
+
+pocock-ratchet:
+  author: Matt Pocock
+  title: "Migrating to a stricter automated check, in mattpocock/skills"
+  category: docs
+  url: https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/in-progress/software-factory/EXAMPLE-TASKS.md
+  accessed: 2026-12-23
+  note: From a skill the repo still lists as in progress.
+
+stryker-incremental:
+  author: Stryker
+  title: Incremental mode, StrykerJS documentation
+  category: docs
+  url: https://stryker-mutator.io/docs/stryker-js/incremental/
+  accessed: 2026-12-23
 
 willison-review:
   author: Simon Willison

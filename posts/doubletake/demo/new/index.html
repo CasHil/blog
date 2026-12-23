@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Tea shop</title>
+<style>
+  body { margin: 0; padding: 32px 24px; background: #fffdf7; color: #1f1d52; font: 18px/1.5 system-ui, sans-serif; }
+  p { display: flex; justify-content: space-between; margin: 0; padding: 14px 0; border-bottom: 1px solid #e6dec9; }
+  button { position: fixed; inset: auto 24px 28px; padding: 16px; border: 0; border-radius: 99px; background: #f2b705; color: inherit; font: 700 19px system-ui, sans-serif; }
+  .glow { position: fixed; inset: auto 0 0; height: 260px; background: linear-gradient(transparent, #f2994a59); }
+</style>
+<main>
+  <h1>Your basket</h1>
+  <p><span>Sencha, 100 g</span> <span>€9</span></p>
+  <p><span>Assam, 100 g</span> <span>€8</span></p>
+  <button>Pay €17</button>
+</main>
+<div class="glow"></div>
+<script>
+  document.querySelector('button').addEventListener('click', () => {
+    document.querySelector('main').innerHTML = '<h1>Thank you for your order</h1>'
+  })
+</script>
+</html>

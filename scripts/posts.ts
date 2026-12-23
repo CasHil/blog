@@ -29,6 +29,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { load } from 'js-yaml'
 import { glossaryErrors, type Entries } from './glossary.ts'
+import { BOOK_ICONS } from './icons.ts'
 import { slideText, smartText, wordProblems } from './prose.ts'
 import { checkSlides } from './slide-claims.ts'
 import { figureValues, mixedSpeeds, underivable } from './vis-numbers.ts'
@@ -58,12 +59,15 @@ export interface Source {
 export interface ReadingItem {
   title?: string, author?: string, category?: string, url?: string, published?: string, added?: string, tags?: string[], note?: string
 }
+export interface Book {
+  title?: string, author?: string, year?: number, url?: string, icon?: string, large?: boolean, note?: string
+}
 interface Frontmatter {
-  title?: string, summary?: string, date?: unknown, draft?: unknown, series?: string, ai?: string | number, tags?: string[], figure?: string
+  title?: string, summary?: string, date?: unknown, draft?: unknown, series?: string, ai?: string | number, tags?: string[], figure?: string, read?: string
 }
 export interface Post {
   slug: string, map: string, body: string, offset: number
-  title: string, summary: string, date: string, ai: string | null, series: string | null
+  title: string, summary: string, date: string, ai: string | null, series: string | null, read?: string
   draft?: boolean, deck?: boolean, tags?: string[], figure?: string
   sources: Record<string, Source>, glossary?: Entries
 }
@@ -129,7 +133,7 @@ export function readPosts(): Post[] {
         glossary: readYaml(join(map, 'glossary.yaml')) as Entries,
         title: meta.title ?? '', summary: meta.summary ?? '', date: isoDate(meta.date),
         draft: meta.draft === true, series: meta.series ?? null, tags: meta.tags ?? [],
-        figure: meta.figure,
+        figure: meta.figure, read: meta.read,
         ai: meta.ai == null ? null : String(meta.ai).toUpperCase(),
         deck: existsSync(join(map, 'slides.md')),
       }
@@ -139,13 +143,15 @@ export function readPosts(): Post[] {
 
 // Figures that show a post's key idea on the home page (`figure:` in the frontmatter). Every
 // published post has one (Casper, 22 December 2026).
-export const HOME_FIGURES = ['gate', 'race', 'maze']
+export const HOME_FIGURES = ['gate', 'race', 'maze', 'pay']
 
 export function readReadingList() {
   const list = (load(readFileSync(join(root, 'reading-list.yaml'), 'utf8')) ?? []) as ReadingItem[]
   for (const r of list) for (const k of ['published', 'added'] as const) if (r[k] != null) r[k] = isoDate(r[k])
   return list
 }
+
+export const readBooks = () => (load(readFileSync(join(root, 'books.yaml'), 'utf8')) ?? []) as Book[]
 
 // Blocks of Markdown separated by blank lines, outside code fences, with their first line number.
 function blocks(body: string) {
@@ -253,8 +259,19 @@ export function checkReadingList(list: (ReadingItem | null)[]) {
   return errors
 }
 
+function bookProblems(b: Partial<Book>) {
+  return [
+    ...(['title', 'author', 'year', 'url', 'note'] as const).filter((k) => !b[k]).map((k) => `needs ${k}`),
+    ...(b.url && !b.url.startsWith('https://') ? ['url must start with https://'] : []),
+    ...(BOOK_ICONS[String(b.icon)] ? [] : [`icon must be one of ${Object.keys(BOOK_ICONS).join(', ')}`]),
+  ]
+}
+export const checkBooks = (books: (Book | null)[]) => books.flatMap((b, i) =>
+  bookProblems(b ?? {}).map((p) => `books.yaml item ${i + 1}${b?.title ? ` (${b.title})` : ''}: ${p}`))
+
 export function checkAll() {
   const posts = readPosts()
   const list = readReadingList()
-  return { posts, list, errors: [...posts.flatMap(checkPost), ...checkReadingList(list)] }
+  const books = readBooks()
+  return { posts, list, books, errors: [...posts.flatMap(checkPost), ...checkReadingList(list), ...checkBooks(books)] }
 }
