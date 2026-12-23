@@ -4,8 +4,8 @@
 import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { join } from 'node:path'
-import { root } from './posts.mjs'
-import { esc, longDate } from './sources-list.mjs'
+import { root } from './posts.ts'
+import { esc, longDate } from './sources-list.ts'
 
 // How many posts the home page shows with their key idea. Older ones go in a plain list.
 export const LATEST = 3
@@ -25,7 +25,7 @@ const raceButton = (r, i) => `<button type="button" data-mode="${r.id}" data-c="
 const raceLane = (id, name) => `<div class="race-lane" data-lane="${id}"><span class="race-name">${name}</span><span class="race-time">${LANE_TIME[id](RACE[0])}</span><span class="race-track" aria-hidden="true">${'<span class="race-core"><span class="race-run"></span></span>'.repeat(id === 'rust' ? 4 : 1)}</span></div>`
 
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
-// posts.mjs). Each returns the figure and the script that draws it.
+// posts.ts). Each returns the figure and the script that draws it.
 export const homeFigures = {
   gate: (p) => `<figure class="gate-fig" aria-labelledby="gate-cap-${p.slug}">
 <div class="fig-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>

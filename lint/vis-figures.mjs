@@ -2,7 +2,7 @@
 // its props and step lines) and each deck visual on a slide (with the slide's clicks and props).
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { VIS, parseVis } from '../scripts/posts.mjs'
+import { VIS, parseVis } from '../scripts/posts.ts'
 
 // The props a slide passes in Vue syntax: `:at="1"` is an expression, `label="x"` a string and a
 // bare `show-act` is true. Kebab-case names become camelCase, as Vue does.

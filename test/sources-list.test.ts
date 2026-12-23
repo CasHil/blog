@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { attr, cite, esc, inlineCode, longDate, readingRow, postLinks, sourceItem, sourcesSection, topicIndex } from '../scripts/sources-list.mjs'
+import { attr, cite, esc, inlineCode, longDate, readingRow, postLinks, sourceItem, sourcesSection, topicIndex } from '../scripts/sources-list.ts'
 
 test('esc escapes the four HTML characters and treats null as empty', () => {
   assert.equal(esc('<a href="x">&</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;')

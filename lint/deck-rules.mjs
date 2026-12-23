@@ -12,7 +12,7 @@ const outside = (t, box) => t.left < box.left - 2 || t.top < box.top - 2 || t.ri
 
 function pageProblems(first, title, where) {
   const problems = []
-  if (/slidev/i.test(first.title)) problems.push(`${where}: the tab title "${first.title}" is Slidev's default: set titleTemplate in scripts/deck-public.mjs`)
+  if (/slidev/i.test(first.title)) problems.push(`${where}: the tab title "${first.title}" is Slidev's default: set titleTemplate in scripts/deck-public.ts`)
   else if (title && first.title !== title) problems.push(`${where}: the tab title "${first.title}" isn't the post's title "${title}"`)
   if (!first.icon || /^(https?:)?\/\//.test(first.icon)) problems.push(`${where}: the favicon is ${first.icon?.slice(0, 80) ?? 'missing'}: use the site's own (scripts/deck/favicon.png, inlined)`)
   return problems
@@ -22,7 +22,7 @@ function slideProblems(s, view, where) {
   const problems = []
   const at = `${where} slide ${s.n} (${view})`
   const tools = s.buttons.filter((b) => SPEAKER_TOOLS.test(b) || (view === 'phone' && /presenter/i.test(b)))
-  if (tools.length) problems.push(`${at}: the nav offers ${tools.join(', ')}, which is for the speaker: hide it in scripts/deck-public.mjs`)
+  if (tools.length) problems.push(`${at}: the nav offers ${tools.join(', ')}, which is for the speaker: hide it in scripts/deck-public.ts`)
   if (s.nav && s.slide && overlaps(s.nav, s.slide)) problems.push(`${at}: Slidev's nav covers the slide: it belongs in the strip under it (DECK_CSS)`)
   const x = s.text.match(SLIDEV_X)
   if (x) problems.push(`${at}: "${x[0]}" uses the letter x: write × (U+00D7), as the rest of the deck does`)

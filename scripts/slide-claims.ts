@@ -10,6 +10,10 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+export interface Slide { meta: Record<string, string>, body: string }
+// How the post must say a claim (find), or the parts of a quote it must all contain.
+type Claim = { text: string, find: RegExp, parts?: undefined } | { text: string, parts: string[], find?: undefined }
+
 const PERCENT = /(\d+(?:\.\d+)?)\s?%/g
 const MULTIPLE = /(\d+(?:\.\d+)?)\s?[x×](?![\w])/g
 const MONEY = /[$€£]\s?\d+(?:[,.]\d+)*/g
@@ -17,12 +21,12 @@ const COUNT = /(?<![\w.,$€£])(\d[\d,]*(?:\.\d+)?)[ \u00a0]+([a-z]{2,})/g
 const QUOTE = /“([^”\n]+)”/g
 const FUNCTION_WORDS = /^(?:are|is|was|were|of|and|or|to|the|a|in|on|at|for|by|with)$/
 
-const isMeta = (p) => p.trim().split('\n').every((l) => /^[\w-]+:/.test(l) || /^\s/.test(l))
+const isMeta = (p: string) => p.trim().split('\n').every((l) => /^[\w-]+:/.test(l) || /^\s/.test(l))
 
 // Slidev's slides: [{ meta, body }], the headmatter belongs to the first slide.
-export function splitSlides(md) {
+export function splitSlides(md: string) {
   const parts = md.replace(/\r\n/g, '\n').split(/^---$/m)
-  const out = []
+  const out: Slide[] = []
   for (let i = 1; i < parts.length; i++) {
     if (isMeta(parts[i]) && i + 1 < parts.length) {
       out.push({ meta: parseMeta(parts[i]), body: parts[i + 1] })
@@ -32,8 +36,8 @@ export function splitSlides(md) {
   return out
 }
 
-function parseMeta(text) {
-  const meta = {}
+function parseMeta(text: string) {
+  const meta: Record<string, string> = {}
   for (const line of text.split('\n')) {
     const m = line.match(/^([\w-]+):\s*(.*)/)
     if (m) meta[m[1]] = m[2]
@@ -41,10 +45,10 @@ function parseMeta(text) {
   return meta
 }
 
-const attrs = (tag) => Object.fromEntries([...tag.matchAll(/(:?[\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]))
+const attrs = (tag: string): Record<string, string> => Object.fromEntries([...tag.matchAll(/(:?[\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]))
 
 // The text a component's file puts on screen: template text, static attributes and script strings.
-export function componentText(vue) {
+export function componentText(vue: string) {
   const template = vue.match(/<template>([\s\S]*)<\/template>/)?.[1] ?? ''
   const script = String(vue.match(/<script[^>]*>([\s\S]*?)<\/script>/)?.[1])
   const shown = template.replace(/\{\{[\s\S]*?\}\}/g, ' ')
@@ -56,7 +60,7 @@ export function componentText(vue) {
 }
 
 // Everything one slide shows, as plain text.
-export function slideText(slide, componentsDir) {
+export function slideText(slide: Slide, componentsDir: string) {
   const body = slide.body.replace(/<!--[\s\S]*?-->/g, '')
   const shown = [slide.meta.by ?? '']
   for (const m of body.matchAll(/<([A-Z]\w*)\b[^>]*>/g)) {
@@ -70,24 +74,24 @@ export function slideText(slide, componentsDir) {
   return shown.join('\n')
 }
 
-const norm = (s) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ')
+const norm = (s: string) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ')
   .replace(/[.,!?:;'"]+$/, '').trim()
 
-const multiples = (text) => [...text.matchAll(MULTIPLE)].filter((m) => Number(m[1]) !== 1).map((m) => {
+const multiples = (text: string) => [...text.matchAll(MULTIPLE)].filter((m) => Number(m[1]) !== 1).map((m) => {
   const n = Number(m[1])
   const percent = Math.round((n - 1) * 100)
   return { text: m[0], find: new RegExp(`(?<![\\d.])(?:${m[1].replace('.', '\\.')}(?:\\s?[x×](?!\\w)| times)|${percent}\\s?%)`) }
 })
 
-const counts = (text) => [...text.matchAll(COUNT)].filter((m) => !FUNCTION_WORDS.test(m[2]))
+const counts = (text: string) => [...text.matchAll(COUNT)].filter((m) => !FUNCTION_WORDS.test(m[2]))
   .map((m) => ({ text: m[0], find: new RegExp(`(?<![\\d.,])${m[1].replace(/[.,]/g, '\\$&')}(?![\\d%×]|\\s?x\\b)`) }))
 
-const quotes = (text) => [...text.matchAll(QUOTE)].filter((m) => m[1].trim().split(/\s+/).length >= 4)
+const quotes = (text: string) => [...text.matchAll(QUOTE)].filter((m) => m[1].trim().split(/\s+/).length >= 4)
   .map((m) => ({ text: m[0], parts: m[1].split('…').map(norm).filter(Boolean) }))
 
 // The claims in a piece of slide text: { text, find } where find is how the post must say it,
 // or { text, parts } for a quote, whose parts the post must all contain.
-export function claimsIn(text) {
+export function claimsIn(text: string): Claim[] {
   return [
     ...[...text.matchAll(PERCENT)].map((m) => ({ text: m[0], find: new RegExp(`(?<![\\d.])${m[1].replace('.', '\\.')}\\s?%`) })),
     ...multiples(text),
@@ -98,10 +102,10 @@ export function claimsIn(text) {
 }
 
 // Errors for the claims a post's deck shows that its post.md doesn't make.
-export function checkSlides(post, md = readFileSync(join(post.map, 'slides.md'), 'utf8')) {
+export function checkSlides(post: { slug: string, map: string, body: string }, md = readFileSync(join(post.map, 'slides.md'), 'utf8')) {
   const prose = post.body
   const flat = norm(prose)
-  const errors = []
+  const errors: string[] = []
   splitSlides(md).forEach((slide, i) => {
     if (slide.meta.illustration) return
     for (const c of claimsIn(slideText(slide, join(post.map, 'components')))) {
