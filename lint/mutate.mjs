@@ -44,7 +44,7 @@ function mutate(target, ranges) {
     mutate: ranges,
     ignorePatterns: ['/*', '!/scripts', '!/test', '!/package.json', '!/site.json',
       // The paths the scripts point at, so a test can see that they exist.
-      '!/lint', '/lint/*', '!/lint/site-check.mjs',
+      '!/lint', '/lint/*', '!/lint/site-check.ts',
       '!/slidev-brand', '/slidev-brand/*', '!/slidev-brand/theme', '/slidev-brand/theme/*', '!/slidev-brand/theme/package.json', '!/slidev-brand/theme/layouts'],
     thresholds: { high: 100, low: 100, break: 100 },
     reporters: ['clear-text'],

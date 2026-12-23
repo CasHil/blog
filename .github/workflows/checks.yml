@@ -93,24 +93,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Every page, drafts included, keeps the typography and voice rules (lint/prose-check.mjs)
+          # Every page, drafts included, keeps the typography and voice rules (lint/prose-check.ts)
           # and passes axe (WCAG 2.2 AA and best practices) and the phone
           # rules axe can't see: 44px targets, 16px text, no sideways scroll at 320px, a focus ring on
-          # everything Tab reaches, no motion with reduced motion (lint/a11y-check.mjs). Then the phone
+          # everything Tab reaches, no motion with reduced motion (lint/a11y-check.ts). Then the phone
           # menu on the same build: the links behind a 48px Menu button, full-size rows when open,
           # Escape closes it, visible without JavaScript, no button on a wide screen (lint/menu-check.mjs). Then the
           # words a post explains: highlighted, each with its own card (lint/glossary-check.ts).
           - name: Accessibility and phone menu
             build: --drafts
             chromium: /usr/bin/google-chrome
-            check: node prose-check.mjs ../dist/site && node a11y-check.mjs ../dist/site && node menu-check.mjs ../dist/site && node glossary-check.ts ../dist/site
+            check: node prose-check.ts ../dist/site && node a11y-check.ts ../dist/site && node menu-check.mjs ../dist/site && node glossary-check.ts ../dist/site
           # Every figure played click by click on a phone and a desktop: no clipped or overlapping
           # text, no buttons that move, no blips, and Next on the last step starts over at step 0.
           # Then the home page's merge gate figure, drawn at phone and desktop width: the right gates
           # in each mode, no overlapping or clipped labels, no cut-off pills.
           - name: Figures, click by click, and the home page figure
             build: --no-decks
-            check: pnpm run check:figures && node figure-check.mjs ../dist/site
+            check: pnpm run check:figures && node figure-check.ts ../dist/site
           # Every public deck as a reader opens it: the post's title and the site's favicon, nothing
           # from other hosts, no speaker tools in the nav, a nav that never covers a slide, × not x.
           - name: Decks, slide by slide

@@ -1,5 +1,5 @@
 // Before a screenshot: is a page on staging byte for byte the page that is live? Then it
-// can't look different, and site-compare.mjs skips it. Without this, animations and font
+// can't look different, and site-compare.ts skips it. Without this, animations and font
 // timing put pages on the before/after list that didn't change (66 of them on
 // 18 December 2026, for a one-character fix).
 // "The same" means the HTML and every file of the site that the page loads (stylesheets,

@@ -18,7 +18,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/check.ts` | `pnpm run check`: the source rules only |
 | `scripts/site.ts`, `site-deck.ts`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.ts`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, played by itself, with a line per step to tap where that helps (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
-| `scripts/home.ts`, `scripts/hero.ts`, `scripts/race.ts` | The home page: the hook in the indigo band, then the latest three posts on the cream page with their key idea (its `figure:`: `hero.ts` draws the merge gate, `race.ts` the race between C and Rust), tested in `test/`; the drawn figures are checked in Chromium by `lint/figure-check.mjs` |
+| `scripts/home.ts`, `scripts/hero.ts`, `scripts/race.ts` | The home page: the hook in the indigo band, then the latest three posts on the cream page with their key idea (its `figure:`: `hero.ts` draws the merge gate, `race.ts` the race between C and Rust), tested in `test/`; the drawn figures are checked in Chromium by `lint/figure-check.ts` |
 | `scripts/shell.ts` | The page around the content: the fonts preloaded first (the serif only on posts), the skip link, and `404.html`, which Cloudflare Pages serves with status 404 for any unknown address, tested in `test/` |
 | `scripts/menu.ts`, `scripts/menu-button.ts` | The header: the name and the links, which on phones (under 640px) fold into a Menu button that opens them as full-size rows (Casper, 20 December 2026); without JavaScript they stay visible. Markup tested in `test/`, behaviour in a browser by `lint/menu-check.mjs` (in CI) |
 | `scripts/browser-script.ts` | Puts a browser script (`hero.ts`, `race.ts`, `menu-button.ts`, `glossary-card.ts`) into a page without its types |
@@ -28,7 +28,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/deck-public.ts`, `scripts/deck/` | What a public deck changes from Slidev's speaker defaults: the post's title without " - Slidev", the site's favicon (inlined), no pen, recorder or presenter sync, and (the Slidev addon in `scripts/deck/`) the nav in a strip under the slide instead of over it, hidden inside the post's frame. Tested in `test/` |
 | `scripts/deck.ts` | `pnpm run dev <slug>`: Slidev dev server for one deck |
 | `scripts/preview-comment.ts` | The PR comment that links the changed posts on their preview (`preview.yml`), tested in `test/` |
-| `scripts/publish.ts` | The fallback for `publish.yml`, from my own machine. `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `lint/site-check.mjs`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
+| `scripts/publish.ts` | The fallback for `publish.yml`, from my own machine. `pnpm run deploy`: build from main, check it (no dead link, no overflowing slide: `lint/site-check.ts`) then upload to staging and list the pages that differ from the live site; `pnpm run deploy -- --promote` puts it live (not `pnpm publish`, which is pnpm's own npm-publish command) |
 
 ## Sources
 
@@ -44,7 +44,7 @@ Every post says how much AI went into it, with the [0rwx.com](https://0rwx.com) 
 
 ## The key idea
 
-Every post has an animation that shows its key idea without reading the post (Casper, 22 December 2026). It sits next to the post on the home page. `pnpm run check` fails on a published post without one, so draw it before `draft: false`: add it to `homeFigures` in `scripts/home.ts` and `HOME_FIGURES` in `scripts/posts.ts`, and give it a check in `lint/figure-check.mjs`.
+Every post has an animation that shows its key idea without reading the post (Casper, 22 December 2026). It sits next to the post on the home page. `pnpm run check` fails on a published post without one, so draw it before `draft: false`: add it to `homeFigures` in `scripts/home.ts` and `HOME_FIGURES` in `scripts/posts.ts`, and give it a check in `lint/figure-check.ts`.
 
 What the check can't see: it shows one idea, the reader can switch between before and after, it moves by itself when it comes into view, reduced motion gets a finished frame, and any number in it is real and also in the post with its source.
 

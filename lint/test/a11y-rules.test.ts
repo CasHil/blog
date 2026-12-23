@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { axeProblems, focusProblems, groupByWidth, linkProblems, motionProblems, overflowProblem, ringProblems, skipLinkProblems, targetProblems, textProblems } from '../a11y-rules.mjs'
+import { axeProblems, focusProblems, groupByWidth, linkProblems, motionProblems, overflowProblem, ringProblems, skipLinkProblems, targetProblems, textProblems } from '../a11y-rules.ts'
 
 test('targetProblems: the 15px phone nav link of December 2026 (37 x 44) fails, 44 x 44 passes', () => {
   assert.deepEqual(targetProblems([{ w: 37.4, h: 44, text: 'Posts' }, { w: 44, h: 44, text: 'Reading list' }, { w: 120, h: 43.6, text: 'Portfolio' }]),
