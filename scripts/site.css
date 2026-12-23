@@ -327,8 +327,45 @@ main { padding-bottom: 48px; }
 .src-index { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0 0 8px; font-size: 16px; }
 .src-index a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--indigo); }
 .src-index a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
-.rl-index { margin: -32px 0 32px; }
-.rl-group { scroll-margin-top: 24px; }
+
+/* The reading list: books first, then articles by topic. Size carries the order: the first three
+   books and the newest article of a topic are large, the rest is smaller. Each book has a
+   drawing of its key idea (scripts/icons.ts). */
+.rl-icon { flex: none; width: 32px; height: 32px; color: var(--indigo); }
+.rl-index { margin: -32px 0 40px; }
+.rl-index a { gap: 8px; }
+.rl-index .rl-icon { width: 24px; height: 24px; }
+.rl-part { margin-bottom: 72px; scroll-margin-top: 24px; }
+.rl-part h2 { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 40px; }
+.rl-part h2 .rl-icon { width: 40px; height: 40px; }
+.books { list-style: none; display: grid; gap: 40px; margin: 28px 0 0; padding: 0; }
+.books li { display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: center; gap: 14px 18px; }
+.books h3 { margin: 0; font-size: 21px; line-height: 1.15; }
+.books h3 a { text-decoration: none; }
+.books h3 a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
+.books cite { font-style: normal; }
+.books p { margin: 0; font-size: 16px; line-height: 1.5; }
+.books .when { margin-top: 4px; color: var(--muted); }
+.books .sub { grid-column: 1 / -1; }
+.books .rl-icon { width: 48px; height: 48px; }
+.books-large { padding-bottom: 40px; margin-bottom: 32px; border-bottom: 1px solid var(--rule); }
+.books-large h3 { font-size: 26px; }
+.books-large .rl-icon { width: 72px; height: 72px; }
+.books-large .sub { font-size: 18px; }
+.rl-group { margin-top: 40px; scroll-margin-top: 24px; }
+.rl-group h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 26px; }
+.reading .sub { font-size: 16px; line-height: 1.5; margin-top: 6px; }
+.reading li:first-child .name { font-size: 30px; }
+.reading li:first-child .sub { font-size: 18px; max-width: 46em; }
+@media (min-width: 900px) {
+  .books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .books-small { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .books-large li { grid-template-columns: 1fr; }
+  .books-large .rl-icon { width: 88px; height: 88px; margin-left: -8px; }
+  .reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .reading li:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) { .rl-part h2 { font-size: 32px; } .rl-group h3, .books-large h3 { font-size: 23px; } .reading li:first-child .name { font-size: 25px; } }
 
 /* AI label (0rwx.com) */
 .ai-badge { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 16px; text-decoration: none; align-self: center; }

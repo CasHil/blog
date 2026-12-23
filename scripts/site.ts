@@ -6,7 +6,7 @@
 //   node scripts/site.ts --fresh     ignore the deck cache
 // Pages: / (posts and the latest reading), /posts/<slug>/ (the article, its deck and its
 // numbered sources), /slides/<slug>/ (the deck), /series/<key>/ (the posts of one series in
-// site.json), /reading/ (the reading list), /ai/ (the AI labels, after 0rwx.com), /feed.xml.
+// site.json), /reading/ (the books and articles, reading.ts), /ai/ (the AI labels, after 0rwx.com), /feed.xml.
 // The source rules (posts.ts) run first; the build stops when one fails.
 import { spawn } from 'node:child_process'
 import { createHash, type Hash } from 'node:crypto'
@@ -17,9 +17,10 @@ import MarkdownIt from 'markdown-it'
 import { CITE, THEME, VIS, checkAll, parseVis, root, type Post, type SiteConfig } from './posts.ts'
 import { buildArticleVis } from './article-build.ts'
 import { rewriteDeckIndex } from './deck-page.ts'
-import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.ts'
+import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection } from './sources-list.ts'
 import { DECK_INPUTS, publicSlides } from './deck-public.ts'
 import { homeParts, postRow } from './home.ts'
+import { readingContent } from './reading.ts'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, linkPreview, notFound } from './shell.ts'
 import { smartQuotes } from './prose.ts'
 import { terms } from './glossary.ts'
@@ -42,7 +43,7 @@ const fresh = args.includes('--fresh')
 
 const posix = (p: string) => p.split(sep).join('/')
 
-const { posts: allPosts, list, errors } = checkAll()
+const { posts: allPosts, list, books, errors } = checkAll()
 if (errors.length) {
   console.error(`source check failed:\n  ${errors.join('\n  ')}`)
   process.exit(1)
@@ -231,30 +232,16 @@ ${list.slice(0, 5).map((r) => readingRow({ ...r, note: '' })).join('\n')}
   }))
 }
 
-// The reading list grouped by category (categories.reading in site.json, in that order),
-// newest first within each group.
-function readingGroups() {
-  const cats = config.categories.reading
-  const groups = Object.keys(cats).map((c) => ({ c, items: list.filter((r) => r.category === c) })).filter((g) => g.items.length)
-  return `${topicIndex(groups, cats)}
-${groups.map((g) => `<section class="block rl-group" id="${g.c}">
-<h2>${esc(cats[g.c])}</h2>
-<ul class="list reading">
-${g.items.map(readingRow).join('\n')}
-</ul>
-</section>`).join('\n')}`
-}
-
 function reading() {
   write('/reading/', page({
     title: `Reading list · ${config.title}`,
-    description: 'Articles and talks worth reading, mostly about building software with AI agents.',
+    description: 'Books about building software, and articles worth reading, mostly about AI agents.',
     path: '/reading/',
     content: `<section class="intro-panel">
 <h1>Reading list</h1>
-<p class="lead">Articles and talks I found worth reading, mostly about building software with AI agents.</p>
+<p class="lead">Books about building software, and articles I found worth reading, mostly about AI agents.</p>
 </section>
-${readingGroups()}`,
+${readingContent(books, list, config.categories.reading)}`,
   }))
 }
 

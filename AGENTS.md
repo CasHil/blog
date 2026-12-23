@@ -13,6 +13,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `posts/<slug>/slides.md`, `components/`, `visuals.ts`, `style.css` | Optional Slidev deck in my brand (`slidev-brand/theme`; `slidev-brand` is a submodule of [CasHil/slidev-brand](https://github.com/CasHil/slidev-brand)) |
 | `posts/<slug>/share.png` | Optional: the picture LinkedIn and chat apps show for a link to the post. `node lint/share-image.ts dist/site <slug>` draws it from the built home page: run it again when the title or the figure changes |
 | `reading-list.yaml` | The reading list, newest first, each item with a `category` (fields in the file's header) |
+| `books.yaml` | The books on the reading list, each with a drawing of its key idea (fields in the file's header) |
 | `site.json` | Title, domain, author, the home page hook (`hero`: the headline and the line under it), licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), the source and reading-list categories, Cloudflare project `blog` |
 | `tsconfig.json` | The type check of every script, check and test: `pnpm --dir lint run types` (in CI). Node runs the `.ts` files as they are, so there is no build step |
 | `scripts/posts.ts` | Reads posts, sources and the reading list, and holds the source rules |
@@ -25,6 +26,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/browser-script.ts` | Puts a browser script (`hero.ts`, `race.ts`, `pay.ts`, `menu-button.ts`, `glossary-card.ts`) into a page without its types |
 | `scripts/prose.ts` | Typography and voice on every built page: curly quotes, a citation attached to the word before it, a pull quote's speaker in a `<cite>`, no semicolons, no filler words ("very", "just") outside a quote, no retired line (`RETIRED`), names spelled one way (Unix, Rust Anything). The build stops on any of them, and `pnpm run check` runs the word rules on source notes and slides. Other people's titles go in a `<cite>` and keep their own wording, tested in `test/` |
 | `scripts/glossary.ts`, `scripts/glossary-html.ts`, `scripts/glossary-card.ts` | The words a post explains: their rules, the card for each word, and the browser script that opens it. Rules and HTML tested in `test/`, behaviour in a browser by `lint/glossary-check.ts` (in CI) |
+| `scripts/reading.ts`, `scripts/icons.ts` | The reading list page: the books, then the articles by topic, and the drawings beside them. A new book needs a drawing of its key idea, and a new topic an icon. Tested in `test/` |
 | `scripts/sources-list.ts` | HTML helpers and a post's sources list (in citation order) and title links, tested in `test/` |
 | `scripts/deck-public.ts`, `scripts/deck/` | What a public deck changes from Slidev's speaker defaults: the post's title without " - Slidev", the site's favicon (inlined), no pen, recorder or presenter sync, and (the Slidev addon in `scripts/deck/`) the nav in a strip under the slide instead of over it, hidden inside the post's frame. Tested in `test/` |
 | `scripts/deck.ts` | `pnpm run dev <slug>`: Slidev dev server for one deck |
