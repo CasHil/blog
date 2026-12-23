@@ -21,7 +21,7 @@ body { margin: 0; background: var(--cream); color: var(--body); font: 400 18px/1
 a { color: var(--indigo); text-decoration-color: var(--sunflower); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: text-decoration-color 150ms var(--soft); }
 a:hover { text-decoration-color: var(--indigo); }
 /* One focus ring for every link and button: 3px indigo, 2px clear of it; sunflower on the
-   indigo band, where indigo wouldn't show (lint/a11y-check.mjs fails on any other ring). */
+   indigo band, where indigo wouldn't show (lint/a11y-check.ts fails on any other ring). */
 :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 .band :focus-visible { outline-color: var(--sunflower); }
 /* The skip link: out of sight until Tab reaches it, then the first thing on the page. */

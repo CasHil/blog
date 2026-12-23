@@ -2,7 +2,7 @@
 // Check a built static site before it goes live: no dead links and no slide that
 // overflows its box. Used by the blog's and informatica's deploy scripts, so nothing
 // with a dead link or a clipped slide gets published.
-//   node lint/site-check.mjs <dist-dir> [--decks /slides/] [--known known.json] [--offline]
+//   node lint/site-check.ts <dist-dir> [--decks /slides/] [--known known.json] [--offline]
 // - Links: crawls every page from /, every internal link must resolve, every external
 //   link must answer (2xx/3xx; 401/403/429/999 mean bot blocking, not a dead page).
 //   A link to a host in BOT_BLOCKED (external-links.ts) that fails is printed as a
@@ -15,34 +15,34 @@
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
-import { chromium } from 'playwright-core'
+import { chromium, type Page } from 'playwright-core'
 import { checkExternal } from './external-links.ts'
+import { listen } from './listen.ts'
 import { retryOnce } from './retry.ts'
 
 const [distArg, ...rest] = process.argv.slice(2)
-if (!distArg) { console.error('usage: node site-check.mjs <dist-dir> [--decks /slides/] [--offline]'); process.exit(2) }
+if (!distArg) { console.error('usage: node site-check.ts <dist-dir> [--decks /slides/] [--offline]'); process.exit(2) }
 const dist = resolve(distArg)
 const deckPrefix = rest.includes('--decks') ? rest[rest.indexOf('--decks') + 1] : null
 const offline = rest.includes('--offline')
-const known = rest.includes('--known') ? JSON.parse(readFileSync(rest[rest.indexOf('--known') + 1], 'utf8')) : {}
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' }
+const known: Record<string, number> = rest.includes('--known') ? JSON.parse(readFileSync(rest[rest.indexOf('--known') + 1], 'utf8')) : {}
+const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' }
 
-function fileFor(urlPath) {
+function fileFor(urlPath: string) {
   const clean = decodeURIComponent(urlPath.split(/[?#]/)[0])
   const candidates = [join(dist, clean), join(dist, clean, 'index.html'), join(dist, `${clean}.html`)]
   return candidates.find((p) => p.startsWith(dist) && existsSync(p) && statSync(p).isFile())
 }
 
 const server = createServer((req, res) => {
-  const file = fileFor(req.url)
+  const file = fileFor(req.url ?? '/')
   if (!file) { res.writeHead(404).end('not found'); return }
   res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file))
 })
-await new Promise((r) => server.listen(0, '127.0.0.1', r))
-const origin = `http://127.0.0.1:${server.address().port}`
+const origin = await listen(server)
 
-function linksIn(html, page) {
-  const found = []
+function linksIn(html: string, page: string) {
+  const found: string[] = []
   for (const [, href] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     if (/^(mailto:|tel:|javascript:|data:|#)/.test(href)) continue
     try { found.push(new URL(href.replaceAll('&amp;', '&'), page).href) } catch { found.push(`bad URL: ${href}`) }
@@ -53,10 +53,9 @@ function linksIn(html, page) {
 async function crawl() {
   const seen = new Set([`${origin}/`])
   const queue = [`${origin}/`]
-  const external = new Map()
-  const dead = []
-  while (queue.length) {
-    const page = queue.shift()
+  const external = new Map<string, string>()
+  const dead: string[] = []
+  for (let page = queue.shift(); page !== undefined; page = queue.shift()) {
     const file = fileFor(new URL(page).pathname)
     if (!file || !file.endsWith('.html')) continue
     for (const link of linksIn(readFileSync(file, 'utf8'), page)) {
@@ -71,16 +70,16 @@ async function crawl() {
   return { pages: [...seen], external, dead }
 }
 
-function measureSlide(n) {
+function measureSlide(n: number) {
   const page = document.querySelector(`.slidev-page-${n}`)
   const box = page?.closest('.slidev-slide-content')?.getBoundingClientRect()
   if (!page || !box) return null
-  const clipped = (el) => {
+  const clipped = (el: Element) => {
     for (let e = el.parentElement; e && e !== page; e = e.parentElement) if (/hidden|clip|auto|scroll/.test(getComputedStyle(e).overflow)) return true
     return false
   }
-  const out = []
-  for (const el of page.querySelectorAll('*')) {
+  const out: { over: number, text: string }[] = []
+  for (const el of page.querySelectorAll<HTMLElement>('*')) {
     const r = el.getBoundingClientRect()
     if (!r.width || !r.height || getComputedStyle(el).visibility === 'hidden' || clipped(el)) continue
     const over = Math.max(box.left - r.left, r.right - box.right, box.top - r.top, r.bottom - box.bottom)
@@ -89,8 +88,8 @@ function measureSlide(n) {
   return out.sort((a, b) => b.over - a.over).slice(0, 1)
 }
 
-async function checkDeck(tab, deck) {
-  const problems = []
+async function checkDeck(tab: Page, deck: string) {
+  const problems: string[] = []
   for (let n = 1; n < 300; n++) {
     await retryOnce(() => tab.goto(`${deck}#/${n}?clicks=999`, { waitUntil: 'load' }), `loading ${new URL(deck).pathname}#/${n}`)
     const result = await tab.waitForSelector(`.slidev-page-${n}`, { timeout: 4000 }).then(() => tab.waitForTimeout(400)).then(() => tab.evaluate(measureSlide, n), () => null)
@@ -101,11 +100,11 @@ async function checkDeck(tab, deck) {
   return problems
 }
 
-async function checkDecks(pages) {
-  const decks = pages.filter((p) => deckPrefix && new URL(p).pathname.startsWith(deckPrefix) && readFileSync(fileFor(new URL(p).pathname), 'utf8').includes('slidev'))
+async function checkDecks(pages: string[]) {
+  const decks = pages.filter((p) => deckPrefix && new URL(p).pathname.startsWith(deckPrefix) && readFileSync(fileFor(new URL(p).pathname) ?? p, 'utf8').includes('slidev'))
   if (!decks.length) return []
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
-  const problems = []
+  const problems: string[] = []
   const worker = async () => {
     const tab = await browser.newPage({ viewport: { width: 1280, height: 720 } })
     for (let deck = decks.shift(); deck; deck = decks.shift()) problems.push(...await checkDeck(tab, deck))
