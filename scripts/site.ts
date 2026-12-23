@@ -20,7 +20,7 @@ import { rewriteDeckIndex } from './deck-page.ts'
 import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.ts'
 import { DECK_INPUTS, publicSlides } from './deck-public.ts'
 import { homeParts, postRow } from './home.ts'
-import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.ts'
+import { NOT_FOUND, SKIP_LINK, fontPreloads, linkPreview, notFound } from './shell.ts'
 import { smartQuotes } from './prose.ts'
 import { terms } from './glossary.ts'
 import { cardScript, glossaryCards } from './glossary-html.ts'
@@ -53,13 +53,13 @@ const posts = allPosts.filter((p) => withDrafts || !p.draft)
 
 const CSS_VERSION = createHash('sha256').update(readFileSync(join(root, 'scripts', 'site.css'))).digest('hex').slice(0, 8)
 
-interface Page { title: string, content: string, description?: string, path?: string, head?: string, band?: string }
-function page({ title, content, description = '', path = '/', head = '', band = '' }: Page) {
+interface Page { title: string, content: string, description?: string, path?: string, head?: string, band?: string, image?: string }
+function page({ title, content, description = '', path = '/', head = '', band = '', image = '' }: Page) {
   // Stryker disable next-line all: site.ts builds the whole site when imported, so no unit test reaches this line. Without it the quotes stay straight and lint/prose-check.ts fails in CI.
-  return smartQuotes(shell({ title, content, description, path, head, band }))
+  return smartQuotes(shell({ title, content, description, path, head, band, image }))
 }
 
-function shell({ title, content, description, path, head, band }: Required<Page>) {
+function shell({ title, content, description, path, head, band, image }: Required<Page>) {
   // Stryker disable next-line all: site.ts builds the whole site when imported; the header itself is tested in test/menu.test.ts, and lint/menu-check.ts fails on every page without it.
   const header = siteHeader({ title: config.title, portfolio: config.portfolio, path })
   return `<!doctype html>
@@ -69,6 +69,7 @@ function shell({ title, content, description, path, head, band }: Required<Page>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<link rel="canonical" href="${config.domain}${path}">
+${linkPreview({ title: title.replace(` · ${config.title}`, ''), description, url: `${config.domain}${path}`, image: image && `${config.domain}${image}` })}
 <link rel="alternate" type="application/atom+xml" title="${esc(config.title)}" href="/feed.xml">
 ${fontPreloads(path)}
 <link rel="stylesheet" href="/site.css?v=${CSS_VERSION}">
@@ -128,6 +129,15 @@ function visFigures(post: Post, body: string) {
   return { body: out, figures: count }
 }
 
+// The post's picture for link previews, copied next to its page. Empty when it has none.
+function shareImage({ map, slug }: Post) {
+  const file = join(map, 'share.png')
+  if (!existsSync(file)) return ''
+  mkdirSync(join(out, 'posts', slug), { recursive: true })
+  copyFileSync(file, join(out, 'posts', slug, 'share.png'))
+  return `/posts/${slug}/share.png`
+}
+
 function postPage(post: Post, vis: Awaited<ReturnType<typeof buildArticleVis>>) {
   const figs = visFigures(post, post.body)
   const { body, order } = cite(post, figs.body)
@@ -155,6 +165,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
     description: post.summary,
     path: `/posts/${post.slug}/`,
     head,
+    image: shareImage(post),
     content: `${post.draft ? '<p class="draft">Draft: not published yet.</p>\n' : ''}<section class="intro-panel">
 <p class="meta"><time datetime="${post.date}">${longDate(post.date)}</time>${post.series ? ` · <a href="/series/${post.series}/">${esc(config.series[post.series].title)}</a>` : ''}</p>
 <h1>${esc(post.title)}</h1>
