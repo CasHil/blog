@@ -63,7 +63,7 @@ interface Frontmatter {
 }
 export interface Post {
   slug: string, map: string, body: string, offset: number
-  title: string, summary: string, date: string, ai: string | null, series: string | null, read?: string | null
+  title: string, summary: string, date: string, ai: string | null, series: string | null, read?: string
   draft?: boolean, deck?: boolean, tags?: string[], figure?: string
   sources: Record<string, Source>, glossary?: Entries
 }
@@ -129,7 +129,7 @@ export function readPosts(): Post[] {
         glossary: readYaml(join(map, 'glossary.yaml')) as Entries,
         title: meta.title ?? '', summary: meta.summary ?? '', date: isoDate(meta.date),
         draft: meta.draft === true, series: meta.series ?? null, tags: meta.tags ?? [],
-        figure: meta.figure, read: meta.read == null ? null : String(meta.read),
+        figure: meta.figure, read: meta.read,
         ai: meta.ai == null ? null : String(meta.ai).toUpperCase(),
         deck: existsSync(join(map, 'slides.md')),
       }

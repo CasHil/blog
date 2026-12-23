@@ -31,7 +31,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
         <TeaShop glow="covers" />
         <span class="press" />
       </div>
-      <p class="verdict bad">✕ The click never arrives</p>
+      <p class="verdict bad">✕ The click hits the glow</p>
     </div>
   </div>
 </template>

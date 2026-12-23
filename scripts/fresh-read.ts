@@ -20,7 +20,7 @@ export function fingerprint(post: Words, figures: string[]) {
 }
 
 const figuresOf = (dir: string) => readdirSync(dir, { recursive: true, encoding: 'utf8' })
-  .filter((f) => f.endsWith('.vue') && !f.includes('node_modules')).sort().map((f) => readFileSync(join(dir, f), 'utf8'))
+  .filter((f) => f.endsWith('.vue') && !f.includes('node_modules')).toSorted().map((f) => readFileSync(join(dir, f), 'utf8'))
 
 export const postFingerprint = (post: Words & Pick<Post, 'map'>) => fingerprint(post, figuresOf(post.map))
 
