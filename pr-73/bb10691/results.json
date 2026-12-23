@@ -1,0 +1,142 @@
+{
+  "version": 2,
+  "sha": "bb1069116d450fbe7061218c34dd1eab46728dac",
+  "baseSha": "e0fbb5da227fd0dda754d3a37c06a2e87b4214bb",
+  "preview": "https://pr-73.blog-dz9.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The ratchet links to its public source",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When scroll to \"a daily job takes one file off it\"",
+        "Then see \"Migrating to a stricter automated check\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Nothing on the page says \"a daily job takes one file off it\"."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "The lint rule paragraph quotes why a check beats a rule",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "When scroll to \"a check can fail\"",
+        "Then see \"a sentence in a standards file\""
+      ],
+      "before": {
+        "clip": "2-before.gif",
+        "held": false,
+        "error": "Nothing on the page says \"a check can fail\"."
+      },
+      "after": {
+        "clip": "2-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
