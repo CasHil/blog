@@ -1,7 +1,7 @@
 name: Preview
 
 # Every PR that changes a post gets a link to read it as it will look live, drafts included, at
-# https://draft-<n>.blog-dz9.pages.dev. The link is in a comment on the PR and stays the same
+# draft-<n> on the previews' pages.dev address. The link is in a comment on the PR and stays the same
 # after every push. Preview addresses are not indexed by search engines (Cloudflare Pages adds
 # noindex), and the live site still leaves drafts out (publish.yml).
 # By hand, for any open PR: run this workflow with its number.
@@ -70,22 +70,29 @@ jobs:
           (cd slidev-brand/theme && npm ci)
           pnpm run site --drafts
 
+      - name: Where previews go
+        id: project
+        uses: CasHil/cashil.dev/.github/actions/preview-project@28f4188e24bdc2638f3780544c30c25edcc73552 # main
+        with:
+          token: ${{ secrets.CLOUDFLARE_PREVIEW_TOKEN }}
+          project: blog
+
       - name: Put it on the PR's preview address
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ steps.project.outputs.account }}
         run: pnpm exec wrangler pages deploy dist/site --project-name blog --branch "draft-$NUMBER"
 
       # The comment appears only once the link shows this version.
       - name: Wait until the preview serves it
-        run: node lint/wait-served.ts dist/site "https://draft-$NUMBER.blog-dz9.pages.dev"
+        run: node lint/wait-served.ts dist/site "https://draft-$NUMBER.${{ steps.project.outputs.host }}"
 
       - name: Link the posts on the PR
         env:
           SHA: ${{ steps.pr.outputs.sha }}
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files" --jq '.[].filename' \
-            | node scripts/preview-comment.ts "https://draft-$NUMBER.blog-dz9.pages.dev" "$SHA" > "$RUNNER_TEMP/comment.md"
+            | node scripts/preview-comment.ts "https://draft-$NUMBER.${{ steps.project.outputs.host }}" "$SHA" > "$RUNNER_TEMP/comment.md"
           cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
           old=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- blog-preview -->"))) | .id' | head -1)
           if [ -n "$old" ]; then

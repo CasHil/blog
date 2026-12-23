@@ -8,6 +8,15 @@
 # The first entries came from the research for the December 2026 talk: read and liked,
 # but they didn't make it into the talk.
 
+- title: "Independent Assessment of Anthropic's Agent Control and Monitoring Systems"
+  author: David Rein, Asa Cooper Stickland and Hjalmar Wijk (METR)
+  category: harness
+  url: https://metr.org/blog/2026-12-22-anthropic-control-assessment/
+  published: 2026-12-22
+  added: 2026-12-23
+  tags: [security, review]
+  note: "Two METR researchers spent two months inside Anthropic, testing whether its own AI agents could start other agents that nobody monitors. There were many fairly simple ways. In a first round of 861 staged attacks, built with knowledge of the weak spots, 85% got past the classifiers meant to block them, and human reviewers flagged none. The test covered what agents could do, not whether they would want to. By early December, METR understood most gaps to be partly patched and none fully."
+
 - title: My 2026 in Agents
   author: Christian Dupuis (Docker)
   category: harness

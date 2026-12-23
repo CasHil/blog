@@ -8,7 +8,7 @@ date: December 2026
 
 # The brakes were the <Marker>accelerator</Marker>
 
-Why the teams that go fastest with coding agents build their checks first.
+Why my agents can merge their own pull requests, and the checks that stop the bad ones.
 
 <!--
 STORY. One story any team that reviews agent PRs will recognise: agents write the first draft, and the same three review comments keep coming back. No numbers behind that: ask the room rather than claim it. Three acts (checks, review, CI), ending on the five-second moment: the brakes were the accelerator. Don't give that away here. The title sets up the expectation, speed, that the talk turns around.
@@ -42,7 +42,7 @@ clicks: 3
 WHAT IS, made concrete. These are examples, not a measured top three: we have no numbers on how often each comes up. Ask the room before clicking: which comment do you type most? Then show these, one per click.
 
 1. A comment that explains nothing and can't run. Lauren Tan's pstack even ships a "comment-sicko" agent that hunts them down.
-2. A new dependency nobody asked for: the agent needed to format a date and pulled in a second date library. It compiles and the tests pass, and now there are two ways to do it: decoherence, the slide after next. WordPress.com's dashboard has a real lint rule for exactly this (act 2). The same goes for a refactor or a config change nobody asked for.
+2. A half-finished migration: the codebase is moving from moment to date-fns, the agent copied a file that hasn't moved yet, and moment is back. It compiles and the tests pass, and the move got one file longer: decoherence, the slide after next. WordPress.com's dashboard has a real lint rule for exactly this (act 2). The same goes for a refactor or a config change nobody asked for.
 3. A test nobody needs: it repeats another test, checks a constant, or only checks the mock. Agents write a lot of tests, and more tests isn't better tests.
 
 These three are the thread of the talk, as examples. Each one opens an act. They show up in every stack: web, mobile, backend.
@@ -192,7 +192,7 @@ layout: statement
 build: words
 ---
 
-# The fastest teams first build <Marker>brakes</Marker>: checks that stop mistakes
+# The people I learned from first build <Marker>brakes</Marker>: checks that stop mistakes
 
 <!--
 THEREFORE. Matt Pocock (mattpocock/skills): "Accelerators without brakes make a slop cannon." His brakes are automated checks, automated review and human review, and he only opens the throttle as they earn trust.
@@ -246,14 +246,14 @@ clicks: 2
 
 # Put each rule where nobody has to remember it
 
-<LayerLadder :stop="1" label="the rule from the review comment" stuck="Often still at the bottom: “update the changelog”" />
+<LayerLadder :stop="1" label="“no comments”" stuck="Stays with a person: “do we want this at all?”" />
 
 <!--
 Lauren Tan's ladder, strongest first. A fix in a higher layer doesn't depend on anyone remembering it, human or agent. Prose is the weakest layer: her /no-prose turns every claim in AGENTS.md into a type, test or lint, and deletes the prose.
 
 Dex Horthy on why prose fails: frontier models "could only follow about 150 to 200 instructions" (MLOps Community, March 2026). Every line in AGENTS.md spends that budget.
 
-On the last click, the hollow dot shows a rule many teams still keep at the bottom: "update the changelog", which only works when someone remembers.
+On the last click, the hollow dot shows what stays with a person: "do we want this at all?" No check can answer that, so it moves to before the agent starts.
 
 Our comment stops at the lint layer, one below types, and that is where the dot stops: a rule against new comments that don't carry information. The old ones go later, a few at a time.
 -->
@@ -303,7 +303,7 @@ layout: divider
 
 # 2. Decide early, so review is cheap
 
-The comment: “Why a second date library?”
+The comment: “Why moment again? We’re moving to date-fns.”
 
 ---
 
@@ -330,7 +330,7 @@ layout: statement
 # Building got cheap. Deciding <Marker>what and why</Marker> is our job
 
 <!--
-The human part moves to the start. Agents build fast, so the expensive mistake is no longer slow code: it's the wrong thing, built well. A second date library is a small version of that.
+The human part moves to the start. Agents build fast, so the expensive mistake is no longer slow code: it's the wrong thing, built well. A file written in the library you're moving away from is a small version of that.
 
 So we align on intent before the agent builds: what we want, why, and what must stay as it is. Then we stay critical of what actually got built, not only whether it works.
 

@@ -45,6 +45,14 @@ Every number or quote on a slide must also be in the post with its source; the s
 
 Every post says how much AI went into it, with the [0rwx.com](https://0rwx.com) levels (chosen by Casper on 17 December 2026): `0` hand made, `R` AI inspired, `W` AI collaboration, `X` AI made. The plain-words meaning of each is in `site.json` (`ai.levels`) and on the site's `/ai/` page. `pnpm run check` fails on a missing or unknown `ai`. Pick honestly: a post an agent drafted and I edited is `W`, never `0` or `R`. The badge under a post's title links to `/ai/`; lists of posts show the date only.
 
+## The opening
+
+Every post opens with something the reader can do, before the first heading (Casper, 23 December 2026). `pnpm run check` fails on a published post without it. The Olaf post is the one to copy:
+
+1. One or two sentences that ask the reader something they can try right away: "Do you know the tune?"
+2. A figure where they try it, with the real thing (a real clip, a real button, checks that really run), next to how the program or the agent does.
+3. Then the answer, what it has to do with the author, and a last line that the rest of the post answers.
+
 ## The key idea
 
 Every post has an animation that shows its key idea without reading the post (Casper, 22 December 2026). It sits next to the post on the home page. `pnpm run check` fails on a published post without one, so draw it before `draft: false`: add it to `homeFigures` in `scripts/home.ts` and `HOME_FIGURES` in `scripts/posts.ts`, and give it a check in `lint/figure-check.ts`.
@@ -91,6 +99,10 @@ That is all of it. No list of the words, no button for one, no words that unlock
 4. A deck from a talk: copy it into the post folder and make it public. The speaker notes are stripped at build time, but the slides themselves must not show anything about my employer, our codebase or our team. The first post did this for [../agentic-engineering-talk](../agentic-engineering-talk/AGENTS.md): "our" became general, the two-of-everything slide lists generic cases, and the decoherence diagram uses orders instead of payments.
 5. Have someone who has never seen the post read it, and fix what they find: `node lint/fresh-read.ts dist/site <slug> <folder>` saves what they need, `--done <slug>` marks it as read. `pnpm run check` fails on a post without that, or one whose words changed since (`scripts/fresh-read.ts`).
 6. Check the slides: `node slidev-brand/scripts/slide-budget.mjs posts/<slug>/slides.md`.
+
+## Code
+
+No code comments: change the code until it's clear without one. One may stay if it links to the docs, issue or RFC of something outside our code, is a licence header or instructs a tool. CI fails on new ones (`no-new-comments`); old ones go when you change that code.
 
 ## Building and publishing
 
