@@ -9,10 +9,14 @@ tags: [rust, porting, benchmarks, olaf]
 ---
 
 <!-- own -->
-I asked an AI agent to port a C program I know well to Rust. About half an hour later the first pull request was up. It printed exactly the same bytes as the original, and it took the same time to do it. I'd expected it to be faster.
+One of the best changes in this project made the program worse.
+
+It's a program that recognises music. Before the change it got 87% of the test clips right, and after it 79%. The change stayed [@olaf-rs-climb].
+
+The score wasn't the only thing that counted. I wanted 12 hours of music to fit on a small chip with 4 MB of storage and 192 KiB of memory for it, where the original program knows one recording. By the end it got 92% right within those limits, in a simulation so far, and the change that made it worse is part of how it got there [@olaf-rs-embedded; @olaf-rs-climb].
 
 <!-- own -->
-Two days later it took about half of C's time on one core, still without a single byte of difference, and none of that came from the port itself. Then the same way of working made 12 hours of music fit the limits of a small chip, where the original knows one recording. That part has only run in a simulation so far. What made both possible were checks. A computer could tell whether a change was right, so I could leave an agent alone with Rust I hadn't read.
+An AI agent tried the changes. I set the goal and what counted as better, and that decided which ones stayed. It started smaller, with a rewrite from C to Rust that wasn't any faster.
 
 The program is Olaf, Joren Six's music recogniser: you give it a few seconds of audio and it tells you which recording they came from. It's small, written in C, and light enough to run on a microcontroller [@olaf; @olaf-joss]. I wrote my bachelor's thesis on it.
 
@@ -92,7 +96,7 @@ That's also the limit of this story. A port comes with its own answer key, and m
 <!-- own -->
 Two days later I asked a simple question: "How can we make this faster while still being byte-identical?" That turned into a way of working I'd call [agent hillclimbing](#term-hillclimbing), after the search method of the same name: from where you stand, take a step, keep it if it's higher, and repeat. For an agent, a step is one change to the code.
 
-Checks make that safe. The recorded cases show whether the output is still byte-identical, the mutation tests show whether the tests would notice if the new code broke, and the benchmark shows whether the change is worth keeping. My part was the direction, in one-line messages, some sent right before I went back to sleep.
+Checks make that safe. The recorded cases show whether the output is still byte-identical, the mutation tests show whether the tests would notice if the new code broke, and the benchmark shows whether the change is worth keeping. My part was the direction, in one-line messages.
 
 ::: vis Experiments 5
 caption: Every change gets the same two questions: is the output still the same, and is it worth keeping? Time is relative to the build before the change [@olaf-rs-experiments; @olaf-rs-pr25].
@@ -146,7 +150,7 @@ So the next move gave up recall on purpose. Olaf now forgets a song after 4 seco
 
 ### 3. Spend the space where it counts
 
-Two small changes to the matching won back 2 points. Then came a move that looks wrong at first. Small speakers and microphones lose much of the high pitches, so the agent threw away every peak above 3.5 kHz. On its own it was a loss: recall fell from 87% to 79%. But the index was half the size, and that space could hold twice as many fingerprints from the pitches that do come through. Recall went to 90%, in less storage than before [@olaf-rs-climb].
+Two small changes to the matching won back 2 points. Then came the change that made the score worse. Small speakers and microphones lose much of the high pitches, so the agent threw away every peak above 3.5 kHz. On its own it was a loss: recall fell from 87% to 79%. But the index was half the size, and that space could hold twice as many fingerprints from the pitches that do come through. Recall went to 90%, in less storage than before [@olaf-rs-climb].
 
 ### 4. Ask more than you store
 
