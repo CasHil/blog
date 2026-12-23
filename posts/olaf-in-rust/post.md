@@ -8,9 +8,12 @@ figure: race
 tags: [rust, porting, benchmarks, olaf]
 ---
 
-How do you fit 12 hours of music on a small chip, when the original program knows one recording there? [@olaf-rs-embedded]
+<!-- own -->
+One of the best changes in this project made the program worse.
 
-The chip has 4 MB of storage and 192 KiB of memory for it. The version that recognised the most test clips, 93%, needed too much of both. The first version that fitted got 85%. The one I ended up with gets 92% and still fits, in a simulation so far. And one of the changes that got it there made the score worse first, from 87% to 79% [@olaf-rs-embedded; @olaf-rs-climb].
+It's a program that recognises music. Before the change it got 87% of the test clips right, and after it 79%. The change stayed [@olaf-rs-climb].
+
+The score wasn't the only thing that counted. I wanted 12 hours of music to fit on a small chip with 4 MB of storage and 192 KiB of memory for it, where the original program knows one recording. By the end it got 92% right within those limits, in a simulation so far, and the change that made it worse is part of how it got there [@olaf-rs-embedded; @olaf-rs-climb].
 
 <!-- own -->
 An AI agent tried the changes. I set the goal and what counted as better, and that decided which ones stayed. It started smaller, with a rewrite from C to Rust that wasn't any faster.
