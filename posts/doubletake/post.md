@@ -44,12 +44,12 @@ What I wanted was what a colleague would do. If they sat next to me to show me t
 
 ```md
 1. **You can still pay**
-   Given /
+   Given / (phone)
    - When click "Pay €17"
    - Then see "Thank you for your order"
 ```
 
-The `/` is the home page, and the wording is fixed so that a program can read it: where you start, what you do and what you should see then. The agent and I can both read that, and a browser can play it. Given, When and Then come from Dan North, who wanted a language that everyone on a project could share, an idea he also found in Eric Evans's Domain-Driven Design [@north].
+The `/` is the home page, `(phone)` is the size of the screen, and the wording is fixed so that a program can read it: where you start, what you do and what you should see then. The agent and I can both read that, and a browser can play it. Given, When and Then come from Dan North, who wanted a language that everyone on a project could share, an idea he also found in Eric Evans's Domain-Driven Design [@north].
 
 A shared language still leaves you with the hard part: what to write in it. Fred Brooks learned that as a student, when he built a small database for a client who asked for one more change every morning, for weeks. It frustrated him, until he realised that this was the most useful part of his work: helping the client decide what he wanted. He tells that story in his book The Design of Design [@brooks], to explain one line:
 
@@ -57,15 +57,15 @@ A shared language still leaves you with the hard part: what to write in it. Fred
 
 With an agent I'm the client, and I had to work out what I wanted too. One of the first pull requests came back with three green ticks, and one of those only checked that my education page says "Delft University of Technology" [@pr-prerender]. It did, but it already said that before the agent started. So it showed that nothing had broken there, but it told me nothing about the change. The tick would have been green even if the agent had done nothing at all.
 
-That evening I split the checks in two [@pr-rule]. Say an agent adds a field for discount codes. A check for that field has to fail on the old version and work on the new one, or it proves nothing. Paying is the other kind: it already worked, and it has to keep working, whatever the change is about. Here's that check on both tea shops:
+That evening I split the checks in two [@pr-rule]. Say an agent adds a field for discount codes. A check for that field has to fail on the old version and work on the new one, or it proves nothing. Paying is the other kind: it already worked, and it has to keep working, whatever the change is about. I turned all of this into a small tool, Doubletake. It plays the checks, which it calls criteria, on the old and the new version, and puts the result in a comment under the pull request. This is what it says about the new tea shop:
 
-::: vis TwoShops 2
-caption: An animation of a real run: the same check on both versions. In the new shop, the browser gave up after five seconds [@demo].
+::: vis ProofComment 1
+caption: Doubletake's comment and clips from a real run on both shops, without the line that names the commits. In the new shop, the browser gave up after five seconds [@demo].
 :::
 
 You see at once that something broke, and in which pull request. A test with Playwright, which controls a real browser, would have caught it too: it checks whether something else would catch the click [@playwright]. If you have that test, keep it. But no tool can play a check that nobody thought of. So the agent writes the first version of the checks, I decide whether they're the right ones, and the browser does the clicking.
 
-That became [Doubletake](https://github.com/CasHil/doubletake), a free, open-source tool that runs on GitHub for every pull request. It uses Playwright to play the checks on the old and the new version and puts the clips next to each other, like [this one](https://github.com/CasHil/cashil.dev/pull/130#issuecomment-7952832762). If something has to keep working, like the Pay button, you mark its check as `kept` [@doubletake].
+[Doubletake](https://github.com/CasHil/doubletake) is free and open source, runs on GitHub for every pull request and uses Playwright too. When a change does what it should, the comment looks like [this one on my own site](https://github.com/CasHil/cashil.dev/pull/130#issuecomment-7952832762). If something has to keep working, like the Pay button, you can mark its check as `kept`, and then only the new version has to pass [@doubletake].
 
 A clip shows that something worked once, so keep your tests and your code review. And anyone who can push to your repository can fake a clip, so don't use it to check people you don't trust [@doubletake-security]. If you have a web app on GitHub and an agent that opens pull requests on it, [the Doubletake guide](https://github.com/CasHil/doubletake/blob/main/docs/pages/start.md) has the one workflow file you need.
 
