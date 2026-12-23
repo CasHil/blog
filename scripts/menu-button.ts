@@ -1,4 +1,4 @@
-// Stryker disable all: browser code (DOM events), which node:test can't run. lint/menu-check.mjs
+// Stryker disable all: browser code (DOM events), which node:test can't run. lint/menu-check.ts
 // tests it in a browser: the button opens and closes the list, Escape closes it and puts focus
 // back on the button, following a link closes it.
 // The phone menu of the header (menu.ts). The class has-menu hides the links behind the button,

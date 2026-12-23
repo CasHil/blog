@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Check the phone menu of a built site in a browser (scripts/menu.ts, menu-button.ts, site.css):
-//   node lint/menu-check.mjs <dist-dir>
+//   node lint/menu-check.ts <dist-dir>
 // On every page, at 320, 360 and 390 px wide as a phone: the links are hidden behind a Menu
 // button of at least 48 x 48 px beside the name (a link at least 44 px tall), and nothing
 // scrolls sideways. Pressing it sets aria-expanded, says Close and shows every link as a row
@@ -12,12 +12,13 @@
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { extname, join, relative, resolve, sep } from 'node:path'
-import { chromium } from 'playwright-core'
+import { listen } from './listen.ts'
+import { chromium, type Browser, type Page } from 'playwright-core'
 
 const [distArg] = process.argv.slice(2)
-if (!distArg) { console.error('usage: node menu-check.mjs <dist-dir>'); process.exit(2) }
+if (!distArg) { console.error('usage: node menu-check.ts <dist-dir>'); process.exit(2) }
 const dist = resolve(distArg)
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' }
+const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' }
 const PHONES = [320, 360, 390]
 const MIN_BUTTON = 48
 const MIN_ROW = 48
@@ -25,13 +26,13 @@ const MIN_NAME = 44
 const MIN_TEXT = 18
 const MAX_MS = 200
 
-function fileFor(urlPath) {
+function fileFor(urlPath: string) {
   const clean = decodeURIComponent(urlPath.split(/[?#]/)[0])
   return [join(dist, clean), join(dist, clean, 'index.html')].find((p) => p.startsWith(dist) && existsSync(p) && statSync(p).isFile())
 }
 
 // Pages with the site header: every index.html except the Slidev decks.
-function pagesIn(dir) {
+function pagesIn(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const path = join(dir, e.name)
     if (e.isDirectory()) return pagesIn(path)
@@ -40,34 +41,38 @@ function pagesIn(dir) {
 }
 
 function measure() {
-  const shown = (el) => { const r = el?.getBoundingClientRect(); return Boolean(r && r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden') }
-  const box = (el) => el.getBoundingClientRect().toJSON()
+  const shown = (el: Element | null | undefined) => { const r = el?.getBoundingClientRect(); return Boolean(el && r && r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden') }
+  const box = (el: Element): DOMRect => el.getBoundingClientRect().toJSON()
   const header = document.querySelector('.top')
-  const button = header.querySelector('.menu-btn')
-  const nav = header.querySelector('.top-nav')
+  const button = header?.querySelector<HTMLElement>('.menu-btn')
+  const nav = header?.querySelector('.top-nav')
+  const brand = header?.querySelector('.brand')
+  const main = document.querySelector('main')
+  if (!nav || !brand || !main) throw new Error('the page has no .top-nav, .brand or main')
   const links = [...nav.querySelectorAll('a')]
-  const root = document.scrollingElement
+  const root = document.scrollingElement ?? document.documentElement
+  const focused = document.activeElement as HTMLElement | null
   return {
     expanded: button?.getAttribute('aria-expanded') ?? null,
     controls: button?.getAttribute('aria-controls') ?? null,
     navId: nav.id,
     label: button?.innerText.trim() ?? '',
-    button: shown(button) ? box(button) : null,
-    brand: box(header.querySelector('.brand')),
+    button: button && shown(button) ? box(button) : null,
+    brand: box(brand),
     nav: shown(nav) ? box(nav) : null,
     navPosition: getComputedStyle(nav).position,
-    main: box(document.querySelector('main')),
+    main: box(main),
     links: links.map((a) => ({ text: a.innerText.trim(), href: a.getAttribute('href'), shown: shown(a), box: box(a), size: parseFloat(getComputedStyle(a).fontSize), weight: Number(getComputedStyle(a).fontWeight), current: a.getAttribute('aria-current'), bar: getComputedStyle(a, '::before').width, barColour: getComputedStyle(a, '::before').backgroundColor })),
     icon: [...(button?.querySelectorAll('.menu-icon span') ?? [])].map((s) => getComputedStyle(s).transitionDuration),
     sideways: root.scrollWidth > root.clientWidth + 1 ? `${root.scrollWidth}px wide in a ${root.clientWidth}px window` : null,
-    focus: document.activeElement?.matches('.menu-btn') ? 'button' : document.activeElement?.closest('.top-nav') ? `link ${document.activeElement.innerText.trim()}` : document.activeElement?.tagName.toLowerCase(),
+    focus: focused?.matches('.menu-btn') ? 'button' : focused?.closest('.top-nav') ? `link ${focused.innerText.trim()}` : focused?.tagName.toLowerCase(),
   }
 }
 
-const routes = (html) => [...html.match(/<nav class="top-nav"[^]*?<\/nav>/)?.[0].matchAll(/href="([^"]+)"/g) ?? []].map((m) => m[1])
-const seconds = (d) => Math.max(...d.split(',').map((x) => parseFloat(x) * (x.trim().endsWith('ms') ? 1 : 1000)))
+const routes = (html: string) => [...html.match(/<nav class="top-nav"[^]*?<\/nav>/)?.[0].matchAll(/href="([^"]+)"/g) ?? []].map((m) => m[1])
+const seconds = (d: string) => Math.max(...d.split(',').map((x) => parseFloat(x) * (x.trim().endsWith('ms') ? 1 : 1000)))
 
-async function phoneClosed(tab, width, problems) {
+async function phoneClosed(tab: Page, width: number, problems: string[]) {
   const m = await tab.evaluate(measure)
   if (!m.button) { problems.push(`@${width}px: no Menu button on a phone`); return false }
   if (m.button.width < MIN_BUTTON - 0.5 || m.button.height < MIN_BUTTON - 0.5) problems.push(`@${width}px: Menu button is ${Math.round(m.button.width)} x ${Math.round(m.button.height)}px, under ${MIN_BUTTON} x ${MIN_BUTTON}px`)
@@ -81,7 +86,7 @@ async function phoneClosed(tab, width, problems) {
   return true
 }
 
-async function phoneOpen(tab, width, expected, problems) {
+async function phoneOpen(tab: Page, width: number, expected: string[], problems: string[]) {
   await tab.click('.menu-btn')
   const m = await tab.evaluate(measure)
   if (m.expanded !== 'true') problems.push(`@${width}px: after a press aria-expanded is ${m.expanded}, not true`)
@@ -106,15 +111,15 @@ async function phoneOpen(tab, width, expected, problems) {
   if (closed.focus !== 'button') problems.push(`@${width}px: after Escape focus is on ${closed.focus}, not on the Menu button`)
 }
 
-async function followCloses(tab, problems) {
+async function followCloses(tab: Page, problems: string[]) {
   await tab.click('.menu-btn')
-  await tab.evaluate(() => document.querySelector('.top-nav a').addEventListener('click', (e) => e.preventDefault()))
+  await tab.evaluate(() => document.querySelector('.top-nav a')?.addEventListener('click', (e) => e.preventDefault()))
   await tab.click('.top-nav a')
   if ((await tab.evaluate(measure)).expanded !== 'false') problems.push('@390px: following a link leaves the menu open')
 }
 
-async function motion(browser, origin, path, problems) {
-  for (const reducedMotion of ['reduce', 'no-preference']) {
+async function motion(browser: Browser, origin: string, path: string, problems: string[]) {
+  for (const reducedMotion of ['reduce', 'no-preference'] as const) {
     const tab = await browser.newPage({ viewport: { width: 390, height: 760 }, isMobile: true, hasTouch: true, reducedMotion })
     await tab.goto(`${origin}${path}`, { waitUntil: 'load' })
     const ms = (await tab.evaluate(measure)).icon.map(seconds)
@@ -124,9 +129,9 @@ async function motion(browser, origin, path, problems) {
   }
 }
 
-async function checkPage(browser, origin, path) {
-  const problems = []
-  const expected = routes(readFileSync(fileFor(path), 'utf8'))
+async function checkPage(browser: Browser, origin: string, path: string) {
+  const problems: string[] = []
+  const expected = routes(readFileSync(fileFor(path) ?? path, 'utf8'))
   for (const width of PHONES) {
     const tab = await browser.newPage({ viewport: { width, height: 760 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' })
     await tab.goto(`${origin}${path}`, { waitUntil: 'load' })
@@ -153,15 +158,14 @@ async function checkPage(browser, origin, path) {
 }
 
 const server = createServer((req, res) => {
-  const file = fileFor(req.url)
+  const file = fileFor(req.url ?? '/')
   if (!file) { res.writeHead(404).end('not found'); return }
   res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(readFileSync(file))
 })
-await new Promise((r) => server.listen(0, '127.0.0.1', r))
-const origin = `http://127.0.0.1:${server.address().port}`
+const origin = await listen(server)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 const pages = pagesIn(dist).sort()
-const problems = []
+const problems: string[] = []
 for (const path of pages) problems.push(...await checkPage(browser, origin, path))
 await browser.close()
 server.close()

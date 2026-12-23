@@ -1,11 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { deckProblems } from '../deck-rules.mjs'
+import { deckProblems, type DeckView, type SlideState } from '../deck-rules.ts'
 
 const slide = { left: 0, top: 0, right: 960, bottom: 540 }
-const state = (over = {}) => ({ n: 1, title: 'The brakes were the accelerator', icon: '/favicon.png', nav: { left: 0, top: 545, right: 300, bottom: 590 }, buttons: ['Go to previous slide', 'Go to next slide', 'Presenter Mode'], slide, text: '25×', texts: [{ text: 'A', left: 60, top: 60, right: 200, bottom: 100 }], ...over })
-const view = (over = {}, name = 'desktop') => ({ view: name, origin: '127.0.0.1:1', hosts: ['127.0.0.1:1'], states: [state(over)] })
-const run = (views, frame = { nav: null }) => deckProblems({ slug: 'p', title: 'The brakes were the accelerator', views, frame })
+const state = (over: Partial<SlideState> = {}): SlideState => ({ n: 1, title: 'The brakes were the accelerator', icon: '/favicon.png', nav: { left: 0, top: 545, right: 300, bottom: 590 }, buttons: ['Go to previous slide', 'Go to next slide', 'Presenter Mode'], slide, text: '25×', texts: [{ text: 'A', left: 60, top: 60, right: 200, bottom: 100 }], ...over })
+const view = (over: Partial<SlideState> = {}, name = 'desktop'): DeckView => ({ view: name, origin: '127.0.0.1:1', hosts: ['127.0.0.1:1'], states: [state(over)] })
+const run = (views: DeckView[], frame: Pick<SlideState, 'nav'> | null = { nav: null }) => deckProblems({ slug: 'p', title: 'The brakes were the accelerator', views, frame })
 
 test('a clean deck passes', () => {
   assert.deepEqual(run([view()]), [])
@@ -18,7 +18,7 @@ test("Slidev's default title and a different title both fail", () => {
 })
 
 test('the favicon must be the site\'s own', () => {
-  const msg = (icon) => `/slides/p/: the favicon is ${icon}: use the site's own (scripts/deck/favicon.png, inlined)`
+  const msg = (icon: string) => `/slides/p/: the favicon is ${icon}: use the site's own (scripts/deck/favicon.png, inlined)`
   assert.deepEqual(run([view({ icon: 'https://cdn.jsdelivr.net/gh/slidevjs/slidev/assets/favicon.png' })]), [msg('https://cdn.jsdelivr.net/gh/slidevjs/slidev/assets/favicon.png')])
   assert.deepEqual(run([view({ icon: '//cdn.example/x.png' })]), [msg('//cdn.example/x.png')])
   assert.deepEqual(run([view({ icon: 'http://x.example/f.png' })]), [msg('http://x.example/f.png')])
@@ -44,7 +44,7 @@ test('a nav over the slide fails, one beside or under it passes', () => {
 })
 
 test('a number with the letter x fails, × and words with x pass', () => {
-  const msg = (x) => `/slides/p/ slide 1 (desktop): "${x}" uses the letter x: write × (U+00D7), as the rest of the deck does`
+  const msg = (x: string) => `/slides/p/ slide 1 (desktop): "${x}" uses the letter x: write × (U+00D7), as the rest of the deck does`
   assert.deepEqual(run([view({ text: 'CI jobs up 25x' })]), [msg('25x')])
   assert.deepEqual(run([view({ text: 'about 1.56x longer' })]), [msg('1.56x')])
   assert.deepEqual(run([view({ text: '25× and 10x' })]), [msg('10x')])
