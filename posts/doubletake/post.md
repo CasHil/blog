@@ -50,9 +50,11 @@ What I wanted was what a colleague would do. If they sat next to me to show me t
 
 The agent and I can both read that, and a browser can play it. The words aren't mine: Given, When and Then come from Dan North, who worked them out with the analyst Chris Matts. Around that time Eric Evans published Domain-Driven Design, about the one language a whole team should share, and North saw that this was what they were making too: a language for what the software should do [@north].
 
-<p class="pull">“The hardest single part of building a software system is deciding precisely what to build.” <cite>Fred Brooks [@brooks]</cite></p>
+A shared language still leaves you with the hard part. As a student, Fred Brooks spent a summer building a small database at a missile company. For weeks he showed his client a new report every morning, and every morning the client said it was fine, it was what he'd asked for, but could Brooks change one more thing? That frustrated him, until he realised that this was the most useful part of his work: helping the client decide what he wanted. In The Design of Design he puts it like this [@brooks]:
 
-A shared language still leaves you with the hard part, and I noticed that quickly. One of the first pull requests came back with three green ticks, and one of those only checked that my education page says "Delft University of Technology" [@pr-prerender]. It did, but it already said that before the agent started. The tick would have been green even if the agent had done nothing at all.
+<p class="pull">“The hardest part of design is deciding what to design.” <cite>Fred Brooks [@brooks]</cite></p>
+
+With an agent I'm the client, and I had to work out what I wanted too. One of the first pull requests came back with three green ticks, and one of those only checked that my education page says "Delft University of Technology" [@pr-prerender]. It did, but it already said that before the agent started. The tick would have been green even if the agent had done nothing at all.
 
 So that evening I added a rule: a check for something new has to fail on the old version first [@pr-rule]. And for every page a change touches, there's a second question: what has to keep working? For a glow on a checkout, that's an easy one to answer. Here's that check on both tea shops:
 

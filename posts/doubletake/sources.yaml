@@ -68,11 +68,12 @@ dijkstra:
 
 brooks:
   author: Frederick P. Brooks, Jr.
-  title: "No Silver Bullet: Essence and Accident in Software Engineering"
-  category: article
-  url: https://www.cgl.ucsf.edu/Outreach/pc204/NoSilverBullet
-  published: 1987-04
+  title: "The Design of Design: Essays from a Computer Scientist"
+  category: book
+  url: https://www.informit.com/store/design-of-design-essays-from-a-computer-scientist-9780201362985
+  published: 2010-03
   accessed: 2026-12-23
+  note: Chapter 3, "What's Wrong with This Model?", pages 22 and 23.
 
 north:
   author: Dan North
