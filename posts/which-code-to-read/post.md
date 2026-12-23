@@ -1,12 +1,12 @@
 ---
 title: Which code do you still need to read?
-summary: I stopped reading the code in my own projects. I'm still working out when that's a bad idea.
+summary: I don't read any code in my own projects. I'm still working out when that's a bad idea.
 date: 2026-12-23
 series: agentic
 ai: W
 draft: true
 tags: [review, risk, security]
-read: "4b852c4b56"
+read: "76d146748d"
 ---
 
 You ordered tea from a web shop. An AI agent, which writes code after you tell it what you want, has built a page where you can look up your order. Can it go live?
@@ -65,7 +65,10 @@ You could read only the risky changes and trust the checks for the rest. Then yo
 <!-- own -->
 The questions only work if I realise that an order page shows people's addresses, and don't see it as a small page about tea. The list is safer, but only if I'd put personal details on it beforehand. And I don't know what a score would have made of this page.
 
-## I don't have the answer yet
+## What I read myself
 
 <!-- own -->
-For my own projects I'll keep looking at what a change does. They're small, and I'm the one who decides when they're good enough. If other people depended on them, I wouldn't dare to stop reading yet. How do you decide which code you read?
+In my own projects: nothing. I put the work into the checks around the code, and into the way an agent shows me proof. For me that's enough, because I don't have any customers.
+
+<!-- own -->
+If I did have customers, I wouldn't stop reading yet. Then I'd have to know which changes are the risky ones, and I don't have a good answer to that. How do you decide which code you read?
