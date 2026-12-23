@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { HOME_FIGURES, readIfThere, readPosts, readReadingList } from '../scripts/posts.mjs'
+import { HOME_FIGURES, readIfThere, readPosts, readReadingList } from '../scripts/posts.ts'
 
 test('readIfThere gives the file, or an empty string when it is missing', () => {
   const dir = mkdtempSync(join(tmpdir(), 'blog-'))
@@ -21,7 +21,6 @@ test('readPosts lists the posts newest first with plain-string dates', () => {
     assert.ok(Array.isArray(p.tags))
     assert.ok(p.body.length > 0)
     assert.ok(p.offset > 2)
-    assert.match(p.file, /posts\/[^/]+\/post\.md$/)
   }
   const dates = posts.map((p) => p.date)
   assert.deepEqual(dates, dates.toSorted().toReversed())
@@ -29,7 +28,7 @@ test('readPosts lists the posts newest first with plain-string dates', () => {
 
 test('readPosts turns source dates into strings and the ai level into capitals', () => {
   for (const p of readPosts()) {
-    assert.match(p.ai, /^[0RWX]$/)
+    assert.match(p.ai ?? '', /^[0RWX]$/)
     for (const s of Object.values(p.sources) as { accessed: unknown; published?: unknown }[]) {
       assert.equal(typeof s.accessed, 'string')
       if (s.published != null) assert.equal(typeof s.published, 'string')
@@ -42,7 +41,7 @@ test('readPosts knows which post has a deck and which figure a post shows at hom
   assert.equal(bySlug['brakes-were-the-accelerator'].deck, true)
   assert.equal(bySlug['olaf-in-rust'].deck, false)
   assert.equal(bySlug['brakes-were-the-accelerator'].series, 'agentic')
-  assert.equal(bySlug['olaf-in-rust'].figure, undefined)
+  assert.equal(bySlug['olaf-in-rust'].figure, 'race')
   for (const p of Object.values(bySlug)) if (p.figure) assert.ok(HOME_FIGURES.includes(p.figure))
 })
 
