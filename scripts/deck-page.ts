@@ -1,4 +1,4 @@
-// The deck's index.html after Slidev built it. Kept out of site.mjs so the tests can call it.
+// The deck's index.html after Slidev built it. Kept out of site.ts so the tests can call it.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 

@@ -1,4 +1,4 @@
-// What a drawn merge gate figure (scripts/hero.js) must show, read from the data attributes it
+// What a drawn merge gate figure (scripts/hero.ts) must show, read from the data attributes it
 // publishes on `.gate-fig`. Used by figure-check.mjs in a browser, tested in test/.
 // Casper, 20 December 2026: with the checks first, a person still decides whether a green PR is
 // what we want, so that mode has two gates with the human one after the checks. The labels sat

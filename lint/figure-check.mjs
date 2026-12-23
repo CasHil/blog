@@ -71,7 +71,7 @@ await browser.close()
 server.close()
 
 if (problems.length) {
-  console.error(`Home page figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the merge gate is scripts/hero.js (layout() places the gates and labels), the race is scripts/race.ts and .race-fig in scripts/site.css.`)
+  console.error(`Home page figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the merge gate is scripts/hero.ts (layout() places the gates and labels), the race is scripts/race.ts and .race-fig in scripts/site.css.`)
   process.exit(1)
 }
 console.log('Home page figures: the race ends on its measured times, the merge gate has the right gates in both modes, no text sticks out or overlaps, at 360, 390 and 1366 px.')

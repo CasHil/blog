@@ -1,4 +1,4 @@
-/* Stylesheet of blog.cashil.dev. scripts/site.mjs puts the @font-face rules above it.
+/* Stylesheet of blog.cashil.dev. scripts/site.ts puts the @font-face rules above it.
    Same brand as cashil.dev and informatica.cashil.dev: cream page, indigo text, one sunflower
    for the filled button and markers; Bricolage Grotesque 800 for headings and Figtree for
    text; full pills for buttons, hairline lists. Posts read in one serif column. No boxes:
@@ -129,7 +129,7 @@ main { padding-bottom: 48px; }
 .idea h3 a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
 .idea .sub { margin: 12px 0 0; font-size: 20px; line-height: 1.45; max-width: 30em; }
 .idea .actions { margin-top: 20px; }
-/* The merge gate figure, drawn for the cream page. hero.js reads these colours. Yellow text is
+/* The merge gate figure, drawn for the cream page. hero.ts reads these colours. Yellow text is
    unreadable on cream, so the labels are indigo and the gate itself stays sunflower. */
 .gate-fig { margin: 0; min-width: 0; --fig-pr: #1f1d52; --fig-pr-text: #fbf7ec; --fig-main: #1f1d52; --fig-gate: #f2b705; --fig-label: #1f1d52; --fig-muted: #5f5d84; --fig-bad: #b8322a; --fig-line: rgb(31 29 82 / 0.2); }
 .gate-fig canvas { display: block; width: 100%; height: 300px; }

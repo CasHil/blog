@@ -1,6 +1,6 @@
-// Pieces of the page around the content (page() in site.mjs): the fonts to load first, the skip
-// link and the page for an address that doesn't exist. Kept out of site.mjs so the tests can call
-// them (site.mjs builds the whole site when imported).
+// Pieces of the page around the content (page() in site.ts): the fonts to load first, the skip
+// link and the page for an address that doesn't exist. Kept out of site.ts so the tests can call
+// them (site.ts builds the whole site when imported).
 const preload = (name: string) => `<link rel="preload" href="/fonts/${name}.woff2" as="font" type="font/woff2" crossorigin>`
 
 // The heading face on every page, and on a post the serif of its text too: without it the column

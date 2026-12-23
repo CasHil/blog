@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { stripTypeScriptTypes } from 'node:module'
 import { test } from 'node:test'
-import { section, siteHeader } from '../scripts/menu.mjs'
+import { section, siteHeader } from '../scripts/menu.ts'
 
-const source = readFileSync(new URL('../scripts/menu.js', import.meta.url), 'utf8')
+const source = stripTypeScriptTypes(readFileSync(new URL('../scripts/menu-button.ts', import.meta.url), 'utf8'))
 const script = source.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n')
 
 test('section: posts and series under Posts, the reading list under Reading list, the rest under neither', () => {
