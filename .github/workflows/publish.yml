@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   # A PR that changes this workflow or the site check runs it too, without the upload.
   pull_request:
-    paths: ['.github/workflows/publish.yml', 'lint/site-check.mjs']
+    paths: ['.github/workflows/publish.yml', 'lint/site-check.ts']
 
 concurrency:
   group: publish-${{ github.ref }}
@@ -49,7 +49,7 @@ jobs:
           CHROMIUM_PATH: /usr/bin/google-chrome
         run: |
           pnpm --dir lint install --frozen-lockfile
-          node lint/site-check.mjs dist/site --decks /slides/ --offline
+          node lint/site-check.ts dist/site --decks /slides/ --offline
 
       - name: Go live
         if: github.ref == 'refs/heads/main'

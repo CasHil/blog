@@ -55,7 +55,7 @@ const CSS_VERSION = createHash('sha256').update(readFileSync(join(root, 'scripts
 
 interface Page { title: string, content: string, description?: string, path?: string, head?: string, band?: string }
 function page({ title, content, description = '', path = '/', head = '', band = '' }: Page) {
-  // Stryker disable next-line all: site.ts builds the whole site when imported, so no unit test reaches this line. Without it the quotes stay straight and lint/prose-check.mjs fails in CI.
+  // Stryker disable next-line all: site.ts builds the whole site when imported, so no unit test reaches this line. Without it the quotes stay straight and lint/prose-check.ts fails in CI.
   return smartQuotes(shell({ title, content, description, path, head, band }))
 }
 
@@ -339,7 +339,7 @@ function buildDeck(post: Post): Promise<{ ok: boolean, log: string }> {
       rmSync(tmp, { force: true })
       if (status === 0) {
         rmSync(join(target, '_redirects'), { force: true })
-        // Stryker disable next-line all: buildDeck runs Slidev, too slow for a unit test; without this call the deck has no <main> and lint/a11y-check.mjs fails in CI.
+        // Stryker disable next-line all: buildDeck runs Slidev, too slow for a unit test; without this call the deck has no <main> and lint/a11y-check.ts fails in CI.
         rewriteDeckIndex(target)
       }
       done({ ok: status === 0, log })
@@ -397,7 +397,7 @@ assets()
 home()
 reading()
 aiPage()
-// Stryker disable next-line all: site.ts builds the whole site when imported; without this line lint/a11y-check.mjs fails in CI (no 404.html).
+// Stryker disable next-line all: site.ts builds the whole site when imported; without this line lint/a11y-check.ts fails in CI (no 404.html).
 write(NOT_FOUND, page(notFound(config)))
 const vis = await buildArticleVis(posts, join(out, 'vis'))
 for (const p of posts) postPage(p, vis)

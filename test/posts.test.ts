@@ -58,7 +58,7 @@ test('the deck theme is the slidev-brand submodule', () => {
 })
 
 test('the site checks come from this repo\'s lint folder', () => {
-  assert.ok(existsSync(join(LINT, 'site-check.mjs')))
+  assert.ok(existsSync(join(LINT, 'site-check.ts')))
 })
 
 test('uncommitted lists a new file in porcelain form', () => {

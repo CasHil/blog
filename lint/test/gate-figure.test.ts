@@ -1,8 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { gateProblems } from '../gate-figure.mjs'
+import { gateProblems } from '../gate-figure.ts'
 
-const label = (text, x0, x1, y0 = 4, y1 = 16) => ({ text, x0, x1, y0, y1 })
+const label = (text: string, x0: number, x1: number, y0 = 4, y1 = 16) => ({ text, x0, x1, y0, y1 })
 const good = {
   gates: 'checks,human', gateX: '126,245', size: '350x240', clipped: '0',
   labels: JSON.stringify([label('tests', 80, 170), label('you', 234, 256), label('main', 322, 350)]),
@@ -28,7 +28,7 @@ test('the human gate before the checks fails', () => {
 })
 
 test('labels that overlap or leave the canvas fail, labels that touch do not', () => {
-  const labels = (...l) => ({ ...good, labels: JSON.stringify(l) })
+  const labels = (...l: ReturnType<typeof label>[]) => ({ ...good, labels: JSON.stringify(l) })
   assert.deepEqual(gateProblems('checks', labels(label('a', 0, 100), label('b', 99, 150))), ['checks mode: "a" overlaps "b"'])
   assert.deepEqual(gateProblems('checks', labels(label('a', 0, 100), label('b', 100, 150))), [])
   assert.deepEqual(gateProblems('checks', labels(label('a', 0, 100), label('b', 50, 150, 16, 30))), [])
