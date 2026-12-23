@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DRAFT_TAG, LATEST, MAZE, RACE, homeFigures, homeParts, ideaRow, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
+import { DRAFT_TAG, LATEST, MAZE, PAY, RACE, homeFigures, homeParts, ideaRow, mazeRoute, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -16,6 +16,11 @@ test('ideaRow without a figure, series or slides', () => {
 <div class="actions"><a class="button fill" href="/posts/p1/">Read the post</a></div>
 </div>
 </article>`)
+})
+
+test('the newest post says so on its date line, with a heading of its own', () => {
+  const row = ideaRow(post(1, { draft: true }), true)
+  assert.ok(row.includes('<p class="when">Latest post, <time datetime="2026-12-11">11 December 2026</time> <span class="draft-tag">Draft</span></p>\n<h2><a href="/posts/p1/">Post 1</a></h2>\n<p class="sub">'))
 })
 
 test('ideaRow with the gate figure, without its series or slides', () => {
@@ -55,6 +60,12 @@ test('the maze search counts the fewest steps, and an unreachable node is never 
   assert.deepEqual(searchSteps({ nodes: [0, 0, 0, 0, 0], edges: [[0, 1], [2, 1], [0, 2], [2, 3]] }), [0, 1, 1, 2, Infinity])
 })
 
+test('the route to the answer goes one step at a time, along edges', () => {
+  const route = mazeRoute(MAZE)
+  assert.deepEqual(route, [0, 1, 4, 8, 12, 15])
+  assert.ok(route.slice(1).every((n, i) => MAZE.edges.some((e) => e.includes(n) && e.includes(route[i]))))
+})
+
 test('in the maze the answer is found last, after every other place', () => {
   const steps = searchSteps(MAZE)
   const goal = steps.pop()
@@ -66,11 +77,12 @@ test('the maze figure has both ways, a finished question first, and the script a
   const fig = homeFigures.maze(post(6))
   assert.ok(fig.startsWith('<figure class="maze-fig" data-mode="ask" aria-labelledby="maze-cap-p6">'))
   assert.equal(fig.match(/aria-pressed="true"/g)?.length, 1)
-  assert.ok(fig.includes('data-note="You have the answer." aria-pressed="true">Ask for the answer</button>'))
-  assert.ok(fig.includes('<path class="maze-edge" data-step="1" d="M30 130L110 75"/>'))
+  assert.ok(fig.includes('data-note="You have the answer, but you don’t know how to get there." aria-pressed="true">Ask AI</button>'))
+  assert.ok(fig.includes('<path class="maze-edge on-route" data-step="1" d="M30 130L110 75"/>'))
   assert.ok(fig.includes('<circle class="maze-node maze-start" data-step="0" cx="30" cy="130" r="17"/><circle class="maze-node" data-step="1" cx="110" cy="75" r="10"/>'))
   assert.ok(fig.includes('<circle class="maze-node maze-goal" data-step="5" cx="450" cy="130" r="17"/>'))
-  assert.equal(fig.match(/class="maze-edge"/g)?.length, MAZE.edges.length)
+  assert.equal(fig.split('class="maze-edge').length - 1, MAZE.edges.length)
+  assert.equal(fig.split('class="maze-edge on-route"').length - 1, 5)
   assert.ok(fig.includes('<figcaption id="maze-cap-p6">'))
   assert.doesNotMatch(fig, /<HTMLElement>|: number/)
 })
@@ -82,7 +94,15 @@ test('the race shows the ratios the Olaf post states with their sources', async 
   for (const r of RACE) assert.ok(text.includes(raceRatio(r)), `the post doesn't state ${raceRatio(r)}`)
 })
 
-test('the home page shows the latest three posts and leaves the rest as older', () => {
+test('the tea shop figure is finished without JavaScript: the test passed, you could not pay', () => {
+  const fig = homeFigures.pay(post(6))
+  assert.ok(fig.startsWith('<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-p6">\n<div class="fig-modes" role="group" aria-label="Which version of the shop"><button type="button" data-mode="old" aria-pressed="false">Old shop</button><button type="button" data-mode="new" aria-pressed="true">With a glow</button></div>\n<div class="pay-shop" aria-hidden="true">'))
+  assert.deepEqual(PAY.map((p) => [p.old[0], p.new[0]]), [['✓', '✓'], ['✓', '✕']])
+  assert.ok(fig.includes('<p class="pay-row"><span>Its test</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p>\n<p class="pay-row"><span>You</span> <b data-old="✓ Paid" data-new="✕ Nothing happens">✕ Nothing happens</b></p>\n<figcaption id="pay-cap-p6">'))
+  assert.doesNotMatch(fig, /<HTMLElement>|: string/)
+})
+
+test('the home page has the latest post in the band, the next two below it, and leaves the rest as older', () => {
   assert.equal(LATEST, 3)
   const posts = [1, 2, 3, 4, 5].map((n) => post(n))
   const { older, band, featured } = homeParts(posts, config)
@@ -92,23 +112,25 @@ test('the home page shows the latest three posts and leaves the rest as older', 
 <h1 id="hero-title">Hook &amp; more</h1>
 <p class="lead">The &lt;line&gt;.</p>
 </div>
+${ideaRow(posts[0], true)}
 </section>`)
-  assert.equal(featured, `<section class="latest" aria-labelledby="latest">
-<h2 id="latest">Latest posts</h2>
-${posts.slice(0, 3).map((p) => ideaRow(p)).join('\n')}
+  assert.equal(featured, `<section class="latest" aria-labelledby="more">
+<h2 id="more">More posts</h2>
+${posts.slice(1, 3).map((p) => ideaRow(p)).join('\n')}
 </section>`)
 })
 
-test('one post says "Latest post"', () => {
-  const { older, featured } = homeParts([post(1)], config)
+test('one post: it is in the band and nothing follows', () => {
+  const { older, band, featured } = homeParts([post(1)], config)
   assert.deepEqual(older, [])
-  assert.ok(featured.includes('<h2 id="latest">Latest post</h2>'))
+  assert.ok(band.includes(ideaRow(post(1), true)))
+  assert.equal(featured, '')
 })
 
 test('no posts: a line that the first is coming', () => {
   const { band, featured } = homeParts([], config)
-  assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n</div>'))
-  assert.equal(featured, '<p class="under">The first post is on its way.</p>')
+  assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n</div>\n<p class="under">The first post is on its way.</p>\n</section>'))
+  assert.equal(featured, '')
 })
 
 test('the hook has no decoration above or under the headline', async () => {

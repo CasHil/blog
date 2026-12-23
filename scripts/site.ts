@@ -6,7 +6,7 @@
 //   node scripts/site.ts --fresh     ignore the deck cache
 // Pages: / (posts and the latest reading), /posts/<slug>/ (the article, its deck and its
 // numbered sources), /slides/<slug>/ (the deck), /series/<key>/ (the posts of one series in
-// site.json), /reading/ (the reading list), /ai/ (the AI labels, after 0rwx.com), /feed.xml.
+// site.json), /reading/ (the books and articles, reading.ts), /ai/ (the AI labels, after 0rwx.com), /feed.xml.
 // The source rules (posts.ts) run first; the build stops when one fails.
 import { spawn } from 'node:child_process'
 import { createHash, type Hash } from 'node:crypto'
@@ -17,10 +17,11 @@ import MarkdownIt from 'markdown-it'
 import { CITE, THEME, VIS, checkAll, parseVis, root, type Post, type SiteConfig } from './posts.ts'
 import { buildArticleVis } from './article-build.ts'
 import { rewriteDeckIndex } from './deck-page.ts'
-import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.ts'
+import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection } from './sources-list.ts'
 import { DECK_INPUTS, publicSlides } from './deck-public.ts'
 import { homeParts, postRow } from './home.ts'
-import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.ts'
+import { readingContent } from './reading.ts'
+import { NOT_FOUND, SKIP_LINK, fontPreloads, linkPreview, notFound } from './shell.ts'
 import { smartQuotes } from './prose.ts'
 import { terms } from './glossary.ts'
 import { cardScript, glossaryCards } from './glossary-html.ts'
@@ -42,7 +43,7 @@ const fresh = args.includes('--fresh')
 
 const posix = (p: string) => p.split(sep).join('/')
 
-const { posts: allPosts, list, errors } = checkAll()
+const { posts: allPosts, list, books, errors } = checkAll()
 if (errors.length) {
   console.error(`source check failed:\n  ${errors.join('\n  ')}`)
   process.exit(1)
@@ -53,13 +54,13 @@ const posts = allPosts.filter((p) => withDrafts || !p.draft)
 
 const CSS_VERSION = createHash('sha256').update(readFileSync(join(root, 'scripts', 'site.css'))).digest('hex').slice(0, 8)
 
-interface Page { title: string, content: string, description?: string, path?: string, head?: string, band?: string }
-function page({ title, content, description = '', path = '/', head = '', band = '' }: Page) {
+interface Page { title: string, content: string, description?: string, path?: string, head?: string, band?: string, image?: string }
+function page({ title, content, description = '', path = '/', head = '', band = '', image = '' }: Page) {
   // Stryker disable next-line all: site.ts builds the whole site when imported, so no unit test reaches this line. Without it the quotes stay straight and lint/prose-check.ts fails in CI.
-  return smartQuotes(shell({ title, content, description, path, head, band }))
+  return smartQuotes(shell({ title, content, description, path, head, band, image }))
 }
 
-function shell({ title, content, description, path, head, band }: Required<Page>) {
+function shell({ title, content, description, path, head, band, image }: Required<Page>) {
   // Stryker disable next-line all: site.ts builds the whole site when imported; the header itself is tested in test/menu.test.ts, and lint/menu-check.ts fails on every page without it.
   const header = siteHeader({ title: config.title, portfolio: config.portfolio, path })
   return `<!doctype html>
@@ -69,6 +70,7 @@ function shell({ title, content, description, path, head, band }: Required<Page>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<link rel="canonical" href="${config.domain}${path}">
+${linkPreview({ title: title.replace(` · ${config.title}`, ''), description, url: `${config.domain}${path}`, image: image && `${config.domain}${image}` })}
 <link rel="alternate" type="application/atom+xml" title="${esc(config.title)}" href="/feed.xml">
 ${fontPreloads(path)}
 <link rel="stylesheet" href="/site.css?v=${CSS_VERSION}">
@@ -128,6 +130,15 @@ function visFigures(post: Post, body: string) {
   return { body: out, figures: count }
 }
 
+// The post's picture for link previews, copied next to its page. Empty when it has none.
+function shareImage({ map, slug }: Post) {
+  const file = join(map, 'share.png')
+  if (!existsSync(file)) return ''
+  mkdirSync(join(out, 'posts', slug), { recursive: true })
+  copyFileSync(file, join(out, 'posts', slug, 'share.png'))
+  return `/posts/${slug}/share.png`
+}
+
 function postPage(post: Post, vis: Awaited<ReturnType<typeof buildArticleVis>>) {
   const figs = visFigures(post, post.body)
   const { body, order } = cite(post, figs.body)
@@ -155,6 +166,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
     description: post.summary,
     path: `/posts/${post.slug}/`,
     head,
+    image: shareImage(post),
     content: `${post.draft ? '<p class="draft">Draft: not published yet.</p>\n' : ''}<section class="intro-panel">
 <p class="meta"><time datetime="${post.date}">${longDate(post.date)}</time>${post.series ? ` · <a href="/series/${post.series}/">${esc(config.series[post.series].title)}</a>` : ''}</p>
 <h1>${esc(post.title)}</h1>
@@ -220,30 +232,16 @@ ${list.slice(0, 5).map((r) => readingRow({ ...r, note: '' })).join('\n')}
   }))
 }
 
-// The reading list grouped by category (categories.reading in site.json, in that order),
-// newest first within each group.
-function readingGroups() {
-  const cats = config.categories.reading
-  const groups = Object.keys(cats).map((c) => ({ c, items: list.filter((r) => r.category === c) })).filter((g) => g.items.length)
-  return `${topicIndex(groups, cats)}
-${groups.map((g) => `<section class="block rl-group" id="${g.c}">
-<h2>${esc(cats[g.c])}</h2>
-<ul class="list reading">
-${g.items.map(readingRow).join('\n')}
-</ul>
-</section>`).join('\n')}`
-}
-
 function reading() {
   write('/reading/', page({
     title: `Reading list · ${config.title}`,
-    description: 'Articles and talks worth reading, mostly about building software with AI agents.',
+    description: 'Books about building software, and articles worth reading, mostly about AI agents.',
     path: '/reading/',
     content: `<section class="intro-panel">
 <h1>Reading list</h1>
-<p class="lead">Articles and talks I found worth reading, mostly about building software with AI agents.</p>
+<p class="lead">Books about building software, and articles I found worth reading, mostly about AI agents.</p>
 </section>
-${readingGroups()}`,
+${readingContent(books, list, config.categories.reading)}`,
   }))
 }
 
