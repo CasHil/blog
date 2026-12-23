@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
+import { useClickTimeline } from '../visuals'
 import beforeMp4 from '../proof/before.mp4?url'
 import beforeWebm from '../proof/before.webm?url'
 import beforeStart from '../proof/before-start.webp?url'
@@ -18,6 +19,7 @@ const takes = [
 const { $clicks, $renderContext } = useSlideContext()
 const root = ref<HTMLElement | null>(null)
 const finished = ref($clicks.value > 0)
+useClickTimeline(root, ({ step }) => step(() => {}))
 const clips = () => [...(root.value?.querySelectorAll('video') ?? [])]
 
 watch(() => $clicks.value, async (step) => {
@@ -45,7 +47,7 @@ watch(() => $clicks.value, async (step) => {
       <div class="takes">
         <div v-for="t in takes" :key="t.id" class="take">
           <p class="head">{{ t.head }}</p>
-          <video :poster="finished ? t.end : t.start" :aria-label="t.alt" role="img" width="390" height="904" muted playsinline preload="none">
+          <video :poster="finished ? t.end : t.start" :aria-label="t.alt" width="390" height="904" muted playsinline preload="none">
             <source :src="t.webm" type="video/webm">
             <source :src="t.mp4" type="video/mp4">
           </video>
@@ -68,7 +70,7 @@ watch(() => $clicks.value, async (step) => {
 .caution { padding: 4px 18px; border-left: 5px solid #cf222e; }
 .label { color: #cf222e; font-weight: 600; }
 .takes { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid #d1d9e0; }
-.take { min-width: 0; padding: 12px; text-align: center; }
+.take { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; padding: 12px; text-align: center; }
 .take + .take { border-left: 1.5px solid #d1d9e0; }
 .head { padding-bottom: 12px; font-weight: 600; }
 .take video { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; border: 1px solid #d1d9e0; }
