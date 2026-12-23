@@ -5,8 +5,8 @@
 // checked in a browser by lint/menu-check.mjs.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { root } from './posts.mjs'
-import { esc } from './sources-list.mjs'
+import { root } from './posts.ts'
+import { esc } from './sources-list.ts'
 
 // Every page shows which section it belongs to (NN/g: "where am I?"): posts and series pages
 // under Posts, the reading list under Reading list.

@@ -1,5 +1,5 @@
 // Read posts, their sources and the reading list; check the source rules.
-// Used by check.mjs (the rules only) and site.mjs (the rules, then the pages).
+// Used by check.ts (the rules only) and site.mjs (the rules, then the pages).
 //
 // A post is a folder posts/<slug>/ with:
 //   post.md       frontmatter (title, summary, date, draft, series, ai, tags, figure) and the article in Markdown.
@@ -25,20 +25,51 @@
 //   :::
 import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { glossaryErrors } from './glossary.ts'
+import { load } from 'js-yaml'
+import { glossaryErrors, type Entries } from './glossary.ts'
 import { slideText, smartText, wordProblems } from './prose.ts'
-import { checkSlides } from './slide-claims.mjs'
-import { figureValues, mixedSpeeds, underivable } from './vis-numbers.mjs'
+import { checkSlides } from './slide-claims.ts'
+import { figureValues, mixedSpeeds, underivable } from './vis-numbers.ts'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const THEME = join(root, 'slidev-brand', 'theme')
 export const LINT = join(root, 'lint')
 export const uncommitted = (dir = root) => spawnSync('git', ['status', '--porcelain'], { cwd: dir, encoding: 'utf8' }).stdout.trim()
-const require = createRequire(join(root, 'package.json'))
-const yaml = require('js-yaml')
+
+// site.json.
+export interface SiteConfig {
+  title: string, domain: string, author: string, portfolio: string
+  hero: { title: string, lead: string }
+  licence: { name: string, url: string }
+  series: Record<string, { title: string, description: string }>
+  ai: { about: string, levels: Record<string, { label: string, means: string }> }
+  categories: { sources: Record<string, string>, reading: Record<string, string> }
+  cloudflare: { project: string }
+}
+
+// The YAML files are written by hand, so any field can be missing: checkPost and
+// checkReadingList say which.
+export interface Source {
+  author?: string, title?: string, category?: string, url?: string, where?: string
+  published?: string, accessed?: string, via?: string, note?: string, weak?: unknown
+}
+export interface ReadingItem {
+  title?: string, author?: string, category?: string, url?: string, published?: string, added?: string, tags?: string[], note?: string
+}
+interface Frontmatter {
+  title?: string, summary?: string, date?: unknown, draft?: unknown, series?: string, ai?: string | number, tags?: string[], figure?: string
+}
+export interface Post {
+  slug: string, map: string, body: string, offset: number
+  title: string, summary: string, date: string, ai: string | null, series: string | null
+  draft?: boolean, deck?: boolean, tags?: string[], figure?: string
+  sources: Record<string, Source>, glossary?: Entries
+}
+export interface Vis {
+  name: string, steps: number, props: Record<string, unknown>, labels: string[], caption: string, numbers: number[], buttons: string
+}
 
 export const CITE = /\[@([\w-]+(?:\s*;\s*@[\w-]+)*)\]/g
 export const VIS = /^::: vis (\w+)(?: (\d+))?\n([\s\S]*?)^:::$/gm
@@ -46,8 +77,8 @@ export const VIS = /^::: vis (\w+)(?: (\d+))?\n([\s\S]*?)^:::$/gm
 // What is wrong with a parsed ::: vis block. A figure has no buttons unless it says what stepping
 // adds (Casper, 22 December 2026). Without them it plays by itself, so a step line would never be
 // seen: what it shows belongs in the caption.
-export function visErrors(vis) {
-  const errors = []
+export function visErrors(vis: Omit<Vis, 'numbers'>) {
+  const errors: string[] = []
   if (!vis.caption) errors.push(`figure ${vis.name} needs a caption`)
   if (!vis.buttons && vis.labels.length) errors.push(`figure ${vis.name} plays by itself, so it shows no step line: say it in the caption and remove the step: lines, or add buttons: with what the reader learns from stepping`)
   if (vis.buttons && (vis.steps < 2 || !vis.labels.length)) errors.push(`figure ${vis.name} has buttons, so it needs at least two steps and a step line for each`)
@@ -56,8 +87,8 @@ export function visErrors(vis) {
 }
 
 // The fields of a ::: vis block: { name, steps, props, labels, caption, numbers, buttons }.
-export function parseVis(name, steps, inner) {
-  const vis = { name, steps: Number(steps ?? 0), props: {}, labels: [], caption: '', numbers: [], buttons: '' }
+export function parseVis(name: string, steps: string | undefined, inner: string) {
+  const vis: Vis = { name, steps: Number(steps ?? 0), props: {}, labels: [], caption: '', numbers: [], buttons: '' }
   for (const line of inner.split('\n')) {
     const m = line.match(/^(props|step|caption|numbers|buttons):\s*(.*)/)
     if (!m) continue
@@ -69,21 +100,21 @@ export function parseVis(name, steps, inner) {
   }
   return vis
 }
-const keysIn = (group) => group.split(';').map((k) => k.trim().replace(/^@/, ''))
+const keysIn = (group: string) => group.split(';').map((k) => k.trim().replace(/^@/, ''))
 
-function splitFrontmatter(text, file) {
+function splitFrontmatter(text: string, file: string) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
   if (!m) throw new Error(`${file}: no frontmatter`)
-  return { meta: yaml.load(m[1]) ?? {}, body: m[2], offset: m[1].split('\n').length + 2 }
+  return { meta: (load(m[1]) ?? {}) as Frontmatter, body: m[2], offset: m[1].split('\n').length + 2 }
 }
 
-export const readIfThere = (file) => (existsSync(file) ? readFileSync(file, 'utf8') : '')
+export const readIfThere = (file: string) => (existsSync(file) ? readFileSync(file, 'utf8') : '')
 
-const readYaml = (file) => yaml.load(readIfThere(file)) ?? {}
+const readYaml = (file: string) => load(readIfThere(file)) ?? {}
 
-const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ''))
+const isoDate = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ''))
 
-export function readPosts() {
+export function readPosts(): Post[] {
   const dir = join(root, 'posts')
   return readdirSync(dir)
     .filter((slug) => statSync(join(dir, slug)).isDirectory() && existsSync(join(dir, slug, 'post.md')))
@@ -91,12 +122,12 @@ export function readPosts() {
       const map = join(dir, slug)
       const file = join(map, 'post.md')
       const { meta, body, offset } = splitFrontmatter(readFileSync(file, 'utf8'), file)
-      const sources = readYaml(join(map, 'sources.yaml'))
-      for (const s of Object.values(sources)) for (const k of ['published', 'accessed']) if (s?.[k] != null) s[k] = isoDate(s[k])
+      const sources = readYaml(join(map, 'sources.yaml')) as Post['sources']
+      for (const s of Object.values(sources)) for (const k of ['published', 'accessed'] as const) if (s?.[k] != null) s[k] = isoDate(s[k])
       return {
-        slug, map, file, body, offset, sources,
-        glossary: readYaml(join(map, 'glossary.yaml')),
-        title: meta.title, summary: meta.summary, date: isoDate(meta.date),
+        slug, map, body, offset, sources,
+        glossary: readYaml(join(map, 'glossary.yaml')) as Entries,
+        title: meta.title ?? '', summary: meta.summary ?? '', date: isoDate(meta.date),
         draft: meta.draft === true, series: meta.series ?? null, tags: meta.tags ?? [],
         figure: meta.figure,
         ai: meta.ai == null ? null : String(meta.ai).toUpperCase(),
@@ -111,15 +142,15 @@ export function readPosts() {
 export const HOME_FIGURES = ['gate', 'race']
 
 export function readReadingList() {
-  const list = yaml.load(readFileSync(join(root, 'reading-list.yaml'), 'utf8')) ?? []
-  for (const r of list) for (const k of ['published', 'added']) if (r[k] != null) r[k] = isoDate(r[k])
+  const list = (load(readFileSync(join(root, 'reading-list.yaml'), 'utf8')) ?? []) as ReadingItem[]
+  for (const r of list) for (const k of ['published', 'added'] as const) if (r[k] != null) r[k] = isoDate(r[k])
   return list
 }
 
 // Blocks of Markdown separated by blank lines, outside code fences, with their first line number.
-function blocks(body) {
-  const out = []
-  let cur = null
+function blocks(body: string) {
+  const out: { line: number, text: string }[] = []
+  let cur: { line: number, text: string } | null = null
   let fence = false
   body.split('\n').forEach((line, i) => {
     if (/^\s*```/.test(line)) fence = !fence
@@ -138,8 +169,8 @@ const FIGURE_LINES = /^(::: vis|props:) .*/gm
 
 // The weak-source rule: the text before each citation is the claim that citation backs. A
 // claim with a number must cite at least one source that isn't weak.
-export function weakClaims(text, sources) {
-  const out = []
+export function weakClaims(text: string, sources: Post['sources']) {
+  const out: { claim: string, keys: string[] }[] = []
   let from = 0
   for (const m of text.matchAll(CITE)) {
     const claim = text.slice(from, m.index).replace(/^\s*\d+\.\s/gm, '')
@@ -150,20 +181,20 @@ export function weakClaims(text, sources) {
   return out
 }
 
-const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
+const config: SiteConfig = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 
-export function checkPost(post) {
-  const errors = []
-  const where = (line) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
+export function checkPost(post: Post) {
+  const errors: string[] = []
+  const where = (line?: number) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
   if (post.series && !config.series?.[post.series]) errors.push(`${where()}: series ${post.series} is not in site.json`)
-  for (const k of ['title', 'summary', 'date']) if (!post[k]) errors.push(`${where()}: frontmatter needs ${k}`)
-  if (!post.figure && !post.draft) errors.push(`${where()}: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.mjs), add it to HOME_FIGURES in scripts/posts.mjs and name it here`)
-  if (post.figure && !HOME_FIGURES.includes(post.figure)) errors.push(`${where()}: figure must be a home page figure (HOME_FIGURES in scripts/posts.mjs, drawn by scripts/home.mjs)`)
+  for (const k of ['title', 'summary', 'date'] as const) if (!post[k]) errors.push(`${where()}: frontmatter needs ${k}`)
+  if (!post.figure && !post.draft) errors.push(`${where()}: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.mjs), add it to HOME_FIGURES in scripts/posts.ts and name it here`)
+  if (post.figure && !HOME_FIGURES.includes(post.figure)) errors.push(`${where()}: figure must be a home page figure (HOME_FIGURES in scripts/posts.ts, drawn by scripts/home.mjs)`)
   const levels = Object.keys(config.ai?.levels ?? {})
-  if (!levels.includes(post.ai)) errors.push(`${where()}: frontmatter needs ai, one of ${levels.join(', ')} (see site.json ai.levels)`)
+  if (!levels.includes(post.ai ?? '')) errors.push(`${where()}: frontmatter needs ai, one of ${levels.join(', ')} (see site.json ai.levels)`)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) errors.push(`${where()}: date must be YYYY-MM-DD`)
 
-  const used = new Set()
+  const used = new Set<string>()
   for (const b of blocks(post.body)) {
     const text = b.text.replace(/`[^`]*`/g, '')
     const cites = [...text.matchAll(CITE)].flatMap((m) => keysIn(m[1]))
@@ -200,7 +231,7 @@ export function checkPost(post) {
     if (!used.has(k) && !Object.values(post.sources).some((o) => o?.via === k)) errors.push(`${at}: never cited`)
     if (!s?.author || !s?.title) errors.push(`${at}: needs author and title`)
     if (!s?.url && !s?.where) errors.push(`${at}: needs url or where`)
-    if (!config.categories?.sources?.[s?.category]) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.sources ?? {}).join(', ')}`)
+    if (!config.categories?.sources?.[s?.category ?? '']) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.sources ?? {}).join(', ')}`)
     if (s?.url && !/^https:\/\//.test(s.url)) errors.push(`${at}: url must start with https://`)
     if (s?.url && !s?.accessed) errors.push(`${at}: needs accessed (the date the claim was checked)`)
     if (s?.weak != null && typeof s.weak !== 'boolean') errors.push(`${at}: weak must be true or false`)
@@ -211,13 +242,13 @@ export function checkPost(post) {
   return errors
 }
 
-export function checkReadingList(list) {
-  const errors = []
+export function checkReadingList(list: (ReadingItem | null)[]) {
+  const errors: string[] = []
   list.forEach((r, i) => {
     const at = `reading-list.yaml item ${i + 1}${r?.title ? ` (${r.title})` : ''}`
-    for (const k of ['title', 'author', 'url', 'added']) if (!r?.[k]) errors.push(`${at}: needs ${k}`)
+    for (const k of ['title', 'author', 'url', 'added'] as const) if (!r?.[k]) errors.push(`${at}: needs ${k}`)
     if (r?.url && !/^https:\/\//.test(r.url)) errors.push(`${at}: url must start with https://`)
-    if (!config.categories?.reading?.[r?.category]) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.reading ?? {}).join(', ')}`)
+    if (!config.categories?.reading?.[r?.category ?? '']) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.reading ?? {}).join(', ')}`)
   })
   return errors
 }

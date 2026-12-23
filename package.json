@@ -4,8 +4,8 @@
   "type": "module",
   "description": "blog.cashil.dev: posts with sources for every claim, Slidev decks where a post has one, series, and a reading list.",
   "scripts": {
-    "dev": "node scripts/deck.mjs",
-    "check": "node scripts/check.mjs",
+    "dev": "node scripts/deck.ts",
+    "check": "node scripts/check.ts",
     "test": "node --test \"test/**/*.test.{mjs,ts,mts}\"",
     "site": "node scripts/site.mjs",
     "deploy": "node scripts/publish.mjs"

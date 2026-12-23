@@ -3,13 +3,16 @@ import { test } from 'node:test'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { checkSlides, claimsIn, componentText, slideText, splitSlides } from '../scripts/slide-claims.mjs'
-import { checkPost } from '../scripts/posts.mjs'
+import { checkSlides, claimsIn, componentText, slideText, splitSlides } from '../scripts/slide-claims.ts'
+import { checkPost } from '../scripts/posts.ts'
 
-const texts = (text) => claimsIn(text).map((c) => c.text)
+const texts = (text: string) => claimsIn(text).map((c) => c.text)
 const HOW = 'which post.md doesn\'t say: add it to the post with its source, cut it from the slide, or mark a made-up example with "illustration: <why>" in the slide\'s frontmatter'
 
-function withDir(fn) {
+// How the post must say the first claim in a text.
+const pattern = (text: string) => claimsIn(text)[0].find ?? assert.fail(`no pattern for ${text}`)
+
+function withDir(fn: (dir: string) => void) {
   const dir = mkdtempSync(join(tmpdir(), 'deck-'))
   try {
     mkdirSync(join(dir, 'components'))
@@ -54,19 +57,19 @@ test('claimsIn skips the 1× baseline, short quotes, function words, numbers ins
 })
 
 test('a multiple matches the post as N×, Nx, N times or the percentage it adds', () => {
-  const [m] = claimsIn('1.56×')
-  for (const ok of ['1.56× longer', '1.56x', '1.56 times', '56% longer', '56 % more']) assert.ok(m.find.test(ok), ok)
-  for (const no of ['11.56×', '0.1.56x', '1.5×', '156%', '1.56 hours', '1.56xl', '156 times']) assert.ok(!m.find.test(no), no)
+  const m = pattern('1.56×')
+  for (const ok of ['1.56× longer', '1.56x', '1.56 times', '56% longer', '56 % more']) assert.ok(m.test(ok), ok)
+  for (const no of ['11.56×', '0.1.56x', '1.5×', '156%', '1.56 hours', '1.56xl', '156 times']) assert.ok(!m.test(no), no)
 })
 
 test('a percentage, money and a count match only the same number in the post', () => {
-  const [p] = claimsIn('5.5%')
-  assert.ok(p.find.test('rose 5.5 %') && !p.find.test('15.5%') && !p.find.test('5x5%') && !p.find.test('1.5.5%'))
-  const [money] = claimsIn('$1.50')
-  assert.ok(money.find.test('costs $1.50') && !money.find.test('costs $1x50'))
-  const [count] = claimsIn('1,420 lines')
-  assert.ok(count.find.test('from 1,420 to 111'))
-  for (const no of ['11,420', '1,4200', '1,420%', '1,420×', '1,420 x', '1,420x', '2.1,420', '1x420']) assert.ok(!count.find.test(no), no)
+  const p = pattern('5.5%')
+  assert.ok(p.test('rose 5.5 %') && !p.test('15.5%') && !p.test('5x5%') && !p.test('1.5.5%'))
+  const money = pattern('$1.50')
+  assert.ok(money.test('costs $1.50') && !money.test('costs $1x50'))
+  const count = pattern('1,420 lines')
+  assert.ok(count.test('from 1,420 to 111'))
+  for (const no of ['11,420', '1,4200', '1,420%', '1,420×', '1,420 x', '1,420x', '2.1,420', '1x420']) assert.ok(!count.test(no), no)
 })
 
 test('a quote with an ellipsis matches when each part is in the post, whatever its case and closing marks', () => {

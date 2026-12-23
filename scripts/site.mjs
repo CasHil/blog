@@ -7,17 +7,17 @@
 // Pages: / (posts and the latest reading), /posts/<slug>/ (the article, its deck and its
 // numbered sources), /slides/<slug>/ (the deck), /series/<key>/ (the posts of one series in
 // site.json), /reading/ (the reading list), /ai/ (the AI labels, after 0rwx.com), /feed.xml.
-// The source rules (posts.mjs) run first; the build stops when one fails.
+// The source rules (posts.ts) run first; the build stops when one fails.
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, relative, sep } from 'node:path'
-import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.mjs'
-import { buildArticleVis } from './article-build.mjs'
+import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.ts'
+import { buildArticleVis } from './article-build.ts'
 import { rewriteDeckIndex } from './deck-page.ts'
-import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.mjs'
-import { DECK_INPUTS, publicSlides } from './deck-public.mjs'
+import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.ts'
+import { DECK_INPUTS, publicSlides } from './deck-public.ts'
 import { homeParts, postRow } from './home.mjs'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.ts'
 import { smartQuotes } from './prose.ts'
@@ -32,7 +32,7 @@ const out = join(root, 'dist', 'site')
 const cacheFile = join(root, 'dist', 'deck-cache.json')
 const theme = THEME
 // What the decks depend on besides their post and the theme: the deck build and its public
-// settings (scripts/deck-public.mjs). A change to them rebuilds every deck.
+// settings (scripts/deck-public.ts). A change to them rebuilds every deck.
 const DECK_VERSION = DECK_INPUTS
 
 const args = process.argv.slice(2)
