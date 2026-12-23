@@ -309,7 +309,7 @@ function assets() {
 // ---------- decks ----------
 
 function hashDir(dir, h) {
-  for (const name of readdirSync(dir).sort()) {
+  for (const name of readdirSync(dir).toSorted()) {
     if (['node_modules', '.slidev', '.site-slides.md', 'dist'].includes(name)) continue
     const p = join(dir, name)
     if (statSync(p).isDirectory()) hashDir(p, h)
