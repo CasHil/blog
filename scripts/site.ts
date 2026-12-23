@@ -1,33 +1,33 @@
 #!/usr/bin/env node
-// Build blog.cashil.dev into dist/site/ (deploy with scripts/publish.mjs).
-//   node scripts/site.mjs             published posts only (drafts left out)
-//   node scripts/site.mjs --drafts    drafts too, each with a banner (for a preview)
-//   node scripts/site.mjs --no-decks  skip the Slidev builds (quick look at the pages)
-//   node scripts/site.mjs --fresh     ignore the deck cache
+// Build blog.cashil.dev into dist/site/ (deploy with scripts/publish.ts).
+//   node scripts/site.ts             published posts only (drafts left out)
+//   node scripts/site.ts --drafts    drafts too, each with a banner (for a preview)
+//   node scripts/site.ts --no-decks  skip the Slidev builds (quick look at the pages)
+//   node scripts/site.ts --fresh     ignore the deck cache
 // Pages: / (posts and the latest reading), /posts/<slug>/ (the article, its deck and its
 // numbered sources), /slides/<slug>/ (the deck), /series/<key>/ (the posts of one series in
 // site.json), /reading/ (the reading list), /ai/ (the AI labels, after 0rwx.com), /feed.xml.
 // The source rules (posts.ts) run first; the build stops when one fails.
 import { spawn } from 'node:child_process'
-import { createHash } from 'node:crypto'
+import { createHash, type Hash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, relative, sep } from 'node:path'
-import { CITE, THEME, VIS, checkAll, parseVis, root } from './posts.ts'
+import MarkdownIt from 'markdown-it'
+import { CITE, THEME, VIS, checkAll, parseVis, root, type Post, type SiteConfig } from './posts.ts'
 import { buildArticleVis } from './article-build.ts'
 import { rewriteDeckIndex } from './deck-page.ts'
 import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection, topicIndex } from './sources-list.ts'
 import { DECK_INPUTS, publicSlides } from './deck-public.ts'
-import { homeParts, postRow } from './home.mjs'
+import { homeParts, postRow } from './home.ts'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from './shell.ts'
 import { smartQuotes } from './prose.ts'
 import { terms } from './glossary.ts'
 import { cardScript, glossaryCards } from './glossary-html.ts'
-import { siteHeader } from './menu.mjs'
+import { siteHeader } from './menu.ts'
 
 const require = createRequire(join(root, 'package.json'))
-const MarkdownIt = require('markdown-it')
-const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
+const config: SiteConfig = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 const out = join(root, 'dist', 'site')
 const cacheFile = join(root, 'dist', 'deck-cache.json')
 const theme = THEME
@@ -40,7 +40,7 @@ const withDrafts = args.includes('--drafts')
 const noDecks = args.includes('--no-decks')
 const fresh = args.includes('--fresh')
 
-const posix = (p) => p.split(sep).join('/')
+const posix = (p: string) => p.split(sep).join('/')
 
 const { posts: allPosts, list, errors } = checkAll()
 if (errors.length) {
@@ -53,13 +53,14 @@ const posts = allPosts.filter((p) => withDrafts || !p.draft)
 
 const CSS_VERSION = createHash('sha256').update(readFileSync(join(root, 'scripts', 'site.css'))).digest('hex').slice(0, 8)
 
-function page({ title, content, description = '', path = '/', head = '', band = '' }) {
-  // Stryker disable next-line all: site.mjs builds the whole site when imported, so no unit test reaches this line. Without it the quotes stay straight and lint/prose-check.mjs fails in CI.
+interface Page { title: string, content: string, description?: string, path?: string, head?: string, band?: string }
+function page({ title, content, description = '', path = '/', head = '', band = '' }: Page) {
+  // Stryker disable next-line all: site.ts builds the whole site when imported, so no unit test reaches this line. Without it the quotes stay straight and lint/prose-check.mjs fails in CI.
   return smartQuotes(shell({ title, content, description, path, head, band }))
 }
 
-function shell({ title, content, description, path, head, band }) {
-  // Stryker disable next-line all: site.mjs builds the whole site when imported; the header itself is tested in test/menu.test.mjs, and lint/menu-check.mjs fails on every page without it.
+function shell({ title, content, description, path, head, band }: Required<Page>) {
+  // Stryker disable next-line all: site.ts builds the whole site when imported; the header itself is tested in test/menu.test.ts, and lint/menu-check.mjs fails on every page without it.
   const header = siteHeader({ title: config.title, portfolio: config.portfolio, path })
   return `<!doctype html>
 <html lang="en">
@@ -86,7 +87,7 @@ ${content}
 `
 }
 
-function write(sitePath, html) {
+function write(sitePath: string, html: string) {
   const file = join(out, ...sitePath.split('/').filter(Boolean), sitePath.endsWith('/') ? 'index.html' : '')
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, html)
@@ -97,14 +98,14 @@ function write(sitePath, html) {
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
 const linkOpen = md.renderer.rules.link_open ?? ((t, i, o, e, s) => s.renderToken(t, i, o))
 md.renderer.rules.link_open = (tokens, i, o, env, self) => {
-  if (/^https?:/.test(tokens[i].attrGet('href'))) tokens[i].attrSet('rel', 'noopener')
+  if (/^https?:/.test(tokens[i].attrGet('href') ?? '')) tokens[i].attrSet('rel', 'noopener')
   return linkOpen(tokens, i, o, env, self)
 }
 md.renderer.rules.html_block = (t, i) => t[i].content.replace(/<!--[\s\S]*?-->\n?/g, '')
 // Headings get an id from their text, so the contents can link to them.
-const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 md.renderer.rules.heading_open = (tokens, i, o, env, self) => {
-  const text = tokens[i + 1].children.filter((c) => c.type === 'text' || c.type === 'code_inline').map((c) => c.content).join('')
+  const text = (tokens[i + 1].children ?? []).filter((c) => c.type === 'text' || c.type === 'code_inline').map((c) => c.content).join('')
   const id = slugify(text)
   tokens[i].attrSet('id', id)
   if (tokens[i].tag === 'h2') env.toc?.push({ id, text })
@@ -113,9 +114,9 @@ md.renderer.rules.heading_open = (tokens, i, o, env, self) => {
 
 // A ::: vis block becomes a figure that scripts/article/main.ts brings to life. The caption keeps
 // its citations (cite() turns them into links next); step lines are plain text.
-function visFigures(post, body) {
+function visFigures(post: Post, body: string) {
   let count = 0
-  const out = body.replace(VIS, (_, name, steps, inner) => {
+  const out = body.replace(VIS, (_, name: string, steps: string | undefined, inner: string) => {
     count += 1
     const v = parseVis(name, steps, inner)
     const labels = v.labels.map((l) => l.replace(CITE, '').trim())
@@ -127,10 +128,10 @@ function visFigures(post, body) {
   return { body: out, figures: count }
 }
 
-function postPage(post, vis) {
+function postPage(post: Post, vis: Awaited<ReturnType<typeof buildArticleVis>>) {
   const figs = visFigures(post, post.body)
   const { body, order } = cite(post, figs.body)
-  const env = { toc: [] }
+  const env: { toc: { id: string, text: string }[] } = { toc: [] }
   const words = terms(post)
   const html = md.render(body, env)
   const toc = env.toc.length > 2 ? `<nav class="toc" aria-label="Contents">
@@ -179,9 +180,9 @@ ${spy}`,
 
 const aiLevels = config.ai.levels
 // The badge SVG uses currentColor, so it's inlined to follow the text colour (light and dark).
-const aiSvg = (level) => readFileSync(join(root, 'ai-badges', `AI-${level}.svg`), 'utf8')
+const aiSvg = (level: string) => readFileSync(join(root, 'ai-badges', `AI-${level}.svg`), 'utf8')
   .replace(/<svg /, '<svg aria-hidden="true" focusable="false" ').replace(/ width="\d+" height="\d+"/, '')
-const aiBadge = (level) => `<a class="ai-badge" href="/ai/" title="${esc(aiLevels[level].means)}">${aiSvg(level)}<span>${esc(aiLevels[level].label)}</span></a>`
+const aiBadge = (ai: string | null, level = ai ?? '') => `<a class="ai-badge" href="/ai/" title="${esc(aiLevels[level].means)}">${aiSvg(level)}<span>${esc(aiLevels[level].label)}</span></a>`
 
 function aiPage() {
   write('/ai/', page({
@@ -248,7 +249,7 @@ ${readingGroups()}`,
 
 // A series is listed once it has a post on the site.
 const seriesKeys = () => Object.keys(config.series ?? {}).filter((k) => posts.some((p) => p.series === k))
-function seriesRow(k) {
+function seriesRow(k: string) {
   const n = posts.filter((p) => p.series === k).length
   return `<li><a href="/series/${k}/"><span class="name">${esc(config.series[k].title)}</span><span class="sub">${esc(config.series[k].description)}</span><span class="when">${n} ${n === 1 ? 'post' : 'posts'}</span></a></li>`
 }
@@ -282,13 +283,13 @@ ${entries.join('\n')}
 
 // ---------- fonts, CSS and headers ----------
 
-const FONTS = [
-  ['Bricolage Grotesque', 800, '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2'],
-  ['Figtree', 400, '@fontsource/figtree/files/figtree-latin-400-normal.woff2'],
-  ['Figtree', 600, '@fontsource/figtree/files/figtree-latin-600-normal.woff2'],
-  ['Figtree', 700, '@fontsource/figtree/files/figtree-latin-700-normal.woff2'],
-  ['Source Serif 4', 400, '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2'],
-  ['Source Serif 4', 600, '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2'],
+const FONTS: [family: string, weight: string, file: string][] = [
+  ['Bricolage Grotesque', '800', '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2'],
+  ['Figtree', '400', '@fontsource/figtree/files/figtree-latin-400-normal.woff2'],
+  ['Figtree', '600', '@fontsource/figtree/files/figtree-latin-600-normal.woff2'],
+  ['Figtree', '700', '@fontsource/figtree/files/figtree-latin-700-normal.woff2'],
+  ['Source Serif 4', '400', '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2'],
+  ['Source Serif 4', '600', '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2'],
   ['Source Serif 4', '400-italic', '@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2'],
 ]
 function assets() {
@@ -308,7 +309,7 @@ function assets() {
 
 // ---------- decks ----------
 
-function hashDir(dir, h) {
+function hashDir(dir: string, h: Hash) {
   for (const name of readdirSync(dir).sort()) {
     if (['node_modules', '.slidev', '.site-slides.md', 'dist'].includes(name)) continue
     const p = join(dir, name)
@@ -324,13 +325,13 @@ const shared = hashDir(theme, createHash('sha256')).update(readFileSync(join(roo
 // counter follows the deck's address. Full screen opens the deck itself.
 const DECK_BAR = `(()=>{const f=document.querySelector('.deck-frame iframe'),at=document.querySelector('.deck-at');if(!f)return;let total='';const ring=()=>f.parentElement.classList.toggle('in-use',document.activeElement===f);addEventListener('blur',ring);addEventListener('focus',ring);document.addEventListener('focusin',ring);const show=()=>{try{const w=f.contentWindow,m=w.location.hash.match(/^#\\/(\\d+)/);if(!total){const t=w.document.querySelector('nav')?.textContent.match(/\\/\\s*(\\d+)/);if(t)total=t[1]}at.textContent=(m?m[1]:'1')+(total?' / '+total:'')}catch(e){}};f.addEventListener('load',()=>{const d=f.contentDocument,st=d.createElement('style');st.textContent='.slidev-slide-container>.absolute.bottom-0.left-0{display:none!important}';d.head.append(st);f.contentWindow.addEventListener('hashchange',show);setTimeout(show,400)});document.querySelectorAll('.deck-step button').forEach((b)=>b.addEventListener('click',()=>{const w=f.contentWindow;for(const t of['keydown','keyup'])w.dispatchEvent(new w.KeyboardEvent(t,{key:b.dataset.key,code:b.dataset.key,bubbles:true}));setTimeout(show,150)}))})()`
 
-function buildDeck(post) {
+function buildDeck(post: Post): Promise<{ ok: boolean, log: string }> {
   const tmp = join(post.map, '.site-slides.md')
   writeFileSync(tmp, publicSlides(post))
   const target = join(out, 'slides', post.slug)
   rmSync(target, { recursive: true, force: true })
   return new Promise((done) => {
-    const p = spawn(process.execPath, [join(root, 'scripts', 'site-deck.mjs'), tmp, target, `/slides/${post.slug}/`], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] })
+    const p = spawn(process.execPath, [join(root, 'scripts', 'site-deck.ts'), tmp, target, `/slides/${post.slug}/`], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] })
     let log = ''
     p.stdout.on('data', (d) => { log += d })
     p.stderr.on('data', (d) => { log += d })
@@ -347,8 +348,8 @@ function buildDeck(post) {
 }
 
 async function decks() {
-  const cache = !fresh && existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {}
-  const failed = []
+  const cache: Record<string, string> = !fresh && existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {}
+  const failed: string[] = []
   for (const post of posts.filter((p) => p.deck)) {
     const h = hashDir(post.map, createHash('sha256').update(shared)).digest('hex')
     if (cache[post.slug] === h && existsSync(join(out, 'slides', post.slug, 'index.html'))) continue
@@ -368,8 +369,8 @@ async function decks() {
 // ---------- checks ----------
 
 function brokenLinks() {
-  const bad = []
-  const walk = (dir) => {
+  const bad: string[] = []
+  const walk = (dir: string) => {
     for (const n of readdirSync(dir)) {
       const p = join(dir, n)
       if (statSync(p).isDirectory()) { if (dir !== join(out, 'slides')) walk(p) } else if (n.endsWith('.html')) {
@@ -396,7 +397,7 @@ assets()
 home()
 reading()
 aiPage()
-// Stryker disable next-line all: site.mjs builds the whole site when imported; without this line lint/a11y-check.mjs fails in CI (no 404.html).
+// Stryker disable next-line all: site.ts builds the whole site when imported; without this line lint/a11y-check.mjs fails in CI (no 404.html).
 write(NOT_FOUND, page(notFound(config)))
 const vis = await buildArticleVis(posts, join(out, 'vis'))
 for (const p of posts) postPage(p, vis)

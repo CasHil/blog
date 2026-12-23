@@ -105,7 +105,7 @@ async function moving(tab) {
   })
 }
 
-// On a phone the header's links sit behind the Menu button (scripts/menu.mjs): open it and run
+// On a phone the header's links sit behind the Menu button (scripts/menu.ts): open it and run
 // axe, the tap target, text size, overflow and focus rules again, so the links in it are checked too.
 async function openMenu(tab) {
   const button = tab.locator('.menu-btn')

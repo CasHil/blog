@@ -1,5 +1,5 @@
 // Read posts, their sources and the reading list; check the source rules.
-// Used by check.ts (the rules only) and site.mjs (the rules, then the pages).
+// Used by check.ts (the rules only) and site.ts (the rules, then the pages).
 //
 // A post is a folder posts/<slug>/ with:
 //   post.md       frontmatter (title, summary, date, draft, series, ai, tags, figure) and the article in Markdown.
@@ -188,8 +188,8 @@ export function checkPost(post: Post) {
   const where = (line?: number) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
   if (post.series && !config.series?.[post.series]) errors.push(`${where()}: series ${post.series} is not in site.json`)
   for (const k of ['title', 'summary', 'date'] as const) if (!post[k]) errors.push(`${where()}: frontmatter needs ${k}`)
-  if (!post.figure && !post.draft) errors.push(`${where()}: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.mjs), add it to HOME_FIGURES in scripts/posts.ts and name it here`)
-  if (post.figure && !HOME_FIGURES.includes(post.figure)) errors.push(`${where()}: figure must be a home page figure (HOME_FIGURES in scripts/posts.ts, drawn by scripts/home.mjs)`)
+  if (!post.figure && !post.draft) errors.push(`${where()}: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.ts), add it to HOME_FIGURES in scripts/posts.ts and name it here`)
+  if (post.figure && !HOME_FIGURES.includes(post.figure)) errors.push(`${where()}: figure must be a home page figure (HOME_FIGURES in scripts/posts.ts, drawn by scripts/home.ts)`)
   const levels = Object.keys(config.ai?.levels ?? {})
   if (!levels.includes(post.ai ?? '')) errors.push(`${where()}: frontmatter needs ai, one of ${levels.join(', ')} (see site.json ai.levels)`)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) errors.push(`${where()}: date must be YYYY-MM-DD`)
