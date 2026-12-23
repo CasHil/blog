@@ -11,13 +11,13 @@ const CONTROLS = '.slidev-slide-container>.absolute.bottom-0.left-0{opacity:.85!
 const ACCESSIBLE = 'div:has(>button>button[title="Change sync settings"]),div:has(>button>button[title="More Options"]),.w-1px:has(+div>button>button[title="Change sync settings"]){display:none!important}nav .opacity-50{opacity:.8!important}'
 
 // The app mounts in <main>, so the slides are in a landmark (axe landmark-one-main and region).
-export function publicDeckIndex(html) {
+export function publicDeckIndex(html: string) {
   return html
     .replace('</head>', `<style>${CONTROLS}${ACCESSIBLE}</style>\n</head>`)
     .replace('<div id="app"></div>', '<main id="app"></main>')
 }
 
-export function rewriteDeckIndex(dir) {
+export function rewriteDeckIndex(dir: string) {
   const index = join(dir, 'index.html')
   writeFileSync(index, publicDeckIndex(readFileSync(index, 'utf8')))
 }

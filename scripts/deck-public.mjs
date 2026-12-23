@@ -56,8 +56,8 @@ export function publicSlides(post) {
 }
 
 // What a cached deck depends on besides its post and the theme: the build script, this file, the
-// rewrite of the built index.html (deck-page.mjs) and the addon. A change to any of them rebuilds
+// rewrite of the built index.html (deck-page.ts) and the addon. A change to any of them rebuilds
 // every deck (scripts/site.mjs hashes it with them).
-export const DECK_FILES = ['scripts/site-deck.mjs', 'scripts/deck-public.mjs', 'scripts/deck-page.mjs', 'scripts/deck/package.json', 'scripts/deck/styles/index.css', 'scripts/deck/setup/main.ts', 'scripts/deck/favicon.png']
+export const DECK_FILES = ['scripts/site-deck.mjs', 'scripts/deck-public.mjs', 'scripts/deck-page.ts', 'scripts/deck/package.json', 'scripts/deck/styles/index.css', 'scripts/deck/setup/main.ts', 'scripts/deck/favicon.png']
 export const DECK_INPUTS = DECK_FILES.reduce((h, f) => h.update(f).update(readFileSync(join(root, f))), createHash('sha256')).digest('hex')
 

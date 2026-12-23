@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { retryOnce, retrySyncOnce } from '../retry.mjs'
-import { assetsOf, pageExists, samePage, stripInjected } from '../same-page.mjs'
-import { productionOf, promote } from '../staging.mjs'
+import { retryOnce, retrySyncOnce } from '../retry.ts'
+import { assetsOf, pageExists, samePage, stripInjected } from '../same-page.ts'
+import { productionOf, promote } from '../staging.ts'
 
 const timeout = () => Object.assign(new Error('page.goto: Timeout 30000ms exceeded.\nCall log: …'), { name: 'TimeoutError' })
 const quiet = () => {}
@@ -14,7 +14,7 @@ const quiet = () => {}
 
 test('retryOnce: a step that times out once succeeds on the second try, with a warning', async () => {
   let calls = 0
-  const warnings = []
+  const warnings: string[] = []
   const result = await retryOnce(async () => { if (++calls === 1) throw timeout(); return 'loaded' }, 'loading /dia/R2.5/#/4', (w) => warnings.push(w))
   assert.equal(result, 'loaded')
   assert.equal(calls, 2)
@@ -23,7 +23,7 @@ test('retryOnce: a step that times out once succeeds on the second try, with a w
 
 test('retryOnce: a step that works is run once, without a warning', async () => {
   let calls = 0
-  const warnings = []
+  const warnings: string[] = []
   assert.equal(await retryOnce(async () => { calls++; return 1 }, 'x', (w) => warnings.push(w)), 1)
   assert.equal(calls, 1)
   assert.deepEqual(warnings, [])
@@ -38,9 +38,9 @@ test('retryOnce: a second failure is thrown, and there is no third try', async (
 // retrySyncOnce and promote(): the Cloudflare upload that dropped its connection
 
 test('retrySyncOnce: exit 1 then 0 gives the second result', () => {
-  const results = [{ status: 1 }, { status: 0, stdout: 'ok' }]
-  const warnings = []
-  assert.deepEqual(retrySyncOnce(() => results.shift(), 'uploading to staging', (w) => warnings.push(w)), { status: 0, stdout: 'ok' })
+  const results = [{ status: 0, stdout: 'ok' }, { status: 1, stdout: '' }]
+  const warnings: string[] = []
+  assert.deepEqual(retrySyncOnce(() => results.pop() ?? { status: 2, stdout: 'a third try' }, 'uploading to staging', (w) => warnings.push(w)), { status: 0, stdout: 'ok' })
   assert.deepEqual(warnings, ['uploading to staging failed (exit 1); trying once more'])
 })
 
@@ -50,7 +50,7 @@ test('retrySyncOnce: exit 0 runs once', () => {
   assert.equal(calls, 1)
 })
 
-function stagedDist(sha) {
+function stagedDist(sha: string) {
   const root = mkdtempSync(join(tmpdir(), 'staging-'))
   mkdirSync(join(root, 'site'))
   writeFileSync(join(root, 'staged.json'), JSON.stringify({ sha, url: 'https://staging.x.pages.dev' }))
@@ -62,8 +62,8 @@ test('promote: an upload that fails once (EPIPE) is retried and goes live', (t) 
   t.mock.method(process.stderr, 'write', () => true)
   const sha = 'a'.repeat(40)
   const statuses = [1, 0]
-  const calls = []
-  const wrangler = (args) => { calls.push(args); return { status: statuses.shift(), stdout: '', stderr: statuses.length ? '' : 'Error: write EPIPE' } }
+  const calls: string[][] = []
+  const wrangler = (args: string[]) => { calls.push(args); return { status: statuses.shift() ?? 2, stdout: '', stderr: statuses.length ? '' : 'Error: write EPIPE' } }
   assert.deepEqual(promote({ wrangler, dist: stagedDist(sha), project: 'blog', sha, label: 'blog' }), { ok: true })
   assert.equal(calls.length, 2)
   assert.ok(calls.every((a) => a.includes('main')))
@@ -93,22 +93,21 @@ test('pageExists: only a 404 is a new page, a bot check is a failure', () => {
 // samePage: skip the screenshot when nothing about the page changed
 
 const INJECTED = '<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement(\'script\');d.innerHTML="window.__CF$cv$params={r:\'a6c0f14d5fb69711\'}";}}})();</script>'
-const page = (text, css = '/site.css') => `<html><head><link rel="stylesheet" href="${css}"><script src="/vis/app.js"></script></head><body><p>${text}</p><img src="/fig.svg"><a href="/les/B1.3/">B1.3</a></body></html>`
+const page = (text: string, css = '/site.css') => `<html><head><link rel="stylesheet" href="${css}"><script src="/vis/app.js"></script></head><body><p>${text}</p><img src="/fig.svg"><a href="/les/B1.3/">B1.3</a></body></html>`
 
-function site(files) {
-  const requested = []
-  const fetch = async (url) => {
+function site(files: Record<string, string>) {
+  const requested: string[] = []
+  const fetch = async (url: string) => {
     requested.push(url)
     const body = files[url]
-    if (body === undefined) return { ok: false, status: 404 }
-    return { ok: true, status: 200, text: async () => body, arrayBuffer: async () => new TextEncoder().encode(body).buffer }
+    return { ok: body !== undefined, status: body === undefined ? 404 : 200, text: async () => body, arrayBuffer: async () => new TextEncoder().encode(body).buffer }
   }
   return { fetch, requested }
 }
 
 const B = 'https://staging.x.pages.dev'
 const L = 'https://informatica.cashil.dev'
-const assets = (prefix, css = 'body{}') => ({ [`${prefix}/site.css`]: css, [`${prefix}/vis/app.js`]: 'go()', [`${prefix}/fig.svg`]: '<svg/>' })
+const assets = (prefix: string, css = 'body{}'): Record<string, string> => ({ [`${prefix}/site.css`]: css, [`${prefix}/vis/app.js`]: 'go()', [`${prefix}/fig.svg`]: '<svg/>' })
 
 test('stripInjected removes only Cloudflare\'s challenge script', () => {
   assert.equal(stripInjected(`<p>a</p>${INJECTED}<script>keep()</script>`), '<p>a</p><script>keep()</script>')
@@ -135,7 +134,7 @@ test('samePage: the same HTML with a changed stylesheet is a different page', as
 })
 
 test('samePage: a page or file that is missing on one side, or a request that throws, is not the same', async () => {
-  const both = { [`${B}/les/B4.5/`]: page('x'), [`${L}/les/B4.5/`]: page('x'), ...assets(B), ...assets(L) }
+  const both: Record<string, string> = { [`${B}/les/B4.5/`]: page('x'), [`${L}/les/B4.5/`]: page('x'), ...assets(B), ...assets(L) }
   const noLive = { ...both }
   delete noLive[`${L}/les/B4.5/`]
   assert.equal(await samePage({ path: '/les/B4.5/', built: B, live: L, fetch: site(noLive).fetch }), false)

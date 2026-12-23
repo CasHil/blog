@@ -29,7 +29,7 @@ import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { glossaryErrors } from './glossary.ts'
-import { slideText, smartText, wordProblems } from './prose.mjs'
+import { slideText, smartText, wordProblems } from './prose.ts'
 import { checkSlides } from './slide-claims.mjs'
 import { figureValues, mixedSpeeds, underivable } from './vis-numbers.mjs'
 

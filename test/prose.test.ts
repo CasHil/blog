@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { FILLER, NAMES, markupProblems, pageProblems, slideText, smartQuotes, smartText, textProblems, visibleText, wordProblems } from '../scripts/prose.mjs'
+import { FILLER, NAMES, markupProblems, pageProblems, slideText, smartQuotes, smartText, textProblems, visibleText, wordProblems } from '../scripts/prose.ts'
 import { checkPost, readIfThere } from '../scripts/posts.mjs'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -124,7 +124,7 @@ test('pageProblems runs both on a built page', () => {
   ])
 })
 
-const post = (extra) => ({ slug: 'demo', map: '/nowhere', offset: 0, body: 'Text.\n', sources: {}, title: 'Demo', summary: 'A demo', date: '2026-12-18', ai: 'W', figure: 'gate', series: null, ...extra })
+const post = (extra: object) => ({ slug: 'demo', map: '/nowhere', offset: 0, body: 'Text.\n', sources: {}, title: 'Demo', summary: 'A demo', date: '2026-12-18', ai: 'W', figure: 'gate', series: null, ...extra })
 
 test('checkPost runs the word rules on source notes and the slides', () => {
   const sources = { a: { author: 'A', title: 'T; t', category: 'post', where: 'Here', note: 'Mine; rerun `x;`.' } }
