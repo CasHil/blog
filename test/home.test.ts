@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DRAFT_TAG, LATEST, RACE, TAKES, homeFigures, homeParts, ideaRow, postRow, raceRatio } from '../scripts/home.ts'
+import { DRAFT_TAG, LATEST, PAY, RACE, homeFigures, homeParts, ideaRow, postRow, raceRatio } from '../scripts/home.ts'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -63,11 +63,11 @@ test('the race shows the ratios the Olaf post states with their sources', async 
   for (const r of RACE) assert.ok(text.includes(raceRatio(r)), `the post doesn't state ${raceRatio(r)}`)
 })
 
-test('the two takes figure is finished without JavaScript: only the check that failed before counts', () => {
-  const fig = homeFigures.takes(post(6))
-  assert.ok(fig.startsWith('<figure class="takes-fig" data-shown="both" aria-labelledby="takes-cap-p6">\n<div class="fig-modes" role="group" aria-label="Which versions a check runs on"><button type="button" data-mode="new" aria-pressed="false">Only the new version</button><button type="button" data-mode="both" aria-pressed="true">The old one too</button></div>\n<div class="take" data-counts="false">'))
-  assert.deepEqual(TAKES.map((t) => [t.old, t.counts]), [['✓', false], ['✕', true]])
-  assert.ok(fig.includes('<b class="take-mark old" data-new="?" data-both="✕">✕</b></p>\n<p class="take-side"><span>New version</span> <b class="take-mark">✓</b></p>\n<p class="take-verdict" data-new="Pass" data-both="Shows the change">Shows the change</p>\n</div>\n<figcaption id="takes-cap-p6">'))
+test('the tea shop figure is finished without JavaScript: the test passed, you could not pay', () => {
+  const fig = homeFigures.pay(post(6))
+  assert.ok(fig.startsWith('<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-p6">\n<div class="fig-modes" role="group" aria-label="Which version of the shop"><button type="button" data-mode="old" aria-pressed="false">Old shop</button><button type="button" data-mode="new" aria-pressed="true">With a glow</button></div>\n<div class="pay-shop" aria-hidden="true">'))
+  assert.deepEqual(PAY.map((p) => [p.old[0], p.new[0]]), [['✓', '✓'], ['✓', '✕']])
+  assert.ok(fig.includes('<p class="pay-row"><span>Its test</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p>\n<p class="pay-row"><span>You</span> <b data-old="✓ Paid" data-new="✕ Nothing happens">✕ Nothing happens</b></p>\n<figcaption id="pay-cap-p6">'))
   assert.doesNotMatch(fig, /<HTMLElement>|: string/)
 })
 
