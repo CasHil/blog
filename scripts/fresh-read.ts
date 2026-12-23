@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import type { Post } from './posts.ts'
 
 // Posts from before this rule. Take one off the list once it has been read.
-export const NOT_READ_YET = ['brakes-were-the-accelerator', 'olaf-in-rust']
+export const NOT_READ_YET = ['brakes-were-the-accelerator']
 
 type Words = Pick<Post, 'title' | 'summary' | 'body'>
 
