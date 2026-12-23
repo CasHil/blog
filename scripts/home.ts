@@ -23,6 +23,50 @@ const raceTimes = (r: Step) => `${raceRatio(r)} C’s time.`
 const raceButton = (r: Step, i: number) => `<button type="button" data-mode="${r.id}" data-c="${LANE_TIME.c()}" data-rust="${LANE_TIME.rust(r)}" data-cores="${r.cores}" data-times="${raceTimes(r)}" data-note="${r.note}" aria-pressed="${i === 0}">${r.label}</button>`
 const raceLane = (id: keyof typeof LANE_TIME, name: string) => `<div class="race-lane" data-lane="${id}"><span class="race-name">${name}</span><span class="race-time">${LANE_TIME[id](RACE[0])}</span><span class="race-track" aria-hidden="true">${'<span class="race-core"><span class="race-run"></span></span>'.repeat(id === 'rust' ? 4 : 1)}</span></div>`
 
+// The puzzle in the friction post's figure: a made-up graph from the question (the first node) to the
+// answer (the last one), as [x, y] and pairs of nodes. Its steps are a real breadth-first search.
+type Point = [number, number]
+export const MAZE: { nodes: Point[]; edges: Point[] } = {
+  nodes: [[30, 130], [110, 75], [120, 135], [105, 210], [190, 60], [200, 115], [195, 175], [185, 235], [275, 70], [285, 135], [270, 205], [355, 60], [360, 110], [350, 180], [355, 235], [450, 130]],
+  edges: [[0, 1], [0, 2], [0, 3], [1, 4], [1, 5], [2, 5], [2, 6], [3, 6], [3, 7], [4, 8], [5, 8], [5, 9], [6, 9], [6, 10], [7, 10], [8, 11], [8, 12], [9, 12], [9, 13], [10, 13], [10, 14], [12, 15]],
+}
+
+/** How many steps a breadth-first search from the first node needs to reach each node. */
+export function searchSteps({ nodes, edges }: { nodes: unknown[]; edges: Point[] }) {
+  const steps = nodes.map((_, i) => (i === 0 ? 0 : Infinity))
+  const queue = [0]
+  for (const at of queue) {
+    for (const edge of edges.filter((e) => e.includes(at))) {
+      const next = edge[0] === at ? edge[1] : edge[0]
+      if (steps[next] === Infinity) { steps[next] = steps[at] + 1; queue.push(next) }
+    }
+  }
+  return steps
+}
+
+/** The nodes on a shortest way from the first node to the last, walking back one step at a time. */
+export function mazeRoute(maze: typeof MAZE) {
+  const steps = searchSteps(maze)
+  const route = [maze.nodes.length - 1]
+  while (route[0] !== 0) {
+    const [at] = route
+    const back = maze.edges.find((e) => e.includes(at) && e.some((n) => steps[n] === steps[at] - 1)) ?? [0, 0]
+    route.unshift(back[0] === at ? back[1] : back[0])
+  }
+  return route
+}
+
+function mazeSvg() {
+  const steps = searchSteps(MAZE)
+  const route = mazeRoute(MAZE)
+  const onRoute = (e: Point) => (Math.abs(route.indexOf(e[0]) - route.indexOf(e[1])) === 1 && e.every((n) => route.includes(n)) ? ' on-route' : '')
+  const last = MAZE.nodes.length - 1
+  const line = ([a, b]: Point) => `<path class="maze-edge${onRoute([a, b])}" data-step="${Math.max(steps[a], steps[b])}" d="M${MAZE.nodes[a].join(' ')}L${MAZE.nodes[b].join(' ')}"/>`
+  const kind = (i: number) => ({ 0: ' maze-start', [last]: ' maze-goal' } as Record<number, string>)[i] ?? ''
+  const dot = ([x, y]: Point, i: number) => `<circle class="maze-node${kind(i)}" data-step="${steps[i]}" cx="${x}" cy="${y}" r="${kind(i) ? 17 : 10}"/>`
+  return `<svg viewBox="0 -35 480 295" aria-hidden="true">${MAZE.edges.map(line).join('')}<path class="maze-short" pathLength="1" d="M30 113C130 -70 350 -70 450 113"/>${MAZE.nodes.map(dot).join('')}<path class="maze-mark" d="M26 126a5 5 0 1 1 6.5 4.8q-2.5 1-2.5 3.7M30 139v.1"/><path class="maze-mark maze-tick" d="M442.5 130.5l5 5 10-11"/></svg>`
+}
+
 // Who presses Pay in the Doubletake post's figure, and whether it works in the old and the new shop.
 // The post has both versions and the test (posts/doubletake/demo/).
 export const PAY = [
@@ -49,6 +93,13 @@ ${raceLane('rust', 'Rust')}
 <figcaption id="race-cap-${p.slug}">Time to index 12 minutes of audio, relative to C.</figcaption>
 </figure>
 <script>${browserScript('race.ts')}</script>`,
+  maze: (p) => `<figure class="maze-fig" data-mode="ask" aria-labelledby="maze-cap-${p.slug}">
+<div class="fig-modes" role="group" aria-label="How you get to the answer"><button type="button" data-mode="ask" data-note="You have the answer, but you don’t know how to get there." aria-pressed="true">Ask AI</button><button type="button" data-mode="work" data-note="You have the same answer, and you know the way, dead ends included." aria-pressed="false">Work it out</button></div>
+${mazeSvg()}
+<p class="maze-result">You have the answer, but you don’t know how to get there.</p>
+<figcaption id="maze-cap-${p.slug}">One puzzle, two ways to get the answer. An example, not the puzzle from the post.</figcaption>
+</figure>
+<script>${browserScript('maze.ts')}</script>`,
   pay: (p) => `<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-${p.slug}">
 <div class="fig-modes" role="group" aria-label="Which version of the shop"><button type="button" data-mode="old" aria-pressed="false">Old shop</button><button type="button" data-mode="new" aria-pressed="true">With a glow</button></div>
 <div class="pay-shop" aria-hidden="true"><p class="pay-title">Your basket</p><p class="pay-tea"><span>Sencha, 100 g</span><span>€9</span></p><p class="pay-tea"><span>Assam, 100 g</span><span>€8</span></p><p class="pay-button">Pay €17</p><p class="pay-thanks">Thank you for your order</p><span class="pay-glow"></span><span class="pay-press"></span></div>

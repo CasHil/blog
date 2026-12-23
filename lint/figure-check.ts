@@ -13,6 +13,7 @@ import { extname, join, resolve } from 'node:path'
 import { chromium, type Page } from 'playwright-core'
 import { gateProblems, type Mode } from './gate-figure.ts'
 import { listen } from './listen.ts'
+import { mazeProblems } from './maze-figure.ts'
 import { raceProblems } from './race-figure.ts'
 
 const dist = resolve(process.argv[2] ?? '')
@@ -42,6 +43,20 @@ const readRace = (page: Page) => page.locator('.race-fig').evaluate((fig) => {
   }
 })
 
+// One finished way through the maze: how many places are lit, and any text outside the figure.
+const readMaze = (page: Page) => page.locator('.maze-fig').evaluate((fig: HTMLElement) => {
+  const edge = fig.getBoundingClientRect()
+  const nodes = [...fig.querySelectorAll('.maze-node')]
+  return {
+    mode: fig.dataset.mode ?? '',
+    done: fig.dataset.done === 'true',
+    lit: nodes.filter((n) => n.classList.contains('is-lit')).length,
+    nodes: nodes.length,
+    goalLit: fig.querySelector('.maze-goal')?.classList.contains('is-lit') ?? false,
+    outside: [...fig.querySelectorAll('button, .maze-result, .maze-node')].filter((t) => { const r = t.getBoundingClientRect(); return r.left < edge.left - 0.5 || r.right > edge.right + 0.5 }).map((t) => t.textContent || (t.getAttribute('class') ?? '')),
+  }
+})
+
 // The tea shop figure after a click on each version, next to what its results should say.
 async function payProblems(page: Page, where: string) {
   const out: string[] = []
@@ -66,8 +81,10 @@ for (const width of [360, 390, 1366]) {
   await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort())
   await page.goto(`${origin}/`)
   await page.evaluate(() => document.fonts.ready)
-  if (!await page.locator('.gate-fig').count()) problems.push(`${width}px: no .gate-fig on the home page`)
-  else for (const mode of ['hand', 'checks'] satisfies Mode[]) {
+  // The home page shows the three latest posts, so the merge gate is only there while its post is one of them.
+  const gates = await page.locator('.gate-fig').count()
+  if (!gates && await page.locator('.idea a[href*="brakes-were-the-accelerator"]').count()) problems.push(`${width}px: no .gate-fig on the home page`)
+  if (gates) for (const mode of ['hand', 'checks'] satisfies Mode[]) {
     await page.click(`.gate-fig [data-mode=${mode}]`)
     const state = await page.locator('.gate-fig').evaluate((el: HTMLElement) => ({ ...el.dataset }))
     problems.push(...gateProblems(mode, state).map((p) => `${width}px, ${p}`))
@@ -77,6 +94,11 @@ for (const width of [360, 390, 1366]) {
   else for (const button of await race.locator('[data-mode]').all()) {
     await button.click()
     problems.push(...raceProblems(`${width}px, ${await button.textContent()}`, await readRace(page)))
+  }
+  // The maze is only there once its post is (a preview with drafts, or after publishing).
+  for (const button of await page.locator('.maze-fig button').all()) {
+    await button.click()
+    problems.push(...mazeProblems(`${width}px, ${await button.textContent()}`, await readMaze(page)))
   }
   problems.push(...await payProblems(page, `${width}px`))
   await page.close()

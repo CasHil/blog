@@ -143,7 +143,7 @@ export function readPosts(): Post[] {
 
 // Figures that show a post's key idea on the home page (`figure:` in the frontmatter). Every
 // published post has one (Casper, 22 December 2026).
-export const HOME_FIGURES = ['gate', 'race', 'pay']
+export const HOME_FIGURES = ['gate', 'race', 'maze', 'pay']
 
 export function readReadingList() {
   const list = (load(readFileSync(join(root, 'reading-list.yaml'), 'utf8')) ?? []) as ReadingItem[]
