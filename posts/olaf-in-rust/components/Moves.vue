@@ -15,10 +15,10 @@ const columns = [
 ] as const
 const rows = [
   { move: "Olaf's own settings", recall: 72.5, storage: 2.4, memory: 733, wrong: 0 },
-  { move: '1. More evidence', recall: 92.5, storage: 5.9, memory: 366, wrong: 1 },
+  { move: '1. More fingerprints', recall: 92.5, storage: 5.9, memory: 366, wrong: 1 },
   { move: '2. Make it fit', recall: 84.7, storage: 3.1, memory: 109, wrong: 0 },
   { move: '3. Lower pitches only', recall: 90.0, storage: 2.9, memory: 140, wrong: 0 },
-  { move: '4. Ask more than you store', recall: 92.2, storage: 2.9, memory: 152, wrong: 0 },
+  { move: '4. More from the clip', recall: 92.2, storage: 2.9, memory: 152, wrong: 0 },
 ]
 type Row = typeof rows[number]
 type Column = typeof columns[number]

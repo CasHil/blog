@@ -41,6 +41,15 @@ olaf-rs:
   accessed: 2026-12-22
   note: My own repo, commit a01957e. The README tells how the speed got there, and rust/bench/results/summary.md has the first benchmark (16 recordings, 20 runs each, a 4-core VM).
 
+olaf-clip:
+  author: Casper Hildebrand
+  title: The clip that opens this post, and how to play it to both versions
+  category: post
+  url: https://github.com/CasHil/blog/tree/main/posts/olaf-in-rust/clip
+  published: 2026-12-23
+  accessed: 2026-12-23
+  note: 'The music is "P. I. Tchaikovsky: Dance of the Sugar Plum Fairy" by Kevin MacLeod, from the Free Music Archive, licensed under CC BY 3.0 (creativecommons.org/licenses/by/3.0). I cut out ten seconds, made it mono and added the noise.'
+
 olaf-rs-first:
   author: Casper Hildebrand
   title: olaf-rs, benchmark of the straight port
@@ -84,14 +93,6 @@ olaf-rs-bench:
   published: 2026-12-18
   accessed: 2026-12-20
   note: My own repo, the report of commit 41a7d6d, which measured commit 9008d45. One 4-core Intel Xeon VM, median wall time, outputs compared before every timing. A fuller benchmark than the first one, so day one's engine is at 0.68× here and 0.64× there.
-
-olaf-rs-ci:
-  author: Casper Hildebrand
-  title: olaf-rs, Rust CI workflow with mutation tests on every pull request
-  category: post
-  url: https://github.com/CasHil/olaf-rs/blob/d95d80e/.github/workflows/rust.yml
-  accessed: 2026-12-22
-  note: My own repo, commit d95d80e, the last day it ran this way.
 
 olaf-rs-bench-2:
   author: Casper Hildebrand
@@ -145,7 +146,7 @@ olaf-rs-experiments:
   url: https://github.com/CasHil/olaf-rs/blob/c581710a2f2c5bf996bafb3027e16593cfa2aaab/rust/EXPERIMENTS.md
   published: 2026-12-20
   accessed: 2026-12-21
-  note: My own repo, commit c581710. Every experiment of the speed and ESP32 climbs, kept or not, with the figures. The ESP32 benchmark was corrected once, between the sixth and seventh rows of the figure. Measured on the desktop build of the ESP32 code path with simulated audio.
+  note: My own repo, commit c581710. Every experiment of the speed and ESP32 climbs, kept or not, with the figures. The ESP32 benchmark was corrected once, between the sixth and seventh rows of the table in the embedded README. Measured on the desktop build of the ESP32 code path with simulated audio.
 
 olaf-rs-climb:
   author: Casper Hildebrand
