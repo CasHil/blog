@@ -1,0 +1,11 @@
+{
+  "name": "tea-shop",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test pay.test.ts" },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/user-event": "14.6.15",
+    "jsdom": "31.3.0"
+  }
+}

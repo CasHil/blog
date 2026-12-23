@@ -1,15 +1,6 @@
 # Every source this post cites. The post refers to a source as [@key].
 # Fields: see the header of posts/olaf-in-rust/sources.yaml.
 
-pr-master:
-  author: Casper Hildebrand
-  title: "cashil.dev pull request 26: the proof with its two clips"
-  category: post
-  url: https://github.com/CasHil/cashil.dev/pull/26#issuecomment-7834386355
-  published: 2026-12-18
-  accessed: 2026-12-23
-  note: The check in the post is the one that was played. Merged at 08:12 UTC, and the deploy finished at 08:14.
-
 pr-prerender:
   author: Casper Hildebrand
   title: "cashil.dev pull request 2: three checks, three green ticks"
@@ -27,22 +18,6 @@ pr-rule:
   published: 2026-12-17
   accessed: 2026-12-23
 
-cashil-prs:
-  author: Casper Hildebrand
-  title: cashil.dev, all pull requests
-  category: post
-  url: https://github.com/CasHil/cashil.dev/pulls?q=is%3Apr+sort%3Acreated-asc
-  accessed: 2026-12-23
-  note: Pull requests 1 to 100 were opened from 17 to 21 December 2026. By title, more than 50 of them are about the proof, the checks in the description or the review app.
-
-pr-none:
-  author: Casper Hildebrand
-  title: "cashil.dev pull request 150: 0 of 17 compared pages look different"
-  category: post
-  url: https://github.com/CasHil/cashil.dev/pull/150#issuecomment-7965295830
-  published: 2026-12-22
-  accessed: 2026-12-23
-
 doubletake:
   author: Casper Hildebrand
   title: Doubletake, README and changelog of version 0.1.1
@@ -58,3 +33,53 @@ doubletake-security:
   url: https://github.com/CasHil/doubletake/blob/v0.1.1/docs/pages/security.md
   published: 2026-12-23
   accessed: 2026-12-23
+
+demo:
+  author: Casper Hildebrand
+  title: "The tea shop: both versions, its test and its check"
+  category: post
+  url: https://github.com/CasHil/blog/tree/f009503f1d81d10c6e3ada8ff378ebbbfafae36b/posts/doubletake/demo
+  published: 2026-12-23
+  accessed: 2026-12-23
+  note: Made for this post. The test passes on both versions with jsdom 31.3.0. Doubletake 0.1.1 ran the check on both, and on the new one the click timed out after 5,000 ms. The figure shows the text and the clips of that run, and leaves out the line with the two commits.
+
+jsdom:
+  author: jsdom
+  title: "jsdom README: pretending to be a visual browser"
+  category: docs
+  url: https://github.com/jsdom/jsdom#pretending-to-be-a-visual-browser
+  accessed: 2026-12-23
+
+playwright:
+  author: Microsoft
+  title: "Playwright: actionability, receives events"
+  category: docs
+  url: https://playwright.dev/docs/actionability#receives-events
+  accessed: 2026-12-23
+
+dijkstra:
+  author: Edsger W. Dijkstra
+  title: Structured programming (EWD268)
+  category: article
+  url: https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD268.html
+  published: 1969-08
+  accessed: 2026-12-23
+  note: Section 2.1. He goes on to say that a proof of correctness should depend only on the program text.
+
+brooks:
+  author: Frederick P. Brooks, Jr.
+  title: "The Design of Design: Essays from a Computer Scientist"
+  category: book
+  url: https://www.informit.com/store/design-of-design-essays-from-a-computer-scientist-9780201362985
+  published: 2010-03
+  accessed: 2026-12-23
+  note: Chapter 3, "What's Wrong with This Model?", pages 22 and 23.
+
+north:
+  author: Dan North
+  title: Introducing BDD
+  category: article
+  url: https://dannorth.net/blog/introducing-bdd/
+  published: 2006-03
+  accessed: 2026-12-23
+  note: First published in Better Software magazine. It names Eric Evans's Domain-Driven Design and its ubiquitous language.
