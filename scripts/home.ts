@@ -1,5 +1,5 @@
-// The home page: the hook in the indigo band, then the latest posts on the cream page, each with
-// its key idea. Kept out of site.ts so the tests can call it (site.ts builds the whole site
+// The home page: the hook and the latest post in the indigo band, then the two before it on the
+// cream page, each with its key idea. Kept out of site.ts so the tests can call it (site.ts builds the whole site
 // when imported).
 import { browserScript } from './browser-script.ts'
 import type { Post, SiteConfig } from './posts.ts'
@@ -73,23 +73,25 @@ const draftTag = (p: Listed) => (p.draft ? ` ${DRAFT_TAG}` : '')
 export const postRow = (p: Listed) => `<li><a href="/posts/${p.slug}/"><span class="name">${esc(p.title)}</span><span class="sub">${esc(p.summary)}</span><span class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${draftTag(p)}</span></a></li>`
 
 // One of the latest posts: date, title, summary, one button, and the figure beside it when the post
-// has one.
-export function ideaRow(p: Listed) {
+// has one. The newest one is in the band, where the date line says it's the latest and no heading
+// stands above it, so its title is an h2.
+export function ideaRow(p: Listed, newest = false) {
+  const heading = newest ? 'h2' : 'h3'
   const fig = homeFigures[p.figure ?? '']?.(p) ?? ''
   return `<article class="${fig ? 'idea has-fig' : 'idea'}">
 <div class="idea-text">
-<p class="when"><time datetime="${p.date}">${longDate(p.date)}</time>${draftTag(p)}</p>
-<h3><a href="/posts/${p.slug}/">${esc(p.title)}</a></h3>
+<p class="when">${newest ? 'Latest post, ' : ''}<time datetime="${p.date}">${longDate(p.date)}</time>${draftTag(p)}</p>
+<${heading}><a href="/posts/${p.slug}/">${esc(p.title)}</a></${heading}>
 <p class="sub">${esc(p.summary)}</p>
 <div class="actions"><a class="button fill" href="/posts/${p.slug}/">Read the post</a></div>
 </div>
 ${fig}</article>`
 }
 
-// The band and the latest posts. `older` is what's left for the "Earlier posts" list.
+// The band with the newest post, and the posts after it. `older` is what's left for the "Earlier
+// posts" list.
 export function homeParts(posts: Listed[], config: Pick<SiteConfig, 'hero'>) {
-  const latest = posts.slice(0, LATEST)
-  const label = latest.length > 1 ? 'Latest posts' : 'Latest post'
+  const [newest, ...more] = posts.slice(0, LATEST)
   return {
     older: posts.slice(LATEST),
     band: `<section class="hero" aria-labelledby="hero-title">
@@ -97,10 +99,11 @@ export function homeParts(posts: Listed[], config: Pick<SiteConfig, 'hero'>) {
 <h1 id="hero-title">${esc(config.hero.title)}</h1>
 <p class="lead">${esc(config.hero.lead)}</p>
 </div>
+${newest ? ideaRow(newest, true) : '<p class="under">The first post is on its way.</p>'}
 </section>`,
-    featured: latest.length ? `<section class="latest" aria-labelledby="latest">
-<h2 id="latest">${label}</h2>
-${latest.map((p) => ideaRow(p)).join('\n')}
-</section>` : '<p class="under">The first post is on its way.</p>',
+    featured: more.length ? `<section class="latest" aria-labelledby="more">
+<h2 id="more">More posts</h2>
+${more.map((p) => ideaRow(p)).join('\n')}
+</section>` : '',
   }
 }

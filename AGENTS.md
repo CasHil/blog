@@ -6,7 +6,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 
 | Path | What |
 | --- | --- |
-| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags`, `figure` (required once published: an animation of the post's key idea on the home page, one of `HOME_FIGURES` in `scripts/posts.ts`, see [the key idea](#the-key-idea); the home page shows the latest three posts, each with its figure) |
+| `posts/<slug>/post.md` | The article. Frontmatter: `title`, `summary`, `date` (YYYY-MM-DD), `draft`, `series` (optional, a key of `series` in `site.json`), `ai` (required: `0`, `R`, `W` or `X`, see below), `tags`, `figure` (required once published: an animation of the post's key idea on the home page, one of `HOME_FIGURES` in `scripts/posts.ts`, see [the key idea](#the-key-idea); the home page shows the latest three posts, each with its figure, the newest one in the band at the top) |
 | `ai-badges/` | The four [0rwx.com](https://0rwx.com) badges (public domain, CC0), inlined so they follow the text colour |
 | `posts/<slug>/sources.yaml` | Every source the post cites, by key (fields in the file's header) |
 | `posts/<slug>/glossary.yaml` | Optional: the post's own words, each with one meaning, see [the glossary](#the-glossary) |
@@ -20,7 +20,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `scripts/check.ts` | `pnpm run check`: the source rules only |
 | `scripts/site.ts`, `site-deck.ts`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.ts`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, played by itself, with a line per step to tap where that helps (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
-| `scripts/home.ts`, `scripts/hero.ts`, `scripts/race.ts`, `scripts/takes.ts` | The home page: the hook in the indigo band, then the latest three posts on the cream page with their key idea (its `figure:`: `hero.ts` draws the merge gate, `race.ts` the race between C and Rust, `takes.ts` the two takes of a check), tested in `test/`; the drawn figures are checked in Chromium by `lint/figure-check.ts` |
+| `scripts/home.ts`, `scripts/hero.ts`, `scripts/race.ts`, `scripts/takes.ts` | The home page: the hook and the latest post in the indigo band, then the two before it on the cream page, each with its key idea (its `figure:`: `hero.ts` draws the merge gate, `race.ts` the race between C and Rust, `takes.ts` the two takes of a check), tested in `test/`; the drawn figures are checked in Chromium by `lint/figure-check.ts` |
 | `scripts/shell.ts` | The page around the content: the link preview tags, the fonts preloaded first (the serif only on posts), the skip link, and `404.html`, which Cloudflare Pages serves with status 404 for any unknown address, tested in `test/` |
 | `scripts/menu.ts`, `scripts/menu-button.ts` | The header: the name and the links, which on phones (under 640px) fold into a Menu button that opens them as full-size rows (Casper, 20 December 2026); without JavaScript they stay visible. Markup tested in `test/`, behaviour in a browser by `lint/menu-check.ts` (in CI) |
 | `scripts/browser-script.ts` | Puts a browser script (`hero.ts`, `race.ts`, `takes.ts`, `menu-button.ts`, `glossary-card.ts`) into a page without its types |
@@ -49,7 +49,7 @@ Every post says how much AI went into it, with the [0rwx.com](https://0rwx.com) 
 
 Every post has an animation that shows its key idea without reading the post (Casper, 22 December 2026). It sits next to the post on the home page. `pnpm run check` fails on a published post without one, so draw it before `draft: false`: add it to `homeFigures` in `scripts/home.ts` and `HOME_FIGURES` in `scripts/posts.ts`, and give it a check in `lint/figure-check.ts`.
 
-What the check can't see: it shows one idea, the reader can switch between before and after, it moves by itself when it comes into view, reduced motion gets a finished frame, and any number in it is real and also in the post with its source.
+What the check can't see: it shows one idea, the reader can switch between before and after, it moves by itself when it comes into view, reduced motion gets a finished frame, any number in it is real and also in the post with its source, and it reads well on cream and on indigo: the newest post's figure stands in the band, where `.hero .idea` in `site.css` swaps the colour variables.
 
 ## How a post looks
 
