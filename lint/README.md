@@ -11,11 +11,11 @@ pnpm run ratchet               # check
 pnpm run ratchet -- --update   # after fixing findings: lower baseline.json and commit it
 ```
 
-A finding names its fix. Never raise the baseline to get green; the config files and `ratchet.mjs` are doors in `tooling/scripts/merge_gate.py`, so Casper merges changes to them.
+A finding names its fix. Never raise the baseline to get green; the config files and `ratchet.ts` are doors in `tooling/scripts/merge_gate.py`, so Casper merges changes to them.
 
 ## Site check before a deploy
 
-`site-check.mjs` checks a built site for dead links and slide overflow before the blog or informatica goes to staging. A few hosts put every automated request behind a bot challenge, so a link to them fails at random even though the page opens fine in a browser. Those hosts are in `BOT_BLOCKED` in `external-links.mjs`, one line each with the reason and the date: their links are still tried, and a failure is printed as a warning instead of failing the deploy. Add a host only after opening the page in a browser. Tests: `node --test "test/**/*.test.mjs"` in this folder.
+`site-check.mjs` checks a built site for dead links and slide overflow before the blog or informatica goes to staging. A few hosts put every automated request behind a bot challenge, so a link to them fails at random even though the page opens fine in a browser. Those hosts are in `BOT_BLOCKED` in `external-links.ts`, one line each with the reason and the date: their links are still tried, and a failure is printed as a warning instead of failing the deploy. Add a host only after opening the page in a browser. Tests: `node --test "test/**/*.test.mjs"` in this folder.
 
 ## Home page figure
 
@@ -23,11 +23,11 @@ A finding names its fix. Never raise the baseline to get green; the config files
 
 ## Steps that fail at random
 
-Four deploys on 18 December 2026 stopped on a step that passed when run again: a slide that took over 30 s to load in `site-check.mjs`, a screenshot that timed out in `site-compare.mjs`, and a Cloudflare upload that dropped its connection. Each of those is now tried once more (`retry.mjs`), with a warning. A screenshot that fails twice puts the page under "Not compared" in the before/after report instead of stopping it. `site-check.mjs` opens 4 decks at a time instead of 6.
+Four deploys on 18 December 2026 stopped on a step that passed when run again: a slide that took over 30 s to load in `site-check.mjs`, a screenshot that timed out in `site-compare.mjs`, and a Cloudflare upload that dropped its connection. Each of those is now tried once more (`retry.ts`), with a warning. A screenshot that fails twice puts the page under "Not compared" in the before/after report instead of stopping it. `site-check.mjs` opens 4 decks at a time instead of 6.
 
 For a while after an upload, Cloudflare serves a mix of old and new files. On 22 December 2026 the before/after list showed 1 changed page instead of 7 because of that. So `wait-served.ts` first waits until staging serves every built file as built, three times in a row, and stops the deploy after 5 minutes if it doesn't.
 
-`site-compare.mjs` skips the screenshot of a page whose HTML (apart from Cloudflare's injected script) and every file it loads from the site are byte for byte the same on staging and live (`same-page.mjs`). "Live" is the project's own Pages address, not the custom domain: on 22 December 2026 Cloudflare's bot check answered every script on one network there, and all 7 pages were listed as new. A page counts as new only when live answers 404. Any other failure puts it under "Not compared". That removes pages from the list that only differed by animation or font timing.
+`site-compare.mjs` skips the screenshot of a page whose HTML (apart from Cloudflare's injected script) and every file it loads from the site are byte for byte the same on staging and live (`same-page.ts`). "Live" is the project's own Pages address, not the custom domain: on 22 December 2026 Cloudflare's bot check answered every script on one network there, and all 7 pages were listed as new. A page counts as new only when live answers 404. Any other failure puts it under "Not compared". That removes pages from the list that only differed by animation or font timing.
 
 ## Accessibility on phones
 
@@ -39,7 +39,7 @@ For a while after an upload, Cloudflare serves a mix of old and new files. On 22
 
 ## Typography and voice
 
-`prose-check.mjs <dist-dir>` runs the rules in `scripts/prose.mjs` on every built page but the decks: curly quotes, a citation attached to the word before it, a pull quote's speaker in a `<cite>`, no semicolons, no filler words outside a quote, names spelled one way. The blog's CI runs it on the build with drafts.
+`prose-check.mjs <dist-dir>` runs the rules in `scripts/prose.ts` on every built page but the decks: curly quotes, a citation attached to the word before it, a pull quote's speaker in a `<cite>`, no semicolons, no filler words outside a quote, names spelled one way. The blog's CI runs it on the build with drafts.
 
 ## Figures, click by click
 

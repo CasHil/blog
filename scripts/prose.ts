@@ -11,21 +11,21 @@ const OPENS_AFTER = /[\s([{“‘/]$/
 
 // A quote opens at the start of a run or after a space or bracket, and closes anywhere else, so
 // an apostrophe inside or after a word ("it's", "dogs'") is a closing one, as it should be.
-const curl = (q, before) => {
+const curl = (q: string, before: string) => {
   const opening = before === '' || OPENS_AFTER.test(before)
   if (q === '"') return opening ? '“' : '”'
   return opening ? '‘' : '’'
 }
 
 // Curly quotes for one run of text; `before` is the character just before it on the page.
-export function smartText(text, before = '') {
+export function smartText(text: string, before = '') {
   const plain = text.replace(/&quot;/g, '"').replace(/&#39;/g, "'")
-  return plain.replace(/["']/g, (q, i) => curl(q, i ? plain[i - 1] : before))
+  return plain.replace(/["']/g, (q, i: number) => curl(q, i ? plain[i - 1] : before))
 }
 
 // The quotes in an HTML page, text only: tags, attributes and the VERBATIM elements stay as
 // they are. A quote right after a tag looks at the text before that tag, so “<em>x</em>” pairs.
-export function smartQuotes(html) {
+export function smartQuotes(html: string) {
   let verbatim = ''
   let before = ''
   return html.split(/(<[^>]*>)/).map((part) => {
@@ -39,7 +39,7 @@ export function smartQuotes(html) {
     }
     if (verbatim || !part) return part
     const out = smartText(part, before)
-    before = out.at(-1)
+    before = out.slice(-1)
     return out
   }).join('')
 }
@@ -48,18 +48,18 @@ export function smartQuotes(html) {
 export const FILLER = /\b(very|just|really|probably|maybe|basically|actually|I think)\b/i
 // A line this blog no longer uses, in any form: say what goes wrong instead.
 export const RETIRED = /\blooks? right\b[^.]{0,30}\bthan\b/i
-export const NAMES = { unix: 'Unix', unicode: 'Unicode', github: 'GitHub', javascript: 'JavaScript', typescript: 'TypeScript', 'rust-anything': 'Rust Anything' }
+export const NAMES: Record<string, string> = { unix: 'Unix', unicode: 'Unicode', github: 'GitHub', javascript: 'JavaScript', typescript: 'TypeScript', 'rust-anything': 'Rust Anything' }
 
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' }
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' }
 
-const decode = (text) => text.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e) => ENTITIES[e])
+const decode = (text: string) => text.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e) => ENTITIES[e])
 
 // The step lines of the figures, which the page script shows under each figure.
-const stepLines = (html) => [...html.matchAll(/ data-labels="([^"]*)"/g)].flatMap((m) => JSON.parse(decode(m[1])))
+const stepLines = (html: string): string[] => [...html.matchAll(/ data-labels="([^"]*)"/g)].flatMap((m) => JSON.parse(decode(m[1])))
 
 // What a reader sees in the body, without code, scripts, drawings and other people's titles
 // (<cite>), which keep their own spelling and punctuation.
-export function visibleText(html) {
+export function visibleText(html: string) {
   const body = html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? html
   return [...stepLines(body), body
     .replace(/<(script|style|pre|code|svg|noscript|cite)\b[\s\S]*?<\/\1>/gi, ' ')
@@ -67,14 +67,14 @@ export function visibleText(html) {
   ].map(decode).join('\n')
 }
 
-const around = (text, i) => text.slice(Math.max(0, i - 30), i + 30).replace(/\s+/g, ' ').trim()
+const around = (text: string, i: number) => text.slice(Math.max(0, i - 30), i + 30).replace(/\s+/g, ' ').trim()
 // Every match of re in scan (text with parts blanked out, same length), shown in text.
-const each = (text, re, say, scan = text) => [...scan.matchAll(re)].map((m) => `${say(m[0])}: "…${around(text, m.index)}…"`)
+const each = (text: string, re: RegExp, say: (match: string) => string, scan = text) => [...scan.matchAll(re)].map((m) => `${say(m[0])}: "…${around(text, m.index)}…"`)
 
 // The voice rules (Casper's voice.md): no semicolons, no filler or unsure words outside a quote,
 // and names spelled the one right way. For text as written (Markdown, YAML), where the quotes
 // are still straight.
-export function wordProblems(text) {
+export function wordProblems(text: string) {
   const own = text.replace(/“[^”]*”|"[^"]*"/g, (q) => q.replace(/./g, '\0'))
   const names = new RegExp(`(?<![\\w.-])(${Object.keys(NAMES).join('|')})(?![\\w-]|\\.\\w)`, 'g')
   return [
@@ -86,10 +86,10 @@ export function wordProblems(text) {
 }
 
 // The voice rules plus curly quotes only, for the text of a built page.
-export const textProblems = (text) => [...each(text, /["']/g, (q) => `straight quote ${q}, write “ ” or ’`), ...wordProblems(text)]
+export const textProblems = (text: string) => [...each(text, /["']/g, (q) => `straight quote ${q}, write “ ” or ’`), ...wordProblems(text)]
 
 // The text a slide shows: no speaker notes, code, styles, scripts or tags.
-export const slideText = (md) => md
+export const slideText = (md: string) => md
   .replace(/<!--[\s\S]*?-->/g, ' ')
   .replace(/```[\s\S]*?```|`[^`\n]*`/g, ' ')
   .replace(/<(style|script)\b[\s\S]*?<\/\1>/g, ' ')
@@ -97,7 +97,7 @@ export const slideText = (md) => md
 
 // The markup rules: a citation hangs on the word before it (a space before it lets "[5]." wrap
 // onto a line of its own), and a quote pulled out of the text names who said it in a <cite>.
-export function markupProblems(html) {
+export function markupProblems(html: string) {
   const pulls = [...html.matchAll(/<p class="pull">(.*?)<\/p>/g)].filter((m) => /^[“"]/.test(m[1]) && !m[1].includes('<cite>'))
   return [
     ...[...html.matchAll(/\s<sup class="cite">\[(.*?)\]/g)].map((m) => `a space before citation [${m[1].replace(/<[^>]*>/g, '')}] lets it wrap onto its own line: attach it to the word before`),
@@ -105,4 +105,4 @@ export function markupProblems(html) {
   ]
 }
 
-export const pageProblems = (html) => [...markupProblems(html), ...textProblems(visibleText(html))]
+export const pageProblems = (html: string) => [...markupProblems(html), ...textProblems(visibleText(html))]

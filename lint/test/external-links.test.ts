@@ -1,10 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { answers, checkExternal, isBotBlocked } from '../external-links.mjs'
+import { answers, checkExternal, isBotBlocked } from '../external-links.ts'
 
 const noWait = async () => {}
 const timesOut = async () => { throw Object.assign(new Error('timed out'), { name: 'TimeoutError' }) }
-const status = (code) => async () => ({ status: code, ok: code >= 200 && code < 300 })
+const status = (code: number) => async () => ({ status: code, ok: code >= 200 && code < 300 })
 
 test('a timeout on a bot-blocked host is a warning, not a dead link', async () => {
   const external = new Map([['https://peer.asee.org/36814.pdf', '/les/D1.2/']])

@@ -4,18 +4,25 @@
 //             site at its Pages address (site-compare.mjs) and records which commit is staged
 //   promote() uploads that same build to production, only if it is the staged commit
 // So nothing reaches production before its before/after list has been looked at.
-import { spawnSync } from 'node:child_process'
+import { spawnSync, type SpawnSyncReturns } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { retrySyncOnce } from './retry.mjs'
+import { retrySyncOnce } from './retry.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const markerFor = (dist) => join(dist, '..', 'staged.json')
+// What a deploy needs. `wrangler` runs it with these arguments.
+interface Build {
+  wrangler: (args: string[]) => Pick<SpawnSyncReturns<string>, 'status' | 'stdout' | 'stderr'>
+  dist: string, project: string, sha: string, label: string
+}
+type Failed = { ok: false, message: string }
+
+const markerFor = (dist: string) => join(dist, '..', 'staged.json')
 
 // One retry: an upload of 10,000 files sometimes drops its connection (EPIPE); files that
 // already arrived are skipped the second time.
-function deploy({ wrangler, dist, project, sha, label, branch }) {
+function deploy({ wrangler, dist, project, sha, label, branch }: Build & { branch: string }) {
   return retrySyncOnce(() => {
     const r = wrangler(['pages', 'deploy', dist, '--project-name', project, '--branch', branch,
       '--commit-hash', sha, '--commit-message', `${label} ${sha.slice(0, 7)}`, '--commit-dirty', 'false'])
@@ -27,9 +34,9 @@ function deploy({ wrangler, dist, project, sha, label, branch }) {
 
 // The live site at its own Pages address. The custom domain can answer a script with Cloudflare's
 // bot check, depending on the network it runs from, and this address serves the same files.
-export const productionOf = (stagingUrl) => stagingUrl.replace('https://staging.', 'https://')
+export const productionOf = (stagingUrl: string) => stagingUrl.replace('https://staging.', 'https://')
 
-export function stage({ wrangler, dist, project, sha, label, skip }) {
+export function stage({ wrangler, dist, project, sha, label, skip }: Build & { skip?: string }): { ok: true, url: string } | Failed {
   const r = deploy({ wrangler, dist, project, sha, label, branch: 'staging' })
   if (r.status !== 0) return { ok: false, message: 'uploading to staging failed' }
   const url = `${r.stdout}${r.stderr}`.match(/https:\/\/staging\.[a-z0-9-]+\.pages\.dev/)?.[0]
@@ -42,7 +49,7 @@ export function stage({ wrangler, dist, project, sha, label, skip }) {
   return { ok: true, url }
 }
 
-export function promote({ wrangler, dist, project, sha, label }) {
+export function promote({ wrangler, dist, project, sha, label }: Build): { ok: true } | Failed {
   const marker = markerFor(dist)
   const staged = existsSync(marker) ? JSON.parse(readFileSync(marker, 'utf8')) : null
   if (staged?.sha !== sha) {

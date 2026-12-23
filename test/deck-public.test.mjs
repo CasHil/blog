@@ -66,7 +66,7 @@ test('the addon keeps the nav under the slide, and out of the post\'s frame', ()
 
 test('the deck hash covers this module and every file of the addon', () => {
   const addon = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? addon(join(dir, e.name)) : [join(dir, e.name)]))
-  assert.deepEqual(DECK_FILES.toSorted(), ['scripts/site-deck.mjs', 'scripts/deck-public.mjs', 'scripts/deck-page.mjs', ...addon('scripts/deck')].toSorted())
+  assert.deepEqual(DECK_FILES.toSorted(), ['scripts/site-deck.mjs', 'scripts/deck-public.mjs', 'scripts/deck-page.ts', ...addon('scripts/deck')].toSorted())
   assert.match(DECK_INPUTS, /^[0-9a-f]{64}$/)
   const again = createHash('sha256')
   for (const f of DECK_FILES) again.update(f).update(readFileSync(join(root, f)))
