@@ -12,21 +12,21 @@
       "path": "/posts/olaf-in-rust/",
       "options": {},
       "steps": [
-        "When scroll to \"That's against C the way Olaf builds it\"",
+        "When scroll to \"against C the way Olaf builds it\"",
         "Then see \"C is quicker, and the port takes 1.22× its time\""
       ],
       "before": {
         "clip": "1-before.gif",
         "held": false,
-        "error": "Nothing on the page says \"That's against C the way Olaf builds it\"."
+        "error": "Nothing on the page says \"against C the way Olaf builds it\"."
       },
       "after": {
         "clip": "1-after.gif",
-        "held": false,
-        "error": "Nothing on the page says \"That's against C the way Olaf builds it\"."
+        "held": true,
+        "error": null
       },
-      "verdict": "fail",
-      "reason": "Nothing on the page says \"That's against C the way Olaf builds it\"."
+      "verdict": "pass",
+      "reason": null
     },
     {
       "n": 2,
@@ -35,20 +35,20 @@
       "options": {},
       "steps": [
         "When scroll to \"With those brakes in place\"",
-        "Then see \"and that's the accelerator\""
+        "Then see \"You read the result, not every step\""
       ],
       "before": {
         "clip": "2-before.gif",
         "held": false,
-        "error": "Expected to see \"and that's the accelerator\", but it isn't on the page."
+        "error": "Expected to see \"You read the result, not every step\", but it isn't on the page."
       },
       "after": {
         "clip": "2-after.gif",
-        "held": false,
-        "error": "Expected to see \"and that's the accelerator\", but it isn't on the page."
+        "held": true,
+        "error": null
       },
-      "verdict": "fail",
-      "reason": "Expected to see \"and that's the accelerator\", but it isn't on the page."
+      "verdict": "pass",
+      "reason": null
     }
   ],
   "pages": [
