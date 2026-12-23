@@ -37,10 +37,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 lint/check_attribution.py "origin/${{ github.base_ref }}" HEAD
 
-      # TypeScript, not JavaScript: no new .js/.mjs/.cjs/.jsx files (lint/no_new_js.py).
-      - name: No new JavaScript files
-        if: github.event_name == 'pull_request'
-        run: python3 lint/no_new_js.py "origin/${{ github.base_ref }}" HEAD
+      # Everything here is TypeScript, so any JavaScript file fails, not only a new one.
+      - name: No JavaScript files
+        run: |
+          files=$(git ls-files '*.js' '*.mjs' '*.cjs' '*.jsx')
+          [ -z "$files" ] || { echo "Write these in TypeScript, Node runs .ts as it is:"; echo "$files"; exit 1; }
 
       # Actions by commit, tools by version. A line that should follow the newest
       # release says "# latest on purpose: <reason>".
@@ -54,6 +55,12 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm run check
 
+      # The scripts, checks and tests, type-checked with tsconfig.json.
+      - name: Types
+        run: |
+          pnpm --dir lint install --frozen-lockfile
+          pnpm --dir lint run types
+
       # Oxlint and jscpd: a file may never gain findings over lint/baseline.json.
       - name: Lint ratchet
         working-directory: lint
@@ -65,8 +72,8 @@ jobs:
 
       - name: Tests
         run: |
-          node --test "test/**/*.test.{mjs,ts,mts}"
-          (cd lint && node --test "test/**/*.test.{mjs,ts,mts}")
+          node --test "test/**/*.test.ts"
+          (cd lint && node --test "test/**/*.test.ts")
 
       - name: Scan for secrets
         env:
@@ -87,24 +94,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Every page, drafts included, keeps the typography and voice rules (lint/prose-check.mjs)
+          # Every page, drafts included, keeps the typography and voice rules (lint/prose-check.ts)
           # and passes axe (WCAG 2.2 AA and best practices) and the phone
           # rules axe can't see: 44px targets, 16px text, no sideways scroll at 320px, a focus ring on
-          # everything Tab reaches, no motion with reduced motion (lint/a11y-check.mjs). Then the phone
+          # everything Tab reaches, no motion with reduced motion (lint/a11y-check.ts). Then the phone
           # menu on the same build: the links behind a 48px Menu button, full-size rows when open,
-          # Escape closes it, visible without JavaScript, no button on a wide screen (lint/menu-check.mjs). Then the
+          # Escape closes it, visible without JavaScript, no button on a wide screen (lint/menu-check.ts). Then the
           # words a post explains: highlighted, each with its own card (lint/glossary-check.ts).
           - name: Accessibility and phone menu
             build: --drafts
             chromium: /usr/bin/google-chrome
-            check: node prose-check.mjs ../dist/site && node a11y-check.mjs ../dist/site && node menu-check.mjs ../dist/site && node glossary-check.ts ../dist/site
+            check: node prose-check.ts ../dist/site && node a11y-check.ts ../dist/site && node menu-check.ts ../dist/site && node glossary-check.ts ../dist/site
           # Every figure played click by click on a phone and a desktop: no clipped or overlapping
           # text, no buttons that move, no blips, and Next on the last step starts over at step 0.
           # Then the home page's merge gate figure, drawn at phone and desktop width: the right gates
           # in each mode, no overlapping or clipped labels, no cut-off pills.
           - name: Figures, click by click, and the home page figure
             build: --no-decks
-            check: pnpm run check:figures && node figure-check.mjs ../dist/site
+            check: pnpm run check:figures && node figure-check.ts ../dist/site
           # Every public deck as a reader opens it: the post's title and the site's favicon, nothing
           # from other hosts, no speaker tools in the nav, a nav that never covers a slide, × not x.
           - name: Decks, slide by slide
