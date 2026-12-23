@@ -54,6 +54,12 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm run check
 
+      # The scripts, checks and tests, type-checked with tsconfig.json.
+      - name: Types
+        run: |
+          pnpm --dir lint install --frozen-lockfile
+          pnpm --dir lint run types
+
       # Oxlint and jscpd: a file may never gain findings over lint/baseline.json.
       - name: Lint ratchet
         working-directory: lint

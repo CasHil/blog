@@ -18,7 +18,7 @@ export function longDate(d) {
 // `code` in a note, as in Markdown, so a command shows in the code face and not with its backticks.
 export const inlineCode = (html) => html.replace(/`([^`]+)`/g, '<code>$1</code>')
 
-// A title is the author's own words, in a <cite>: the voice rules (prose.mjs) leave it as written.
+// A title is the author's own words, in a <cite>: the voice rules (prose.ts) leave it as written.
 const link = (s) => `<cite>${s.url ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}</cite>`
 
 // One numbered source. A page without a date of its own, such as a README, says when it was
@@ -76,7 +76,7 @@ export function cite(post, text) {
   return { body, order }
 }
 
-// A reading-list item. Its title is the author's, in a <cite> (prose.mjs leaves it as written).
+// A reading-list item. Its title is the author's, in a <cite> (prose.ts leaves it as written).
 export function readingRow(r) {
   const meta = [esc(r.author), r.published ? longDate(r.published) : ''].filter(Boolean).join(', ')
   // The category heading does the grouping, so the tags stay in the YAML and off the page.

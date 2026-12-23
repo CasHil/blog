@@ -11,15 +11,26 @@ export const BOT_BLOCKED = [
 
 // 401/403/429/999 mean bot blocking, not a dead page.
 const OK_EXTERNAL = new Set([401, 403, 429, 999])
-const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
-export function isBotBlocked(url) {
+interface Options {
+  fetch?: (url: string, init: RequestInit) => Promise<Pick<Response, 'ok' | 'status'>>
+  sleep?: (ms: number) => Promise<void>
+}
+
+export function isBotBlocked(url: string) {
   const host = new URL(url).hostname
   return BOT_BLOCKED.some((h) => host === h || host.endsWith(`.${h}`))
 }
 
+// Why a request failed: the network's code (ENOTFOUND) when there is one, else the error's name.
+function failure(e: unknown): string {
+  if (!(e instanceof Error)) return String(e)
+  return e.cause instanceof Error && 'code' in e.cause ? String(e.cause.code) : e.name
+}
+
 /** null when the link answers, otherwise why not (`HTTP 404`, `TimeoutError`, `HTTP 5xx`). */
-export async function answers(url, { fetch = globalThis.fetch, sleep = wait } = {}) {
+export async function answers(url: string, { fetch = globalThis.fetch, sleep = wait }: Options = {}) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       let r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15000) })
@@ -27,7 +38,7 @@ export async function answers(url, { fetch = globalThis.fetch, sleep = wait } = 
       if (r.ok || OK_EXTERNAL.has(r.status)) return null
       if (r.status < 500) return `HTTP ${r.status}`
     } catch (e) {
-      if (attempt === 2) return e.cause?.code ?? e.name
+      if (attempt === 2) return failure(e)
     }
     await sleep(2000 * (attempt + 1))
   }
@@ -38,9 +49,9 @@ export async function answers(url, { fetch = globalThis.fetch, sleep = wait } = 
  * Checks every link in `external` (url -> page it was found on), eight at a time.
  * Returns `dead` (fails the run) and `warnings` (a BOT_BLOCKED host that didn't answer), as `<page> -> <url> (<why>)`.
  */
-export async function checkExternal(external, options = {}) {
-  const dead = []
-  const warnings = []
+export async function checkExternal(external: Map<string, string>, options: Options = {}) {
+  const dead: string[] = []
+  const warnings: string[] = []
   const urls = [...external.keys()]
   for (let i = 0; i < urls.length; i += 8) {
     const batch = urls.slice(i, i + 8)

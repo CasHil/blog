@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from '../scripts/shell.mjs'
+import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound } from '../scripts/shell.ts'
 
 const heading = '<link rel="preload" href="/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>'
 const serif = '<link rel="preload" href="/fonts/source-serif-4-400.woff2" as="font" type="font/woff2" crossorigin>'

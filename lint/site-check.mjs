@@ -5,7 +5,7 @@
 //   node lint/site-check.mjs <dist-dir> [--decks /slides/] [--known known.json] [--offline]
 // - Links: crawls every page from /, every internal link must resolve, every external
 //   link must answer (2xx/3xx; 401/403/429/999 mean bot blocking, not a dead page).
-//   A link to a host in BOT_BLOCKED (external-links.mjs) that fails is printed as a
+//   A link to a host in BOT_BLOCKED (external-links.ts) that fails is printed as a
 //   warning and doesn't fail the run. --offline skips the external ones.
 // - Slides: every page under --decks that is a Slidev deck is opened slide by slide at
 //   its last click; an element that sticks out of the 16:9 slide box by more than
@@ -16,8 +16,8 @@ import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
-import { checkExternal } from './external-links.mjs'
-import { retryOnce } from './retry.mjs'
+import { checkExternal } from './external-links.ts'
+import { retryOnce } from './retry.ts'
 
 const [distArg, ...rest] = process.argv.slice(2)
 if (!distArg) { console.error('usage: node site-check.mjs <dist-dir> [--decks /slides/] [--offline]'); process.exit(2) }

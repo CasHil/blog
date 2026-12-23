@@ -16,7 +16,7 @@
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { promote, stage } from '../lint/staging.mjs'
+import { promote, stage } from '../lint/staging.ts'
 import { LINT, root, uncommitted } from './posts.mjs'
 
 const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))

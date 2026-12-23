@@ -6,16 +6,16 @@
 // that every page on the list was meant to change.
 //   node lint/site-compare.mjs <dist-dir> <staging-url> <live-url> [--out dir] [--skip /slides/]
 // A page whose HTML and files are identical on both is skipped without a screenshot
-// (same-page.mjs). A page that doesn't load or a screenshot that fails twice puts the page under "Not compared" in
-// the report instead of stopping the run (retry.mjs).
+// (same-page.ts). A page that doesn't load or a screenshot that fails twice puts the page under "Not compared" in
+// the report instead of stopping the run (retry.ts).
 // Pages are the .html files in <dist-dir>; --skip leaves out a path prefix (the decks,
 // which site-check.mjs already checks slide by slide). Default --out: <dist-dir>/../changes.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import pixelmatch from 'pixelmatch'
-import { retryOnce } from './retry.mjs'
-import { pageExists, samePage } from './same-page.mjs'
+import { retryOnce } from './retry.ts'
+import { pageExists, samePage } from './same-page.ts'
 import { PNG } from 'pngjs'
 
 const VIEWPORT = { width: 1280, height: 900 }

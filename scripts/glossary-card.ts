@@ -18,7 +18,7 @@ function place(card: HTMLElement, word: HTMLElement) {
 
 // A word opens its own card. It stays while the pointer is on the word or the card. A click or tap
 // keeps it open until it's dismissed. Opening one closes the other (popover).
-let pinned = false, timer = 0
+let pinned = false, timer: ReturnType<typeof setTimeout> | undefined
 const later = (what: () => void, ms: number) => { clearTimeout(timer); timer = setTimeout(what, ms) }
 const leave = (e: PointerEvent) => {
   if (e.pointerType === 'mouse') later(() => { if (!pinned) document.querySelector<HTMLElement>('.glossary-card:popover-open')?.hidePopover() }, 250)
