@@ -37,7 +37,7 @@ const answer = ref('')
 .last-row { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; }
 .last-row p { margin: 0; font-weight: 700; font-size: 23px; line-height: 1.35; }
 .last-buttons { display: flex; gap: 12px; }
-.last-row button { height: 68px; padding: 0 28px; border: 0; border-radius: var(--r-pill); background: var(--c-sunflower); color: var(--c-indigo); font: 700 22px/1 var(--f-sans); cursor: pointer; }
+.last-row button { flex: none; height: 68px; padding: 0 28px; border: 0; border-radius: var(--r-pill); background: var(--c-sunflower); color: var(--c-indigo); font: 700 22px/1 var(--f-sans); cursor: pointer; }
 .last-row .last-quiet { border: 2.5px solid var(--c-indigo); background: transparent; }
 </style>
 

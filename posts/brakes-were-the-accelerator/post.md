@@ -7,7 +7,7 @@ ai: W
 figure: gate
 draft: false
 tags: [review, ci, loops, decoherence]
-read: "ca11fdb46f"
+read: "751941ee8f"
 ---
 
 An agent made this small change to a web shop, and three things about it aren't right. Can you find them?
@@ -18,7 +18,7 @@ caption: I made up the pull requests, with mistakes that agents make all the tim
 :::
 
 <!-- own -->
-It's a comment that only repeats the next line, a second date library, and a test that passes on almost any answer. If you found all three, you did as well as the checks. They needed less than a millisecond.
+It's a comment that only repeats the next line, a second date library, and a test that passes on almost any answer. If you found all three, you did as well as the checks. They needed about a millisecond.
 
 <!-- own -->
 The agent's next pull request has the same three in it, and so does the one after that. That's how it goes. You type “Remove this comment, it doesn't do anything”, “Why a second date library?” and “Do we really need this test?”, and the agent fixes all of it. Next week another agent opens a pull request with the same three mistakes, because it never saw your review.
