@@ -18,6 +18,11 @@ test('ideaRow without a figure, series or slides', () => {
 </article>`)
 })
 
+test('the newest post says so on its date line, with a heading of its own', () => {
+  const row = ideaRow(post(1, { draft: true }), true)
+  assert.ok(row.includes('<p class="when">Latest post, <time datetime="2026-12-11">11 December 2026</time> <span class="draft-tag">Draft</span></p>\n<h2><a href="/posts/p1/">Post 1</a></h2>\n<p class="sub">'))
+})
+
 test('ideaRow with the gate figure, without its series or slides', () => {
   const row = ideaRow(post(2, { series: 'agentic', deck: true, figure: 'gate', title: 'A <b>', summary: 'x & y' }))
   assert.ok(row.startsWith('<article class="idea has-fig">\n<div class="idea-text">\n'))
@@ -66,7 +71,7 @@ test('the two takes figure is finished without JavaScript: only the check that f
   assert.doesNotMatch(fig, /<HTMLElement>|: string/)
 })
 
-test('the home page shows the latest three posts and leaves the rest as older', () => {
+test('the home page has the latest post in the band, the next two below it, and leaves the rest as older', () => {
   assert.equal(LATEST, 3)
   const posts = [1, 2, 3, 4, 5].map((n) => post(n))
   const { older, band, featured } = homeParts(posts, config)
@@ -76,23 +81,25 @@ test('the home page shows the latest three posts and leaves the rest as older', 
 <h1 id="hero-title">Hook &amp; more</h1>
 <p class="lead">The &lt;line&gt;.</p>
 </div>
+${ideaRow(posts[0], true)}
 </section>`)
-  assert.equal(featured, `<section class="latest" aria-labelledby="latest">
-<h2 id="latest">Latest posts</h2>
-${posts.slice(0, 3).map((p) => ideaRow(p)).join('\n')}
+  assert.equal(featured, `<section class="latest" aria-labelledby="more">
+<h2 id="more">More posts</h2>
+${posts.slice(1, 3).map((p) => ideaRow(p)).join('\n')}
 </section>`)
 })
 
-test('one post says "Latest post"', () => {
-  const { older, featured } = homeParts([post(1)], config)
+test('one post: it is in the band and nothing follows', () => {
+  const { older, band, featured } = homeParts([post(1)], config)
   assert.deepEqual(older, [])
-  assert.ok(featured.includes('<h2 id="latest">Latest post</h2>'))
+  assert.ok(band.includes(ideaRow(post(1), true)))
+  assert.equal(featured, '')
 })
 
 test('no posts: a line that the first is coming', () => {
   const { band, featured } = homeParts([], config)
-  assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n</div>'))
-  assert.equal(featured, '<p class="under">The first post is on its way.</p>')
+  assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n</div>\n<p class="under">The first post is on its way.</p>\n</section>'))
+  assert.equal(featured, '')
 })
 
 test('the hook has no decoration above or under the headline', async () => {
