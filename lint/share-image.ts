@@ -28,7 +28,7 @@ await page.evaluate((slug) => {
   if (!figure) throw new Error(`${slug} has no figure on the home page`)
   const text = document.createElement('div')
   const line = (className: string, textContent: string) => text.append(Object.assign(document.createElement('p'), { className, textContent }))
-  line('share-title', post?.querySelector('h3')?.textContent ?? '')
+  line('share-title', post?.querySelector('h2, h3')?.textContent ?? '')
   line('share-by', 'blog.cashil.dev')
   document.body.replaceChildren(text, figure)
 }, slug)

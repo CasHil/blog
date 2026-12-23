@@ -5,6 +5,7 @@
 // The merge gate: at phone and desktop width, with reduced
 // motion (one still frame per mode), each mode shows the right gates in the right order, no label
 // overlaps another or leaves the canvas, and no pill is cut off. The rules are in gate-figure.ts.
+// The latest post in the band: its title is on the first screen of a phone and a laptop.
 //   node lint/figure-check.ts <dist-dir>
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, statSync } from 'node:fs'
@@ -80,6 +81,15 @@ for (const width of [360, 390, 1366]) {
   problems.push(...await takesProblems(page, `${width}px`))
   await page.close()
 }
+// The latest post is there before any scrolling, on a phone in Safari and on a laptop.
+for (const viewport of [{ width: 390, height: 664 }, { width: 1366, height: 650 }]) {
+  const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
+  await page.goto(`${origin}/`)
+  await page.evaluate(() => document.fonts.ready)
+  const bottom = await page.locator('.hero .idea h2 a').evaluateAll(([title]) => title?.getBoundingClientRect().bottom ?? Infinity)
+  if (bottom > viewport.height) problems.push(`${viewport.width}x${viewport.height}: the latest post's title is not on the first screen (it ends at ${bottom}px)`)
+  await page.close()
+}
 // The race moves: on four cores Rust is done while C still runs. It only runs in view.
 const moving = await browser.newPage({ viewport: { width: 390, height: 900 } })
 await moving.goto(`${origin}/`)
@@ -98,7 +108,7 @@ await browser.close()
 server.close()
 
 if (problems.length) {
-  console.error(`Home page figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the merge gate is scripts/hero.ts (layout() places the gates and labels), the race is scripts/race.ts and .race-fig in scripts/site.css, the two takes are TAKES in scripts/home.ts and scripts/takes.ts.`)
+  console.error(`Home page figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the merge gate is scripts/hero.ts (layout() places the gates and labels), the race is scripts/race.ts and .race-fig in scripts/site.css, the two takes are TAKES in scripts/home.ts and scripts/takes.ts, the latest post is .hero .idea in scripts/site.css (or shorten the hook in site.json).`)
   process.exit(1)
 }
 console.log('Home page figures: the race ends on its measured times, the merge gate has the right gates in both modes, no text sticks out or overlaps, at 360, 390 and 1366 px.')
