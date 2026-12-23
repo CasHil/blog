@@ -100,6 +100,10 @@ That is all of it. No list of the words, no button for one, no words that unlock
 5. Have someone who has never seen the post read it, and fix what they find: `node lint/fresh-read.ts dist/site <slug> <folder>` saves what they need, `--done <slug>` marks it as read. `pnpm run check` fails on a post without that, or one whose words changed since (`scripts/fresh-read.ts`).
 6. Check the slides: `node slidev-brand/scripts/slide-budget.mjs posts/<slug>/slides.md`.
 
+## Code
+
+No code comments: change the code until it's clear without one. One may stay if it links to the docs, issue or RFC of something outside our code, is a licence header or instructs a tool. CI fails on new ones (`no-new-comments`); old ones go when you change that code.
+
 ## Building and publishing
 
 ```bash
