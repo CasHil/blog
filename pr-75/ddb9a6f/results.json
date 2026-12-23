@@ -1,0 +1,140 @@
+{
+  "version": 2,
+  "sha": "ddb9a6f4021c0956898a5bb876ef13a4e614ae6f",
+  "baseSha": "f798d9fb6b6da42110a7965381420cd5830c699c",
+  "preview": "https://pr-75.blog-dz9.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The Olaf post gives the fairer speed comparison early",
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "steps": [
+        "When scroll to \"That's against C the way Olaf builds it\"",
+        "Then see \"C is quicker, and the port takes 1.22× its time\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Nothing on the page says \"That's against C the way Olaf builds it\"."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": false,
+        "error": "Nothing on the page says \"That's against C the way Olaf builds it\"."
+      },
+      "verdict": "fail",
+      "reason": "Nothing on the page says \"That's against C the way Olaf builds it\"."
+    },
+    {
+      "n": 2,
+      "title": "The brakes post says what the accelerator is",
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "steps": [
+        "When scroll to \"With those brakes in place\"",
+        "Then see \"and that's the accelerator\""
+      ],
+      "before": {
+        "clip": "2-before.gif",
+        "held": false,
+        "error": "Expected to see \"and that's the accelerator\", but it isn't on the page."
+      },
+      "after": {
+        "clip": "2-after.gif",
+        "held": false,
+        "error": "Expected to see \"and that's the accelerator\", but it isn't on the page."
+      },
+      "verdict": "fail",
+      "reason": "Expected to see \"and that's the accelerator\", but it isn't on the page."
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png"
+    },
+    {
+      "path": "/",
+      "options": {
+        "dark": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png"
+    },
+    {
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-3-before.png",
+      "after": "page-3-after.png"
+    },
+    {
+      "path": "/ai/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
