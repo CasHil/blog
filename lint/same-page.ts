@@ -8,16 +8,16 @@
 // Cloudflare adds a challenge script to every live response; it isn't part of the build.
 const INJECTED = /<script>\(function\(\)\{function c\(\)\{var b=a\.contentDocument.*?<\/script>/gs
 
-export const stripInjected = (html) => html.replace(INJECTED, '')
+export const stripInjected = (html: string) => html.replace(INJECTED, '')
 
 /** The paths of the files on the page's own site that it loads (src= and <link href=). */
-export function assetsOf(html, pageUrl) {
+export function assetsOf(html: string, pageUrl: string) {
   const { origin } = new URL(pageUrl)
   const refs = [
     ...[...html.matchAll(/\ssrc="([^"]+)"/g)].map((m) => m[1]),
     ...[...html.matchAll(/<link\b[^>]*\shref="([^"]+)"/g)].map((m) => m[1]),
   ]
-  const paths = new Set()
+  const paths = new Set<string>()
   for (const ref of refs) {
     try {
       const url = new URL(ref.replaceAll('&amp;', '&'), pageUrl)
@@ -27,29 +27,33 @@ export function assetsOf(html, pageUrl) {
   return [...paths].sort()
 }
 
-async function body(fetch, url) {
+type Fetch = (url: string) => Promise<Pick<Response, 'ok' | 'text' | 'arrayBuffer'>>
+
+async function body(fetch: Fetch, url: string) {
   const r = await fetch(url)
   return r.ok ? r.text() : null
 }
 
-async function bytes(fetch, url) {
+async function bytes(fetch: Fetch, url: string) {
   const r = await fetch(url)
   return r.ok ? Buffer.from(await r.arrayBuffer()) : null
 }
 
 /** Whether a page is there. Only a 404 means it isn't: any other failure, such as a bot check (403), says nothing about it. */
-export function pageExists(status) {
+export function pageExists(status: number | undefined) {
   if (status === 404) return false
-  if (status >= 200 && status < 300) return true
+  if (status !== undefined && status >= 200 && status < 300) return true
   throw new Error(`the server answered ${status ?? 'nothing'}`)
 }
+
+interface SamePage { path: string, built: string, live: string, fetch?: Fetch, cache?: Map<string, Promise<boolean>> }
 
 /**
  * True when `path` on `built` and on `live` have the same HTML (apart from Cloudflare's script)
  * and load the same files with the same content. Any failed request means false: the
  * screenshot decides. `cache` (a Map) keeps each file's comparison for the next page.
  */
-export async function samePage({ path, built, live, fetch = globalThis.fetch, cache = new Map() }) {
+export async function samePage({ path, built, live, fetch = globalThis.fetch, cache = new Map() }: SamePage) {
   try {
     const [after, before] = await Promise.all([body(fetch, built + path), body(fetch, live + path)])
     if (after === null || before === null || stripInjected(after) !== stripInjected(before)) return false

@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { publicDeckIndex, rewriteDeckIndex } from '../scripts/deck-page.mjs'
+import { publicDeckIndex, rewriteDeckIndex } from '../scripts/deck-page.ts'
 
 const built = '<!DOCTYPE html>\n<html>\n<head>\n<title>Deck</title>\n</head>\n<body>\n  <div id="app"></div>\n</body>\n</html>\n'
 

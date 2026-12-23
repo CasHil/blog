@@ -151,7 +151,7 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const origin = `http://127.0.0.1:${server.address().port}`
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
-if (!existsSync(join(dist, NOT_FOUND))) { console.error(`Accessibility check failed: no ${NOT_FOUND} in ${distArg}. FIX: build one (notFound in scripts/shell.mjs), or every unknown address answers with the home page.`); process.exit(1) }
+if (!existsSync(join(dist, NOT_FOUND))) { console.error(`Accessibility check failed: no ${NOT_FOUND} in ${distArg}. FIX: build one (notFound in scripts/shell.ts), or every unknown address answers with the home page.`); process.exit(1) }
 const pages = [...pagesIn(dist), NOT_FOUND].filter((p) => !only || p === only).sort()
 const problems = []
 for (const path of pages) problems.push(...await checkPage(browser, origin, path))
