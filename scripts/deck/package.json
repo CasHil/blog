@@ -1,6 +1,6 @@
 {
   "name": "slidev-addon-blog-deck",
   "private": true,
-  "description": "What every public deck on the blog gets over Slidev's speaker defaults: the nav in a strip under the slide, no speaker tools, the site's favicon. Added by scripts/deck-public.mjs.",
+  "description": "What every public deck on the blog gets over Slidev's speaker defaults: the nav in a strip under the slide, no speaker tools, the site's favicon. Added by scripts/deck-public.ts.",
   "keywords": ["slidev-addon", "slidev"]
 }

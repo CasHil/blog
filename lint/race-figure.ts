@@ -1,5 +1,5 @@
 // What the race figure (scripts/race.ts) must show once a step is played, read from the page by
-// figure-check.mjs. Tested in test/race-figure.test.ts.
+// figure-check.ts. Tested in test/race-figure.test.ts.
 type Race = { times: string; result: string; lanes: { time: string; expected: string; done: boolean }[]; cores: number; expectedCores: number; outside: string[] }
 
 /** Problems with one finished step of the race: `where` names the step in the message. */

@@ -3,11 +3,11 @@
   "posts/brakes-were-the-accelerator/visuals.ts eslint(max-params)": 1,
   "scripts/article/main.ts import(no-unassigned-import)": 2,
   "scripts/article/main.ts typescript(ban-ts-comment)": 1,
-  "scripts/hero.js eslint(complexity)": 1,
-  "scripts/hero.js eslint(max-lines-per-function)": 1,
-  "scripts/posts.mjs eslint(complexity)": 2,
-  "scripts/posts.mjs eslint(max-depth)": 1,
-  "scripts/site.mjs eslint(max-depth)": 1,
-  "scripts/site.mjs eslint(max-params)": 3,
-  "scripts/site.mjs eslint(no-shadow)": 1
+  "scripts/hero.ts eslint(complexity)": 1,
+  "scripts/hero.ts eslint(max-lines-per-function)": 1,
+  "scripts/posts.ts eslint(complexity)": 2,
+  "scripts/posts.ts eslint(max-depth)": 1,
+  "scripts/site.ts eslint(max-depth)": 1,
+  "scripts/site.ts eslint(max-params)": 3,
+  "scripts/site.ts eslint(no-shadow)": 1
 }

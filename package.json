@@ -4,11 +4,11 @@
   "type": "module",
   "description": "blog.cashil.dev: posts with sources for every claim, Slidev decks where a post has one, series, and a reading list.",
   "scripts": {
-    "dev": "node scripts/deck.mjs",
-    "check": "node scripts/check.mjs",
-    "test": "node --test \"test/**/*.test.{mjs,ts,mts}\"",
-    "site": "node scripts/site.mjs",
-    "deploy": "node scripts/publish.mjs"
+    "dev": "node scripts/deck.ts",
+    "check": "node scripts/check.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "site": "node scripts/site.ts",
+    "deploy": "node scripts/publish.ts"
   },
   "dependencies": {
     "@slidev/cli": "53.1.0"
@@ -17,10 +17,13 @@
     "@fontsource/bricolage-grotesque": "^5.3.1",
     "@fontsource/figtree": "^5.3.1",
     "@fontsource/source-serif-4": "^5.3.2",
+    "@types/js-yaml": "^4.0.9",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.1",
     "js-yaml": "^4.1.0",
     "markdown-it": "^14.3.3",
     "vite": "^8.4.4",
-    "@vitejs/plugin-vue": "^6.1.1",
     "vue": "^3.5.47",
     "wrangler": "^4.174.0"
   },
