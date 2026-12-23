@@ -3,8 +3,8 @@ import { ref } from 'vue'
 import { swap, useClickTimeline } from '../visuals'
 
 /**
- * Matt Pocock's five steps to merge. Every step starts with a human; each click hands one
- * step to an agent, safest first. Approve and merge stay human here, as in the course.
+ * Five steps to merge. Every step starts with a human; each click hands one
+ * step to an agent, safest first. Approve and merge stay human here.
  */
 const steps = [
   { name: 'Explore', flip: 1 },

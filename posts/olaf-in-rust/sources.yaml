@@ -145,7 +145,7 @@ olaf-rs-experiments:
   url: https://github.com/CasHil/olaf-rs/blob/c581710a2f2c5bf996bafb3027e16593cfa2aaab/rust/EXPERIMENTS.md
   published: 2026-12-20
   accessed: 2026-12-21
-  note: My own repo, commit c581710. Every experiment of the speed and ESP32 climbs, kept or not, with the figures. The ESP32 benchmark was corrected once, between the sixth and seventh rows of the figure. Measured on the desktop build of the ESP32 code path with simulated audio.
+  note: My own repo, commit c581710. Every experiment of the speed and ESP32 climbs, kept or not, with the figures. The ESP32 benchmark was corrected once, between the sixth and seventh rows of the table in the embedded README. Measured on the desktop build of the ESP32 code path with simulated audio.
 
 olaf-rs-climb:
   author: Casper Hildebrand

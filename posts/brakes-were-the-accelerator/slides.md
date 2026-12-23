@@ -8,7 +8,7 @@ date: December 2026
 
 # The brakes were the <Marker>accelerator</Marker>
 
-Why the teams that go fastest with coding agents build their checks first.
+Why my agents can merge their own pull requests, and the checks that stop the bad ones.
 
 <!--
 STORY. One story any team that reviews agent PRs will recognise: agents write the first draft, and the same three review comments keep coming back. No numbers behind that: ask the room rather than claim it. Three acts (checks, review, CI), ending on the five-second moment: the brakes were the accelerator. Don't give that away here. The title sets up the expectation, speed, that the talk turns around.
@@ -192,10 +192,10 @@ layout: statement
 build: words
 ---
 
-# The fastest teams first build <Marker>brakes</Marker>: checks that stop mistakes
+# The people I learned from first build <Marker>brakes</Marker>: checks that stop mistakes
 
 <!--
-THEREFORE. Matt Pocock's Software Factories course (November 2026) starts with brakes: shared language, review, codebase design, feedback loops. The accelerator only comes at the end. Without brakes you build what he calls a "slop cannon".
+THEREFORE. Matt Pocock (mattpocock/skills): "Accelerators without brakes make a slop cannon." His brakes are automated checks, automated review and human review, and he only opens the throttle as they earn trust.
 
 Lauren Tan: trust one agent before you run ten.
 
@@ -255,7 +255,7 @@ Dex Horthy on why prose fails: frontier models "could only follow about 150 to 2
 
 On the last click, the hollow dot shows a rule many teams still keep at the bottom: "update the changelog", which only works when someone remembers.
 
-Our comment stops at the lint layer, one below types, and that is where the dot stops: a rule against new comments that don't carry information. Matt Pocock in office hours: "Code comments are a smell… lint against new comments and ratchet the rest down."
+Our comment stops at the lint layer, one below types, and that is where the dot stops: a rule against new comments that don't carry information. The old ones go later, a few at a time.
 -->
 
 ---
@@ -263,16 +263,16 @@ Our comment stops at the lint layer, one below types, and that is where the dot 
 # Every written rule becomes a check or gets deleted
 
 <ul class="lead">
-<li class="cross">Before: 420 lines of rules</li>
-<li class="check">After: 111 lines of rules</li>
+<li class="cross">A sentence in a standards file can’t fail</li>
+<li class="check">A check can</li>
 </ul>
 
 <!--
-Say: a team in Matt Pocock's course did this; the rest became checks or was cut. Agents overlook long text.
+Say: agents overlook long text, so every rule a machine can check leaves the file.
 
 Boris Cherny's habit (Pragmatic Engineer, March 2026): every review comment went into a spreadsheet, and "anytime that a particular row had more than three or four instances I would write a lint rule for it." Now he asks Claude to write the lint rule on the PR itself. Agents write lint rules well.
 
-Pocock's version, "Never write the same comment twice": in the Software Factories course they turned each rule in CODING_STANDARDS.md into a check or deleted it. 420 lines down to 111.
+Pocock's version: "Never write the same comment twice" (AI Engineer Paris). His /retro skill turns a mechanical mistake into a check, "because a check can fail and a sentence in a standards file can't".
 
 Keep the pre-commit hook under three seconds, so nobody, human or agent, skips it.
 -->
@@ -450,7 +450,7 @@ Run it automatically on every PR, and budget for it: AI review is billed per rev
 The honest objection: reading whatever the AI reviewer decides to comment this time is tiring too. Bonnet (the Google paper) says it directly: AI review bots can take over mechanical checks, but noisy comments trade reading code for triaging alerts. And every comment lands as an interruption we didn't choose.
 
 So treat the reviewer's comments as a cost, and push them down:
-- A comment it makes again and again is a rule. Make it a lint rule (act 1) and it never shows up again. Pocock: never write, or read, the same comment twice.
+- A comment it makes again and again is a rule. Make it a lint rule (act 1) and it never shows up again. Pocock: never write the same comment twice.
 - Say in REVIEW.md what it should not comment on: style the formatter owns, naming preferences, "consider adding a test" on test-only changes. Fewer, better comments.
 - Pocock's rule for automated review: it should fix what it finds, not leave comments, and only pass up what it's unsure about.
 - What's left for us are the doubts: comments a human has to decide.
@@ -473,9 +473,9 @@ The comment: “Do we really need this test?”
 So we break our code on purpose and rerun the tests. A test that never fails is one we don't need. This is called mutation testing.
 
 <!--
-BUT CI is green. Agents add tests generously: one that repeats another, one that asserts a constant (Pocock's example: MAX_RETRIES equals 3), one that only checks the mock. They run, they pass, coverage goes up. Whether we need them is a matter of opinion in review, and every one of them costs CI time.
+BUT CI is green. Agents add tests generously: one that repeats another, one that asserts a constant (MAX_RETRIES equals 3), one that only checks the mock. They run, they pass, coverage goes up. Whether we need them is a matter of opinion in review, and every one of them costs CI time.
 
-THEREFORE mutation testing: a tool (Stryker for JS/TS, PIT for Java) flips a condition or removes a line and reruns the tests. A surviving mutant means no test noticed. That turns "do we need this test?" from an opinion into evidence: a test that never kills a mutant the others miss isn't earning its place. Pocock's course uses it to audit agent-written tests.
+THEREFORE mutation testing: a tool (Stryker for JS/TS, PIT for Java) flips a condition or removes a line and reruns the tests. A surviving mutant means no test noticed. That turns "do we need this test?" from an opinion into evidence: a test that never kills a mutant the others miss isn't earning its place.
 
 Full mutation runs are slow, so run them only on the changed files in the PR.
 
@@ -612,7 +612,7 @@ clicks: 3
 <!--
 Say: this is not how we work today. We hand over one step at a time, safest first.
 
-Pocock's five steps to merge. Flip them to dark one at a time, safest first. Approve and merge stay lit: they're our one-way doors, where a wrong answer is expensive. Only auto-merge two-way doors with a small blast radius.
+Five steps to merge. Flip them to dark one at a time, safest first. Approve and merge stay lit: they're our one-way doors, where a wrong answer is expensive. Only auto-merge two-way doors with a small blast radius.
 -->
 
 ---
@@ -626,7 +626,7 @@ Dex Horthy, who runs an AI agent company, stopped reading the code: “it did no
 <!--
 The live debate. Quinn Slack's team at Amp dropped mandatory code review and optimises for recovery time.
 
-Dex Horthy tried skipping review: "Shipping unread code spells disaster within months." Pocock: dark factories don't work yet, because the codebase is shared state, and one bad change poisons every later agent. That's decoherence again.
+Dex Horthy tried skipping review: "Shipping unread code spells disaster within months." One bad change also misleads every later agent that reads the code. That's decoherence again.
 
 Osmani's name for the risk: comprehension debt, "the widening gap between how much code exists and how much any human still understands". A dark factory "takes it on as fast as it can, with the tests green the whole way".
 -->
@@ -669,7 +669,7 @@ And for us as people (Bonnet): every rule a check enforces is one thing our atte
 </ul>
 
 <!--
-WHAT COULD BE, made practical. One per act. Each gets an owner today and a look back in two weeks (Pocock: propose a small experiment, not a new process).
+WHAT COULD BE, made practical. One per act. Each gets an owner today and a look back in two weeks.
 
 1. Checks: a lint rule that blocks new non-executable comments, plus a ratchet for the old ones (later as a scheduled agent job). AGENTS.md in the repos that don't have one yet. Also start a tally of repeated review comments, Boris-style.
 2. Review: automatic AI review with its own REVIEW.md of standards, and package.json, docs and shared config added to CODEOWNERS.
