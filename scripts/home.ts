@@ -23,6 +23,19 @@ const raceTimes = (r: Step) => `${raceRatio(r)} C’s time.`
 const raceButton = (r: Step, i: number) => `<button type="button" data-mode="${r.id}" data-c="${LANE_TIME.c()}" data-rust="${LANE_TIME.rust(r)}" data-cores="${r.cores}" data-times="${raceTimes(r)}" data-note="${r.note}" aria-pressed="${i === 0}">${r.label}</button>`
 const raceLane = (id: keyof typeof LANE_TIME, name: string) => `<div class="race-lane" data-lane="${id}"><span class="race-name">${name}</span><span class="race-time">${LANE_TIME[id](RACE[0])}</span><span class="race-track" aria-hidden="true">${'<span class="race-core"><span class="race-run"></span></span>'.repeat(id === 'rust' ? 4 : 1)}</span></div>`
 
+// The two checks in the Doubletake post's figure, from cashil.dev's pull requests 2 and 26: what the
+// old version of the site showed, and what that says about the green tick on the new one.
+export const TAKES = [
+  { check: 'My university is on the education page', old: '✓', verdict: 'Proves nothing: it was already there', counts: false },
+  { check: 'A click on my master’s opens that page', old: '✕', verdict: 'Shows the change', counts: true },
+]
+const takeRow = (t: typeof TAKES[number]) => `<div class="take" data-counts="${t.counts}">
+<p class="take-check">${t.check}</p>
+<p class="take-side"><span>Old version</span> <b class="take-mark old" data-new="?" data-both="${t.old}">${t.old}</b></p>
+<p class="take-side"><span>New version</span> <b class="take-mark">✓</b></p>
+<p class="take-verdict" data-new="Pass" data-both="${t.verdict}">${t.verdict}</p>
+</div>`
+
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
 // posts.ts). Each returns the figure and the script that draws it.
 export const homeFigures: Record<string, (p: { slug: string }) => string> = {
@@ -41,6 +54,12 @@ ${raceLane('rust', 'Rust')}
 <figcaption id="race-cap-${p.slug}">Time to index 12 minutes of audio, relative to C.</figcaption>
 </figure>
 <script>${browserScript('race.ts')}</script>`,
+  takes: (p) => `<figure class="takes-fig" data-shown="both" aria-labelledby="takes-cap-${p.slug}">
+<div class="fig-modes" role="group" aria-label="Which versions a check runs on"><button type="button" data-mode="new" aria-pressed="false">Only the new version</button><button type="button" data-mode="both" aria-pressed="true">The old one too</button></div>
+${TAKES.map(takeRow).join('\n')}
+<figcaption id="takes-cap-${p.slug}">A check only counts when it fails on the old version and passes on the new one.</figcaption>
+</figure>
+<script>${browserScript('takes.ts')}</script>`,
 }
 
 type Listed = Pick<Post, 'slug' | 'title' | 'summary' | 'date' | 'draft' | 'figure'>
