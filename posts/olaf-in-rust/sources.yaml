@@ -83,7 +83,7 @@ olaf-rs-bench:
   url: https://github.com/CasHil/olaf-rs/tree/41a7d6de90b529621f1bb06d82d3c59ae7a77efe/rust/bench/results-full/report
   published: 2026-12-18
   accessed: 2026-12-20
-  note: My own repo, the report of commit 41a7d6d, which measured commit 9008d45. One 4-core Intel Xeon VM, median wall time, outputs compared before every timing.
+  note: My own repo, the report of commit 41a7d6d, which measured commit 9008d45. One 4-core Intel Xeon VM, median wall time, outputs compared before every timing. A fuller benchmark than the first one, so day one's engine is at 0.68× here and 0.64× there.
 
 olaf-rs-ci:
   author: Casper Hildebrand
@@ -93,15 +93,6 @@ olaf-rs-ci:
   accessed: 2026-12-22
   note: My own repo, commit d95d80e, the last day it ran this way.
 
-olaf-rs-weekly:
-  author: Casper Hildebrand
-  title: olaf-rs, weekly mutation tests
-  category: post
-  url: https://github.com/CasHil/olaf-rs/blob/a01957e/.github/workflows/mutants.yml
-  published: 2026-12-22
-  accessed: 2026-12-22
-  note: My own repo, commit a01957e.
-
 olaf-rs-bench-2:
   author: Casper Hildebrand
   title: Olaf in Rust against the original, full benchmark after the second round
@@ -110,6 +101,15 @@ olaf-rs-bench-2:
   published: 2026-12-20
   accessed: 2026-12-20
   note: My own repo, commit 59408b0. Same method as the first run, on a 4-core Intel Xeon VM.
+
+olaf-rs-tuned:
+  author: Casper Hildebrand
+  title: olaf-rs, the Rust port against C built with stronger flags
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/f60a1073780ecdb5d916645cbdadc50c761ab81c/rust/bench/results-tuned-c/README.md
+  published: 2026-12-22
+  accessed: 2026-12-22
+  note: My own repo, commit f60a107. Median of 25 interleaved runs per program on a 4-core Intel Xeon VM, one core each, outputs compared before every timing.
 
 olaf-rs-pr23:
   author: Casper Hildebrand
@@ -145,7 +145,16 @@ olaf-rs-experiments:
   url: https://github.com/CasHil/olaf-rs/blob/c581710a2f2c5bf996bafb3027e16593cfa2aaab/rust/EXPERIMENTS.md
   published: 2026-12-20
   accessed: 2026-12-21
-  note: My own repo, commit c581710. Every experiment of the speed and ESP32 climbs, kept or not, with the figures. Measured on the desktop build of the ESP32 code path with simulated audio.
+  note: My own repo, commit c581710. Every experiment of the speed and ESP32 climbs, kept or not, with the figures. The ESP32 benchmark was corrected once, between the sixth and seventh rows of the figure. Measured on the desktop build of the ESP32 code path with simulated audio.
+
+olaf-rs-climb:
+  author: Casper Hildebrand
+  title: "olaf-rs: the climb on the 12-hour library, every move run again"
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/c581710a2f2c5bf996bafb3027e16593cfa2aaab/rust/bench/embedded/README.md#how-the-settings-were-chosen
+  accessed: 2026-12-23
+  note: >-
+    My own repo. The table there was filled in along the way, while the benchmark and the matcher still changed. For this post I ran every step again on 23 December 2026 with one version, commit c581710, so a few numbers differ from that table. The settings after "olaf-embedded-bench corpus/raw 12": move 1 is eps=3 max_fps=60 max_dt=33 min_count=5, move 2 adds keep=4 range=3 store_fps=20, move 3 adds merge=1 filter_t=10 store:filter_t=12 max_bin=224 and sets store_fps=40, and move 4 is library.
 
 wang-shazam:
   author: Avery Wang

@@ -5,7 +5,7 @@
   "portfolio": "https://cashil.dev",
   "hero": {
     "title": "I stopped writing most of my code.",
-    "lead": "Now I mostly plan, review and decide what's worth building, and that turned out to be harder than typing. This is where I write down what I learn, with a source for every claim."
+    "lead": "Agents write it now, but I still have to check that it does what I meant. So I plan, review and decide what's worth building, and that turned out to be harder than typing. This is where I write down what I learn."
   },
   "licence": {
     "name": "CC BY-NC-SA 4.0",
@@ -14,7 +14,7 @@
   "series": {
     "agentic": {
       "title": "Agentic engineering",
-      "description": "What I learn about building software with AI agents, mostly from talks I give, with the slides."
+      "description": "What I learn about building software with AI agents."
     }
   },
   "ai": {

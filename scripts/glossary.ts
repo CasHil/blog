@@ -1,9 +1,9 @@
 // The glossary of a post: its own words, each with one meaning (posts/<slug>/glossary.yaml, optional).
 //   <id>: { term, means }
 // post.md introduces each term once, as a link to it: "keeps only the [peaks](#term-peak)". On the
-// page that word is marked, and hovering or tapping it shows the meaning (scripts/progress.ts).
+// page that word is marked, and hovering or tapping it shows the meaning (scripts/glossary-card.ts).
 export interface Term { id: string, term: string, means: string }
-type Entries = Record<string, Partial<Term> | null>
+export type Entries = Record<string, Partial<Term> | null>
 interface Post { slug: string, body: string, glossary?: Entries }
 
 const LINK = /\]\(#term-([\w-]+)\)/g
