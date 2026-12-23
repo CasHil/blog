@@ -1,5 +1,4 @@
 {
-  "posts/brakes-were-the-accelerator/components/BrokenWindows.vue typescript(no-non-null-assertion)": 2,
   "posts/brakes-were-the-accelerator/visuals.ts eslint(max-params)": 1,
   "scripts/article/main.ts import(no-unassigned-import)": 2,
   "scripts/article/main.ts typescript(ban-ts-comment)": 1,
