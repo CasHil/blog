@@ -12,11 +12,11 @@ on:
 jobs:
   proof:
     if: github.event.pull_request.head.repo.full_name == github.repository
-    uses: CasHil/cashil.dev/.github/workflows/proof.yml@main
+    uses: CasHil/cashil.dev/.github/workflows/proof.yml@feat/compare-posts
     with:
       build: pnpm install --frozen-lockfile && (cd slidev-brand/theme && npm ci) && pnpm run site
       dist: dist/site
-      routes: '["/", "/ai/", "/reading/"]'
+      routes: '["/", "/ai/", "/reading/", "/posts/*"]'
       pages-project: blog
       production-url: https://blog.cashil.dev
       timeout-minutes: 30
