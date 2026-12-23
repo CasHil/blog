@@ -56,3 +56,10 @@
   url: https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055
   icon: seam
   note: "To Feathers, legacy code is code without tests. Before you change it, get tests around it, and to get those in, look for a seam: a place where you can change what the program does without editing the code there."
+
+- title: Designing Data-Intensive Applications
+  author: Martin Kleppmann and Chris Riccomini
+  year: 2026
+  url: https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/
+  icon: tradeoff
+  note: "How systems that store and process data work inside, and why they work that way. Every technology makes its own trade-offs, so no approach is best for every situation. The principles underneath last longer than any one tool."
