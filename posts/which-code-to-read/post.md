@@ -6,7 +6,7 @@ series: agentic
 ai: W
 draft: true
 tags: [review, risk, security]
-read: "76d146748d"
+read: "a399487e2f"
 ---
 
 You ordered tea from a web shop. An AI agent, which writes code after you tell it what you want, has built a page where you can look up your order. Can it go live?
@@ -65,10 +65,10 @@ You could read only the risky changes and trust the checks for the rest. Then yo
 <!-- own -->
 The questions only work if I realise that an order page shows people's addresses, and don't see it as a small page about tea. The list is safer, but only if I'd put personal details on it beforehand. And I don't know what a score would have made of this page.
 
-## What I read myself
+## In my own projects, none of it
 
 <!-- own -->
-In my own projects: nothing. I put the work into the checks around the code, and into the way an agent shows me proof. For me that's enough, because I don't have any customers.
+I don't read any of the code there. I put the work into the checks around the code, and into the way an agent shows me proof. For me that's enough, because I don't have any customers.
 
 <!-- own -->
 If I did have customers, I wouldn't stop reading yet. Then I'd have to know which changes are the risky ones, and I don't have a good answer to that. How do you decide which code you read?
