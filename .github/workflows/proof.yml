@@ -16,7 +16,7 @@ jobs:
     with:
       build: pnpm install --frozen-lockfile && (cd slidev-brand/theme && npm ci) && pnpm run site
       dist: dist/site
-      routes: '["/", "/ai/", "/reading/"]'
+      routes: '["/", "/ai/", "/reading/", "/posts/*"]'
       pages-project: blog
       production-url: https://blog.cashil.dev
       timeout-minutes: 30

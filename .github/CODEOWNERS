@@ -1,0 +1,10 @@
+/.github/ @CasHil
+/lint/ @CasHil
+/AGENTS.md @CasHil
+/.gitleaks.toml @CasHil
+/.gitmodules @CasHil
+/package.json @CasHil
+/pnpm-workspace.yaml @CasHil
+/tsconfig.json @CasHil
+/scripts/check.ts @CasHil
+/scripts/publish.ts @CasHil

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DRAFT_TAG, LATEST, RACE, homeFigures, homeParts, ideaRow, postRow, raceRatio } from '../scripts/home.ts'
+import { DRAFT_TAG, LATEST, PAY, RACE, homeFigures, homeParts, ideaRow, postRow, raceRatio } from '../scripts/home.ts'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -16,6 +16,11 @@ test('ideaRow without a figure, series or slides', () => {
 <div class="actions"><a class="button fill" href="/posts/p1/">Read the post</a></div>
 </div>
 </article>`)
+})
+
+test('the newest post says so on its date line, with a heading of its own', () => {
+  const row = ideaRow(post(1, { draft: true }), true)
+  assert.ok(row.includes('<p class="when">Latest post, <time datetime="2026-12-11">11 December 2026</time> <span class="draft-tag">Draft</span></p>\n<h2><a href="/posts/p1/">Post 1</a></h2>\n<p class="sub">'))
 })
 
 test('ideaRow with the gate figure, without its series or slides', () => {
@@ -58,7 +63,15 @@ test('the race shows the ratios the Olaf post states with their sources', async 
   for (const r of RACE) assert.ok(text.includes(raceRatio(r)), `the post doesn't state ${raceRatio(r)}`)
 })
 
-test('the home page shows the latest three posts and leaves the rest as older', () => {
+test('the tea shop figure is finished without JavaScript: the test passed, you could not pay', () => {
+  const fig = homeFigures.pay(post(6))
+  assert.ok(fig.startsWith('<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-p6">\n<div class="fig-modes" role="group" aria-label="Which version of the shop"><button type="button" data-mode="old" aria-pressed="false">Old shop</button><button type="button" data-mode="new" aria-pressed="true">With a glow</button></div>\n<div class="pay-shop" aria-hidden="true">'))
+  assert.deepEqual(PAY.map((p) => [p.old[0], p.new[0]]), [['✓', '✓'], ['✓', '✕']])
+  assert.ok(fig.includes('<p class="pay-row"><span>Its test</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p>\n<p class="pay-row"><span>You</span> <b data-old="✓ Paid" data-new="✕ Nothing happens">✕ Nothing happens</b></p>\n<figcaption id="pay-cap-p6">'))
+  assert.doesNotMatch(fig, /<HTMLElement>|: string/)
+})
+
+test('the home page has the latest post in the band, the next two below it, and leaves the rest as older', () => {
   assert.equal(LATEST, 3)
   const posts = [1, 2, 3, 4, 5].map((n) => post(n))
   const { older, band, featured } = homeParts(posts, config)
@@ -68,23 +81,25 @@ test('the home page shows the latest three posts and leaves the rest as older', 
 <h1 id="hero-title">Hook &amp; more</h1>
 <p class="lead">The &lt;line&gt;.</p>
 </div>
+${ideaRow(posts[0], true)}
 </section>`)
-  assert.equal(featured, `<section class="latest" aria-labelledby="latest">
-<h2 id="latest">Latest posts</h2>
-${posts.slice(0, 3).map((p) => ideaRow(p)).join('\n')}
+  assert.equal(featured, `<section class="latest" aria-labelledby="more">
+<h2 id="more">More posts</h2>
+${posts.slice(1, 3).map((p) => ideaRow(p)).join('\n')}
 </section>`)
 })
 
-test('one post says "Latest post"', () => {
-  const { older, featured } = homeParts([post(1)], config)
+test('one post: it is in the band and nothing follows', () => {
+  const { older, band, featured } = homeParts([post(1)], config)
   assert.deepEqual(older, [])
-  assert.ok(featured.includes('<h2 id="latest">Latest post</h2>'))
+  assert.ok(band.includes(ideaRow(post(1), true)))
+  assert.equal(featured, '')
 })
 
 test('no posts: a line that the first is coming', () => {
   const { band, featured } = homeParts([], config)
-  assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n</div>'))
-  assert.equal(featured, '<p class="under">The first post is on its way.</p>')
+  assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n</div>\n<p class="under">The first post is on its way.</p>\n</section>'))
+  assert.equal(featured, '')
 })
 
 test('the hook has no decoration above or under the headline', async () => {

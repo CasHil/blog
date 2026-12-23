@@ -30,7 +30,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 
 <template>
   <div ref="root" class="grows">
-    <p v-if="after" class="key"><span class="k"><span class="sw own" />Olaf's own settings</span><span class="k"><span class="sw climbed" />After the climb</span></p>
+    <p v-if="after" class="key"><span class="k"><span class="sw own" />Olaf's own settings</span><span class="k"><span class="sw climbed" />The new settings</span></p>
     <div class="row head"><span>Library</span><div class="tracks"><div class="track">Clips recognised<span class="val">Memory</span></div></div></div>
     <div v-for="r in rows" :key="r.size" class="row">
       <span class="size">{{ r.size }}</span>
@@ -41,7 +41,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
         </div>
       </div>
     </div>
-    <p class="axis">Bars show the clips recognised, with the memory it takes next to them. <span class="over">Red</span> is more memory than the chip has.</p>
+    <p class="axis">Bars show the clips recognised, with the memory it takes next to them. <span class="over">Red</span> doesn’t fit in the 192 KiB there is for it.</p>
   </div>
 </template>
 
