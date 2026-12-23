@@ -20,7 +20,7 @@ What I wanted was much smaller. If a colleague sat next to me to show me their w
    - Then see "Debugging the Divide"
 ```
 
-"Debugging the Divide" is my thesis, and it's on the education page. A script then plays those steps in a browser and films them, and I get a short clip for each check, with a green tick if it worked.
+The last line looks for the title of my thesis, which is on the education page. A script then plays those steps in a browser and films them, and I get a short clip for each check, with a green tick if it worked.
 
 That was already a lot better than 21 screenshots, but one of the first pull requests showed me what was missing. It came back with three green ticks, and one of those only checked that my education page says "Delft University of Technology" [@pr-prerender]. It's nice to know that it's there, but it was there before the agent started. The tick would have been green even if the agent had done nothing at all.
 
