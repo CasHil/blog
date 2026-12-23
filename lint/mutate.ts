@@ -42,16 +42,14 @@ function mutate(target: string, ranges: string[]) {
     testRunner: 'command',
     commandRunner: { command: 'node --test "test/**/*.test.ts"' },
     mutate: ranges,
-    ignorePatterns: ['/*', '!/scripts', '!/test', '!/package.json', '!/site.json',
-      // The paths the scripts point at, so a test can see that they exist.
-      '!/lint', '/lint/*', '!/lint/site-check.ts',
-      '!/slidev-brand', '/slidev-brand/*', '!/slidev-brand/theme', '/slidev-brand/theme/*', '!/slidev-brand/theme/package.json', '!/slidev-brand/theme/layouts'],
+    ignorePatterns: ['/dist', '/shots', '/slidev-brand/theme/node_modules'],
+    tsconfigFile: 'none',
     thresholds: { high: 100, low: 100, break: 100 },
     reporters: ['clear-text'],
     clearTextReporter: { reportTests: false, reportMutants: true, reportScoreTable: false },
     tempDirName: '.stryker-tmp',
     cleanTempDir: 'always',
-    concurrency: 2,
+    concurrency: 4,
   }))
   console.log(`${target}: mutating ${ranges.join(', ')}`)
   return spawnSync(join(here, 'node_modules/.bin/stryker'), ['run', config], { cwd: join(repo, target), stdio: 'inherit' }).status
