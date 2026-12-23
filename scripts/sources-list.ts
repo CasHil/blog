@@ -56,11 +56,6 @@ export function postLinks(post: Pick<Post, 'slug' | 'deck'>, sourceCount: number
   return `<p class="post-links">${badge}${slides}<a href="#sources">${sourceCount} sources</a></p>`
 }
 
-// The topics of the reading list, each a link to its group.
-export function topicIndex(groups: { c: string }[], labels: Record<string, string>) {
-  return `<nav class="src-index rl-index" aria-label="Topics">${groups.map((g) => `<a href="#${g.c}">${esc(labels[g.c])}</a>`).join('')}</nav>`
-}
-
 // Replace [@a; @b] with numbered links to the sources list, numbered by first use. The spaces
 // before a citation go, so it stays on the line of the word it backs (" [5]." could wrap alone).
 export function cite(post: Sourced, text: string) {
