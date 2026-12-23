@@ -1,7 +1,7 @@
 import { CITE, type Post, type ReadingItem, type Source } from './posts.ts'
 
-// HTML helpers, and the HTML for a post's sources list and the links under its title. Kept out of site.mjs so the
-// tests can call it (site.mjs builds the whole site when imported).
+// HTML helpers, and the HTML for a post's sources list and the links under its title. Kept out of site.ts so the
+// tests can call it (site.ts builds the whole site when imported).
 export const esc = (s: unknown) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 

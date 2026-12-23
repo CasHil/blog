@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Check the phone menu of a built site in a browser (scripts/menu.mjs, menu.js, site.css):
+// Check the phone menu of a built site in a browser (scripts/menu.ts, menu-button.ts, site.css):
 //   node lint/menu-check.mjs <dist-dir>
 // On every page, at 320, 360 and 390 px wide as a phone: the links are hidden behind a Menu
 // button of at least 48 x 48 px beside the name (a link at least 44 px tall), and nothing
@@ -167,7 +167,7 @@ await browser.close()
 server.close()
 
 if (problems.length) {
-  console.error(`Menu check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the header is scripts/menu.mjs, its behaviour scripts/menu.js, its look the phone rules in scripts/site.css.`)
+  console.error(`Menu check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the header is scripts/menu.ts, its behaviour scripts/menu-button.ts, its look the phone rules in scripts/site.css.`)
   process.exit(1)
 }
 console.log(`Menu check: ${pages.length} pages at ${PHONES.join(', ')} and 1280 px: the links fold into a 48px Menu button on phones, open as full-size rows, close with Escape and stay visible without JavaScript.`)

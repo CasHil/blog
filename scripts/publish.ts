@@ -13,27 +13,27 @@
 // Needs `pnpm exec wrangler login` once on the machine (wrangler is a dev dependency). The Pages project name comes from site.json;
 // the script creates the project when it doesn't exist yet. This is the fallback: every merge to
 // main is published by .github/workflows/publish.yml.
-import { spawnSync } from 'node:child_process'
+import { spawnSync, type SpawnSyncOptions } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { promote, stage } from '../lint/staging.ts'
-import { LINT, root, uncommitted } from './posts.ts'
+import { LINT, root, uncommitted, type SiteConfig } from './posts.ts'
 
-const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
+const config: SiteConfig = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 const args = process.argv.slice(2)
 const preview = args.includes('--preview')
 const dry = args.includes('--dry')
 const promoting = args.includes('--promote')
 const win = process.platform === 'win32'
 
-function run(cmd, cmdArgs, options = {}) {
+function run(cmd: string, cmdArgs: string[], options: SpawnSyncOptions = {}) {
   // Windows can only start pnpm.cmd through a shell.
-  const r = spawnSync(win && cmd === 'pnpm' ? 'pnpm.cmd' : cmd, cmdArgs, { cwd: root, encoding: 'utf8', shell: win && cmd === 'pnpm', ...options })
+  const r = spawnSync(win && cmd === 'pnpm' ? 'pnpm.cmd' : cmd, cmdArgs, { cwd: root, shell: win && cmd === 'pnpm', ...options, encoding: 'utf8' })
   if (r.error) throw r.error
   return r
 }
-const git = (...a) => run('git', a).stdout.trim()
-function stop(message) {
+const git = (...a: string[]) => run('git', a).stdout.trim()
+function stop(message: string): never {
   console.error(message)
   process.exit(1)
 }
@@ -49,7 +49,7 @@ if (!preview && !dry) {
 const sha = git('rev-parse', 'HEAD')
 const project = config.cloudflare.project
 const dist = join(root, 'dist', 'site')
-const wrangler = (a) => run('pnpm', ['exec', 'wrangler', ...a])
+const wrangler = (a: string[]) => run('pnpm', ['exec', 'wrangler', ...a])
 if (promoting) {
   const live = promote({ wrangler, dist, project, sha, label: 'blog' })
   if (!live.ok) stop(live.message)
@@ -57,7 +57,7 @@ if (promoting) {
   process.exit(0)
 }
 
-const build = run(process.execPath, [join(root, 'scripts', 'site.mjs'), ...(preview ? ['--drafts'] : [])], { stdio: 'inherit' })
+const build = run(process.execPath, [join(root, 'scripts', 'site.ts'), ...(preview ? ['--drafts'] : [])], { stdio: 'inherit' })
 if (build.status !== 0) stop('build failed; nothing was published')
 // Gate: no dead link and no overflowing slide goes live (lint/site-check.mjs).
 const lint = LINT

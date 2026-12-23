@@ -19,7 +19,7 @@ A finding names its fix. Never raise the baseline to get green; the config files
 
 ## Home page figure
 
-`figure-check.mjs <dist-dir>` opens the built home page in Chromium at 360, 390 and 1366 px with reduced motion and reads the layout the merge gate figure (`scripts/hero.js`) publishes on `.gate-fig`: with the checks first there are two gates, the human one after the checks, and in both modes no label overlaps another or leaves the canvas and no pill is cut off. It also plays every step of the race figure (`scripts/race.ts`): each ends on its measured times inside the figure, and on four cores Rust finishes while C still runs. The rules are in `gate-figure.mjs` and `race-figure.ts`, tested in `test/`. CI runs it on every PR (`.github/workflows/checks.yml`).
+`figure-check.mjs <dist-dir>` opens the built home page in Chromium at 360, 390 and 1366 px with reduced motion and reads the layout the merge gate figure (`scripts/hero.ts`) publishes on `.gate-fig`: with the checks first there are two gates, the human one after the checks, and in both modes no label overlaps another or leaves the canvas and no pill is cut off. It also plays every step of the race figure (`scripts/race.ts`): each ends on its measured times inside the figure, and on four cores Rust finishes while C still runs. The rules are in `gate-figure.mjs` and `race-figure.ts`, tested in `test/`. CI runs it on every PR (`.github/workflows/checks.yml`).
 
 ## Steps that fail at random
 
