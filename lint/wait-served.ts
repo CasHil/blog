@@ -4,7 +4,7 @@
 // Exits 1 when files still differ after 5 minutes. Tested in test/wait-served.test.ts.
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
-import { stripInjected } from './same-page.mjs'
+import { stripInjected } from './same-page.ts'
 
 const PARALLEL = 8
 // Pages reads these itself and never serves them
