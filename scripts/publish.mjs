@@ -17,7 +17,7 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { promote, stage } from '../lint/staging.ts'
-import { LINT, root, uncommitted } from './posts.mjs'
+import { LINT, root, uncommitted } from './posts.ts'
 
 const config = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 const args = process.argv.slice(2)

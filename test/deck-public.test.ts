@@ -4,8 +4,8 @@ import { readdirSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
-import { ADDON, DECK_FILES, DECK_INPUTS, FAVICON, PUBLIC_HEADMATTER, publicHeadmatter, publicSlides } from '../scripts/deck-public.mjs'
-import { root } from '../scripts/posts.mjs'
+import { ADDON, DECK_FILES, DECK_INPUTS, FAVICON, PUBLIC_HEADMATTER, publicHeadmatter, publicSlides } from '../scripts/deck-public.ts'
+import { root } from '../scripts/posts.ts'
 
 const deck = '---\ntheme: ../../theme\ntitle: How to go faster\ntitleTemplate: "%s - Slidev"\ndrawings:\n  persist: true\naddons:\n  - other\nlayout: cover\n---\n\n# Hello\n'
 
@@ -65,8 +65,8 @@ test('the addon keeps the nav under the slide, and out of the post\'s frame', ()
 })
 
 test('the deck hash covers this module and every file of the addon', () => {
-  const addon = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? addon(join(dir, e.name)) : [join(dir, e.name)]))
-  assert.deepEqual(DECK_FILES.toSorted(), ['scripts/site-deck.mjs', 'scripts/deck-public.mjs', 'scripts/deck-page.ts', ...addon('scripts/deck')].toSorted())
+  const addon = (dir: string): string[] => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? addon(join(dir, e.name)) : [join(dir, e.name)]))
+  assert.deepEqual(DECK_FILES.toSorted(), ['scripts/site-deck.mjs', 'scripts/deck-public.ts', 'scripts/deck-page.ts', ...addon('scripts/deck')].toSorted())
   assert.match(DECK_INPUTS, /^[0-9a-f]{64}$/)
   const again = createHash('sha256')
   for (const f of DECK_FILES) again.update(f).update(readFileSync(join(root, f)))

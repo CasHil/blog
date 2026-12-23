@@ -3,10 +3,10 @@ import { test } from 'node:test'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { figureValues, mixedSpeeds, underivable } from '../scripts/vis-numbers.mjs'
-import { checkPost } from '../scripts/posts.mjs'
+import { figureValues, mixedSpeeds, underivable } from '../scripts/vis-numbers.ts'
+import { checkPost } from '../scripts/posts.ts'
 
-const vis = (labels, caption, props = {}, numbers = []) => ({ name: 'Bars', steps: labels.length, props, labels, caption, numbers })
+const vis = (labels: string[], caption: string, props = {}, numbers: number[] = []) => ({ name: 'Bars', steps: labels.length, props, labels, caption, numbers })
 
 test('figureValues collects the numbers in props, the numbers line and the component text', () => {
   const dir = mkdtempSync(join(tmpdir(), 'vis-'))

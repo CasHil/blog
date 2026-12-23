@@ -12,7 +12,7 @@ test('a clean deck passes', () => {
 })
 
 test("Slidev's default title and a different title both fail", () => {
-  assert.deepEqual(run([view({ title: 'The brakes were the accelerator - Slidev' })]), ['/slides/p/: the tab title "The brakes were the accelerator - Slidev" is Slidev\'s default: set titleTemplate in scripts/deck-public.mjs'])
+  assert.deepEqual(run([view({ title: 'The brakes were the accelerator - Slidev' })]), ['/slides/p/: the tab title "The brakes were the accelerator - Slidev" is Slidev\'s default: set titleTemplate in scripts/deck-public.ts'])
   assert.deepEqual(run([view({ title: 'How to go faster' })]), ['/slides/p/: the tab title "How to go faster" isn\'t the post\'s title "The brakes were the accelerator"'])
   assert.deepEqual(deckProblems({ slug: 'p', title: null, views: [view({ title: 'Anything' })], frame: null }), [])
 })
@@ -32,8 +32,8 @@ test('a request to another host fails', () => {
 })
 
 test('speaker tools in the nav fail, and Presenter Mode on a phone', () => {
-  assert.deepEqual(run([view({ buttons: ['Go to next slide', 'Show drawing toolbar', 'Change sync settings'] })]), ['/slides/p/ slide 1 (desktop): the nav offers Show drawing toolbar, Change sync settings, which is for the speaker: hide it in scripts/deck-public.mjs'])
-  assert.deepEqual(run([view({}, 'phone')]), ['/slides/p/ slide 1 (phone): the nav offers Presenter Mode, which is for the speaker: hide it in scripts/deck-public.mjs'])
+  assert.deepEqual(run([view({ buttons: ['Go to next slide', 'Show drawing toolbar', 'Change sync settings'] })]), ['/slides/p/ slide 1 (desktop): the nav offers Show drawing toolbar, Change sync settings, which is for the speaker: hide it in scripts/deck-public.ts'])
+  assert.deepEqual(run([view({}, 'phone')]), ['/slides/p/ slide 1 (phone): the nav offers Presenter Mode, which is for the speaker: hide it in scripts/deck-public.ts'])
   assert.deepEqual(run([view({}, 'phone landscape')]), [])
 })
 
