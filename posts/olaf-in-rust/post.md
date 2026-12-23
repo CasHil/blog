@@ -9,10 +9,15 @@ tags: [rust, porting, benchmarks, olaf]
 ---
 
 <!-- own -->
-I asked an AI agent to port a C program I know well to Rust. About half an hour later the first pull request was up. It printed exactly the same bytes as the original, and it took the same time to do it. I'd expected it to be faster.
+I let an AI agent rewrite a C program in Rust, and I haven't read the code. It prints exactly the same bytes as the original, in about half the time on one core. But Rust isn't what made it faster.
 
 <!-- own -->
-Two days later it took about half of C's time on one core, still without a single byte of difference, and none of that came from the port itself. Then the same way of working made 12 hours of music fit the limits of a small chip, where the original knows one recording. That part has only run in a simulation so far. What made both possible were checks. A computer could tell whether a change was right, so I could leave an agent alone with Rust I hadn't read.
+The rewrite itself gained nothing: it ran at C's speed. The gains came in the days after, when the agent kept trying changes and I only gave the direction.
+
+One of the best ones looked like a mistake. The program recognises music, and I wanted it to know 12 hours of it within the limits of a small chip, in a simulation for now. The agent made it ignore every sound above 3.5 kHz, and it went from recognising 87% of the test clips to 79%. One step later it was at 90% [@olaf-rs-climb].
+
+<!-- own -->
+So how do you know which changes to keep, in code you haven't read?
 
 The program is Olaf, Joren Six's music recogniser: you give it a few seconds of audio and it tells you which recording they came from. It's small, written in C, and light enough to run on a microcontroller [@olaf; @olaf-joss]. I wrote my bachelor's thesis on it.
 
@@ -146,7 +151,7 @@ So the next move gave up recall on purpose. Olaf now forgets a song after 4 seco
 
 ### 3. Spend the space where it counts
 
-Two small changes to the matching won back 2 points. Then came a move that looks wrong at first. Small speakers and microphones lose much of the high pitches, so the agent threw away every peak above 3.5 kHz. On its own it was a loss: recall fell from 87% to 79%. But the index was half the size, and that space could hold twice as many fingerprints from the pitches that do come through. Recall went to 90%, in less storage than before [@olaf-rs-climb].
+Two small changes to the matching won back 2 points. Then came the change that looked like a mistake. Small speakers and microphones lose much of the high pitches, so the agent threw away every peak above 3.5 kHz. On its own it was a loss: recall fell from 87% to 79%. But the index was half the size, and that space could hold twice as many fingerprints from the pitches that do come through. Recall went to 90%, in less storage than before [@olaf-rs-climb].
 
 ### 4. Ask more than you store
 
