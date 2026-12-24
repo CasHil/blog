@@ -1,12 +1,1 @@
-{
-  "posts/brakes-were-the-accelerator/visuals.ts eslint(max-params)": 1,
-  "scripts/article/main.ts import(no-unassigned-import)": 2,
-  "scripts/article/main.ts typescript(ban-ts-comment)": 1,
-  "scripts/posts.ts eslint(complexity)": 2,
-  "scripts/posts.ts eslint(max-depth)": 1,
-  "scripts/posts.ts sonarjs(cognitive-complexity)": 1,
-  "scripts/site.ts eslint(max-depth)": 1,
-  "scripts/site.ts eslint(max-params)": 3,
-  "scripts/site.ts eslint(no-shadow)": 1,
-  "scripts/site.ts sonarjs(cognitive-complexity)": 1
-}
+{}

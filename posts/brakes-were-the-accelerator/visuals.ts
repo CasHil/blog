@@ -26,7 +26,8 @@ function visibleFrom(len: number, el: SVGGeometryElement) {
 }
 
 /** Fade from one element to another in the same spot (a label or a state that changes). */
-export function swap(tl: Tl, from: Element | Element[], to: Element | Element[], t: number, duration = 0.3) {
+export function swap(tl: Tl, from: Element | Element[], to: Element | Element[], t: number) {
+  const duration = 0.3
   tl.fromTo(from, { autoAlpha: 1 }, { autoAlpha: 0, duration }, t)
   tl.fromTo(to, { autoAlpha: 0 }, { autoAlpha: 1, duration }, t + 0.05)
 }
