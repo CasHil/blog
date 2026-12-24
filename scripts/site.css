@@ -46,9 +46,7 @@ blockquote { margin: 20px 0; padding: 2px 0 2px 18px; border-left: 3px solid var
 .top-nav { display: flex; align-items: center; gap: 4px; }
 .top-nav a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--body); font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background-color 150ms var(--soft); }
 .top-nav a:hover { color: var(--indigo); background: var(--track); }
-/* The current section is a sunflower pill, as on cashil.dev. */
 .top-nav a[aria-current] { background: var(--sunflower); color: var(--indigo); }
-.top-nav a:last-child { margin-right: -14px; }
 .top-nav .ext { font-size: 0.85em; color: var(--muted); }
 main { padding-bottom: 48px; }
 .foot { border-top: 1px solid var(--rule); padding-top: 20px; padding-bottom: 48px; font-size: 16px; color: var(--muted); }
@@ -75,6 +73,33 @@ main { padding-bottom: 48px; }
 .band .top-nav a[aria-current] { background: var(--sunflower); color: var(--indigo); }
 .band .top-nav .ext { color: rgb(251 247 236 / 0.7); }
 .menu-btn { display: none; }
+@media (min-width: 640px) {
+  .top { --glide-across: cubic-bezier(0.32, 0.72, 0, 1); }
+  .top-nav { align-self: flex-start; gap: 0; }
+  .top-nav a:has(.menu-name), .top-nav a:has(.menu-name):hover { position: relative; min-height: 58px; padding: 16px 18px 2px; overflow: clip; border-radius: 0 0 20px 20px; background: none; color: var(--indigo); font: 800 18px/1 var(--display); letter-spacing: -0.01em; }
+  .band .top-nav a:has(.menu-name) { color: var(--cream); }
+  .top-nav a:has(.menu-name)::before { content: ''; position: absolute; inset: 0 0 auto; height: 7px; border-radius: 0 0 7px 7px; background: var(--sunflower); transform: translateY(-101%); }
+  .top-nav a:has(.menu-name):hover::before { transform: none; }
+  .top-nav a[aria-current]:has(.menu-name), .band .top-nav a[aria-current]:has(.menu-name) { background: var(--sunflower); color: var(--indigo); view-transition-name: menu-tab; }
+  .top-nav a:has(.menu-name):focus-visible { outline-offset: -6px; }
+  .band .top-nav a[aria-current]:focus-visible { outline-color: var(--indigo); }
+  .top-nav a:first-child .menu-name { view-transition-name: menu-first; }
+  .top-nav a:nth-child(2) .menu-name { view-transition-name: menu-second; }
+  .top-nav a:last-child { position: relative; margin-left: 32px; padding: 16px 0 2px; min-height: 58px; border-radius: 0; }
+  .top-nav a:last-child, .top-nav a:last-child:hover { background: none; }
+  .top-nav a:last-child::before { content: ''; position: absolute; left: -16px; top: 27px; height: 20px; border-left: 1px solid var(--rule); }
+  .band .top-nav a:last-child::before { border-color: rgb(251 247 236 / 0.25); }
+}
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .top-nav a:has(.menu-name)::before { transition: transform 260ms var(--glide-across); }
+  .top-nav .ext { transition: transform 260ms var(--glide-across); }
+  .top-nav a:hover .ext { transform: translate(2px, -2px); }
+  ::view-transition-group(*) { animation-duration: 360ms; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+  ::view-transition-group(menu-first), ::view-transition-group(menu-second) { z-index: 1; }
+  ::view-transition-old(root), ::view-transition-old(menu-tab) { display: none; }
+  ::view-transition-new(root), ::view-transition-new(menu-tab) { height: 100%; animation: none; }
+}
 @media (max-width: 639px) {
   .top { --ground: var(--cream); --blind: cubic-bezier(0.32, 0.72, 0, 1); position: relative; z-index: 5; flex-wrap: wrap; row-gap: 0; min-height: 64px; }
   .band .top { --ground: var(--indigo); }
