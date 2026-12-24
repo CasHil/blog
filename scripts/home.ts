@@ -1,7 +1,13 @@
+// The home page: the hook and the latest post in the indigo band, then the two before it on the
+// cream page, each with its key idea. Kept out of site.ts so the tests can call it (site.ts builds the whole site
+// when imported).
 import { browserScript } from './browser-script.ts'
 import { YOURS, findOrder } from '../posts/which-code-to-read/components/orders.ts'
 import type { Post, SiteConfig } from './posts.ts'
 import { esc, longDate } from './sources-list.ts'
+
+// How many posts the home page shows with their key idea. Older ones go in a plain list.
+export const LATEST = 3
 
 // The race in the Olaf post's figure: milliseconds to index 12 minutes of audio, C next to Rust, from
 // olaf-rs's benchmarks. The figure shows them relative to C, so its lane is the same in every step.
@@ -15,8 +21,7 @@ export const RACE: Step[] = [
 export const raceRatio = ({ c, rust }: Step) => `${(rust / c).toFixed(2)}×`
 const LANE_TIME = { c: () => '1.00×', rust: raceRatio }
 const raceTimes = (r: Step) => `${raceRatio(r)} C’s time.`
-const RAIL = Math.max(...RACE.map((r) => r.rust / r.c))
-const raceStop = (r: Step, i: number) => `<button type="button" data-mode="${r.id}" data-c="${LANE_TIME.c()}" data-rust="${LANE_TIME.rust(r)}" data-cores="${r.cores}" data-times="${raceTimes(r)}" data-note="${r.note}" aria-pressed="${i === 0}" style="--at:${(r.rust / r.c / RAIL).toFixed(3)}"><span>${r.label}</span></button>`
+const raceButton = (r: Step, i: number) => `<button type="button" data-mode="${r.id}" data-c="${LANE_TIME.c()}" data-rust="${LANE_TIME.rust(r)}" data-cores="${r.cores}" data-times="${raceTimes(r)}" data-note="${r.note}" aria-pressed="${i === 0}">${r.label}</button>`
 const raceLane = (id: keyof typeof LANE_TIME, name: string) => `<div class="race-lane" data-lane="${id}"><span class="race-name">${name}</span><span class="race-time">${LANE_TIME[id](RACE[0])}</span><span class="race-track" aria-hidden="true">${'<span class="race-core"><span class="race-run"></span></span>'.repeat(id === 'rust' ? 4 : 1)}</span></div>`
 
 // The puzzle in the friction post's figure: a made-up graph from the question (the first node) to the
@@ -81,22 +86,22 @@ const orderLine = (label: 'Tea' | 'Name' | 'Address') => `<p class="order-line">
 const icon = (path: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`
 const badge = (path: string) => icon(`<circle cx="12" cy="12" r="12"/><path d="${path}"/>`)
 const orderResult = (_: unknown, i: number) => (i === 0 ? `${badge('M7 12.5l3.5 3.5 6.5-7.5')}It works` : `${badge('M8 8l8 8M16 8l-8 8')}That’s somebody else’s order`)
-const agent = icon('<rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4M9 13v2M15 13v2M1.5 13v3M22.5 13v3"/>')
 const turnButton = (label: string, step: number, path: string) => `<button type="button" data-step="${step}" aria-label="${label}">${icon(`<path d="${path}"/>`)}</button>`
 
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
 // posts.ts). Each returns the figure and the script that draws it.
 export const homeFigures: Record<string, (p: { slug: string }) => string> = {
   gate: (p) => `<figure class="gate-fig" aria-labelledby="gate-cap-${p.slug}">
-<div class="gate-road" role="group" aria-label="Who decides what merges"><canvas aria-hidden="true"></canvas><button type="button" data-mode="checks" aria-pressed="false"><i aria-hidden="true"></i>Checks first</button><button type="button" data-mode="hand" aria-pressed="true"><i aria-hidden="true"></i>Only you</button></div>
+<div class="fig-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>
+<canvas aria-hidden="true"></canvas>
 <p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>
-<figcaption id="gate-cap-${p.slug}">Let the checks bounce the broken pull requests, and you only have to decide one thing: is this what we want?</figcaption>
+<figcaption id="gate-cap-${p.slug}">AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?</figcaption>
 </figure>
 <script>${browserScript('hero.ts')}</script>`,
   race: (p) => `<figure class="race-fig" data-cores="1" aria-labelledby="race-cap-${p.slug}">
+<div class="fig-modes" role="group" aria-label="What changed in the Rust version">${RACE.map(raceButton).join('')}</div>
 ${raceLane('c', 'C, the original')}
 ${raceLane('rust', 'Rust')}
-<div class="race-rail" role="group" aria-label="What changed in the Rust version"><i class="race-knob" aria-hidden="true"></i>${RACE.map(raceStop).join('')}</div>
 <p class="race-result is-in"><b>${raceTimes(RACE[0])}</b> ${RACE[0].note}</p>
 <figcaption id="race-cap-${p.slug}">Time to index 12 minutes of audio, relative to C.</figcaption>
 </figure>
@@ -109,13 +114,13 @@ ${mazeSvg()}
 </figure>
 <script>${browserScript('maze.ts')}</script>`,
   pay: (p) => `<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-${p.slug}">
-<div class="pay-shop"><div class="pay-page" aria-hidden="true"><p class="pay-title">Your basket</p><p class="pay-tea"><span>Sencha, 100 g</span><span>€9</span></p><p class="pay-tea"><span>Assam, 100 g</span><span>€8</span></p><p class="pay-button">Pay €17</p><p class="pay-thanks">Thank you for your order</p></div><div class="pay-glow"><button type="button" data-mode="old">Pull the glow off</button></div><span class="pay-press" aria-hidden="true"></span></div>
+<div class="fig-modes" role="group" aria-label="Which version of the shop"><button type="button" data-mode="old" aria-pressed="false">Old shop</button><button type="button" data-mode="new" aria-pressed="true">With a glow</button></div>
+<div class="pay-shop" aria-hidden="true"><p class="pay-title">Your basket</p><p class="pay-tea"><span>Sencha, 100 g</span><span>€9</span></p><p class="pay-tea"><span>Assam, 100 g</span><span>€8</span></p><p class="pay-button">Pay €17</p><p class="pay-thanks">Thank you for your order</p><span class="pay-glow"></span><span class="pay-press"></span></div>
 ${PAY.map(payRow).join('\n')}
-<figcaption id="pay-cap-${p.slug}">The glow lies on top of the button, and the test can’t see that.</figcaption>
+<figcaption id="pay-cap-${p.slug}">The new glow lies on top of the button. The test can’t see that, but you notice it at once.</figcaption>
 </figure>
 <script>${browserScript('versions.ts')}</script>`,
   order: () => `<figure class="order-fig" data-at="${SHOWN}" style="--at:${SHOWN}" aria-label="An order page that shows any order you ask for">
-<div class="order-pull">${agent}<p><b>Add an order page</b><span>By an agent. Nobody read the code.</span></p></div>
 <div class="order-page" aria-atomic="true">
 <div class="order-id">
 <p><span>Order ID</span> <b role="img" aria-label="${ORDERS[SHOWN].id}">#${ORDERS[0].id.slice(0, -1)}${roll(ORDERS.map((o) => o.id.slice(-1)), 'roll wheel')}</b></p>
@@ -154,9 +159,12 @@ export function ideaRow(p: Listed, newest = false) {
 ${fig}</article>`
 }
 
+// The band with the newest post, and the posts after it. `older` is what's left for the "Earlier
+// posts" list.
 export function homeParts(posts: Listed[], config: Pick<SiteConfig, 'hero'>) {
-  const [newest, ...more] = posts
+  const [newest, ...more] = posts.slice(0, LATEST)
   return {
+    older: posts.slice(LATEST),
     band: `<section class="hero" aria-labelledby="hero-title">
 <div class="hero-text">
 <h1 id="hero-title">${esc(config.hero.title)}</h1>

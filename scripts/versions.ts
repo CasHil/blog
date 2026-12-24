@@ -1,56 +1,26 @@
-// Stryker disable all: tested in a browser, https://github.com/CasHil/blog/blob/main/lint/figure-check.ts
+// Stryker disable all: browser code (DOM and timers), like scripts/hero.ts. Its markup is tested
+// in test/home.test.ts and its behaviour in lint/figure-check.ts.
 ;(() => {
   const fig = document.currentScript?.previousElementSibling
   if (!(fig instanceof HTMLElement)) return
   const HOLD = 2200
-  const [handle] = fig.querySelectorAll<HTMLButtonElement>('[data-mode]')
-  const [glow] = fig.querySelectorAll<HTMLElement>('.pay-glow')
-  const NEXT = { old: ['new', 'Pull the glow back up'], new: ['old', 'Pull the glow off'] } as const
+  const buttons = [...fig.querySelectorAll<HTMLButtonElement>('[data-mode]')]
+  const [first, last] = buttons.map((b) => b.dataset.mode ?? '')
   let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches
-  let from: number | undefined
-  let dragged = false
 
-  function show(mode: 'old' | 'new') {
+  function show(mode: string) {
     fig?.setAttribute('data-shown', mode)
-    ;[handle.dataset.mode, handle.textContent] = NEXT[mode]
-    for (const el of fig?.querySelectorAll<HTMLElement>('[data-old]') ?? []) el.textContent = el.dataset[mode] ?? ''
-  }
-  function flip() {
-    auto = false
-    show(handle.dataset.mode === 'old' ? 'old' : 'new')
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.mode === mode))
+    for (const el of fig?.querySelectorAll<HTMLElement>(`[data-${first}]`) ?? []) el.textContent = el.dataset[mode] ?? ''
   }
 
-  handle.addEventListener('click', () => {
-    if (!dragged) flip()
-    dragged = false
-  })
-  handle.addEventListener('pointerdown', (e) => {
-    auto = false
-    dragged = false
-    from = e.clientY
-    handle.setPointerCapture(e.pointerId)
-  })
-  handle.addEventListener('pointermove', (e) => {
-    if (from === undefined) return
-    const moved = e.clientY - from
-    dragged ||= Math.abs(moved) > 6
-    if (dragged) glow.style.setProperty('--drag', `${moved}px`)
-  })
-  function letGo(e: PointerEvent) {
-    const moved = e.clientY - (from ?? e.clientY)
-    from = undefined
-    glow.style.removeProperty('--drag')
-    if (dragged && moved * (handle.dataset.mode === 'old' ? 1 : -1) > 30) flip()
-  }
-  handle.addEventListener('pointerup', letGo)
-  handle.addEventListener('pointercancel', letGo)
-
+  for (const b of buttons) b.addEventListener('click', () => { auto = false; show(b.dataset.mode ?? '') })
   if (!auto) return
-  show('old')
+  show(first)
   const seen = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return
     seen.disconnect()
-    setTimeout(() => { if (auto) show('new') }, HOLD)
+    setTimeout(() => { if (auto) show(last) }, HOLD)
   }, { threshold: 0.4 })
   seen.observe(fig)
 })()

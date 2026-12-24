@@ -111,7 +111,7 @@
     for (const t of tokens) if (t.state === 'check' && !gates.some((g) => g.id === t.gate)) t.state = 'go'
     if (still) stillFrame()
   }
-  buttons.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode === 'checks' && mode === 'hand' ? 'checks' : 'hand', true)))
+  buttons.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode === 'checks' ? 'checks' : 'hand', true)))
 
   // A PR is fine, has a bug that looks right, or works but isn't what we wanted.
   function spawn(now: number) {

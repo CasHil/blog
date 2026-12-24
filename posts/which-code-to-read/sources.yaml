@@ -8,7 +8,7 @@ my-pulls:
   url: https://github.com/search?q=user%3ACasHil+is%3Apr+is%3Amerged+is%3Apublic+merged%3A2026-12-10..2026-12-23&type=pullrequests
   published: 2026-12-23
   accessed: 2026-12-23
-  note: The search found 403 pull requests on the evening of 23 December. It counts every merged pull request, including small automatic ones.
+  note: The search gave 403 on the evening of 23 December. It counts every merged pull request, including small automatic ones.
 
 edmundson:
   author: Anne Edmundson et al.
@@ -27,14 +27,6 @@ bacchelli-bird:
   published: 2013
   accessed: 2026-12-23
   note: The comments come from 200 review threads at Microsoft.
-
-vandenheede:
-  author: Pieter Vandenheede
-  title: Post on LinkedIn about reviewing code written with AI
-  category: post
-  where: LinkedIn, 22 December 2026
-  published: 2026-12-22
-  accessed: 2026-12-22
 
 martin:
   author: Robert C. Martin

@@ -1,138 +1,90 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useClickTimeline } from '../visuals'
-import { YOU, YOURS, findOrder, findOrderCode, findOwnOrder, findOwnOrderCode, orders } from './orders'
+import { YOURS, findOrder, findOrderCode } from './orders'
 
+const NEIGHBOUR = YOURS - 1
 const root = ref<HTMLElement | null>(null)
 useClickTimeline(root, () => {})
 
-const opened = ref<number[]>([])
-const refused = ref<number | null>(null)
-const asked = ref(YOURS)
-const read = ref(false)
-const checked = ref(false)
-const live = ref<'no' | 'visitor' | 'done'>('no')
-let timer = 0
+const typed = ref(String(YOURS))
+const asked = ref<number | null>(null)
+const verdict = ref('')
 
-const RULE = ' && order.customer === visitor'
-const code = computed(() => {
-  if (!checked.value) return [findOrderCode, '', '']
-  const [before, after] = findOwnOrderCode.split(RULE)
-  return [before, RULE, after]
-})
-const look = (number: number) => checked.value ? findOwnOrder(number, YOU) : findOrder(number)
+const order = computed(() => asked.value === null ? undefined : findOrder(asked.value))
+const leaked = computed(() => order.value !== undefined && order.value.number !== YOURS)
 const say = computed(() => {
-  if (live.value === 'visitor') return 'It’s live. A visitor changes the number…'
-  if (live.value === 'done') return checked.value ? 'They tried every number, and got nothing.' : 'They changed the number, and got everybody’s address.'
-  if (refused.value) return `#${refused.value} stays shut, because it isn’t yours.`
-  if (opened.value.some((number) => number !== YOURS)) return 'That one isn’t yours, and it opened anyway.'
-  if (checked.value) return 'Now the code checks who’s asking.'
-  return opened.value.length ? 'There’s your tea. Can this page go live?' : 'Your order is #1042. Open it.'
+  if (asked.value === null) return 'Your order number is filled in already.'
+  if (leaked.value) return 'That isn’t your order. The code never checks who’s asking.'
+  if (!order.value) return 'There’s no order with that number.'
+  if (verdict.value) return verdict.value
+  return 'There’s your tea. Can this page go live?'
 })
 
-function ask(number: number) {
-  asked.value = number
-  refused.value = look(number) ? null : number
-  if (look(number) && !opened.value.includes(number)) opened.value.push(number)
+function find() {
+  asked.value = Number(typed.value)
 }
-function putLive() {
-  live.value = 'visitor'
-  const numbers = orders.map((o) => o.number).filter((number) => number !== YOURS).toReversed()
-  const next = () => {
-    const number = numbers.shift()
-    if (number === undefined) {
-      live.value = 'done'
-      read.value = true
-      return
-    }
-    ask(number)
-    timer = window.setTimeout(next, 340)
-  }
-  timer = window.setTimeout(next, 900)
+function tryNeighbour() {
+  typed.value = String(NEIGHBOUR)
+  find()
 }
-function toggleCheck() {
-  checked.value = !checked.value
-  live.value = 'no'
-  refused.value = null
-  asked.value = YOURS
-  opened.value = [YOURS]
-}
-onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
-  <div ref="root" class="shop">
-    <div class="window">
-      <p class="bar"><span>teashop.example/orders/</span><b :class="{ theirs: asked !== YOURS }">{{ asked }}</b></p>
-      <div class="shelf">
-        <button v-for="o in orders" :key="o.number" type="button" class="parcel" :class="{ open: opened.includes(o.number), yours: o.number === YOURS, refused: refused === o.number }" :aria-expanded="opened.includes(o.number)" :aria-label="`Order ${o.number}`" @click="ask(o.number)">
-          <span v-if="opened.includes(o.number)" class="slip"><b>{{ o.name }}</b><span v-for="line in o.address.split(', ')" :key="line">{{ line }}</span><span class="tea">{{ o.tea }}</span></span>
-          <span class="lid" aria-hidden="true"><i class="tape" /><span class="label">#{{ o.number }}</span></span>
-        </button>
+  <div ref="root" class="lookup">
+    <form class="page" @submit.prevent="find">
+      <label for="order-number">Order number</label>
+      <div class="ask">
+        <input id="order-number" v-model="typed" inputmode="numeric" autocomplete="off">
+        <button type="submit">Find my order</button>
       </div>
-    </div>
-    <p class="say" aria-live="polite">{{ say }}</p>
-    <div class="next">
-      <div class="code">
-        <pre v-if="read"><code>{{ code[0] }}<mark>{{ code[1] }}</mark>{{ code[2] }}</code></pre>
-        <button v-else type="button" class="unread" @click="read = true"><span aria-hidden="true"><i /><i /><i /></span>Read the code first</button>
+      <dl class="order" :class="{ leaked }">
+        <template v-if="order">
+          <div><dt>Tea</dt><dd>{{ order.tea }}</dd></div>
+          <div><dt>Name</dt><dd>{{ order.name }}</dd></div>
+          <div><dt>Address</dt><dd>{{ order.address }}</dd></div>
+        </template>
+      </dl>
+    </form>
+    <div class="judge">
+      <p aria-live="polite">{{ say }}</p>
+      <pre v-if="leaked"><code>{{ findOrderCode }}</code></pre>
+      <div v-else-if="order && !verdict" class="choice">
+        <button type="button" @click="verdict = 'Approved. Here’s what happens with the number before yours.'">Approve</button>
+        <button type="button" class="quiet" @click="verdict = 'Sent back. Here’s one reason to: the number before yours.'">Send it back</button>
       </div>
-      <div class="choices">
-        <button type="button" class="go" :disabled="live !== 'no'" @click="putLive">Put it live</button>
-        <button v-if="read" type="button" class="go quiet" :disabled="live === 'visitor'" @click="toggleCheck">{{ checked ? 'Take the check out' : 'Check who’s asking' }}</button>
-      </div>
+      <button v-else-if="verdict" type="button" @click="tryNeighbour">Try {{ NEIGHBOUR }}</button>
     </div>
   </div>
 </template>
 
 <style scoped>
-.shop { display: grid; gap: 20px; font-size: 22px; color: var(--c-indigo); }
-.window { overflow: hidden; border-radius: 24px; background: #fffdf7; box-shadow: 0 0 0 1.5px var(--c-border), 0 18px 44px rgb(31 29 82 / 0.1); }
-.bar { margin: 0; padding: 16px 26px; border-bottom: 1.5px solid var(--c-border); font-size: 22px; line-height: 1.4; }
-.bar span { color: var(--c-slate); }
-.bar b { font: 800 26px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
-.bar .theirs { color: #b8322a; }
-.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 26px; }
-.parcel { position: relative; height: 164px; padding: 0; border: 0; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px #dcc7a2; color: var(--c-indigo); font: 400 20px/1.3 var(--f-sans); text-align: left; cursor: pointer; perspective: 700px; }
-.slip { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0 16px; }
-.slip b { font: 800 24px/1.25 var(--f-display); color: #b8322a; }
-.slip .tea { color: var(--c-slate); }
-.yours .slip b { color: inherit; }
-.lid { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 10px; background: #e3c795; transform-origin: top; backface-visibility: hidden; transition: transform 560ms cubic-bezier(0.32, 0.72, 0, 1), visibility 560ms; }
-.yours .lid { background: var(--c-sunflower); }
-.tape { position: absolute; inset: 0 auto 0 50%; width: 34px; margin-left: -17px; background: rgb(255 253 247 / 0.45); }
-.label { position: relative; padding: 7px 14px; border-radius: 6px; background: #fffdf7; font: 800 26px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
-.parcel:hover .lid { transform: rotateX(14deg); }
-.open .lid, .parcel.open:hover .lid { transform: rotateX(105deg); visibility: hidden; }
-.refused { animation: refuse 360ms ease-in-out; }
-@keyframes refuse { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
-.say { min-height: 34px; margin: 0; font: 800 26px/1.3 var(--f-display); }
-.next { display: grid; grid-template-columns: 1fr 262px; gap: 24px; }
-.code { display: grid; height: 158px; overflow: hidden; border-radius: 18px; background: var(--c-indigo); color: #fffdf7; }
-.code pre { align-self: center; margin: 0; padding: 0 24px; font: 500 19px/1.5 var(--f-mono); white-space: pre-wrap; }
-.code mark { background: none; color: var(--c-sunflower); }
-.unread { display: flex; align-items: center; gap: 26px; padding: 0 28px; border: 0; background: none; color: inherit; font: 700 23px/1.2 var(--f-sans); text-align: left; cursor: pointer; }
-.unread span { display: grid; gap: 14px; flex: 1; }
-.unread i { height: 14px; border-radius: 7px; background: rgb(251 247 236 / 0.24); }
-.unread i:nth-child(1) { width: 72%; }
-.unread i:nth-child(2) { width: 88%; margin-left: 8%; }
-.unread i:nth-child(3) { width: 6%; }
-.choices { display: grid; align-content: center; gap: 14px; }
-.go { height: 68px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: var(--c-sunflower); color: var(--c-indigo); font: 700 23px/1 var(--f-sans); white-space: nowrap; cursor: pointer; }
-.go.quiet { background: none; box-shadow: inset 0 0 0 2.5px var(--c-indigo); }
-.go:disabled { opacity: 0.4; cursor: default; }
-@media (prefers-reduced-motion: reduce) { .lid { transition: none; } .refused { animation: none; } }
+.lookup { display: grid; gap: 22px; max-width: 800px; margin: 0 auto; font-size: 22px; color: var(--c-indigo); }
+.page { padding: 26px 30px; border: 1.5px solid var(--c-border); border-radius: 26px; background: #fffdf7; }
+.page label { display: block; margin-bottom: 8px; font-weight: 700; }
+.ask { display: flex; gap: 14px; }
+.ask input { box-sizing: border-box; flex: 1; min-width: 0; height: 68px; padding: 0 20px; border: 2px solid var(--c-indigo); border-radius: 14px; background: #fff; color: inherit; font: 600 24px/1 var(--f-sans); }
+.lookup button { flex: none; height: 68px; padding: 0 30px; border: 0; border-radius: var(--r-pill); background: var(--c-sunflower); color: var(--c-indigo); font: 700 23px/1 var(--f-sans); cursor: pointer; }
+.lookup .quiet { border: 2.5px solid var(--c-indigo); background: transparent; }
+.order { box-sizing: border-box; min-height: 150px; margin: 20px 0 0; padding-left: 18px; border-left: 5px solid transparent; }
+.order.leaked { border-color: #b8322a; }
+.order div { display: flex; gap: 16px; line-height: 50px; }
+.order dt { width: 110px; color: var(--c-slate); }
+.order dd { margin: 0; font-weight: 700; }
+.judge { min-height: 190px; }
+.judge p { margin: 0 0 16px; font-size: 24px; line-height: 1.35; font-weight: 700; }
+.judge pre { margin: 0; padding: 18px 22px; border-radius: 14px; background: #1f1d52; color: #fffdf7; font: 500 20px/1.5 var(--f-mono, monospace); white-space: pre-wrap; }
+.choice { display: flex; gap: 14px; }
 </style>
 
 <style>
-.vis-stage.vis-narrow .shop .shelf { grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; }
-.vis-stage.vis-narrow .shop .parcel { height: 146px; font-size: 19px; }
-.vis-stage.vis-narrow .shop .slip { padding: 0 9px; }
-.vis-stage.vis-narrow .shop .bar { padding: 14px 18px; font-size: 20px; }
-.vis-stage.vis-narrow .shop .say { min-height: 68px; }
-.vis-stage.vis-narrow .shop .next { grid-template-columns: 1fr; gap: 16px; }
-.vis-stage.vis-narrow .shop .code { height: 196px; }
-.vis-stage.vis-narrow .shop .code pre { padding: 0 18px; }
-.vis-stage.vis-narrow .shop .go { height: 76px; }
-.vis-stage.vis-narrow .shop .choices { align-content: start; min-height: 166px; }
+.vis-stage.vis-narrow .lookup .page { padding: 20px 18px; }
+.vis-stage.vis-narrow .lookup .ask { display: grid; }
+.vis-stage.vis-narrow .lookup button { height: 76px; }
+.vis-stage.vis-narrow .lookup .order { padding-left: 12px; }
+.vis-stage.vis-narrow .lookup .order div { display: grid; gap: 0; padding: 6px 0; line-height: 1.3; }
+.vis-stage.vis-narrow .lookup .order { min-height: 210px; }
+.vis-stage.vis-narrow .lookup .judge { min-height: 260px; }
+.vis-stage.vis-narrow .lookup .judge pre { padding: 14px; font-size: 18px; }
+.vis-stage.vis-narrow .lookup .choice button { padding: 0 22px; }
 </style>
