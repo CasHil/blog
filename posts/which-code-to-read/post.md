@@ -17,23 +17,23 @@ You run a web shop that sells tea. You asked an AI agent for a page where custom
 caption: I made up this shop and the people in it. The code you see is the code that runs.
 :::
 
-With your own number the page works. With the number before it, you get somebody else's name and address, and so on along the shelf. The code finds the order and never checks who's asking. That's a form of broken access control, and it's number one on OWASP's list of security risks for web apps [@owasp].
+With your own number the page works. With the number before it, you get somebody else's name and address, and the same goes for every other parcel. The code finds the order and never checks who's asking. That's a form of broken access control, and it's number one on OWASP's list of security risks for web apps [@owasp].
 
-That bothers me. I judge a change by trying it out, and if you only try your own number, everything looks fine. In my own projects agents write the code, and I don't read it. In two weeks, about 400 pull requests were merged in my public projects, such as this blog and Doubletake [@my-pulls]. I couldn't have read them all.
+That bothers me. I judge a change by trying it out, and if you only try your own number, everything looks fine. In my own projects agents write the code, and I don't read it. In two weeks, about 400 pull requests were merged in my public projects, small automatic ones included [@my-pulls]. I couldn't have read them all.
 
 I get away with that because I don't have any customers. But what if I did?
 
 ## Careful readers miss things too
 
-On the order page, reading would have caught it, because the code is one short function. Most changes are longer, and people miss things even when they're looking for them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they could find. There were seven. Six of the developers found none of them, and nobody found more than five [@edmundson].
+On the order page you had a good chance of spotting it by reading, because the code is one short function. Most changes are longer, and people miss things even when they're looking for them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they could find. There were seven. Six of the developers found none of them, and nobody found more than five [@edmundson].
 
 ::: vis HolesFound 1
-caption: Each person is one of the 30 developers, above the number of holes they found [@edmundson].
+caption: The 30 developers, by how many of the seven holes they found [@edmundson].
 :::
 
 More experience made no measurable difference in this small group. The developers had never seen the app before, so in your own project you might do better [@edmundson]. But they'd also been told to look for security holes, and in an everyday review nobody asks you to.
 
-Most comments in an everyday review aren't about mistakes. Another study from 2013 sorted 570 of them at Microsoft: 29% suggested ways to improve the code, 14% pointed out a defect, and five of the 570 were about security [@bacchelli-bird]. The study doesn't say how many mistakes the reviewers missed.
+Most comments in an everyday review aren't about mistakes. Another study from 2013 sorted 570 of them at Microsoft, and only 14% pointed out a defect [@bacchelli-bird]. The study doesn't say how many mistakes the reviewers missed.
 
 ::: vis CommentPile 2
 caption: Each dot is one of the 570 comments. The five red ones are about security [@bacchelli-bird].
@@ -55,7 +55,7 @@ So I split the work in two. Machines check the code: lint rules that refuse bad 
 That's why I made [Doubletake](/posts/doubletake/), a tool that films an app before and after a change. For the order page, the agent would write down two steps: look up order 1042, and see your tea. A browser follows those steps in the old and the new version, and I watch both clips next to each other. I can also keep the steps as a test, so the page keeps working after the next change [@doubletake-keep].
 
 <!-- own -->
-And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it misses things too. You could add a test that asks for somebody else's order, or make every query for an order ask for the customer as well. That stops this mistake, but not the next kind that nobody has thought of.
+And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it misses things too. You could add a test that tries to open somebody else's order, or only ever look up an order together with the customer it belongs to. Either way you only cover the mistakes that somebody has thought of.
 
 ## So which changes are risky?
 
@@ -65,16 +65,16 @@ With customers, you could read only the risky changes and leave the rest to the 
 
 **Keep a list of places.** Her colleague Rachel Laycock wants an experienced person to look at big changes to the architecture, changes to who has access to what, and changes that could break a lot at once [@laycock]. You can write such a list before there's any code. If the places are files or folders, a program can check whether a change touches them. Whether a change could break a lot at once is harder to check.
 
-**Let a model score it.** At Meta, a model estimates how risky a change is. If the score is low, and the fixed rules and an AI reviewer have no objections either, the change can go in without a person. More than 331,000 changes went in that way, and they had to be undone about a third as often as other changes [@meta-radar]. That sounds better than it is: only changes that looked safe went in, so you'd expect fewer of them to go wrong.
-
-You can combine the last two. The team behind Claude Code at Anthropic lets a model rate each change, but the files that set up the automatic checks always need a person, whatever the rating [@claude-code-review].
+<!-- own -->
+Laycock would want somebody to read the order page, because it decides who gets to see an order. But a program that looks for permission code won't flag it. The page has no permission code, and that's exactly what's wrong with it. You can tell the program which data is personal, though, and have it flag every change that shows an address. So the list has to name the data you want to protect, and not only the code that protects it.
 
 ::: vis RiskList 0
-caption: Six made-up changes to the tea shop. The first three places come from Laycock's list.
+caption: Six made-up changes to the tea shop. The first three places come from Laycock's list, and I added the fourth.
 :::
 
-<!-- own -->
-Laycock would want somebody to read the order page, because it decides who gets to see an order. But a program that looks for code about permissions lets it through: there isn't any, and that's the mistake. What the program can see is that the page shows addresses. So the list has to name the data you want to protect, and not only the code that protects it.
+**Let a model score it.** At Meta, a model estimates how risky a change is. A change with a low score can go in without a person, if the fixed rules and an AI reviewer have no objections either. Those changes had to be undone about a third as often as other changes [@meta-radar]. That sounds better than it is: only changes that looked safe went in, so you'd expect fewer of them to go wrong.
+
+You can combine the last two. The team behind Claude Code at Anthropic lets a model rate each change, but the files that set up the automatic checks always need a person, whatever the rating [@claude-code-review].
 
 ## What I do now
 

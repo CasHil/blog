@@ -10,10 +10,10 @@ const on = ref<Rule[]>(['structure', 'access', 'breaks'])
 const read = computed(() => toRead(on.value))
 const slots = computed(() => read.value.map((mine, i) => read.value.slice(0, i).filter((other) => other === mine).length))
 const count = computed(() => read.value.filter(Boolean).length)
-const missed = computed(() => CHANGES.findIndex((c, i) => c.touches !== undefined && !read.value[i]))
+const missed = computed(() => CHANGES.filter((c, i) => c.touches !== undefined && !read.value[i]))
 const say = computed(() => {
   if (!read.value[ORDER_PAGE]) return 'The order page went in unread, and it shows everybody’s address.'
-  if (missed.value >= 0) return `Somebody reads the order page now, but “${CHANGES[missed.value].title}” went in unread.`
+  if (missed.value.length) return `Somebody reads the order page now, but ${missed.value.map((c) => `“${c.title}”`).join(' and ')} went in unread.`
   return 'Somebody reads the order page now, and still has to spot the mistake.'
 })
 
@@ -29,10 +29,10 @@ function flip(id: Rule) {
     <div class="rules" role="group" aria-label="A person reads every change that touches">
       <button v-for="r in RULES" :key="r.id" type="button" :aria-pressed="on.includes(r.id)" @click="flip(r.id)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{{ r.label }}</button>
     </div>
-    <p class="outcome" :class="{ bad: missed >= 0 }" aria-live="polite">{{ say }}</p>
+    <p class="outcome" :class="{ bad: missed.length > 0 }" aria-live="polite">{{ say }}</p>
     <div class="lanes">
       <p class="head read">Read by a person</p>
-      <p class="head straight">Goes straight in</p>
+      <p class="head straight">Only checked by machines</p>
       <p v-for="(c, i) in CHANGES" :key="c.title" class="change" :class="{ read: read[i], leak: i === ORDER_PAGE && !read[i] }" :style="{ '--slot': slots[i] }">{{ c.title }}</p>
     </div>
   </div>

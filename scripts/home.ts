@@ -97,7 +97,7 @@ export const homeFigures: Record<string, (p: { slug: string }) => string> = {
 </figure>
 <script>${browserScript('hero.ts')}</script>`,
   race: (p) => `<figure class="race-fig" data-cores="1" aria-labelledby="race-cap-${p.slug}">
-<figcaption id="race-cap-${p.slug}">How long C and Rust take to index 12 minutes of audio, with C’s time as 1×.</figcaption>
+<figcaption id="race-cap-${p.slug}">How long C and Rust take to index 12 minutes of audio. C is always 1×, and lower is faster.</figcaption>
 ${raceLane('c', 'C, the original')}
 ${raceLane('rust', 'Rust')}
 <div class="race-rail" role="group" aria-label="What changed in the Rust version"><i class="race-knob" aria-hidden="true"></i>${RACE.map(raceStop).join('')}</div>
@@ -112,9 +112,9 @@ ${mazeSvg()}
 </figure>
 <script>${browserScript('maze.ts')}</script>`,
   pay: (p) => `<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-${p.slug}">
+<figcaption id="pay-cap-${p.slug}">Somebody added a glow to the shop. With the glow on, you can’t pay any more, but the test still passes.</figcaption>
 <div class="pay-shop"><div class="pay-page"><p class="pay-title">Your basket</p><p class="pay-tea"><span>Sencha, 100 g</span><span>€9</span></p><p class="pay-tea"><span>Assam, 100 g</span><span>€8</span></p><button type="button" class="pay-button">Pay €17</button><p class="pay-thanks" aria-live="polite"></p></div><div class="pay-glow"><button type="button" data-mode="old">Pull this glow off</button></div><span class="pay-press" aria-hidden="true"></span></div>
 ${PAY.map(payRow).join('\n')}
-<figcaption id="pay-cap-${p.slug}">Somebody added a glow to the shop. With the glow on, you can’t pay any more, but the test still passes.</figcaption>
 </figure>
 <script>${browserScript('versions.ts')}</script>`,
   order: () => `<figure class="order-fig" data-at="${SHOWN}" style="--at:${SHOWN}" aria-label="An order page that shows any order you ask for">

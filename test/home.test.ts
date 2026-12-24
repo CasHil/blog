@@ -96,10 +96,11 @@ test('the race shows the ratios the Olaf post states with their sources', async 
 
 test('the tea shop figure is finished without JavaScript: the test passed, you could not pay', () => {
   const fig = homeFigures.pay(post(6))
-  assert.ok(fig.startsWith('<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-p6">\n<div class="pay-shop"><div class="pay-page">'))
+  assert.ok(fig.startsWith('<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-p6">\n<figcaption id="pay-cap-p6">'))
   assert.ok(fig.includes('<div class="pay-glow"><button type="button" data-mode="old">Pull this glow off</button></div>'))
+  assert.ok(fig.includes('</figcaption>\n<div class="pay-shop"><div class="pay-page">'))
   assert.deepEqual(PAY.map((p) => [p.old[0], p.new[0]]), [['✓', '✓'], ['✓', '✕']])
-  assert.ok(fig.includes('<p class="pay-row"><span>The test</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p>\n<p class="pay-row"><span>You</span> <b data-old="✓ Can pay" data-new="✕ Can’t pay">✕ Can’t pay</b></p>\n<figcaption id="pay-cap-p6">'))
+  assert.ok(fig.includes('<p class="pay-row"><span>The test</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p>\n<p class="pay-row"><span>You</span> <b data-old="✓ Can pay" data-new="✕ Can’t pay">✕ Can’t pay</b></p>\n</figure>'))
   assert.doesNotMatch(fig, /<HTMLElement>|: string/)
 })
 

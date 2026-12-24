@@ -1,7 +1,7 @@
 export const RULES = [
   { id: 'structure', label: 'Architecture' },
   { id: 'access', label: 'Login and permission code' },
-  { id: 'breaks', label: 'Could break a lot at once' },
+  { id: 'breaks', label: 'Code that a lot depends on' },
   { id: 'personal', label: 'Personal details on a page' },
 ] as const
 

@@ -119,7 +119,7 @@
     const free = lanes.map((y, i) => i).filter((i) => !tokens.some((t) => t.lane === i && t.x < PW * 1.5 + 8))
     if (!free.length) return
     const lane = free[Math.floor(Math.random() * free.length)]
-    const r = Math.random()
+    const r = mode === 'hand' && !count.bugs && !tokens.some((t) => t.kind === 'bug') ? 0 : Math.random()
     tokens.push({ id: seq++, lane, x: PW / 2 + 1, y: lanes[lane], vy: 0, kind: r < 0.22 ? 'bug' : r < 0.3 ? 'off' : 'ok', state: 'go', cleared: [], t: now, a: 0 })
   }
 
@@ -137,7 +137,7 @@
   // read every line yourself, half the bugs that look right.
   function verdict(t: Token, g: Gate) {
     if (g.id === 'checks') return t.kind === 'bug'
-    return t.kind === 'off' || (t.kind === 'bug' && Math.random() < 0.5)
+    return t.kind === 'off' || (t.kind === 'bug' && count.bugs > 0 && Math.random() < 0.5)
   }
 
   function arrive(t: Token, now: number) {

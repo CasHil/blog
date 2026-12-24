@@ -223,7 +223,7 @@ main { padding-bottom: 48px; }
 .pay-row b { color: #2a7547; }
 .pay-fig[data-shown="new"] .pay-row:last-of-type b { color: #b8322a; }
 .pay-fig[data-shown="old"] .pay-glow { --low: 128px; }
-.pay-fig figcaption { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+.pay-fig figcaption { margin-bottom: 14px; font-size: 16px; line-height: 1.5; color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   .pay-glow { transition: transform 520ms var(--blind); }
   .pay-glow:active { transition: none; }
