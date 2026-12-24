@@ -1,8 +1,5 @@
 // Stryker disable all: browser code (DOM events), which node:test can't run. lint/menu-check.ts
-// tests it in a browser: the button opens and closes the list, Escape closes it and puts focus
-// back on the button, following a link closes it.
-// The phone menu of the header (menu.ts). The class has-menu hides the links behind the button,
-// so a page without JavaScript keeps them visible. The label says what a press does next.
+// tests it in a browser.
 ;(() => {
   const header = document.querySelector('.top')
   const button = header?.querySelector<HTMLElement>('.menu-btn')
@@ -21,7 +18,22 @@
     set(false)
     button.focus()
   })
-  for (const link of header.querySelectorAll('.top-nav a')) link.addEventListener('click', () => set(false))
-  // Back from the next page: the browser may restore this page as it was left, menu open.
-  addEventListener('pageshow', () => set(false))
+  const names = [...header.querySelectorAll<HTMLElement>('.top-nav a:has(.menu-name)')]
+  const here = names.find((link) => link.hasAttribute('aria-current'))
+  const mark = (page: HTMLElement | undefined) => {
+    for (const link of names) link.toggleAttribute('data-tapped', link === page && page !== here)
+    for (const link of names) link.removeAttribute('aria-current')
+    page?.setAttribute('aria-current', 'page')
+  }
+  for (const link of names) link.addEventListener('click', (e) => {
+    if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) mark(link)
+  })
+  header.addEventListener('focusout', (e) => {
+    const next = (e as FocusEvent).relatedTarget
+    if (next instanceof Node && !header.contains(next)) set(false)
+  })
+  addEventListener('pageshow', () => {
+    set(false)
+    mark(here)
+  })
 })()
