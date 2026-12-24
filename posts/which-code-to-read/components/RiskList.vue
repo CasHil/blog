@@ -5,6 +5,7 @@ import { CHANGES, ORDER_PAGE, RULES, toRead, type Rule } from './changes'
 
 const root = ref<HTMLElement | null>(null)
 useClickTimeline(root, () => {})
+const tapped = ref(false)
 const on = ref<Rule[]>(['structure', 'access', 'breaks'])
 const read = computed(() => toRead(on.value))
 const slots = computed(() => read.value.map((mine, i) => read.value.slice(0, i).filter((other) => other === mine).length))
@@ -12,12 +13,13 @@ const count = computed(() => read.value.filter(Boolean).length)
 const caught = computed(() => read.value[ORDER_PAGE])
 
 function flip(id: Rule) {
+  tapped.value = true
   on.value = on.value.includes(id) ? on.value.filter((other) => other !== id) : [...on.value, id]
 }
 </script>
 
 <template>
-  <div ref="root" class="risk" :style="{ '--count': count }">
+  <div ref="root" class="risk" :class="{ tapped }" :style="{ '--count': count }">
     <div class="rules" role="group" aria-label="Your list of risky places">
       <button v-for="r in RULES" :key="r.id" type="button" :aria-pressed="on.includes(r.id)" @click="flip(r.id)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{{ r.label }}</button>
     </div>
@@ -38,7 +40,8 @@ function flip(id: Rule) {
 .rules [aria-pressed="true"] { color: var(--c-indigo); }
 .rules [aria-pressed="true"] svg { background: var(--c-sunflower); box-shadow: none; stroke: var(--c-indigo); }
 .lanes { position: relative; height: 484px; }
-.lanes p { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 470px; margin: 0; transition: transform 620ms cubic-bezier(0.32, 0.72, 0, 1), background-color 400ms, color 400ms; }
+.lanes p { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 470px; margin: 0; }
+.tapped .lanes p { transition: transform 620ms cubic-bezier(0.32, 0.72, 0, 1), background-color 400ms, color 400ms; }
 .head { font: 800 26px/40px var(--f-display); }
 .straight { transform: translateX(510px); }
 .change { height: 62px; padding: 0 22px; border-radius: 14px; background: #fffdf7; box-shadow: 0 0 0 1.5px var(--c-border), 0 6px 18px rgb(31 29 82 / 0.06); line-height: 62px; white-space: nowrap; transform: translate(510px, calc(54px + var(--slot) * 72px)); }
@@ -46,7 +49,7 @@ function flip(id: Rule) {
 .change.leak { background: #fbe3dd; color: #9c271f; font-weight: 700; }
 .outcome { min-height: 68px; margin: 0; font: 800 26px/1.3 var(--f-display); }
 .outcome.bad { color: #b8322a; }
-@media (prefers-reduced-motion: reduce) { .lanes p { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tapped .lanes p { transition: none; } }
 </style>
 
 <style>

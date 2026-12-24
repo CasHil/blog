@@ -7,7 +7,7 @@ ai: W
 figure: order
 draft: false
 tags: [review, risk, security]
-read: "8e3889b963"
+read: "92fdc05b67"
 ---
 
 You ordered tea from a web shop. An AI agent, which writes code after you tell it what you want, has built a page where you can look up your order. Can it go live?
