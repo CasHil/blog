@@ -6,7 +6,7 @@ series: agentic
 ai: W
 draft: true
 tags: [review, risk, security]
-read: "a399487e2f"
+read: "539ec3c98d"
 ---
 
 You ordered tea from a web shop. An AI agent, which writes code after you tell it what you want, has built a page where you can look up your order. Can it go live?
@@ -58,7 +58,7 @@ You could read only the risky changes and trust the checks for the rest. Then yo
 
 **Three questions.** Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code "especially in cases with high impact and low detectability" [@bockeler], so when a mistake would hurt and is hard to spot.
 
-**A list of places.** Her colleague Rachel Laycock wants an experienced person to look at big changes to how the system is put together, changes to who can get at what, and changes that could break a lot at once [@laycock]. You can write such a list down before there's any code, and a program can check whether a change touches it.
+**A list of places.** Her colleague Rachel Laycock wants an experienced person to look at big changes to how the system is put together, changes to who can get at what, and changes that could break a lot at once [@laycock]. You can write such a list down before there's any code, and a program can check whether a change touches it. The team behind Claude Code at Anthropic does this: a model rates how risky a change is, but the files that set up the automatic checks always need a person, whatever the rating [@claude-code-review].
 
 **A risk score.** Meta lets a model estimate how risky a change is. If the score is low, and the fixed rules and an AI reviewer have no objections either, the change can go in without a person. More than 331,000 changes went in through that system, and they had to be undone about a third as often as other changes [@meta-radar]. But they were picked because they looked safe, so that doesn't prove the system reviews better than a person.
 
