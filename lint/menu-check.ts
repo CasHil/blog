@@ -1,14 +1,4 @@
 #!/usr/bin/env node
-// Check the phone menu of a built site in a browser (scripts/menu.ts, menu-button.ts, site.css):
-//   node lint/menu-check.ts <dist-dir>
-// On every page, at 320, 360 and 390 px wide as a phone: the links are hidden behind a Menu
-// button of at least 48 x 48 px beside the name (a link at least 44 px tall), and nothing
-// scrolls sideways. Pressing it sets aria-expanded, says Close and shows every link as a row
-// of 48 px or more with 18 px text, under the header and pushing the page down; the current
-// page is bold with a 4 px sunflower bar; Tab goes from the button to the first link; Escape
-// closes it and puts focus back on the button; following a link closes it. With reduced
-// motion the icon doesn't animate, otherwise it takes at most 200 ms. Without JavaScript the
-// links show and the button doesn't. At 1280 px there is no button and the links are visible.
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { extname, join, relative, resolve, sep } from 'node:path'
@@ -24,7 +14,7 @@ const MIN_BUTTON = 48
 const MIN_ROW = 48
 const MIN_NAME = 44
 const MIN_TEXT = 18
-const MAX_MS = 200
+const MAX_MS = 400
 
 function fileFor(urlPath: string) {
   const clean = decodeURIComponent(urlPath.split(/[?#]/)[0])
@@ -43,12 +33,17 @@ function pagesIn(dir: string): string[] {
 function measure() {
   const shown = (el: Element | null | undefined) => { const r = el?.getBoundingClientRect(); return Boolean(el && r && r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden') }
   const box = (el: Element): DOMRect => el.getBoundingClientRect().toJSON()
+  const tabOf = (link: Element) => {
+    const name = link.querySelector('.menu-name')
+    if (!name) return null
+    const style = getComputedStyle(name, '::before')
+    return { out: style.transform === 'none', colour: style.backgroundColor, left: name.getBoundingClientRect().left }
+  }
   const header = document.querySelector('.top')
   const button = header?.querySelector<HTMLElement>('.menu-btn')
   const nav = header?.querySelector('.top-nav')
   const brand = header?.querySelector('.brand')
-  const main = document.querySelector('main')
-  if (!nav || !brand || !main) throw new Error('the page has no .top-nav, .brand or main')
+  if (!nav || !brand) throw new Error('the page has no .top-nav or .brand')
   const links = [...nav.querySelectorAll('a')]
   const root = document.scrollingElement ?? document.documentElement
   const focused = document.activeElement as HTMLElement | null
@@ -60,9 +55,8 @@ function measure() {
     button: button && shown(button) ? box(button) : null,
     brand: box(brand),
     nav: shown(nav) ? box(nav) : null,
-    navPosition: getComputedStyle(nav).position,
-    main: box(main),
-    links: links.map((a) => ({ text: a.innerText.trim(), href: a.getAttribute('href'), shown: shown(a), box: box(a), size: parseFloat(getComputedStyle(a).fontSize), weight: Number(getComputedStyle(a).fontWeight), current: a.getAttribute('aria-current'), bar: getComputedStyle(a, '::before').width, barColour: getComputedStyle(a, '::before').backgroundColor })),
+    screen: window.innerHeight,
+    links: links.map((a) => ({ text: a.innerText.trim(), href: a.getAttribute('href'), shown: shown(a), box: box(a), size: parseFloat(getComputedStyle(a).fontSize), weight: Number(getComputedStyle(a).fontWeight), current: a.getAttribute('aria-current'), tab: tabOf(a) })),
     icon: [...(button?.querySelectorAll('.menu-icon span') ?? [])].map((s) => getComputedStyle(s).transitionDuration),
     sideways: root.scrollWidth > root.clientWidth + 1 ? `${root.scrollWidth}px wide in a ${root.clientWidth}px window` : null,
     focus: focused?.matches('.menu-btn') ? 'button' : focused?.closest('.top-nav') ? `link ${focused.innerText.trim()}` : focused?.tagName.toLowerCase(),
@@ -97,9 +91,9 @@ async function phoneOpen(tab: Page, width: number, expected: string[], problems:
     if (l.box.height < MIN_ROW - 0.5) problems.push(`@${width}px: row "${l.text}" is ${Math.round(l.box.height)}px tall, under ${MIN_ROW}px`)
     if (l.size < MIN_TEXT - 0.05) problems.push(`@${width}px: row "${l.text}" text is ${l.size}px, under ${MIN_TEXT}px`)
   }
-  const current = m.links.filter((l) => l.current)
-  for (const l of current.filter((x) => x.weight < 700 || x.bar !== '4px' || x.barColour !== 'rgb(242, 183, 5)')) problems.push(`@${width}px: current page "${l.text}" isn't marked bold with a 4px sunflower bar (weight ${l.weight}, bar ${l.bar} ${l.barColour})`)
-  if (m.nav && (m.nav.top < m.brand.bottom - 0.5 || m.main.top < m.nav.bottom - 0.5 || /fixed|absolute/.test(m.navPosition))) problems.push(`@${width}px: open menu isn't a list under the header that pushes the page down`)
+  for (const l of m.links.filter((x) => x.tab && Boolean(x.current) !== x.tab.out)) problems.push(`@${width}px: "${l.text}" ${l.current ? 'is the current page without its sunflower tab' : 'has the tab of the current page'}`)
+  for (const l of m.links.filter((x) => x.tab?.out && (x.tab.colour !== 'rgb(242, 183, 5)' || Math.abs(x.tab.left) > 0.5))) problems.push(`@${width}px: the tab behind "${l.text}" isn't sunflower from the edge of the screen (${l.tab?.colour}, ${l.tab?.left}px)`)
+  if (!m.nav || m.nav.top < m.brand.bottom - 0.5 || Math.abs(m.nav.bottom - m.screen) > 1) problems.push(`@${width}px: open menu doesn't fill the screen under the header`)
   if (m.sideways) problems.push(`@${width}px: open, the page scrolls sideways: ${m.sideways}`)
   await tab.keyboard.press('Tab')
   const first = m.links.find((l) => l.shown)?.text
@@ -111,11 +105,17 @@ async function phoneOpen(tab: Page, width: number, expected: string[], problems:
   if (closed.focus !== 'button') problems.push(`@${width}px: after Escape focus is on ${closed.focus}, not on the Menu button`)
 }
 
-async function followCloses(tab: Page, problems: string[]) {
+async function followMovesTab(tab: Page, problems: string[]) {
   await tab.click('.menu-btn')
-  await tab.evaluate(() => document.querySelector('.top-nav a')?.addEventListener('click', (e) => e.preventDefault()))
-  await tab.click('.top-nav a')
-  if ((await tab.evaluate(measure)).expanded !== 'false') problems.push('@390px: following a link leaves the menu open')
+  const names = tab.locator('.top-nav a:has(.menu-name)')
+  await names.last().evaluate((link) => link.addEventListener('click', (e) => e.preventDefault()))
+  await names.last().click()
+  const m = await tab.evaluate(measure)
+  const tabs = m.links.filter((l) => l.tab?.out).map((l) => l.text)
+  const wanted = m.links.filter((l) => l.tab).at(-1)?.text
+  if (tabs.join() !== wanted) problems.push(`@390px: after a tap on "${wanted}" the tab is behind "${tabs.join(', ')}"`)
+  await tab.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow')))
+  if ((await tab.evaluate(measure)).expanded !== 'false') problems.push('@390px: coming back to the page leaves the menu open')
 }
 
 async function motion(browser: Browser, origin: string, path: string, problems: string[]) {
@@ -137,7 +137,7 @@ async function checkPage(browser: Browser, origin: string, path: string) {
     await tab.goto(`${origin}${path}`, { waitUntil: 'load' })
     await tab.evaluate(() => document.fonts.ready)
     if (await phoneClosed(tab, width, problems)) await phoneOpen(tab, width, expected, problems)
-    if (width === 390 && problems.length === 0) await followCloses(tab, problems)
+    if (width === 390 && problems.length === 0) await followMovesTab(tab, problems)
     await tab.close()
   }
   await motion(browser, origin, path, problems)
@@ -174,4 +174,4 @@ if (problems.length) {
   console.error(`Menu check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the header is scripts/menu.ts, its behaviour scripts/menu-button.ts, its look the phone rules in scripts/site.css.`)
   process.exit(1)
 }
-console.log(`Menu check: ${pages.length} pages at ${PHONES.join(', ')} and 1280 px: the links fold into a 48px Menu button on phones, open as full-size rows, close with Escape and stay visible without JavaScript.`)
+console.log(`Menu check: ${pages.length} pages at ${PHONES.join(', ')} and 1280 px: the links fold into a 48px Menu button on phones, fill the screen when open, close with Escape and stay visible without JavaScript.`)

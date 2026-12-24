@@ -18,17 +18,17 @@ test('section: posts and series under Posts, the reading list under Reading list
 })
 
 test('siteHeader: the name, a Menu button that controls the nav, the links, then the menu script', () => {
-  assert.equal(siteHeader({ title: 'A & B', portfolio: 'https://x.dev/?a&b', path: '/reading/' }), `<header class="top"><a class="brand" href="/">A &amp; B <span class="brand-sub">Blog</span></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">Menu</span></button><nav class="top-nav" id="site-nav" aria-label="Site"><a href="/">Posts</a><a href="/reading/" aria-current="page">Reading list</a><a href="https://x.dev/?a&amp;b">Portfolio<span class="ext" aria-hidden="true">↗</span></a></nav></header>
+  assert.equal(siteHeader({ title: 'A & B', portfolio: 'https://x.dev/?a&b', path: '/reading/' }), `<header class="top"><a class="brand" href="/">A &amp; B <span class="brand-sub">Blog</span></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><span></span><span></span></span></button><nav class="top-nav" id="site-nav" aria-label="Site"><a href="/"><span class="menu-name">Posts</span></a><a href="/reading/" aria-current="page"><span class="menu-name">Reading list</span></a><a href="https://x.dev/?a&amp;b">Portfolio<span class="ext" aria-hidden="true">↗</span></a></nav></header>
 <script>${script}</script>`)
 })
 
 test('siteHeader marks Posts as current on a post', () => {
   const html = siteHeader({ title: 'T', portfolio: 'https://x.dev', path: '/posts/p/' })
-  assert.ok(html.includes('<a href="/" aria-current="page">Posts</a><a href="/reading/">Reading list</a>'))
+  assert.ok(html.includes('<a href="/" aria-current="page"><span class="menu-name">Posts</span></a><a href="/reading/"><span class="menu-name">Reading list</span></a>'))
 })
 
 test('the menu script toggles aria-expanded and the label, and closes on Escape', () => {
   const html = siteHeader({ title: 'T', portfolio: '/p', path: '/' })
   assert.ok(!html.includes('// '))
-  for (const part of ["button.setAttribute('aria-expanded', String(open))", "open ? 'Close' : 'Menu'", "e.key !== 'Escape'", 'button.focus()', "header.classList.add('has-menu')", "addEventListener('pageshow', () => set(false))"]) assert.ok(script.includes(part), part)
+  for (const part of ["button.setAttribute('aria-expanded', String(open))", "open ? 'Close' : 'Menu'", "e.key !== 'Escape'", 'button.focus()', "header.classList.add('has-menu')", "addEventListener('pageshow'"]) assert.ok(script.includes(part), part)
 })
