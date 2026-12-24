@@ -8,7 +8,7 @@ my-pulls:
   url: https://github.com/search?q=user%3ACasHil+is%3Apr+is%3Amerged+is%3Apublic+merged%3A2026-12-10..2026-12-23&type=pullrequests
   published: 2026-12-23
   accessed: 2026-12-23
-  note: The search gave 403 on the evening of 23 December. It counts every merged pull request, including small automatic ones.
+  note: The search found 403 pull requests on the evening of 23 December. It counts every merged pull request, including small automatic ones.
 
 edmundson:
   author: Anne Edmundson et al.
@@ -17,7 +17,7 @@ edmundson:
   url: https://people.eecs.berkeley.edu/~daw/papers/coderev-essos13.pdf
   published: 2013
   accessed: 2026-12-22
-  note: One small PHP app and 30 developers hired online. The dots in the figure are the percentages in Table 1, turned back into people.
+  note: One small PHP app and 30 developers hired online. The number of developers in each column is read off the bars in the paper's Figure 1. They add up to 30 people and an average of 2.33, as in the text.
 
 bacchelli-bird:
   author: Alberto Bacchelli and Christian Bird

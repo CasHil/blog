@@ -46,6 +46,7 @@ export interface SiteConfig {
   licence: { name: string, url: string }
   series: Record<string, { title: string, description: string }>
   ai: { about: string, levels: Record<string, { label: string, means: string }> }
+  contact: { label: string, url: string }
   categories: { sources: Record<string, string>, reading: Record<string, string> }
   cloudflare: { project: string }
 }
