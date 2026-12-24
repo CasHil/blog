@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
 import { section, siteHeader } from '../scripts/menu.ts'
 
 const source = stripTypeScriptTypes(readFileSync(new URL('../scripts/menu-button.ts', import.meta.url), 'utf8'))
@@ -31,4 +32,23 @@ test('the menu script toggles aria-expanded and the label, and closes on Escape'
   const html = siteHeader({ title: 'T', portfolio: '/p', path: '/' })
   assert.ok(!html.includes('// '))
   for (const part of ["button.setAttribute('aria-expanded', String(open))", "open ? 'Close' : 'Menu'", "e.key !== 'Escape'", 'button.focus()', "header.classList.add('has-menu')", "addEventListener('pageshow'"]) assert.ok(script.includes(part), part)
+})
+
+test('the tab slides to the next page only while the header is in view', () => {
+  const listeners: Record<string, (e: object) => void> = {}
+  let bottom = 58
+  const button = { querySelector: () => ({}), setAttribute() {}, addEventListener() {} }
+  const header = { getBoundingClientRect: () => ({ bottom }), querySelector: () => button, querySelectorAll: () => [], classList: { add() {}, toggle() {} }, addEventListener() {} }
+  runInNewContext(script, { document: { querySelector: () => header, addEventListener() {} }, addEventListener: (name: string, run: (e: object) => void) => { listeners[name] = run } })
+  for (const name of ['pageswap', 'pagereveal']) {
+    let skipped = 0
+    const viewTransition = { skipTransition: () => { skipped += 1 } }
+    bottom = 58
+    listeners[name]({ viewTransition })
+    assert.equal(skipped, 0, name)
+    bottom = 0
+    listeners[name]({ viewTransition })
+    assert.equal(skipped, 1, name)
+    listeners[name]({ viewTransition: null })
+  }
 })
