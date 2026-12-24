@@ -24,7 +24,7 @@ function flip(id: Rule) {
 </script>
 
 <template>
-  <div ref="root" class="risk" :class="{ tapped }" :style="{ '--count': count, '--tallest': Math.max(count, CHANGES.length - count) }">
+  <div ref="root" class="risk" :class="{ tapped }" :style="{ '--count': count, '--tallest': Math.max(4, count, CHANGES.length - count) }">
     <p class="lead">A person reads every change that touches:</p>
     <div class="rules" role="group" aria-label="A person reads every change that touches">
       <button v-for="r in RULES" :key="r.id" type="button" :aria-pressed="on.includes(r.id)" @click="flip(r.id)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{{ r.label }}</button>

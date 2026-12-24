@@ -19,16 +19,17 @@
   const total = (lane: HTMLElement) => parseFloat(buttons[mode].dataset[lane.dataset.lane ?? ''] ?? '') * C_RUNS
   const longest = () => Math.max(...lanes.map(total))
 
+  function showTime(lane: HTMLElement) {
+    lane.querySelector('.race-time')?.replaceChildren(buttons[mode].dataset[lane.dataset.lane ?? ''] ?? '')
+  }
+
   function draw() {
     for (const lane of lanes) {
       const ms = Math.min(clock, total(lane))
       const done = ms >= total(lane)
       lane.dataset.done = String(done)
       for (const bar of lane.querySelectorAll<HTMLElement>('.race-run')) bar.style.transform = `scaleX(${ms / total(lane)})`
-      const time = lane.querySelector('.race-time')
-      if (time) time.textContent = `${(ms / C_RUNS).toFixed(2)}×`
     }
-    result?.classList.toggle('is-in', clock >= longest())
   }
 
   function start(next: number) {
@@ -38,6 +39,7 @@
     rail.style.setProperty('--run', buttons[mode].style.getPropertyValue('--at'))
     const { cores, times, note } = buttons[mode].dataset
     fig?.setAttribute('data-cores', cores ?? '1')
+    lanes.forEach(showTime)
     if (result) {
       const strong = document.createElement('b')
       strong.textContent = times ?? ''

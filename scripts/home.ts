@@ -83,17 +83,21 @@ const orderResult = (_: unknown, i: number) => (i === 0 ? `${badge('M7 12.5l3.5 
 const agent = icon('<rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4M9 13v2M15 13v2M1.5 13v3M22.5 13v3"/>')
 const turnButton = (label: string, step: number, path: string) => `<button type="button" data-step="${step}" aria-label="${label}">${icon(`<path d="${path}"/>`)}</button>`
 
+const GATE_NOTES = {
+  hand: 'You read every line yourself. The queue grows, and bugs still get through.',
+  checks: 'The checks send the broken ones back. You only decide whether it’s what you want.',
+}
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
 // posts.ts). Each returns the figure and the script that draws it.
 export const homeFigures: Record<string, (p: { slug: string }) => string> = {
   gate: (p) => `<figure class="gate-fig" aria-labelledby="gate-cap-${p.slug}">
-<div class="gate-road" role="group" aria-label="Who decides what merges"><canvas aria-hidden="true"></canvas><button type="button" data-mode="checks" aria-pressed="false"><i aria-hidden="true">${icon('<path class="on" d="M6.5 12.5l4 4 7.5-8.5"/><path class="off" d="M12 6v12M6 12h12"/>')}</i>Checks first</button><button type="button" data-mode="hand" aria-pressed="true"><i aria-hidden="true">${icon('<circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19c0-4 3-6 6.5-6s6.5 2 6.5 6"/>')}</i>Only you</button></div>
-<p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>
-<figcaption id="gate-cap-${p.slug}">Let the checks bounce the broken pull requests, and you only have to decide one thing: is this what we want?</figcaption>
+<div class="gate-road" role="group" aria-label="Who decides what merges"><canvas aria-hidden="true"></canvas><button type="button" data-mode="checks" data-note="${GATE_NOTES.checks}" aria-pressed="false"><i aria-hidden="true">${icon('<path class="on" d="M6.5 12.5l4 4 7.5-8.5"/><path class="off" d="M12 6v12M6 12h12"/>')}</i>Checks first</button><button type="button" data-mode="hand" data-note="${GATE_NOTES.hand}" aria-pressed="true"><i aria-hidden="true">${icon('<circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19c0-4 3-6 6.5-6s6.5 2 6.5 6"/>')}</i>Only you</button></div>
+<p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>
+<figcaption id="gate-cap-${p.slug}">${GATE_NOTES.hand}</figcaption>
 </figure>
 <script>${browserScript('hero.ts')}</script>`,
   race: (p) => `<figure class="race-fig" data-cores="1" aria-labelledby="race-cap-${p.slug}">
-<figcaption id="race-cap-${p.slug}">How long C and Rust take to index 12 minutes of audio. Shorter is better.</figcaption>
+<figcaption id="race-cap-${p.slug}">How long C and Rust take to index 12 minutes of audio, with C’s time as 1×.</figcaption>
 ${raceLane('c', 'C, the original')}
 ${raceLane('rust', 'Rust')}
 <div class="race-rail" role="group" aria-label="What changed in the Rust version"><i class="race-knob" aria-hidden="true"></i>${RACE.map(raceStop).join('')}</div>
@@ -110,7 +114,7 @@ ${mazeSvg()}
   pay: (p) => `<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-${p.slug}">
 <div class="pay-shop"><div class="pay-page"><p class="pay-title">Your basket</p><p class="pay-tea"><span>Sencha, 100 g</span><span>€9</span></p><p class="pay-tea"><span>Assam, 100 g</span><span>€8</span></p><button type="button" class="pay-button">Pay €17</button><p class="pay-thanks" aria-live="polite"></p></div><div class="pay-glow"><button type="button" data-mode="old">Pull this glow off</button></div><span class="pay-press" aria-hidden="true"></span></div>
 ${PAY.map(payRow).join('\n')}
-<figcaption id="pay-cap-${p.slug}">Somebody added a glow to the shop, and it lies on top of the button. The test still passes.</figcaption>
+<figcaption id="pay-cap-${p.slug}">Somebody added a glow to the shop. With the glow on, you can’t pay any more, but the test still passes.</figcaption>
 </figure>
 <script>${browserScript('versions.ts')}</script>`,
   order: () => `<figure class="order-fig" data-at="${SHOWN}" style="--at:${SHOWN}" aria-label="An order page that shows any order you ask for">
@@ -156,10 +160,12 @@ ${fig}</article>`
 type Contact = { label: string; url: string }
 
 export function afterPost(posts: Listed[], slug: string, contact: Contact) {
-  const next = posts[(posts.findIndex((p) => p.slug === slug) + 1) % posts.length]
+  const at = posts.findIndex((p) => p.slug === slug)
+  const more = [...posts.slice(at + 1), ...posts.slice(0, at)].slice(0, 2)
   return `<section class="after" aria-label="After this post">
 <p>Questions, or something I got wrong? Tell me on <a href="${esc(contact.url)}">${esc(contact.label)}</a>.</p>
-${next.slug === slug ? '' : `<a class="after-next" href="/posts/${next.slug}/"><span>Read another one</span><b>${esc(next.title)}</b><span>${esc(next.summary)}</span></a>`}
+${more.length ? `<h2>Read another one</h2>
+<div class="after-more">${more.map((p) => `<a href="/posts/${p.slug}/"><b>${esc(p.title)}</b><span>${esc(p.summary)}</span></a>`).join('')}</div>` : ''}
 </section>`
 }
 

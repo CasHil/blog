@@ -1,8 +1,8 @@
 export const RULES = [
   { id: 'structure', label: 'Architecture' },
-  { id: 'access', label: 'Logins and permissions' },
+  { id: 'access', label: 'Login and permission code' },
   { id: 'breaks', label: 'Could break a lot at once' },
-  { id: 'personal', label: 'Personal details' },
+  { id: 'personal', label: 'Personal details on a page' },
 ] as const
 
 export type Rule = typeof RULES[number]['id']

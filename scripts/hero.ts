@@ -106,6 +106,7 @@
     if (fromUser) autoSwitch = 0
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)))
     fig.dataset.mode = m
+    fig.querySelector('figcaption')?.replaceChildren(buttons.find((b) => b.dataset.mode === m)?.dataset.note ?? '')
     count = { merged: 0, bugs: 0, back: 0 }
     layout()
     for (const t of tokens) if (t.state === 'check' && !gates.some((g) => g.id === t.gate)) t.state = 'go'

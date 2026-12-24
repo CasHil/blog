@@ -201,7 +201,7 @@ main { padding-bottom: 48px; }
 .gate-road [aria-pressed="false"][data-mode="checks"] i::after { height: 262px; background: repeating-linear-gradient(var(--sunflower) 0 8px, transparent 8px 16px); opacity: 0.7; }
 .gate-road [aria-pressed="false"] { color: var(--muted); }
 .gate-road button:active i { transform: scale(0.9); }
-.gate-counts { display: grid; grid-template-columns: 1fr 1.1fr 1.3fr; gap: 6px 10px; margin: 8px 0 0; font-size: 16px; color: var(--muted); }
+.gate-counts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 8px 0 0; font-size: 16px; color: var(--muted); }
 .gate-counts b { font: 800 24px/1 var(--display); color: var(--indigo); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .gate-counts .bad b { color: #b8322a; }
 .gate-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
@@ -445,9 +445,11 @@ main { padding-bottom: 48px; }
 .sources li:target { background: rgb(242 183 5 / 0.35); border-radius: 4px; }
 
 .after { margin-top: 32px; font-size: 18px; }
-.after-next { display: grid; gap: 4px; margin-top: 28px; padding: 22px 24px 24px; border-radius: 18px; background: var(--indigo); color: var(--cream); text-decoration: none; font: 400 16px/1.5 var(--sans); }
-.after-next b { color: inherit; font: 800 26px/1.2 var(--display); }
-.after-next:hover b { text-decoration: underline; text-decoration-color: var(--sunflower); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.after h2 { margin: 36px 0 14px; }
+.after-more { display: grid; gap: 12px; }
+.after-more a { display: grid; gap: 4px; padding: 20px 24px 22px; border-radius: 18px; background: var(--indigo); color: var(--cream); text-decoration: none; font: 400 16px/1.5 var(--sans); }
+.after-more b { color: inherit; font: 800 22px/1.25 var(--display); }
+.after-more a:hover b { text-decoration: underline; text-decoration-color: var(--sunflower); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .sources { border-top: 1px solid var(--rule); margin-top: 56px; font-size: 16px; }
 .sources h2 { margin-bottom: 16px; }
 .sources .src-list { border-top: 1px solid var(--rule); }

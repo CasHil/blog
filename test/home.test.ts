@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { esc } from '../scripts/sources-list.ts'
 import { DRAFT_TAG, MAZE, ORDERS, PAY, RACE, afterPost, homeFigures, homeParts, ideaRow, mazeRoute, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
 
 const config = {
@@ -38,8 +37,8 @@ test('an unknown figure draws nothing', () => {
 
 test('the gate figure has its controls, its caption tied to the post, and the script', () => {
   const fig = homeFigures.gate(post(4))
-  assert.ok(fig.startsWith('<figure class="gate-fig" aria-labelledby="gate-cap-p4">\n<div class="gate-road" role="group" aria-label="Who decides what merges"><canvas aria-hidden="true"></canvas><button type="button" data-mode="checks" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M6.5 12.5l4 4 7.5-8.5"/><path class="off" d="M12 6v12M6 12h12"/></svg></i>Checks first</button><button type="button" data-mode="hand" aria-pressed="true"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19c0-4 3-6 6.5-6s6.5 2 6.5 6"/></svg></i>Only you</button></div>\n'))
-  assert.ok(fig.includes('<span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>\n<figcaption id="gate-cap-p4">Let the checks bounce the broken pull requests, and you only have to decide one thing: is this what we want?</figcaption>\n</figure>\n<script>'))
+  assert.ok(fig.startsWith('<figure class="gate-fig" aria-labelledby="gate-cap-p4">\n<div class="gate-road" role="group" aria-label="Who decides what merges"><canvas aria-hidden="true"></canvas><button type="button" data-mode="checks" data-note="The checks send the broken ones back. You only decide whether it’s what you want." aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M6.5 12.5l4 4 7.5-8.5"/><path class="off" d="M12 6v12M6 12h12"/></svg></i>Checks first</button><button type="button" data-mode="hand" data-note="You read every line yourself. The queue grows, and bugs still get through." aria-pressed="true"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19c0-4 3-6 6.5-6s6.5 2 6.5 6"/></svg></i>Only you</button></div>\n'))
+  assert.ok(fig.includes('<span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>\n<figcaption id="gate-cap-p4">You read every line yourself. The queue grows, and bugs still get through.</figcaption>\n</figure>\n<script>'))
   assert.match(fig, /const found = document\.querySelector\s*\('\.gate-fig'\)/)
   assert.doesNotMatch(fig, /interface |<HTMLElement>|: number/)
 })
@@ -122,15 +121,16 @@ test('the order page figure is finished without JavaScript: one ID lower is some
   assert.doesNotMatch(fig, />undefined<|figcaption|<HTMLElement>|: string/)
 })
 
-test('a post ends on a way to answer and the next older post, and the oldest one on the newest', () => {
+test('a post ends on a way to answer and two older posts, and the oldest one on the newest', () => {
   const contact = { label: 'LinkedIn', url: 'https://example.com/me' }
-  const posts = [post(3), post(2)]
+  const posts = [post(4), post(3), post(2), post(1)]
   assert.equal(afterPost(posts, 'p3', contact), `<section class="after" aria-label="After this post">
 <p>Questions, or something I got wrong? Tell me on <a href="https://example.com/me">LinkedIn</a>.</p>
-<a class="after-next" href="/posts/p2/"><span>Read another one</span><b>${esc(posts[1].title)}</b><span>${esc(posts[1].summary)}</span></a>
+<h2>Read another one</h2>
+<div class="after-more">${[2, 1].map((n) => `<a href="/posts/p${n}/"><b>Post ${n}</b><span>Idea ${n}</span></a>`).join('')}</div>
 </section>`)
-  assert.ok(afterPost(posts, 'p2', contact).includes('href="/posts/p3/"'))
-  assert.ok(!afterPost([post(3)], 'p3', contact).includes('after-next'))
+  assert.deepEqual(afterPost(posts, 'p1', contact).match(/p\d/g), ['p4', 'p3'])
+  assert.ok(!afterPost([post(3)], 'p3', contact).includes('after-more'))
 })
 
 test('the home page has the latest post in the band, and every other one below it with its figure', () => {

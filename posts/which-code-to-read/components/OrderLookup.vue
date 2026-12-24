@@ -51,12 +51,15 @@ function putLive() {
   }
   timer = window.setTimeout(next, 900)
 }
-function toggleCheck() {
-  checked.value = !checked.value
+function startAgain() {
   live.value = 'no'
   refused.value = null
   asked.value = YOURS
   opened.value = [YOURS]
+}
+function toggleCheck() {
+  checked.value = !checked.value
+  startAgain()
 }
 onBeforeUnmount(() => clearTimeout(timer))
 </script>
@@ -79,7 +82,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         <button v-else type="button" class="unread" @click="read = true"><span aria-hidden="true"><i /><i /><i /></span>Read the code first</button>
       </div>
       <div class="choices">
-        <button type="button" class="go" :disabled="live !== 'no'" @click="putLive">Put it live</button>
+        <button type="button" class="go" :disabled="live === 'visitor'" @click="live === 'done' ? startAgain() : putLive()">{{ live === 'done' ? 'Start again' : 'Put it live' }}</button>
         <button v-if="read" type="button" class="go quiet" :disabled="live === 'visitor'" @click="toggleCheck">{{ checked ? 'Take the check out' : 'Check who’s asking' }}</button>
       </div>
     </div>
