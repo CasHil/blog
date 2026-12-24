@@ -91,3 +91,8 @@ test('readingRow: the title in a <cite>, author and date, and the note when ther
   assert.equal(readingRow({ url: 'https://y.org', title: 'T', author: 'C', note: 'Why <it> matters.' }),
     '<li><a href="https://y.org" rel="noopener"><cite class="name">T</cite><span class="when">C</span><span class="sub">Why &lt;it&gt; matters.</span></a></li>')
 })
+
+test('a quote and a note on one source share the extra line, separated by a space', () => {
+  const both = { ...post, sources: { ...sources, both: { author: 'F. Poster', title: 'Third', via: 'book', note: 'Paraphrase.' } } }
+  assert.match(sourceItem(both, 'both', 1), /<p class="src-extra">Quoted via B\. Writer, <cite>A book<\/cite>\. Paraphrase\.<\/p>/)
+})
