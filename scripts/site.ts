@@ -105,7 +105,7 @@ md.renderer.rules.link_open = (tokens, i, o, env, self) => {
   return linkOpen(tokens, i, o, env, self)
 }
 md.renderer.rules.html_block = (t, i) => t[i].content.replace(/<!--[\s\S]*?-->\n?/g, '')
-const codeBlock = md.renderer.rules.fence!
+const codeBlock = md.renderer.rules.fence ?? ((t, i, o, e, s) => s.renderToken(t, i, o))
 md.renderer.rules.fence = (...block) => breakAfterCalls(codeBlock(...block))
 // Headings get an id from their text, so the contents can link to them.
 const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
