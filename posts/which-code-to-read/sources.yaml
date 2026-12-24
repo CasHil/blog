@@ -28,14 +28,6 @@ bacchelli-bird:
   accessed: 2026-12-23
   note: The comments come from 200 review threads at Microsoft.
 
-vandenheede:
-  author: Pieter Vandenheede
-  title: Post on LinkedIn about reviewing code written with AI
-  category: post
-  where: LinkedIn, 22 December 2026
-  published: 2026-12-22
-  accessed: 2026-12-22
-
 martin:
   author: Robert C. Martin
   title: Post on X about not reading his agents' code
