@@ -121,8 +121,8 @@ ${PAY.map(payRow).join('\n')}
 </figure>
 <script>${browserScript('versions.ts')}</script>`,
   order: (p) => `<figure class="order-fig" data-shown="other" aria-labelledby="order-cap-${p.slug}">
-<div class="fig-modes" role="group" aria-label="Which order you look up"><button type="button" data-mode="own" aria-pressed="false">Your order</button><button type="button" data-mode="other" aria-pressed="true">One number lower</button></div>
 <div class="order-page">
+<div class="fig-modes" role="group" aria-label="Which order you look up"><button type="button" data-mode="own" aria-pressed="false">Your order</button><button type="button" data-mode="other" aria-pressed="true">One number lower</button></div>
 <p class="order-line order-number"><span>Order number</span><b>${Math.floor(YOURS / 10)}${orderNumber}</b></p>
 ${ORDER.map(orderLine).join('\n')}
 <p class="order-result">${roll(`${badge('M7 12.5l3.5 3.5 6.5-7.5')}It works`, `${badge('M8 8l8 8M16 8l-8 8')}That’s somebody else’s order`)}</p>
