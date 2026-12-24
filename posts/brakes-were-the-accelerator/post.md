@@ -7,7 +7,7 @@ ai: W
 figure: gate
 draft: false
 tags: [review, ci, loops, decoherence]
-read: "df5a84230e"
+read: "851db820fd"
 ---
 
 An agent made this small change to a web shop, and three things about it aren't right. Can you find them?
