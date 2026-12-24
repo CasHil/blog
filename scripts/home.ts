@@ -121,9 +121,9 @@ ${PAY.map(payRow).join('\n')}
 </figure>
 <script>${browserScript('versions.ts')}</script>`,
   order: () => `<figure class="order-fig" data-at="${SHOWN}" style="--at:${SHOWN}" aria-label="An order page that shows any order you ask for">
-<div class="order-page">
+<div class="order-page" aria-atomic="true">
 <div class="order-id">
-<p><span>Order ID</span> <b>#${ORDERS[0].id.slice(0, -1)}${roll(ORDERS.map((o) => o.id.slice(-1)), 'roll wheel')}</b></p>
+<p><span>Order ID</span> <b role="img" aria-label="${ORDERS[SHOWN].id}">#${ORDERS[0].id.slice(0, -1)}${roll(ORDERS.map((o) => o.id.slice(-1)), 'roll wheel')}</b></p>
 <div class="order-turn" role="group" aria-label="Change the order ID">${turnButton('One ID higher', -1, 'M5 15.5l7-7 7 7')}${turnButton('One ID lower', 1, 'M5 8.5l7 7 7-7')}</div>
 </div>
 ${(['Tea', 'Name', 'Address'] as const).map(orderLine).join('\n')}
