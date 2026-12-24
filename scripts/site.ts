@@ -23,6 +23,7 @@ import { afterPost, homeParts, postRow } from './home.ts'
 import { readingContent } from './reading.ts'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, linkPreview, notFound } from './shell.ts'
 import { smartQuotes } from './prose.ts'
+import { breakAfterCalls } from './code-block.ts'
 import { terms } from './glossary.ts'
 import { cardScript, glossaryCards } from './glossary-html.ts'
 import { siteHeader } from './menu.ts'
@@ -104,6 +105,8 @@ md.renderer.rules.link_open = (tokens, i, o, env, self) => {
   return linkOpen(tokens, i, o, env, self)
 }
 md.renderer.rules.html_block = (t, i) => t[i].content.replace(/<!--[\s\S]*?-->\n?/g, '')
+const codeBlock = md.renderer.rules.fence!
+md.renderer.rules.fence = (...block) => breakAfterCalls(codeBlock(...block))
 // Headings get an id from their text, so the contents can link to them.
 const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 md.renderer.rules.heading_open = (tokens, i, o, env, self) => {
