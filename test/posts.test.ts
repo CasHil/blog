@@ -52,6 +52,16 @@ test('checkPost needs an https url with an accessed date', () => {
   ])
 })
 
+const errorsFor = (url: string) => checkPost(post('See [@paper].\n', { paper: { ...paper, url } }))
+
+test('a source in one of my repos points at a commit or a tag, so a renamed file never breaks it', () => {
+  const repo = 'https://github.com/CasHil/cashil.dev'
+  for (const url of [`${repo}/blob/main/proof/record.mjs`, `${repo}/blob/main/proof/record.ts`, `${repo}/tree/master`]) {
+    assert.match(errorsFor(url).join(), /^posts\/demo\/sources\.yaml: paper: url must point at a commit or a tag/, url)
+  }
+  for (const url of [`${repo}/blob/v1.0/main/a.ts`, `${repo}/tree/f009503`, repo, 'https://github.com/someone/else/blob/main/a.md']) assert.deepEqual(errorsFor(url), [], url)
+})
+
 test('the deck theme is the slidev-brand submodule', () => {
   assert.ok(existsSync(join(THEME, 'package.json')))
   assert.ok(existsSync(join(THEME, 'layouts')))

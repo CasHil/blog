@@ -7,7 +7,7 @@
 //   pnpm run ratchet -- --base <ref>  also fail when baseline.json is higher than at <ref> (CI)
 // Same idea as cashil.dev's scripts/lint-ratchet.ts.
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -25,8 +25,8 @@ const update = process.argv.includes('--update')
 const baseRef = process.argv.includes('--base') ? process.argv[process.argv.indexOf('--base') + 1] : null
 const bin = (name: string) => join(here, 'node_modules/.bin', name)
 
-function lint(): Finding[] {
-  const run = spawnSync(bin('oxlint'), ['-c', join(here, '.oxlintrc.json'), '-f', 'json', '--ignore-pattern', 'lint/**', '--ignore-pattern', 'slidev-brand/**', ...TARGETS], {
+function lint(config: string = join(here, '.oxlintrc.json')): Finding[] {
+  const run = spawnSync(bin('oxlint'), ['-c', config, '-f', 'json', '--ignore-pattern', 'lint/**', '--ignore-pattern', 'slidev-brand/**', ...TARGETS], {
     cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
   })
   if (!run.stdout) { console.error(run.stderr || 'oxlint printed nothing'); process.exit(2) }
@@ -50,6 +50,16 @@ function duplicates(target: string): Finding[] {
       file: path(x.name), code: 'jscpd(duplicate)', line: x.start,
       message: `${lines} lines duplicated in ${path(y.name)}:${y.start}`, help,
     })))
+}
+
+const ruleOf = (key: string) => key.slice(key.lastIndexOf(' ') + 1)
+
+function rulesEnforcedAt(ref: string) {
+  const { stdout } = spawnSync('git', ['show', `${ref}:lint/.oxlintrc.json`], { cwd: repo, encoding: 'utf8' })
+  const config = join(here, 'node_modules/.cache/oxlintrc.base.json')
+  mkdirSync(dirname(config), { recursive: true })
+  writeFileSync(config, stdout)
+  return new Set([...lint(config).map((f) => f.code), 'jscpd(duplicate)'])
 }
 
 const findings = [...lint(), ...TARGETS.flatMap(duplicates)]
@@ -82,9 +92,11 @@ if (baseRef) {
   }))
   const before = old.status === 0 ? renamed(rekey(JSON.parse(old.stdout))) : {}
   const raised = Object.keys(baseline).filter((k) => baseline[k] > (before[k] ?? 0))
-  if (old.status === 0 && raised.length) {
+  const enforced = raised.length ? rulesEnforcedAt(baseRef) : new Set<string>()
+  const refused = raised.filter((k) => enforced.has(ruleOf(k)))
+  if (old.status === 0 && refused.length) {
     console.error('Lint ratchet: baseline.json went up. It may only go down: fix the findings instead.\n')
-    for (const k of raised) console.error(`${k}  ${before[k] ?? 0} -> ${baseline[k]}`)
+    for (const k of refused) console.error(`${k}  ${before[k] ?? 0} -> ${baseline[k]}`)
     process.exit(1)
   }
 }

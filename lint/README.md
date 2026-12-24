@@ -1,6 +1,6 @@
 # Lint ratchet for tooling/projects
 
-Oxlint and jscpd over the code in the repo root and `tooling/projects/informatica`: correctness and suspicious rules, complexity 10, nesting 3, 4 parameters, 60 lines per function, no `any`, no `!`, no `@ts-ignore`, and no copy-pasted block of 6+ lines. The same setup as cashil.dev's lint ratchet.
+Oxlint and jscpd over the code in the repo root and `tooling/projects/informatica`: correctness and suspicious rules, complexity 10, cognitive complexity 10 ([SonarSource's measure](https://www.sonarsource.com/resources/cognitive-complexity/) of how hard a function is to follow, which counts nesting), nesting 3, 4 parameters, 60 lines per function, no `any`, no `!`, no `@ts-ignore`, and no copy-pasted block of 6+ lines. The same setup as cashil.dev's lint ratchet.
 
 Today's findings (mostly lesson components copied between lessons) are counted per file and rule in `baseline.json`. A file may never gain findings; when it loses some, lower the baseline. CI runs it when that code changes and fails when `baseline.json` goes up.
 
@@ -11,7 +11,7 @@ pnpm run ratchet               # check
 pnpm run ratchet -- --update   # after fixing findings: lower baseline.json and commit it
 ```
 
-A finding names its fix. Never raise the baseline to get green; the config files and `ratchet.ts` are doors in `tooling/scripts/merge_gate.py`, so Casper merges changes to them.
+A finding names its fix. A rule that the base branch didn't enforce yet may enter the baseline once, in the same PR. Never raise the baseline to get green; the config files and `ratchet.ts` are doors in `tooling/scripts/merge_gate.py`, so Casper merges changes to them.
 
 ## Site check before a deploy
 

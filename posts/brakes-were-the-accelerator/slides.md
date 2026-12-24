@@ -626,7 +626,7 @@ Dex Horthy, who runs an AI agent company, stopped reading the code: “it did no
 <!--
 The live debate. Quinn Slack's team at Amp dropped mandatory code review and optimises for recovery time.
 
-Dex Horthy tried skipping review: "Shipping unread code spells disaster within months." One bad change also misleads every later agent that reads the code. That's decoherence again.
+Dex Horthy tried skipping review, and the system was shut down four months later (Pragmatic Engineer, July 2026). One bad change also misleads every later agent that reads the code. That's decoherence again.
 
 Osmani's name for the risk: comprehension debt, "the widening gap between how much code exists and how much any human still understands". A dark factory "takes it on as fast as it can, with the tests green the whole way".
 -->
