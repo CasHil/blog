@@ -2,7 +2,6 @@
 title: The brakes were the accelerator
 summary: Three mistakes that agents keep making, and the checks that find them before you do.
 date: 2026-12-17
-updated: 2026-12-23
 series: agentic
 ai: W
 figure: gate
