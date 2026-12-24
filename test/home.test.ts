@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DRAFT_TAG, LATEST, MAZE, PAY, RACE, homeFigures, homeParts, ideaRow, mazeRoute, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
+import { DRAFT_TAG, LATEST, MAZE, ORDER, PAY, RACE, homeFigures, homeParts, ideaRow, mazeRoute, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -100,6 +100,14 @@ test('the tea shop figure is finished without JavaScript: the test passed, you c
   assert.deepEqual(PAY.map((p) => [p.old[0], p.new[0]]), [['✓', '✓'], ['✓', '✕']])
   assert.ok(fig.includes('<p class="pay-row"><span>Its test</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p>\n<p class="pay-row"><span>You</span> <b data-old="✓ Paid" data-new="✕ Nothing happens">✕ Nothing happens</b></p>\n<figcaption id="pay-cap-p6">'))
   assert.doesNotMatch(fig, /<HTMLElement>|: string/)
+})
+
+test('the order page figure is finished without JavaScript: one number lower is somebody else', () => {
+  const fig = homeFigures.order(post(7))
+  assert.ok(fig.startsWith('<figure class="order-fig" data-shown="other" aria-labelledby="order-cap-p7">\n<div class="fig-modes" role="group" aria-label="Which order you look up"><button type="button" data-mode="own" aria-pressed="false">Your order</button><button type="button" data-mode="other" aria-pressed="true">One number lower</button></div>\n<div class="order-page">\n<p class="order-line"><span>Order number</span><b data-own="1042" data-other="1041">1041</b></p>\n'))
+  assert.deepEqual(ORDER.map((o) => [o.own, o.other]), [['1042', '1041'], ['Sencha, 100 g', 'Earl Grey, 100 g'], ['You', 'Noor'], ['Your own address', '12 Canal Street, Utrecht']])
+  assert.ok(fig.includes('<figcaption id="order-cap-p7">'))
+  assert.doesNotMatch(fig, /undefined|<HTMLElement>|: string/)
 })
 
 test('the home page has the latest post in the band, the next two below it, and leaves the rest as older', () => {

@@ -2,6 +2,7 @@
 // cream page, each with its key idea. Kept out of site.ts so the tests can call it (site.ts builds the whole site
 // when imported).
 import { browserScript } from './browser-script.ts'
+import { YOURS, findOrder } from '../posts/which-code-to-read/components/orders.ts'
 import type { Post, SiteConfig } from './posts.ts'
 import { esc, longDate } from './sources-list.ts'
 
@@ -75,6 +76,16 @@ export const PAY = [
 ]
 const payRow = (p: typeof PAY[number]) => `<p class="pay-row"><span>${p.who}</span> <b data-old="${p.old}" data-new="${p.new}">${p.new}</b></p>`
 
+const own = findOrder(YOURS)
+const other = findOrder(YOURS - 1)
+export const ORDER = [
+  { label: 'Order number', own: String(own?.number), other: String(other?.number) },
+  { label: 'Tea', own: own?.tea, other: other?.tea },
+  { label: 'Name', own: own?.name, other: other?.name },
+  { label: 'Address', own: own?.address, other: other?.address },
+]
+const orderLine = (o: typeof ORDER[number]) => `<p class="order-line"><span>${o.label}</span><b data-own="${o.own}" data-other="${o.other}">${o.other}</b></p>`
+
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
 // posts.ts). Each returns the figure and the script that draws it.
 export const homeFigures: Record<string, (p: { slug: string }) => string> = {
@@ -106,7 +117,16 @@ ${mazeSvg()}
 ${PAY.map(payRow).join('\n')}
 <figcaption id="pay-cap-${p.slug}">The new glow lies on top of the button. The test can’t see that, but you notice it at once.</figcaption>
 </figure>
-<script>${browserScript('pay.ts')}</script>`,
+<script>${browserScript('versions.ts')}</script>`,
+  order: (p) => `<figure class="order-fig" data-shown="other" aria-labelledby="order-cap-${p.slug}">
+<div class="fig-modes" role="group" aria-label="Which order you look up"><button type="button" data-mode="own" aria-pressed="false">Your order</button><button type="button" data-mode="other" aria-pressed="true">One number lower</button></div>
+<div class="order-page">
+${ORDER.map(orderLine).join('\n')}
+</div>
+<p class="order-result"><b data-own="✓ It works" data-other="✕ That’s somebody else’s order">✕ That’s somebody else’s order</b></p>
+<figcaption id="order-cap-${p.slug}">If you only try your own order, you never see the mistake.</figcaption>
+</figure>
+<script>${browserScript('versions.ts')}</script>`,
 }
 
 type Listed = Pick<Post, 'slug' | 'title' | 'summary' | 'date' | 'draft' | 'figure'>

@@ -58,18 +58,18 @@ const readMaze = (page: Page) => page.locator('.maze-fig').evaluate((fig: HTMLEl
 })
 
 // The tea shop figure after a click on each version, next to what its results should say.
-async function payProblems(page: Page, where: string) {
+async function versionProblems(page: Page, where: string, figure: string, modes: string[]) {
   const out: string[] = []
-  const fig = page.locator('.pay-fig')
-  if (!await fig.count()) return [`${where}: no .pay-fig on the home page`]
-  for (const mode of ['old', 'new']) {
+  const fig = page.locator(figure)
+  if (!await fig.count()) return [`${where}: no ${figure} on the home page`]
+  for (const mode of modes) {
     await fig.locator(`[data-mode=${mode}]`).click()
     out.push(...await fig.evaluate((el, mode) => {
       const edge = el.getBoundingClientRect().right + 0.5
-      const wrong = [...el.querySelectorAll<HTMLElement>('[data-old]')].filter((t) => t.textContent !== t.dataset[mode])
+      const wrong = [...el.querySelectorAll<HTMLElement>('[data-old], [data-own]')].filter((t) => t.textContent !== t.dataset[mode])
       const wide = [...el.querySelectorAll<HTMLElement>('button, p')].filter((t) => t.getBoundingClientRect().right > edge || t.scrollWidth > t.clientWidth + 1)
       return [...wrong.map((t) => `"${t.textContent}" should be "${t.dataset[mode]}"`), ...wide.map((t) => `"${t.textContent}" sticks out`)]
-    }, mode).then((found) => found.map((p) => `${where}, tea shop ${mode}: ${p}`)))
+    }, mode).then((found) => found.map((p) => `${where}, ${figure} ${mode}: ${p}`)))
   }
   return out
 }
@@ -100,7 +100,8 @@ for (const width of [360, 390, 1366]) {
     await button.click()
     problems.push(...mazeProblems(`${width}px, ${await button.textContent()}`, await readMaze(page)))
   }
-  problems.push(...await payProblems(page, `${width}px`))
+  problems.push(...await versionProblems(page, `${width}px`, '.pay-fig', ['old', 'new']))
+  problems.push(...await versionProblems(page, `${width}px`, '.order-fig', ['own', 'other']))
   await page.close()
 }
 // The latest post is there before any scrolling, on a phone in Safari and on a laptop.
@@ -126,11 +127,16 @@ const shop = moving.locator('.pay-fig')
 if (await shop.getAttribute('data-shown') !== 'old') problems.push('tea shop: it shows the new version before it plays')
 await shop.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
 await moving.waitForSelector('.pay-fig[data-shown=new]', { timeout: 10_000 }).catch(() => problems.push('tea shop: it never showed the new version'))
+await moving.goto(`${origin}/`)
+const orderPage = moving.locator('.order-fig')
+if (await orderPage.getAttribute('data-shown') !== 'own') problems.push('order page: it shows the other order before it plays')
+await orderPage.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+await moving.waitForSelector('.order-fig[data-shown=other]', { timeout: 10_000 }).catch(() => problems.push('order page: it never showed the other order'))
 await browser.close()
 server.close()
 
 if (problems.length) {
-  console.error(`Home page figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the merge gate is scripts/hero.ts (layout() places the gates and labels), the race is scripts/race.ts and .race-fig in scripts/site.css, the tea shop is PAY in scripts/home.ts and scripts/pay.ts, the latest post is .hero .idea in scripts/site.css (or shorten the hook in site.json).`)
+  console.error(`Home page figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the merge gate is scripts/hero.ts (layout() places the gates and labels), the race is scripts/race.ts and .race-fig in scripts/site.css, the tea shop is PAY in scripts/home.ts and scripts/versions.ts, the order page is ORDER in scripts/home.ts and scripts/versions.ts, the latest post is .hero .idea in scripts/site.css (or shorten the hook in site.json).`)
   process.exit(1)
 }
 console.log('Home page figures: the race ends on its measured times, the merge gate has the right gates in both modes, no text sticks out or overlaps, at 360, 390 and 1366 px.')
