@@ -106,8 +106,8 @@ const cells = (texts: string[]) => texts.map((text, i) => `<span style="--i:${i}
 
 test('the order page figure is finished without JavaScript: one ID lower is somebody else', () => {
   const fig = homeFigures.order(post(7))
-  assert.ok(fig.startsWith('<figure class="order-fig" data-at="1" style="--at:1" aria-label="An order page that shows any order you ask for">\n<div class="order-page">\n<div class="order-id">\n'))
-  assert.ok(fig.includes(`<p><span>Order ID</span> <b>#104<span class="roll wheel">${cells(['2', '1', '0'])}</span></b></p>`))
+  assert.ok(fig.startsWith('<figure class="order-fig" data-at="1" style="--at:1" aria-label="An order page that shows any order you ask for">\n<div class="order-page" aria-atomic="true">\n<div class="order-id">\n'))
+  assert.ok(fig.includes(`<p><span>Order ID</span> <b role="img" aria-label="1041">#104<span class="roll wheel">${cells(['2', '1', '0'])}</span></b></p>`))
   assert.match(fig, /role="group" aria-label="Change the order ID"><button type="button" data-step="-1" aria-label="One ID higher"><svg .*<button type="button" data-step="1" aria-label="One ID lower"><svg /)
   assert.deepEqual(ORDERS, [
     { id: '1042', Tea: 'Sencha, 100 g', Name: 'You', Address: 'Your own address' },
