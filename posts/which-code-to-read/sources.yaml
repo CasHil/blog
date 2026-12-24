@@ -1,0 +1,129 @@
+# Every source this post cites. The post refers to a source as [@key].
+# Fields: see the header of posts/olaf-in-rust/sources.yaml.
+
+my-pulls:
+  author: Casper Hildebrand
+  title: "Pull requests merged in my public repositories, 10 to 23 December 2026"
+  category: post
+  url: https://github.com/search?q=user%3ACasHil+is%3Apr+is%3Amerged+is%3Apublic+merged%3A2026-12-10..2026-12-23&type=pullrequests
+  published: 2026-12-23
+  accessed: 2026-12-23
+  note: The search gave 403 on the evening of 23 December. It counts every merged pull request, including small automatic ones.
+
+edmundson:
+  author: Anne Edmundson et al.
+  title: An Empirical Study on the Effectiveness of Security Code Review
+  category: research
+  url: https://people.eecs.berkeley.edu/~daw/papers/coderev-essos13.pdf
+  published: 2013
+  accessed: 2026-12-22
+  note: One small PHP app and 30 developers hired online. The dots in the figure are the percentages in Table 1, turned back into people.
+
+bacchelli-bird:
+  author: Alberto Bacchelli and Christian Bird
+  title: Expectations, Outcomes, and Challenges of Modern Code Review
+  category: research
+  url: https://web.eecs.umich.edu/~weimerw/2018-481/readings/codereview.pdf
+  published: 2013
+  accessed: 2026-12-23
+  note: The comments come from 200 review threads at Microsoft.
+
+vandenheede:
+  author: Pieter Vandenheede
+  title: Post on LinkedIn about reviewing code written with AI
+  category: post
+  where: LinkedIn, 22 December 2026
+  published: 2026-12-22
+  accessed: 2026-12-22
+
+martin:
+  author: Robert C. Martin
+  title: Post on X about not reading his agents' code
+  category: post
+  url: https://x.com/unclebobmartin/status/2080257779395154409
+  published: 2026-07-23
+  accessed: 2026-12-23
+  via: kindel
+
+kindel:
+  author: Tig Kindel
+  title: No-Look Coding and the Five Stages of Grief
+  category: article
+  url: https://blog.kindel.com/2026/07/24/no-look-coding-and-the-five-stages-of-grief/
+  published: 2026-07-24
+  accessed: 2026-12-23
+
+willison:
+  author: Simon Willison
+  title: Vibe coding and agentic engineering are getting closer than I'd like
+  category: article
+  url: https://simonwillison.net/2026/May/6/vibe-coding-and-agentic-engineering/
+  published: 2026-05-06
+  accessed: 2026-12-23
+
+horthy-factories:
+  author: Dex Horthy
+  title: "Why Software Factories Fail, or: harness engineering is not enough"
+  category: article
+  url: https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md
+  published: 2026
+  accessed: 2026-12-23
+
+bockeler:
+  author: Birgitta Böckeler
+  title: I still care about the code
+  category: article
+  url: https://martinfowler.com/articles/exploring-gen-ai/i-still-care-about-the-code.html
+  published: 2025-07-09
+  accessed: 2026-12-23
+
+laycock:
+  author: Rachel Laycock
+  title: Maybe We Shouldn't Be Reviewing All This Code
+  category: article
+  url: https://martinfowler.com/rachels-ramblings/code-review.html
+  published: 2026-09-02
+  accessed: 2026-12-23
+
+claude-code-review:
+  author: Addy Osmani, Morgan Westlee Lunt and Qing Wang (Anthropic)
+  title: How the Claude Code team does code review
+  category: article
+  url: https://claude.dev/blog/solving-code-review-at-anthropic/
+  published: 2026-10-15
+  accessed: 2026-12-24
+  note: Anthropic describes its own process, and it sells a code review product.
+
+meta-radar:
+  author: Chris Adams et al. (Meta)
+  title: "Automating Low-Risk Code Review at Meta: RADAR, Risk Calibration, and Review Efficiency"
+  category: research
+  url: https://arxiv.org/abs/2605.30208
+  published: 2026-05-28
+  accessed: 2026-12-23
+  note: A preprint, not peer reviewed. The authors say that the two groups of changes were not picked at random.
+
+beck-design:
+  author: Kent Beck
+  title: Message to a mailing list about his book Extreme Programming Explained
+  category: post
+  url: https://osherove.com/blog/2005/1/26/xp-discussion-invest-in-the-design-of-the-system-every-day.html
+  published: 2005-01-26
+  accessed: 2026-12-23
+  note: Quoted in full by Roy Osherove. The date is that of his post.
+
+doubletake-keep:
+  author: Casper Hildebrand
+  title: "Doubletake 0.2.0: keep a criterion as a test"
+  category: docs
+  url: https://github.com/CasHil/doubletake/blob/v0.2.0/docs/pages/keep.md
+  published: 2026-12-23
+  accessed: 2026-12-23
+
+owasp:
+  author: OWASP
+  title: "OWASP Top 10: Broken Access Control"
+  category: docs
+  url: https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/
+  published: 2025
+  accessed: 2026-12-23
