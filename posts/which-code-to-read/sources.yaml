@@ -17,7 +17,7 @@ edmundson:
   url: https://people.eecs.berkeley.edu/~daw/papers/coderev-essos13.pdf
   published: 2013
   accessed: 2026-12-22
-  note: One small PHP app and 30 developers hired online. The number of developers in each stack is read off the bars in the paper's Figure 1. They add up to 30 people and an average of 2.33, as in the text.
+  note: One small PHP app and 30 developers hired online. The number of developers in each column is read off the bars in the paper's Figure 1. They add up to 30 people and an average of 2.33, as in the text.
 
 bacchelli-bird:
   author: Alberto Bacchelli and Christian Bird

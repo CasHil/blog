@@ -7,25 +7,25 @@ ai: W
 figure: order
 draft: false
 tags: [review, risk, security]
-read: "92fdc05b67"
+read: "7adbb19475"
 ---
 
 You run a web shop that sells tea. You asked an AI agent for a page where customers can look up an order, and it wrote one. You've placed an order yourself to try it out. Can the page go live?
 
 <!-- own -->
 ::: vis OrderLookup 0
-caption: I made up this shop and the people in it. The code you see is the code that runs.
+caption: I made up this shop and the people in it. The code behind the button is the code that runs.
 :::
 
 With your own number the page works. With the number before it, you get somebody else's name and address, and the same goes for every other parcel. The code finds the order and never checks who's asking. That's a form of broken access control, and it's number one on OWASP's list of security risks for web apps [@owasp].
 
-That bothers me. I judge a change by trying it out, and if you only try your own number, everything looks fine. In my own projects agents write the code, and I don't read it. In two weeks, about 400 pull requests were merged in my public projects, small automatic ones included [@my-pulls]. I couldn't have read them all.
+That bothers me. I judge a change by trying it out. I'd have tried my own number, and everything would have looked fine. In my own projects agents write the code, and I don't read it. In two weeks, about 400 pull requests were merged in my public projects, small automatic ones included [@my-pulls]. I couldn't have read them all.
 
 I get away with that because I don't have any customers. But what if I did?
 
 ## Careful readers miss things too
 
-On the order page you had a good chance of spotting it by reading, because the code is one short function. Most changes are longer, and people miss things even when they're looking for them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they could find. There were seven. Six of the developers found none of them, and nobody found more than five [@edmundson].
+On the order page you had a good chance of spotting the missing check by reading, because the code is one short function. Most changes are longer, and people miss things even when they're looking for them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they could find. There were seven. Six of the developers found none of them, and nobody found more than five [@edmundson].
 
 ::: vis HolesFound 1
 caption: The 30 developers, by how many of the seven holes they found [@edmundson].
@@ -43,19 +43,19 @@ caption: Each dot is one of the 570 comments. The five red ones are about securi
 
 Robert C. Martin, who wrote the book Clean Code, has stopped: "My current strategy is to not read any of the code written by my agents" [@martin]. Simon Willison, who writes about coding agents, doesn't review every line any more either, but he's uneasy about it: "if I haven't reviewed the code, is it really responsible for me to use this in production?" [@willison].
 
-Dex Horthy builds tools for coding agents, and his team stopped reading their code in July 2025. When something broke that the agent couldn't fix, they had to search through code they hadn't read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code, and only hands small fixes straight to an agent [@horthy-factories].
+Dex Horthy builds tools for coding agents, and his team stopped reading their code in July 2025. When something broke that the agent couldn't fix, they had to search through code they hadn't read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code [@horthy-factories].
 
 ## I don't want to be a review machine
 
-I do care about the code. If you let it get messy, each change gets harder than the last, for you and for your agents. Kent Beck said it more than twenty years ago: "Invest in the design of the system every day" [@beck-design]. I agree, but I don't believe you get there by reading every line. There's too much of it, and sometimes the person who sends it to you hasn't read it either. Then you're the first one who has to work out what it does.
+I do care about the code. If you let it get messy, each change gets harder than the last, for you and for your agents. Kent Beck said it more than twenty years ago: "Invest in the design of the system every day" [@beck-design]. I agree, but I don't believe you get there by reading every line. There's too much of it, and sometimes the person who sends it to you hasn't read it either. Then you're the first person to work out what it does.
 
 <!-- own -->
-So I split the work in two. Machines check the code: lint rules that refuse bad patterns, tests, a limit on how big a change can be, and an AI reviewer. I check what the change does. The agent has to show me that, so I don't have to dig it out of the code. In Dutch we call that *voorkauwen*: chewing somebody's food for them.
+So I split the work in two. Machines check the code: lint rules that refuse patterns I don't want, tests, a limit on how big a change can be, and a second AI that reviews the code. I check what the change does. The agent has to show me that, so I don't have to dig it out of the code. In Dutch we call that *voorkauwen*: chewing somebody's food for them.
 
-That's why I made [Doubletake](/posts/doubletake/), a tool that films an app before and after a change. For the order page, the agent would write down two steps: look up order 1042, and see your tea. A browser follows those steps in the old and the new version, and I watch both clips next to each other. I can also keep the steps as a test, so the page keeps working after the next change [@doubletake-keep].
+That's why I made [Doubletake](/posts/doubletake/), a tool that films an app before and after a change. For the order page, the agent would write down two steps: look up order 1042, and see your tea. A browser follows those steps in the old and the new version, and I watch both clips next to each other. With a new page like this one, the old clip only shows an error. I can also keep the steps as a test, so the page keeps working after the next change [@doubletake-keep].
 
 <!-- own -->
-And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it misses things too. You could add a test that tries to open somebody else's order, or only ever look up an order together with the customer it belongs to. Either way you only cover the mistakes that somebody has thought of.
+And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else's order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the second one rules it out. Neither helps with the next kind, which nobody has thought of yet.
 
 ## So which changes are risky?
 
