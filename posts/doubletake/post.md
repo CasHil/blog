@@ -40,7 +40,7 @@ Dijkstra wrote that in 1969, and he wanted programs built so that you can prove 
 Pressing it yourself is fine for one button. On my own website, though, AI agents write the code. I tell an agent what I want, and it changes the code and opens a pull request. The pull requests come in faster than I can try them all by hand. So last week I asked for proof with every change, and I got 21 screenshots: the pages of my site, light and dark, on a laptop and on a phone. The broken tea shop would have looked perfect in all of them.
 
 <!-- own -->
-What I wanted was what a colleague would do. If they sat next to me to show me their work, they'd open the page, click the button and say "look, now it does this". So now the agent writes down what I should be able to do when it's done, and a real browser does it and films it:
+What I wanted was what a colleague would do. If they sat next to me to show me their work, they'd open the page, click the button and say "look, now it does this". So now the agent writes down in the pull request what I should be able to do when it's done, and a real browser does it and films it:
 
 ```md
 1. **You can still pay**
@@ -65,15 +65,15 @@ I turned all of this into a small tool, Doubletake. It runs the checks, which it
 caption: Doubletake's comment and clips from a real run on the shop before and after the glow, without the line that names the commits. With the glow, the browser gave up after five seconds [@demo].
 :::
 
-The error only says that the click didn't work within five seconds, not why. But you do see that paying broke, and in which pull request. Paying is the second kind of check: it already worked, so it's fine that it passes on the old shop. You tell Doubletake so by marking the check as `kept`, and then only the new version has to pass [@doubletake]. I left that mark out here, so you can see both clips.
+The error only says that the click didn't work within five seconds, not why. But you do see that paying broke, and in which pull request. Paying already worked and has to keep working, so it's fine that this check passes on the old shop. You tell Doubletake so by writing `(phone, kept)` instead of `(phone)`, and then it only plays the check on the new version [@doubletake]. I left out `kept` here, so you can see both clips.
 
 A test with Playwright, which controls a real browser, would have caught it too: it checks whether something else would catch the click [@playwright]. If you have that test, keep it. But no tool can run a check that nobody thought of, and Doubletake can't either. For something as small as a glow, an agent may well forget the Pay button. So the agent writes the first version of the checks, I decide whether they're the right ones and whether one is missing, and the browser does the clicking.
 
 [Doubletake](https://github.com/CasHil/doubletake) is free and open source. It works on GitHub and runs the checks with Playwright on every pull request [@doubletake]. When a change does what it should, the comment looks like [this one, on a pull request for my own site](https://github.com/CasHil/cashil.dev/pull/130#issuecomment-7952832762).
 
-To try it on your own web app, you add one GitHub Actions file: [the Doubletake guide](https://github.com/CasHil/doubletake/blob/main/docs/pages/start.md) has it.
+To try it on your own web app, you add one GitHub Actions file and fill in the commands that build and start your app: [the Doubletake guide](https://github.com/CasHil/doubletake/blob/main/docs/pages/start.md) has it. You don't need an agent for this, because you can write the checks yourself too.
 
-A check belongs to one pull request. Once that's merged, the check never runs again, so if a change next month breaks the Pay button, it won't notice. That's why the few things that would hurt most when they break, like paying, also need a test in a real browser that stays in the project and runs on every pull request. Most other checks, like whether a new sentence is on the page, have done their job once the change is merged.
+A check belongs to one pull request. Once that's merged, the check never runs again, so if a change next month breaks the Pay button, it won't notice. That's why the few things that would hurt most when they break, like paying, also need a test in a real browser that stays in the project and runs on every pull request. Since version 0.2.0, Doubletake can turn a check into that test for you [@doubletake-keep]. Most other checks, like whether a new sentence is on the page, have done their job once the change is merged.
 
 Keep your code review too: a clip shows that something worked, not that the code is good. And anyone who can push to your repository can fake a clip, so don't use it to check people you don't trust [@doubletake-security].
 
