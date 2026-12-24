@@ -125,11 +125,20 @@ jobs:
       # Chrome refuses to load a deck on localhost inside an iframe.
       CHROMIUM_PATH: ${{ matrix.chromium }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: CasHil/cashil.dev/.github/actions/once@67e8bc3579eb58433e6a1ea3f697ef314316ae81 # main
+        id: once
         with:
           submodules: recursive
+          files: |
+            /*
+            !/.github/
+            !/test/
+            !/lint/test/
+            !/*.md
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.once.outputs.passed != 'true'
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.once.outputs.passed != 'true'
         with:
           node-version: 26
           cache: pnpm
@@ -137,15 +146,17 @@ jobs:
             pnpm-lock.yaml
             lint/pnpm-lock.yaml
       - name: Build the site
+        if: steps.once.outputs.passed != 'true'
         run: |
           pnpm install --frozen-lockfile
           pnpm --dir lint install --frozen-lockfile
           pnpm --dir slidev-brand/theme install --no-lockfile
           pnpm run site ${{ matrix.build }}
       - name: Install Chromium
-        if: matrix.chromium == ''
+        if: steps.once.outputs.passed != 'true' && matrix.chromium == ''
         working-directory: lint
         run: pnpm exec playwright-core install chromium
       - name: Check
+        if: steps.once.outputs.passed != 'true'
         working-directory: lint
         run: ${{ matrix.check }}
