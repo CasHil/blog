@@ -37,8 +37,8 @@ test('an unknown figure draws nothing', () => {
 
 test('the gate figure has its controls, its caption tied to the post, and the script', () => {
   const fig = homeFigures.gate(post(4))
-  assert.ok(fig.startsWith('<figure class="gate-fig" aria-labelledby="gate-cap-p4">\n<div class="fig-modes" role="group" aria-label="Who decides what merges"><button type="button" data-mode="hand" aria-pressed="true">You review every PR</button><button type="button" data-mode="checks" aria-pressed="false">Checks go first</button></div>\n<canvas aria-hidden="true"></canvas>\n'))
-  assert.ok(fig.includes('<p class="gate-counts"><span><b data-count="merged">0</b> merged</span><span><b data-count="back">0</b> sent back</span><span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>\n<figcaption id="gate-cap-p4">AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?</figcaption>\n</figure>\n<script>'))
+  assert.ok(fig.startsWith('<figure class="gate-fig" aria-labelledby="gate-cap-p4">\n<div class="gate-road" role="group" aria-label="Who decides what merges"><canvas aria-hidden="true"></canvas><button type="button" data-mode="checks" aria-pressed="false"><i aria-hidden="true"></i>Checks first</button><button type="button" data-mode="hand" aria-pressed="true"><i aria-hidden="true"></i>Only you</button></div>\n'))
+  assert.ok(fig.includes('<span class="bad"><b data-count="bugs">0</b> bugs in main</span></p>\n<figcaption id="gate-cap-p4">Let the checks bounce the broken pull requests, and you only have to decide one thing: is this what we want?</figcaption>\n</figure>\n<script>'))
   assert.match(fig, /const found = document\.querySelector\s*\('\.gate-fig'\)/)
   assert.doesNotMatch(fig, /interface |<HTMLElement>|: number/)
 })
@@ -46,7 +46,7 @@ test('the gate figure has its controls, its caption tied to the post, and the sc
 test('the race figure has a button per step with its times, a lane per language, and the script as JavaScript', () => {
   const fig = homeFigures.race(post(5))
   assert.ok(fig.startsWith('<figure class="race-fig" data-cores="1" aria-labelledby="race-cap-p5">'))
-  assert.ok(fig.includes('data-mode="work" data-c="1.00×" data-rust="0.56×" data-cores="1" data-times="0.56× C’s time." data-note="No copies, scans that stop early, cached lookups." aria-pressed="false">Remove work</button>'))
+  assert.ok(fig.includes('data-mode="work" data-c="1.00×" data-rust="0.56×" data-cores="1" data-times="0.56× C’s time." data-note="No copies, scans that stop early, cached lookups." aria-pressed="false" style="--at:0.558"><span>Remove work</span></button>'))
   assert.equal(fig.match(/aria-pressed="true"/g)?.length, 1)
   assert.ok(fig.includes('data-lane="c"><span class="race-name">C, the original</span><span class="race-time">1.00×</span>'))
   assert.ok(fig.includes('data-lane="rust"><span class="race-name">Rust</span><span class="race-time">1.01×</span>'))
@@ -96,7 +96,8 @@ test('the race shows the ratios the Olaf post states with their sources', async 
 
 test('the tea shop figure is finished without JavaScript: the test passed, you could not pay', () => {
   const fig = homeFigures.pay(post(6))
-  assert.ok(fig.startsWith('<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-p6">\n<div class="fig-modes" role="group" aria-label="Which version of the shop"><button type="button" data-mode="old" aria-pressed="false">Old shop</button><button type="button" data-mode="new" aria-pressed="true">With a glow</button></div>\n<div class="pay-shop" aria-hidden="true">'))
+  assert.ok(fig.startsWith('<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-p6">\n<div class="pay-shop"><div class="pay-page" aria-hidden="true">'))
+  assert.ok(fig.includes('<div class="pay-glow"><button type="button" data-mode="old">Pull the glow off</button></div>'))
   assert.deepEqual(PAY.map((p) => [p.old[0], p.new[0]]), [['✓', '✓'], ['✓', '✕']])
   assert.ok(fig.includes('<p class="pay-row"><span>Its test</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p>\n<p class="pay-row"><span>You</span> <b data-old="✓ Paid" data-new="✕ Nothing happens">✕ Nothing happens</b></p>\n<figcaption id="pay-cap-p6">'))
   assert.doesNotMatch(fig, /<HTMLElement>|: string/)
