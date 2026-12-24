@@ -64,11 +64,11 @@ export interface Book {
   title?: string, author?: string, year?: number, url?: string, icon?: string, large?: boolean, note?: string
 }
 interface Frontmatter {
-  title?: string, summary?: string, date?: unknown, draft?: unknown, series?: string, ai?: string | number, tags?: string[], figure?: string, read?: string
+  title?: string, summary?: string, date?: unknown, updated?: unknown, draft?: unknown, series?: string, ai?: string | number, tags?: string[], figure?: string, read?: string
 }
 export interface Post {
   slug: string, map: string, body: string, offset: number
-  title: string, summary: string, date: string, ai: string | null, series: string | null, read?: string
+  title: string, summary: string, date: string, updated?: string, ai: string | null, series: string | null, read?: string
   draft?: boolean, deck?: boolean, tags?: string[], figure?: string
   sources: Record<string, Source>, glossary?: Entries
 }
@@ -133,6 +133,7 @@ export function readPosts(): Post[] {
         slug, map, body, offset, sources,
         glossary: readYaml(join(map, 'glossary.yaml')) as Entries,
         title: meta.title ?? '', summary: meta.summary ?? '', date: isoDate(meta.date),
+        updated: isoDate(meta.updated),
         draft: meta.draft === true, series: meta.series ?? null, tags: meta.tags ?? [],
         figure: meta.figure, read: meta.read,
         ai: meta.ai == null ? null : String(meta.ai).toUpperCase(),
@@ -192,6 +193,18 @@ const config: SiteConfig = JSON.parse(readFileSync(join(root, 'site.json'), 'utf
 
 const MOVING_LINK = /^https:\/\/github\.com\/CasHil\/[^/]+\/(blob|tree)\/(main|master)(\/|$)/i
 
+const FULL_DATE = /^\d{4}-\d{2}-\d{2}$/
+
+export function dateErrors({ date, updated, sources }: Pick<Post, 'date' | 'updated' | 'sources'>) {
+  if (!FULL_DATE.test(date)) return ['date must be YYYY-MM-DD']
+  if (updated && (!FULL_DATE.test(updated) || updated <= date)) return ['updated must be YYYY-MM-DD, later than date']
+  const newest = updated || date
+  return Object.entries(sources)
+    .map(([key, source]) => ({ key, published: source?.published ?? '' }))
+    .filter(({ published }) => FULL_DATE.test(published) && published > newest)
+    .map(({ key, published }) => `[@${key}] was published on ${published}, after this post (${newest}). Set updated: to the day the post last changed`)
+}
+
 export function checkPost(post: Post) {
   const errors: string[] = []
   const where = (line?: number) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
@@ -201,7 +214,7 @@ export function checkPost(post: Post) {
   if (post.figure && !HOME_FIGURES.includes(post.figure)) errors.push(`${where()}: figure must be a home page figure (HOME_FIGURES in scripts/posts.ts, drawn by scripts/home.ts)`)
   const levels = Object.keys(config.ai?.levels ?? {})
   if (!levels.includes(post.ai ?? '')) errors.push(`${where()}: frontmatter needs ai, one of ${levels.join(', ')} (see site.json ai.levels)`)
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) errors.push(`${where()}: date must be YYYY-MM-DD`)
+  errors.push(...dateErrors(post).map((error) => `${where()}: ${error}`))
 
   const used = new Set<string>()
   for (const b of blocks(post.body)) {

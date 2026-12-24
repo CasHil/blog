@@ -15,6 +15,12 @@ export function longDate(d: string | number) {
   return day ? `${Number(day)} ${MONTHS[Number(m) - 1]} ${y}` : `${MONTHS[Number(m) - 1]} ${y}`
 }
 
+const time = (d: string) => `<time datetime="${d}">${longDate(d)}</time>`
+
+export const lastChange = (p: Pick<Post, 'date' | 'updated'>) => p.updated || p.date
+
+export const postDates = (p: Pick<Post, 'date' | 'updated'>) => p.updated ? `${time(p.date)}, updated ${time(p.updated)}` : time(p.date)
+
 // `code` in a note, as in Markdown, so a command shows in the code face and not with its backticks.
 export const inlineCode = (html: string) => html.replace(/`([^`]+)`/g, '<code>$1</code>')
 

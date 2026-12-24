@@ -2,6 +2,7 @@
 title: Rust didn't make it faster by itself
 summary: An AI agent ported Olaf, a program that recognises music, from C to Rust, and it was no faster. What came after that made it faster than C, and let it pick one tune out of 12 hours of music.
 date: 2026-12-20
+updated: 2026-12-23
 series: agentic
 ai: W
 figure: race
