@@ -74,32 +74,34 @@ main { padding-bottom: 48px; }
 .band .top-nav a:hover { background: rgb(251 247 236 / 0.1); }
 .band .top-nav a[aria-current] { background: var(--sunflower); color: var(--indigo); }
 .band .top-nav .ext { color: rgb(251 247 236 / 0.7); }
-/* Phones: the links fold into a Menu button (Casper, 20 December 2026: the row of links was too
-   small). The button carries the word as well as the icon (NN/g: a labelled icon is found more
-   often). Open, the links are a list under the header that pushes the page down: 52px rows,
-   18px text, hairlines between them, the current page bold with a sunflower bar. Without
-   JavaScript (no has-menu) the list stays open. After the band rules, so they don't win here. */
 .menu-btn { display: none; }
 @media (max-width: 639px) {
-  .top { flex-wrap: wrap; row-gap: 0; min-height: 64px; }
+  .top { --ground: var(--cream); --blind: cubic-bezier(0.32, 0.72, 0, 1); position: relative; z-index: 5; flex-wrap: wrap; row-gap: 0; min-height: 64px; }
+  .band .top { --ground: var(--indigo); }
+  .top.is-open { position: sticky; top: 0; background: var(--ground); }
   .brand { font-size: 19px; padding: 14px 0; }
   .has-menu .menu-btn { display: inline-flex; align-items: center; gap: 8px; min-width: 48px; min-height: 48px; margin: 0 -10px 0 auto; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--indigo); font: 600 17px/1 var(--sans); cursor: pointer; }
-  .menu-icon { position: relative; width: 20px; height: 14px; flex: none; }
+  .band .menu-btn { color: var(--cream); }
+  .menu-icon { position: relative; width: 20px; height: 10px; flex: none; }
   .menu-icon span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 1px; background: currentColor; }
   .menu-icon span:nth-child(1) { top: 0; }
-  .menu-icon span:nth-child(2) { top: 6px; }
-  .menu-icon span:nth-child(3) { top: 12px; }
-  .is-open .menu-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-  .is-open .menu-icon span:nth-child(2) { opacity: 0; }
-  .is-open .menu-icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-  .top-nav { order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 0; margin-bottom: 12px; border-top: 1px solid var(--rule); }
-  .has-menu:not(.is-open) .top-nav { display: none; }
-  .top-nav a, .top-nav a:last-child { position: relative; min-height: 52px; margin: 0; padding: 0 0 0 16px; border-bottom: 1px solid var(--rule); border-radius: 0; font-size: 18px; }
-  .top-nav a:hover, .top-nav a[aria-current], .band .top-nav a:hover, .band .top-nav a[aria-current] { background: none; }
-  .top-nav a[aria-current] { font-weight: 800; color: var(--indigo); }
-  .top-nav a[aria-current]::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 2px; background: var(--sunflower); }
-  .band .menu-btn, .band .top-nav a[aria-current] { color: var(--cream); }
-  .band .top-nav, .band .top-nav a { border-color: rgb(251 247 236 / 0.2); }
+  .menu-icon span:nth-child(2) { top: 8px; }
+  .is-open .menu-icon span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+  .is-open .menu-icon span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+  .top-nav { order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 0; }
+  .top-nav a, .top-nav a:last-child, .top-nav a[aria-current], .band .top-nav a[aria-current] { min-height: clamp(56px, 9dvh, 76px); margin: 0 -20px; padding: 0 20px; border-radius: 0; background: none; color: var(--indigo); font: 800 clamp(32px, 10.5vw, 44px)/1 var(--display); letter-spacing: -0.02em; overflow-y: clip; }
+  .top-nav a:hover, .band .top-nav a:hover { background: none; }
+  .band .top-nav a, .band .top-nav a:last-child { color: var(--cream); }
+  .menu-name { position: relative; z-index: 0; display: flex; align-items: center; min-height: 56px; margin-left: -20px; padding: 0 24px 0 20px; }
+  .menu-name::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 0 999px 999px 0; background: var(--sunflower); transform: translateX(-101%); }
+  .top-nav a[aria-current] .menu-name { color: #1f1d52; }
+  .top-nav a[aria-current] .menu-name::before { transform: none; }
+  .top-nav a:last-child { margin: auto 0 0; padding: 0; border-top: 1px solid var(--rule); font: 600 18px/1 var(--sans); letter-spacing: 0; }
+  .band .top-nav a:last-child { border-color: rgb(251 247 236 / 0.2); }
+  .has-menu .top-nav { position: absolute; inset: 100% 0 auto; height: calc(100dvh - 100%); padding: 20px 20px max(12px, env(safe-area-inset-bottom)); overflow-x: clip; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: var(--ground); }
+  .has-menu .top-nav::after { content: ''; flex: none; height: 1px; margin-bottom: -1px; }
+  .has-menu:not(.is-open) .top-nav { visibility: hidden; clip-path: inset(0 0 100%); }
+  .is-open .top-nav { clip-path: inset(0); }
 }
 /* The narrowest phones (and 400% zoom): the name and "Blog" stack, so the button stays beside them. */
 @media (max-width: 359px) {
@@ -108,8 +110,18 @@ main { padding-bottom: 48px; }
   .brand-sub { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
-  .menu-icon span { transition: transform 200ms var(--soft), opacity 200ms var(--soft); }
+  .menu-icon span { transition: transform 360ms var(--blind); }
+  .is-open .top-nav { transition: clip-path 480ms var(--blind); }
+  .has-menu:not(.is-open) .top-nav { transition: clip-path 360ms var(--blind), visibility 0s 360ms; }
+  .menu-name { transition: color 200ms; }
+  .menu-name::before { transition: transform 360ms var(--blind); }
+  .is-open :is(.menu-name, .top-nav a:last-child) { animation: menu-rise 440ms var(--blind) backwards; }
+  .is-open a:nth-child(2) .menu-name { animation-delay: 35ms; }
+  .is-open .top-nav a:last-child { animation-delay: 70ms; }
+  .is-open .top-nav a[aria-current]:not([data-tapped]) .menu-name::before { animation: menu-tab 480ms var(--blind) 220ms backwards; }
 }
+@keyframes menu-rise { from { transform: translateY(100%); } }
+@keyframes menu-tab { from { transform: translateX(-101%); } }
 .hero { max-width: 1040px; margin: 0 auto; padding: 48px 20px 0; }
 .hero h1 { color: var(--cream); font-size: 50px; line-height: 1.04; letter-spacing: -0.025em; }
 .hero .lead { color: rgb(251 247 236 / 0.86); font-size: 20px; line-height: 1.5; max-width: 30em; margin: 24px 0 0; }
