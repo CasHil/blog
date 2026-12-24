@@ -169,8 +169,6 @@ main { padding-bottom: 48px; }
 .gate-counts b { font: 800 24px/1 var(--display); color: var(--indigo); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .gate-counts .bad b { color: #b8322a; }
 .gate-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
-/* The tea shop figure (scripts/versions.ts): the press lands on the button in the old shop and on the
-   glow in the new one. Every word that changes stays on one line, so nothing moves. */
 .pay-fig { margin: 0; min-width: 0; color: var(--indigo); }
 .pay-fig p { margin: 0; }
 .pay-shop { position: relative; height: 270px; box-sizing: border-box; padding: 18px 20px; overflow: hidden; border: 1px solid var(--rule); border-radius: 18px; background: #fffdf7; color: #1f1d52; font-size: 16px; line-height: 1.4; }
