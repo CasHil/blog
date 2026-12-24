@@ -14,6 +14,7 @@ import { extname, join, resolve } from 'node:path'
 import { chromium, type Browser, type BrowserContextOptions, type Frame } from 'playwright-core'
 import { deckProblems, type DeckView, type SlideState } from './deck-rules.ts'
 import { listen } from './listen.ts'
+import { sideBySide } from './side-by-side.ts'
 
 const dist = resolve(process.argv[2] ?? 'dist/site')
 const slidesDir = join(dist, 'slides')
@@ -106,13 +107,14 @@ async function checkFrame(browser: Browser, slug: string) {
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 const problems: string[] = []
-for (const slug of decks) {
+const checkDeck = async (slug: string) => {
   const post = join(dist, 'posts', slug, 'index.html')
   const title = existsSync(post) ? readFileSync(post, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '').trim() ?? null : null
   const views: DeckView[] = []
   for (const view of VIEWS) views.push(await checkView(browser, slug, view))
-  problems.push(...deckProblems({ slug, title, views, frame: await checkFrame(browser, slug) }))
+  return deckProblems({ slug, title, views, frame: await checkFrame(browser, slug) })
 }
+problems.push(...(await sideBySide(decks, checkDeck)).flat())
 await browser.close()
 server.close()
 
