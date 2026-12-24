@@ -55,7 +55,7 @@ So I split the work in two. Machines check the code: lint rules that refuse patt
 That's why I made [Doubletake](/posts/doubletake/), a tool that films an app before and after a change. For the order page, the agent would write down two steps: look up order 1042, and see your tea. A browser follows those steps in the old and the new version, and I watch both clips next to each other. With a new page like this one, the old clip only shows an error. I can also keep the steps as a test, so the page keeps working after the next change [@doubletake-keep].
 
 <!-- own -->
-And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else's order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the lookup rules it out. Neither helps with the next mistake, the one nobody has thought of yet.
+Even then, I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else's order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the lookup rules it out. Neither helps with the next mistake, the one nobody has thought of yet.
 
 ## So which changes are risky?
 
@@ -74,7 +74,7 @@ caption: Six made-up changes to the tea shop. The first three places come from L
 
 **Let a model score it.** At Meta, a model estimates how risky a change is. A change with a low score can go in without a person, if the fixed rules and an AI reviewer have no objections either. Those changes had to be undone about a third as often as other changes [@meta-radar]. That sounds better than it is: only changes that looked safe went in, so you'd expect fewer of them to go wrong.
 
-You can combine the last two. The team behind Claude Code at Anthropic lets a model rate each change, but the files that set up the automatic checks always need a person, whatever the rating [@claude-code-review].
+You can combine the list and the score. The team behind Claude Code at Anthropic lets a model rate each change, but the files that set up the automatic checks always need a person, whatever the rating [@claude-code-review].
 
 ## What I do now
 

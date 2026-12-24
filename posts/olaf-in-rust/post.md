@@ -17,7 +17,7 @@ caption: Ten seconds of music with noise added, played to Olaf's version for a s
 
 It's the Dance of the Sugar Plum Fairy, from Tchaikovsky's ballet The Nutcracker [@olaf-clip]. If you got it, you did better than a program called Olaf did before this project. It listened to all ten seconds and had no answer [@olaf-clip].
 
-Now it does, after 3.6 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here it picks the right one out of 12 hours of music [@olaf-clip]. I wasn't even trying to do that at first. I wanted to see what Rust would do.
+Now it does, after 3.6 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here, still on a normal computer, it picks the right one out of 12 hours of music [@olaf-clip]. I wasn't even trying to do that at first. I wanted to see what Rust would do.
 
 <!-- own -->
 I kept reading about people who had an AI agent port their code to Rust and got something much faster. So I tried it on a program I knew: Joren Six wrote Olaf in C [@olaf], and I wrote my bachelor's thesis on it. In every case we recorded, the agent's port gave the same answer as the original, down to the last byte. It also took the same time.
@@ -83,7 +83,7 @@ Two days later I asked: "How can we make this faster while still being byte-iden
 This is [agent hillclimbing](#term-hillclimbing): take a step, keep it if you're higher than before, and go again.
 
 ::: vis Experiments 5
-caption: Every change gets the same two questions: is the output still the same, and is it worth keeping? Time is relative to the build before the change [@olaf-rs-experiments; @olaf-rs-pr25].
+caption: Every change gets the same two questions: is the output still the same, and is it worth keeping? Here the time is relative to the build before the change, and not to C [@olaf-rs-experiments; @olaf-rs-pr25].
 :::
 
 The steps that failed show best why you want the checks. Processors have an instruction that multiplies and adds in one go, which sounds like free speed. It rounds the last digit differently, so it was out before anyone had timed it. Another version was faster, but it crashed on older processors. Now the program holds two versions of its busiest loops and picks one when it starts [@olaf-rs-experiments; @olaf-rs-pr25].
@@ -92,7 +92,7 @@ The ones that passed added up: 0.56× C's time on one core, and 0.16× on four [
 
 ::: vis RatioBars 4
 props: {"max": 1.5, "steps": 4, "groups": [{"rows": [{"label": "C, the original", "value": 1.0, "kind": "orig"}, {"label": "The Rust port", "value": 1.01, "kind": "rust", "at": 1}, {"label": "+ several values at once", "value": 0.72, "kind": "rust", "at": 2}, {"label": "+ skip work", "value": 0.56, "kind": "rust", "at": 3}, {"label": "+ four cores", "value": 0.16, "kind": "rust", "at": 4}]}]}
-caption: The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio, with C built the way Olaf builds it [@olaf-rs-first; @olaf-rs-bench; @olaf-rs-bench-2].
+caption: The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio, with C on one core and built the way Olaf builds it [@olaf-rs-first; @olaf-rs-bench; @olaf-rs-bench-2].
 :::
 
 You could make every one of these changes in C too. And against C with the same strong settings, the version we have now takes 0.64× its time, where the port took 1.22× [@olaf-rs-tuned].
@@ -106,7 +106,7 @@ A chip like that gives you two budgets. The index has to fit in storage, and the
 
 I haven't run this on a real board yet: a normal computer ran the chip's version and measured what it would need.
 
-"The same bytes" was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others under noise, speech or the sound of a small speaker in a room. How many of those Olaf gets right is its [recall](#term-recall). Then there are 192 clips of music it doesn't have, and naming one of those is a [false positive](#term-false-positive) [@olaf-rs-embedded]. You need those too, or a program that always guesses comes out on top.
+"The same bytes" was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others with noise, speech or the sound of a small speaker in a room added to them. How many of those Olaf gets right is its [recall](#term-recall). Then there are 192 clips of music it doesn't have, and naming one of those is a [false positive](#term-false-positive) [@olaf-rs-embedded]. You need those too, or a program that always guesses comes out on top.
 
 And then it kept adding music.
 

@@ -38,7 +38,7 @@ function ask(number: number) {
 function putLive() {
   if (root.value && root.value.getBoundingClientRect().top < 0) root.value.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   live.value = 'visitor'
-  const numbers = orders.map((o) => o.number).filter((number) => number !== YOURS).toReversed()
+  const numbers = orders.map((o) => o.number).filter((number) => number !== YOURS || !checked.value).toReversed()
   const next = () => {
     const number = numbers.shift()
     if (number === undefined) {
