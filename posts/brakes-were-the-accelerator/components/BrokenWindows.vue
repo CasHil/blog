@@ -27,8 +27,8 @@ useClickTimeline(root, ({ tl, step, q }) => {
   const panes = q('.win')
   const rest = order.slice(1).map(i => panes[i])
   const breakIt = (els: HTMLElement[], t: number, stagger = 0) => {
-    const cracks = els.map(e => e.querySelector('.crack')!)
-    const glass = els.map(e => e.querySelector('.glass')!)
+    const cracks = els.flatMap(e => [...e.querySelectorAll('.crack')])
+    const glass = els.flatMap(e => [...e.querySelectorAll('.glass')])
     tl.fromTo(cracks, { autoAlpha: 0, scale: 0.4, transformOrigin: '55% 42%' }, { autoAlpha: 1, scale: 1, duration: 0.25, stagger, ease: 'back.out(2)' }, t)
     tl.fromTo(glass, { fill: '#F7D77A' }, { fill: '#F3EDDD', duration: 0.25, stagger }, t)
   }
