@@ -85,7 +85,7 @@ jobs:
           curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" git . -c .gitleaks.toml --no-banner
 
-  # What a reader sees, on a built site: three jobs next to each other, so the slowest one
+  # What a reader sees, on a built site: five jobs next to each other, so the slowest one
   # sets the time instead of the sum.
   site:
     name: ${{ matrix.name }}
@@ -112,9 +112,15 @@ jobs:
           # text, no buttons that move, no blips, and Next on the last step starts over at step 0.
           # Then the home page's merge gate figure, drawn at phone and desktop width: the right gates
           # in each mode, no overlapping or clipped labels, no cut-off pills.
-          - name: Figures, click by click, and the home page figure
+          - name: Figures, click by click (1 of 3), and the home page figure
             build: --no-decks
-            check: pnpm run check:figures && node figure-check.ts ../dist/site
+            check: pnpm run check:figures --part 1/3 && node figure-check.ts ../dist/site
+          - name: Figures, click by click (2 of 3)
+            build: --no-decks
+            check: pnpm run check:figures --part 2/3
+          - name: Figures, click by click (3 of 3)
+            build: --no-decks
+            check: pnpm run check:figures --part 3/3
           # Every public deck as a reader opens it: the post's title and the site's favicon, nothing
           # from other hosts, no speaker tools in the nav, a nav that never covers a slide, × not x.
           - name: Decks, slide by slide
