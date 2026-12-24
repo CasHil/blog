@@ -160,15 +160,18 @@ main { padding-bottom: 48px; }
    unreadable on cream, so the labels are indigo and the gate itself stays sunflower. */
 .gate-fig { margin: 0; min-width: 0; --fig-pr: #1f1d52; --fig-pr-text: #fbf7ec; --fig-main: #1f1d52; --fig-gate: #f2b705; --fig-label: #1f1d52; --fig-muted: #5f5d84; --fig-bad: #b8322a; --fig-line: rgb(31 29 82 / 0.2); }
 .gate-fig canvas { display: block; width: 100%; height: 300px; }
-.fig-modes { --count: 2; --at: 0; position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 999px; background: var(--track); box-shadow: inset 0 0 0 1px var(--rule); margin-bottom: 14px; }
+.fig-modes { --count: 2; --at: 0; position: relative; isolation: isolate; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; box-shadow: inset 0 2px var(--rule); margin-bottom: 16px; }
 .fig-modes:has(button:nth-child(3)) { --count: 3; }
 .fig-modes:has(button:nth-child(2)[aria-pressed="true"]) { --at: 1; }
 .fig-modes:has(button:nth-child(3)[aria-pressed="true"]) { --at: 2; }
-.fig-modes::before { content: ''; position: absolute; z-index: -1; inset: 4px auto 4px 4px; width: calc((100% - 8px) / var(--count)); border-radius: 999px; background: var(--sunflower); box-shadow: 0 1px 2px rgb(31 29 82 / 0.24), 0 4px 12px rgb(31 29 82 / 0.16); transform: translateX(calc(var(--at) * 100%)); }
-.fig-modes button { font: 600 16px/1.2 var(--sans); min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: none; color: var(--indigo); cursor: pointer; }
+.fig-modes::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(100% / var(--count)); border-radius: 0 0 20px 20px; background: var(--sunflower); transform: translateX(calc(var(--at) * 100%)); }
+.fig-modes button { position: relative; min-height: 54px; padding: 6px 12px 4px; border: 0; border-radius: 0 0 20px 20px; overflow: clip; background: none; color: var(--indigo); font: 800 18px/1.1 var(--display); letter-spacing: -0.01em; text-wrap: balance; cursor: pointer; }
+.fig-modes button::before { content: ''; position: absolute; inset: 0 0 auto; height: 7px; border-radius: 0 0 7px 7px; background: var(--sunflower); transform: translateY(-101%); }
+@media (hover: hover) { .fig-modes button:hover::before { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .fig-modes::before { transition: transform 480ms var(--blind); }
   .fig-modes button { transition: color 140ms linear 30ms; }
+  .fig-modes button::before { transition: transform 260ms var(--blind); }
 }
 .gate-counts { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 8px 0 0; font-size: 16px; color: var(--muted); }
 .gate-counts b { font: 800 24px/1 var(--display); color: var(--indigo); font-variant-numeric: tabular-nums; margin-right: 6px; }
@@ -200,16 +203,18 @@ main { padding-bottom: 48px; }
 
 .order-fig { margin: 0; min-width: 0; color: var(--indigo); }
 .order-fig p { margin: 0; }
-.order-page { border-radius: 20px; background: #fffdf7; color: #1f1d52; box-shadow: 0 0 0 1px rgb(31 29 82 / 0.1), 0 12px 32px rgb(31 29 82 / 0.12); overflow: hidden; }
+.order-page { --indigo: #1f1d52; border-radius: 16px; background: #fffdf7; color: #1f1d52; box-shadow: 0 0 0 1px rgb(31 29 82 / 0.1), 0 12px 32px rgb(31 29 82 / 0.12); }
+.order-page :focus-visible { outline-color: var(--indigo); }
+.order-page .fig-modes { margin: 0 16px 4px; box-shadow: none; }
 .order-line { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; margin: 0 20px; border-bottom: 1px solid #e6dec9; font-size: 16px; line-height: 1.3; }
 .order-line > span { color: #5f5d84; }
 .order-fig .order-line { margin: 0 20px; }
 .order-line b { flex: 1; color: #1f1d52; text-align: right; }
 .order-number { min-height: 76px; }
 .order-number b { font: 800 36px/1.2 var(--display); font-variant-numeric: tabular-nums; }
-.order-line:nth-child(4) { border-bottom: 0; }
-.order-line:nth-child(n + 3) [data-of="other"] { color: #b8322a; }
-.order-result { display: grid; min-height: 60px; padding: 0 20px; background: #e4f1e4; font-weight: 700; font-size: 17px; line-height: 1.3; }
+.order-line:nth-child(5) { border-bottom: 0; }
+.order-line:nth-child(n + 4) [data-of="other"] { color: #b8322a; }
+.order-result { display: grid; overflow: hidden; border-radius: 0 0 16px 16px; min-height: 60px; padding: 0 20px; background: #e4f1e4; font-weight: 700; font-size: 17px; line-height: 1.3; }
 .order-fig[data-shown="other"] .order-result { background: #fbe3dd; }
 .order-result [data-of] { display: flex; align-items: center; gap: 10px; }
 .order-result [data-of="own"] { color: #22623b; }
@@ -223,9 +228,9 @@ main { padding-bottom: 48px; }
 .order-fig figcaption { margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   .order-fig [data-of] { transition: transform 480ms var(--blind) var(--wait, 0ms), visibility 480ms var(--wait, 0ms); }
-  .order-line:nth-child(2) { --wait: 50ms; }
-  .order-line:nth-child(3) { --wait: 100ms; }
-  .order-line:nth-child(4) { --wait: 150ms; }
+  .order-line:nth-child(3) { --wait: 50ms; }
+  .order-line:nth-child(4) { --wait: 100ms; }
+  .order-line:nth-child(5) { --wait: 150ms; }
   .order-result { --wait: 200ms; transition: background-color 360ms var(--soft) 200ms; }
 }
 
@@ -276,7 +281,7 @@ main { padding-bottom: 48px; }
   .hero .idea .sub { margin-top: 10px; line-height: 1.4; }
   .hero .idea .actions { margin-top: 16px; }
   .gate-fig canvas { height: 240px; }
-  .fig-modes button { padding: 0 8px; text-wrap: balance; }
+  .fig-modes button { padding: 6px 4px 4px; font-size: 16px; }
 }
 @media (max-width: 639px) { .intro-panel { padding-top: 16px; margin-bottom: 40px; } .intro-panel h1, .hero h1 { font-size: 36px; } }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
