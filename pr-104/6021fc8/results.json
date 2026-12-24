@@ -1,0 +1,665 @@
+{
+  "version": 3,
+  "sha": "6021fc80f642e1a5fe6167e4ae29e23da6f970ac",
+  "baseSha": "20fcd7e7feba13d8673e9456921238b6b8a9adbe",
+  "preview": "https://pr-104.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "A visitor of the leaky page gets every order",
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"Put it live\"",
+        "Then see \"Your own address\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Expected to see \"Your own address\", but it isn't on the page."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "The Olaf post says where it ran",
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"still on a normal computer\""
+      ],
+      "before": {
+        "clip": "2-before.gif",
+        "held": false,
+        "error": "Expected to see \"still on a normal computer\", but it isn't on the page."
+      },
+      "after": {
+        "clip": "2-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        },
+        {
+          "before": "page-1-spot-5-before.png",
+          "after": "page-1-spot-5-after.png"
+        },
+        {
+          "before": "page-1-spot-6-before.png",
+          "after": "page-1-spot-6-after.png"
+        },
+        {
+          "before": "page-1-spot-7-before.png",
+          "after": "page-1-spot-7-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Now it does, after 3.6 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here it picks the right one out of 12 hours of music[1]. I wasn’t even trying to do that at first. I wanted to see what Rust would do."
+        },
+        {
+          "kind": "added",
+          "text": "Now it does, after 3.6 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here, still on a normal computer, it picks the right one out of 12 hours of music[1]. I wasn’t even trying to do that at first. I wanted to see what Rust would do."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Every change gets the same two questions: is the output still the same, and is it worth keeping? Time is relative to the build before the change[16, 17]."
+        },
+        {
+          "kind": "added",
+          "text": "Every change gets the same two questions: is the output still the same, and is it worth keeping? Here the time is relative to the build before the change, and not to C[16, 17]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio, with C built the way Olaf builds it[8, 13, 18]."
+        },
+        {
+          "kind": "added",
+          "text": "The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio, with C on one core and built the way Olaf builds it[8, 13, 18]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "“The same bytes” was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others under noise, speech or the sound of a small speaker in a room. How many of those Olaf gets right is its recall. Then there are 192 clips of music it doesn’t have, and naming one of those is a false positive[19]. You need those too, or a program that always guesses comes out on top."
+        },
+        {
+          "kind": "added",
+          "text": "“The same bytes” was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others with noise, speech or the sound of a small speaker in a room added to them. How many of those Olaf gets right is its recall. Then there are 192 clips of music it doesn’t have, and naming one of those is a false positive[19]. You need those too, or a program can guess whenever it isn’t sure and lose nothing by it."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "One number is never enough. An agent works towards the number you give it. If that’s only recall, the best program is one that always guesses, so I’d put false positives next to it."
+        },
+        {
+          "kind": "added",
+          "text": "One number is never enough. An agent works towards the number you give it. If that’s only recall, a wrong guess costs nothing, so I’d put false positives next to it."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "My own repo, commit 59408b0. Same method as the first run, on a 4-core Intel Xeon VM."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo, the report of commit bf7d05c, which measured commit 59408b0. Same method as the first run, on a 4-core Intel Xeon VM."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "My own repo. Measured on the desktop build of the ESP32 code path with simulated audio, not yet run on a real board."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo. Measured on the desktop build of the ESP32 code path with simulated audio, not yet run on a real board. The library starts from 12 real recordings, and faster, slower and backwards copies of them fill it up to 12 hours."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        },
+        {
+          "before": "page-2-spot-7-before.png",
+          "after": "page-2-spot-7-after.png"
+        },
+        {
+          "before": "page-2-spot-8-before.png",
+          "after": "page-2-spot-8-after.png"
+        },
+        {
+          "before": "page-2-spot-9-before.png",
+          "after": "page-2-spot-9-after.png"
+        },
+        {
+          "before": "page-2-spot-10-before.png",
+          "after": "page-2-spot-10-after.png"
+        },
+        {
+          "before": "page-2-spot-11-before.png",
+          "after": "page-2-spot-11-after.png"
+        },
+        {
+          "before": "page-2-spot-12-before.png",
+          "after": "page-2-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 13,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Now it does, after 3.6 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here it picks the right one out of 12 hours of music[1]. I wasn’t even trying to do that at first. I wanted to see what Rust would do."
+        },
+        {
+          "kind": "added",
+          "text": "Now it does, after 3.6 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here, still on a normal computer, it picks the right one out of 12 hours of music[1]. I wasn’t even trying to do that at first. I wanted to see what Rust would do."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Every change gets the same two questions: is the output still the same, and is it worth keeping? Time is relative to the build before the change[16, 17]."
+        },
+        {
+          "kind": "added",
+          "text": "Every change gets the same two questions: is the output still the same, and is it worth keeping? Here the time is relative to the build before the change, and not to C[16, 17]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio, with C built the way Olaf builds it[8, 13, 18]."
+        },
+        {
+          "kind": "added",
+          "text": "The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio, with C on one core and built the way Olaf builds it[8, 13, 18]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "“The same bytes” was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others under noise, speech or the sound of a small speaker in a room. How many of those Olaf gets right is its recall. Then there are 192 clips of music it doesn’t have, and naming one of those is a false positive[19]. You need those too, or a program that always guesses comes out on top."
+        },
+        {
+          "kind": "added",
+          "text": "“The same bytes” was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others with noise, speech or the sound of a small speaker in a room added to them. How many of those Olaf gets right is its recall. Then there are 192 clips of music it doesn’t have, and naming one of those is a false positive[19]. You need those too, or a program can guess whenever it isn’t sure and lose nothing by it."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "One number is never enough. An agent works towards the number you give it. If that’s only recall, the best program is one that always guesses, so I’d put false positives next to it."
+        },
+        {
+          "kind": "added",
+          "text": "One number is never enough. An agent works towards the number you give it. If that’s only recall, a wrong guess costs nothing, so I’d put false positives next to it."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "My own repo, commit 59408b0. Same method as the first run, on a 4-core Intel Xeon VM."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo, the report of commit bf7d05c, which measured commit 59408b0. Same method as the first run, on a 4-core Intel Xeon VM."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "My own repo. Measured on the desktop build of the ESP32 code path with simulated audio, not yet run on a real board."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo. Measured on the desktop build of the ESP32 code path with simulated audio, not yet run on a real board. The library starts from 12 real recordings, and faster, slower and backwards copies of them fill it up to 12 hours."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-3-spot-1-before.png",
+          "after": "page-3-spot-1-after.png"
+        },
+        {
+          "before": "page-3-spot-2-before.png",
+          "after": "page-3-spot-2-after.png"
+        },
+        {
+          "before": "page-3-spot-3-before.png",
+          "after": "page-3-spot-3-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "a defect, 5 of them about security"
+        },
+        {
+          "kind": "added",
+          "text": "a defect, 5 comments about security"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else’s order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the lookup rules it out. Neither helps with the next mistake, the one nobody has thought of yet."
+        },
+        {
+          "kind": "added",
+          "text": "Even then, I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else’s order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the lookup rules it out. Neither helps with the next mistake, the one nobody has thought of yet."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "You can combine the last two. The team behind Claude Code at Anthropic lets a model rate each change, but the files that set up the automatic checks always need a person, whatever the rating[13]."
+        },
+        {
+          "kind": "added",
+          "text": "You can combine the list and the score. The team behind Claude Code at Anthropic lets a model rate each change, but the files that set up the automatic checks always need a person, whatever the rating[13]."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-3-before.png",
+      "after": "page-3-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-4-spot-1-before.png",
+          "after": "page-4-spot-1-after.png"
+        },
+        {
+          "before": "page-4-spot-2-before.png",
+          "after": "page-4-spot-2-after.png"
+        },
+        {
+          "before": "page-4-spot-3-before.png",
+          "after": "page-4-spot-3-after.png"
+        },
+        {
+          "before": "page-4-spot-4-before.png",
+          "after": "page-4-spot-4-after.png"
+        },
+        {
+          "before": "page-4-spot-5-before.png",
+          "after": "page-4-spot-5-after.png"
+        },
+        {
+          "before": "page-4-spot-6-before.png",
+          "after": "page-4-spot-6-after.png"
+        },
+        {
+          "before": "page-4-spot-7-before.png",
+          "after": "page-4-spot-7-after.png"
+        },
+        {
+          "before": "page-4-spot-8-before.png",
+          "after": "page-4-spot-8-after.png"
+        },
+        {
+          "before": "page-4-spot-9-before.png",
+          "after": "page-4-spot-9-after.png"
+        },
+        {
+          "before": "page-4-spot-10-before.png",
+          "after": "page-4-spot-10-after.png"
+        },
+        {
+          "before": "page-4-spot-11-before.png",
+          "after": "page-4-spot-11-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "a defect, 5 of them about security"
+        },
+        {
+          "kind": "added",
+          "text": "a defect, 5 comments about security"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else’s order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the lookup rules it out. Neither helps with the next mistake, the one nobody has thought of yet."
+        },
+        {
+          "kind": "added",
+          "text": "Even then, I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else’s order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the lookup rules it out. Neither helps with the next mistake, the one nobody has thought of yet."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "You can combine the last two. The team behind Claude Code at Anthropic lets a model rate each change, but the files that set up the automatic checks always need a person, whatever the rating[13]."
+        },
+        {
+          "kind": "added",
+          "text": "You can combine the list and the score. The team behind Claude Code at Anthropic lets a model rate each change, but the files that set up the automatic checks always need a person, whatever the rating[13]."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-4-before.png",
+      "after": "page-4-after.png"
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
