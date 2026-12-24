@@ -189,6 +189,8 @@ export function weakClaims(text: string, sources: Post['sources']) {
 
 const config: SiteConfig = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'))
 
+const MOVING_LINK = /^https:\/\/github\.com\/CasHil\/[^/]+\/(blob|tree)\/(main|master)(\/|$)/i
+
 export function checkPost(post: Post) {
   const errors: string[] = []
   const where = (line?: number) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
@@ -239,6 +241,7 @@ export function checkPost(post: Post) {
     if (!s?.url && !s?.where) errors.push(`${at}: needs url or where`)
     if (!config.categories?.sources?.[s?.category ?? '']) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.sources ?? {}).join(', ')}`)
     if (s?.url && !String(s.url).startsWith('https://')) errors.push(`${at}: url must start with https://`)
+    if (MOVING_LINK.test(s?.url ?? '')) errors.push(`${at}: url must point at a commit or a tag, not at main: the file can move, and then the source is gone (press y on GitHub for the link)`)
     if (s?.url && !s?.accessed) errors.push(`${at}: needs accessed (the date the claim was checked)`)
     if (s?.weak != null && typeof s.weak !== 'boolean') errors.push(`${at}: weak must be true or false`)
     if (s?.via && !post.sources[s.via]) errors.push(`${at}: via ${s.via} is not a source of this post`)
