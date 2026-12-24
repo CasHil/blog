@@ -19,7 +19,7 @@ import { buildArticleVis } from './article-build.ts'
 import { rewriteDeckIndex } from './deck-page.ts'
 import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection } from './sources-list.ts'
 import { DECK_INPUTS, publicSlides } from './deck-public.ts'
-import { homeParts, postRow } from './home.ts'
+import { afterPost, homeParts, postRow } from './home.ts'
 import { readingContent } from './reading.ts'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, linkPreview, notFound } from './shell.ts'
 import { smartQuotes } from './prose.ts'
@@ -159,7 +159,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
 <script>${DECK_BAR}</script>
 </section>` : ''
   // Marks the section in view in the contents.
-  const spy = toc ? `<script>(()=>{const l=new Map([...document.querySelectorAll('.toc a')].map((a)=>[a.hash.slice(1),a]));const s=[...l.keys()].map((id)=>document.getElementById(id)).filter(Boolean);let c;const f=()=>{let x=s[0];for(const e of s){if(e.getBoundingClientRect().top<innerHeight*0.3)x=e}if(x&&x!==c){c=x;l.forEach((a,id)=>id===x.id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}};addEventListener('scroll',f,{passive:true});f()})()</script>` : ''
+  const spy = toc ? `<script>(()=>{const l=new Map([...document.querySelectorAll('.toc a')].map((a)=>[a.hash.slice(1),a]));const s=[...l.keys()].map((id)=>document.getElementById(id)).filter(Boolean);let c;const f=()=>{let x=null;for(const e of s){if(e.getBoundingClientRect().top<innerHeight*0.3)x=e}if(x!==c){c=x;l.forEach((a,id)=>id===x?.id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}};addEventListener('scroll',f,{passive:true});f()})()</script>` : ''
   const head = figs.figures && vis ? `${vis.css.map((c) => `<link rel="stylesheet" href="${c}">`).join('\n')}\n<script type="module" src="${vis.js}"></script>\n` : ''
   write(`/posts/${post.slug}/`, page({
     title: `${post.title} · ${config.title}`,
@@ -180,6 +180,7 @@ ${toc}
 ${html}
 </article>
 ${deck}
+${afterPost(posts, post.slug, config.contact)}
 ${sourcesSection(post, order)}
 </div>
 </div>
@@ -214,13 +215,12 @@ ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name
 // ---------- home, reading list, feed ----------
 
 function home() {
-  const { older, featured, band } = homeParts(posts, config)
+  const { featured, band } = homeParts(posts, config)
   write('/', page({
     title: config.title,
     description: 'Posts by Casper Hildebrand about building software with AI agents.',
     band,
     content: `${featured}
-${older.length ? `<section class="block">\n<h2>Earlier posts</h2>\n<ul class="list">\n${older.map(postRow).join('\n')}\n</ul>\n</section>` : ''}
 ${seriesKeys().length > 1 ? `<section class="block">\n<h2>Series</h2>\n<ul class="list">\n${seriesKeys().map(seriesRow).join('\n')}\n</ul>\n</section>` : ''}
 <section class="block">
 <h2>From my reading list</h2>
