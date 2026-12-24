@@ -7,14 +7,14 @@ ai: W
 figure: order
 draft: false
 tags: [review, risk, security]
-read: "e5e2207c2f"
+read: "8e3889b963"
 ---
 
 You ordered tea from a web shop. An AI agent, which writes code after you tell it what you want, has built a page where you can look up your order. Can it go live?
 
 <!-- own -->
 ::: vis OrderLookup 0
-caption: I made up this shop and the people in it. The code you see is the code that really runs.
+caption: I made up this shop and the people in it. The code you see is the code that runs.
 :::
 
 With your own order number the page works. With 1041, the number before yours, you get Noor's tea, name and address, and so on along the shelf. The code looks up the number and never checks who's asking. That mistake is so common that it has a name, broken access control, and it's at the top of OWASP's list of security risks for web apps [@owasp].
@@ -31,7 +31,7 @@ On this page, reading would have helped: it's three lines. But most changes are 
 caption: The totals come from the study. Who found what is my own spread that fits them, because the study doesn't say. Cross-site scripting: an attacker's script runs in a visitor's browser. SQL injection: an attacker changes a database query. Request forgery: another site sends a request as if the visitor did it [@edmundson].
 :::
 
-And they'd been told to look for security holes. In an ordinary review nobody tells you there's something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest category, 29%, suggested ways to improve the code. Only 14% pointed out a defect, and just 5 of those were about security [@bacchelli-bird]. That doesn't say what the reviewers missed, but finding bugs was a small part of what they wrote down.
+And they'd been told to look for security holes. In an ordinary review nobody tells you there's something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest category, 29%, suggested ways to improve the code. 14% pointed out a defect, and only 5 of those were about security [@bacchelli-bird]. That doesn't say what the reviewers missed, but finding bugs was a small part of what they wrote down.
 
 ::: vis CommentPile 2
 caption: Each dot is one of the 570 comments. The five red ones are the defects about security [@bacchelli-bird].
