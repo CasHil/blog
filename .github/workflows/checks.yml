@@ -145,7 +145,7 @@ jobs:
       - name: Install Chromium
         if: matrix.chromium == ''
         working-directory: lint
-        run: pnpm exec playwright-core install --with-deps chromium
+        run: pnpm exec playwright-core install chromium
       - name: Check
         working-directory: lint
         run: ${{ matrix.check }}
