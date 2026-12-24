@@ -104,7 +104,7 @@ test('the tea shop figure is finished without JavaScript: the test passed, you c
 
 test('the order page figure is finished without JavaScript: one number lower is somebody else', () => {
   const fig = homeFigures.order(post(7))
-  assert.ok(fig.startsWith('<figure class="order-fig" data-shown="other" aria-labelledby="order-cap-p7">\n<div class="order-page">\n<div class="fig-modes" role="group" aria-label="Which order you look up"><button type="button" data-mode="own" aria-pressed="false">Your order</button><button type="button" data-mode="other" aria-pressed="true">One number lower</button></div>\n<p class="order-line order-number">'))
+  assert.ok(fig.startsWith('<figure class="order-fig" data-shown="other" aria-labelledby="order-cap-p7">\n<div class="fig-modes" role="group" aria-label="Which order you look up"><button type="button" data-mode="own" aria-pressed="false">Your order</button><button type="button" data-mode="other" aria-pressed="true">One number lower</button></div>\n<div class="order-page">\n<p class="order-line order-number">'))
   assert.ok(fig.includes('<b>104<span class="roll"><span data-of="own">2</span><span data-of="other">1</span></span></b>'))
   assert.deepEqual(ORDER.map((o) => [o.own, o.other]), [['Sencha, 100 g', 'Earl Grey, 100 g'], ['You', 'Noor'], ['Your own address', '12 Canal Street, Utrecht']])
   for (const o of ORDER) assert.ok(fig.includes(`<span data-of="own">${o.own}</span><span data-of="other">${o.other}</span>`))
