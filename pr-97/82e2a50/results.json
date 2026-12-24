@@ -1,0 +1,2283 @@
+{
+  "version": 3,
+  "sha": "82e2a502b16210080f8c865c2add6aa67e70a6f3",
+  "baseSha": "e7ac9643d1e3677d1f72d165116777a891f373fb",
+  "preview": "https://pr-97.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "Put the order page live and a visitor gets every address",
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"Put it live\"",
+        "Then see \"They changed the number, and got everybody’s address.\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Nothing on the page says \"Put it live\"."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "With the glow on you can't pay",
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"Put the glow back\"",
+        "Then see \"✕ Can’t pay\""
+      ],
+      "before": {
+        "clip": "2-before.gif",
+        "held": false,
+        "error": "Nothing on the page says \"Put the glow back\"."
+      },
+      "after": {
+        "clip": "2-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 3,
+      "title": "A post ends with others to read",
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"Read another one\""
+      ],
+      "before": {
+        "clip": "3-before.gif",
+        "held": false,
+        "error": "Expected to see \"Read another one\", but it isn't on the page."
+      },
+      "after": {
+        "clip": "3-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        },
+        {
+          "before": "page-1-spot-5-before.png",
+          "after": "page-1-spot-5-after.png"
+        },
+        {
+          "before": "page-1-spot-6-before.png",
+          "after": "page-1-spot-6-after.png"
+        },
+        {
+          "before": "page-1-spot-7-before.png",
+          "after": "page-1-spot-7-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Agents write it now, but I still have to check that it does what I meant. So I plan, review and decide what’s worth building, and that turned out to be harder than typing. This is where I write down what I learn."
+        },
+        {
+          "kind": "added",
+          "text": "Agents write it now, but I still have to check that it does what I meant. So I plan, decide what’s worth building and judge what comes back, and that turned out to be harder than typing. This is where I write down what I learn."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "Add an order page"
+        },
+        {
+          "kind": "added",
+          "text": "By an agent. Nobody read the code."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "12 Canal Street, Utrecht"
+        },
+        {
+          "kind": "added",
+          "text": "Lindekade 12, 3508 KB Utrecht"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Old shop"
+        },
+        {
+          "kind": "removed",
+          "text": "With a glow"
+        },
+        {
+          "kind": "added",
+          "text": "Somebody added a glow to the shop. With the glow on, you can’t pay any more, but the test still passes."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Thank you for your order"
+        },
+        {
+          "kind": "removed",
+          "text": "Its test"
+        },
+        {
+          "kind": "added",
+          "text": "Pull this glow off"
+        },
+        {
+          "kind": "added",
+          "text": "The test"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "✕ Nothing happens"
+        },
+        {
+          "kind": "removed",
+          "text": "The new glow lies on top of the button. The test can’t see that, but you notice it at once."
+        },
+        {
+          "kind": "added",
+          "text": "✕ Can’t pay"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Port it"
+        },
+        {
+          "kind": "removed",
+          "text": "Remove work"
+        },
+        {
+          "kind": "removed",
+          "text": "Use 4 cores"
+        },
+        {
+          "kind": "added",
+          "text": "How long C and Rust take to index 12 minutes of audio. C is always 1×, and lower is faster."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "Port it"
+        },
+        {
+          "kind": "added",
+          "text": "Remove work"
+        },
+        {
+          "kind": "added",
+          "text": "Use 4 cores"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Time to index 12 minutes of audio, relative to C."
+        },
+        {
+          "kind": "removed",
+          "text": "Earlier posts"
+        },
+        {
+          "kind": "added",
+          "text": "17 December 2026"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "17 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Read the post"
+        },
+        {
+          "kind": "added",
+          "text": "Checks first"
+        },
+        {
+          "kind": "added",
+          "text": "Only you"
+        },
+        {
+          "kind": "added",
+          "text": "3 merged"
+        },
+        {
+          "kind": "added",
+          "text": "1 bugs in main"
+        },
+        {
+          "kind": "added",
+          "text": "You read every line yourself. The queue grows, and bugs still get through."
+        }
+      ],
+      "path": "/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        },
+        {
+          "before": "page-2-spot-7-before.png",
+          "after": "page-2-spot-7-after.png"
+        },
+        {
+          "before": "page-2-spot-8-before.png",
+          "after": "page-2-spot-8-after.png"
+        },
+        {
+          "before": "page-2-spot-9-before.png",
+          "after": "page-2-spot-9-after.png"
+        },
+        {
+          "before": "page-2-spot-10-before.png",
+          "after": "page-2-spot-10-after.png"
+        },
+        {
+          "before": "page-2-spot-11-before.png",
+          "after": "page-2-spot-11-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Agents write it now, but I still have to check that it does what I meant. So I plan, review and decide what’s worth building, and that turned out to be harder than typing. This is where I write down what I learn."
+        },
+        {
+          "kind": "added",
+          "text": "Agents write it now, but I still have to check that it does what I meant. So I plan, decide what’s worth building and judge what comes back, and that turned out to be harder than typing. This is where I write down what I learn."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "Add an order page"
+        },
+        {
+          "kind": "added",
+          "text": "By an agent. Nobody read the code."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "12 Canal Street, Utrecht"
+        },
+        {
+          "kind": "added",
+          "text": "Lindekade 12, 3508 KB Utrecht"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Old shop"
+        },
+        {
+          "kind": "removed",
+          "text": "With a glow"
+        },
+        {
+          "kind": "added",
+          "text": "Somebody added a glow to the shop. With the glow on, you can’t pay any more, but the test still passes."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Thank you for your order"
+        },
+        {
+          "kind": "removed",
+          "text": "Its test"
+        },
+        {
+          "kind": "added",
+          "text": "Pull this glow off"
+        },
+        {
+          "kind": "added",
+          "text": "The test"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "✕ Nothing happens"
+        },
+        {
+          "kind": "removed",
+          "text": "The new glow lies on top of the button. The test can’t see that, but you notice it at once."
+        },
+        {
+          "kind": "added",
+          "text": "✕ Can’t pay"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Port it"
+        },
+        {
+          "kind": "removed",
+          "text": "Remove work"
+        },
+        {
+          "kind": "removed",
+          "text": "Use 4 cores"
+        },
+        {
+          "kind": "added",
+          "text": "How long C and Rust take to index 12 minutes of audio. C is always 1×, and lower is faster."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "Port it"
+        },
+        {
+          "kind": "added",
+          "text": "Remove work"
+        },
+        {
+          "kind": "added",
+          "text": "Use 4 cores"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Time to index 12 minutes of audio, relative to C."
+        },
+        {
+          "kind": "removed",
+          "text": "Earlier posts"
+        },
+        {
+          "kind": "added",
+          "text": "17 December 2026"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "17 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Read the post"
+        },
+        {
+          "kind": "added",
+          "text": "Checks first"
+        },
+        {
+          "kind": "added",
+          "text": "Only you"
+        },
+        {
+          "kind": "added",
+          "text": "3 merged"
+        },
+        {
+          "kind": "added",
+          "text": "1 bugs in main"
+        },
+        {
+          "kind": "added",
+          "text": "You read every line yourself. The queue grows, and bugs still get through."
+        }
+      ],
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-3-spot-1-before.png",
+          "after": "page-3-spot-1-after.png"
+        },
+        {
+          "before": "page-3-spot-2-before.png",
+          "after": "page-3-spot-2-after.png"
+        },
+        {
+          "before": "page-3-spot-3-before.png",
+          "after": "page-3-spot-3-after.png"
+        },
+        {
+          "before": "page-3-spot-4-before.png",
+          "after": "page-3-spot-4-after.png"
+        },
+        {
+          "before": "page-3-spot-5-before.png",
+          "after": "page-3-spot-5-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "Questions, or something I got wrong? Tell me on LinkedIn."
+        },
+        {
+          "kind": "added",
+          "text": "Read another one"
+        },
+        {
+          "kind": "added",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        },
+        {
+          "kind": "added",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "added",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        }
+      ],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-3-before.png",
+      "after": "page-3-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-4-spot-1-before.png",
+          "after": "page-4-spot-1-after.png"
+        },
+        {
+          "before": "page-4-spot-2-before.png",
+          "after": "page-4-spot-2-after.png"
+        },
+        {
+          "before": "page-4-spot-3-before.png",
+          "after": "page-4-spot-3-after.png"
+        },
+        {
+          "before": "page-4-spot-4-before.png",
+          "after": "page-4-spot-4-after.png"
+        },
+        {
+          "before": "page-4-spot-5-before.png",
+          "after": "page-4-spot-5-after.png"
+        },
+        {
+          "before": "page-4-spot-6-before.png",
+          "after": "page-4-spot-6-after.png"
+        },
+        {
+          "before": "page-4-spot-7-before.png",
+          "after": "page-4-spot-7-after.png"
+        },
+        {
+          "before": "page-4-spot-8-before.png",
+          "after": "page-4-spot-8-after.png"
+        },
+        {
+          "before": "page-4-spot-9-before.png",
+          "after": "page-4-spot-9-after.png"
+        },
+        {
+          "before": "page-4-spot-10-before.png",
+          "after": "page-4-spot-10-after.png"
+        },
+        {
+          "before": "page-4-spot-11-before.png",
+          "after": "page-4-spot-11-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "Questions, or something I got wrong? Tell me on LinkedIn."
+        },
+        {
+          "kind": "added",
+          "text": "Read another one"
+        },
+        {
+          "kind": "added",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        },
+        {
+          "kind": "added",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "added",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        }
+      ],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-4-before.png",
+      "after": "page-4-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-5-spot-1-before.png",
+          "after": "page-5-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "Questions, or something I got wrong? Tell me on LinkedIn."
+        },
+        {
+          "kind": "added",
+          "text": "Read another one"
+        },
+        {
+          "kind": "added",
+          "text": "Rust didn’t make it faster by itself"
+        },
+        {
+          "kind": "added",
+          "text": "An AI agent ported Olaf, a program that recognises music, from C to Rust, and it was no faster. What came after that made it faster than C, and let it pick one tune out of 12 hours of music."
+        },
+        {
+          "kind": "added",
+          "text": "The brakes were the accelerator"
+        },
+        {
+          "kind": "added",
+          "text": "Three mistakes that agents keep making, and the checks that find them before you do."
+        }
+      ],
+      "path": "/posts/doubletake/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-5-before.png",
+      "after": "page-5-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-6-spot-1-before.png",
+          "after": "page-6-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "Questions, or something I got wrong? Tell me on LinkedIn."
+        },
+        {
+          "kind": "added",
+          "text": "Read another one"
+        },
+        {
+          "kind": "added",
+          "text": "Rust didn’t make it faster by itself"
+        },
+        {
+          "kind": "added",
+          "text": "An AI agent ported Olaf, a program that recognises music, from C to Rust, and it was no faster. What came after that made it faster than C, and let it pick one tune out of 12 hours of music."
+        },
+        {
+          "kind": "added",
+          "text": "The brakes were the accelerator"
+        },
+        {
+          "kind": "added",
+          "text": "Three mistakes that agents keep making, and the checks that find them before you do."
+        }
+      ],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-6-before.png",
+      "after": "page-6-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-7-spot-1-before.png",
+          "after": "page-7-spot-1-after.png"
+        },
+        {
+          "before": "page-7-spot-2-before.png",
+          "after": "page-7-spot-2-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "Questions, or something I got wrong? Tell me on LinkedIn."
+        },
+        {
+          "kind": "added",
+          "text": "Read another one"
+        },
+        {
+          "kind": "added",
+          "text": "The brakes were the accelerator"
+        },
+        {
+          "kind": "added",
+          "text": "Three mistakes that agents keep making, and the checks that find them before you do."
+        },
+        {
+          "kind": "added",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-7-before.png",
+      "after": "page-7-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-8-spot-1-before.png",
+          "after": "page-8-spot-1-after.png"
+        },
+        {
+          "before": "page-8-spot-2-before.png",
+          "after": "page-8-spot-2-after.png"
+        },
+        {
+          "before": "page-8-spot-3-before.png",
+          "after": "page-8-spot-3-after.png"
+        },
+        {
+          "before": "page-8-spot-4-before.png",
+          "after": "page-8-spot-4-after.png"
+        },
+        {
+          "before": "page-8-spot-5-before.png",
+          "after": "page-8-spot-5-after.png"
+        },
+        {
+          "before": "page-8-spot-6-before.png",
+          "after": "page-8-spot-6-after.png"
+        },
+        {
+          "before": "page-8-spot-7-before.png",
+          "after": "page-8-spot-7-after.png"
+        },
+        {
+          "before": "page-8-spot-8-before.png",
+          "after": "page-8-spot-8-after.png"
+        },
+        {
+          "before": "page-8-spot-9-before.png",
+          "after": "page-8-spot-9-after.png"
+        },
+        {
+          "before": "page-8-spot-10-before.png",
+          "after": "page-8-spot-10-after.png"
+        },
+        {
+          "before": "page-8-spot-11-before.png",
+          "after": "page-8-spot-11-after.png"
+        },
+        {
+          "before": "page-8-spot-12-before.png",
+          "after": "page-8-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 6,
+      "words": [
+        {
+          "kind": "added",
+          "text": "Questions, or something I got wrong? Tell me on LinkedIn."
+        },
+        {
+          "kind": "added",
+          "text": "Read another one"
+        },
+        {
+          "kind": "added",
+          "text": "The brakes were the accelerator"
+        },
+        {
+          "kind": "added",
+          "text": "Three mistakes that agents keep making, and the checks that find them before you do."
+        },
+        {
+          "kind": "added",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-8-before.png",
+      "after": "page-8-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-9-spot-1-before.png",
+          "after": "page-9-spot-1-after.png"
+        },
+        {
+          "before": "page-9-spot-2-before.png",
+          "after": "page-9-spot-2-after.png"
+        },
+        {
+          "before": "page-9-spot-3-before.png",
+          "after": "page-9-spot-3-after.png"
+        },
+        {
+          "before": "page-9-spot-4-before.png",
+          "after": "page-9-spot-4-after.png"
+        },
+        {
+          "before": "page-9-spot-5-before.png",
+          "after": "page-9-spot-5-after.png"
+        },
+        {
+          "before": "page-9-spot-6-before.png",
+          "after": "page-9-spot-6-after.png"
+        },
+        {
+          "before": "page-9-spot-7-before.png",
+          "after": "page-9-spot-7-after.png"
+        },
+        {
+          "before": "page-9-spot-8-before.png",
+          "after": "page-9-spot-8-after.png"
+        },
+        {
+          "before": "page-9-spot-9-before.png",
+          "after": "page-9-spot-9-after.png"
+        },
+        {
+          "before": "page-9-spot-10-before.png",
+          "after": "page-9-spot-10-after.png"
+        },
+        {
+          "before": "page-9-spot-11-before.png",
+          "after": "page-9-spot-11-after.png"
+        },
+        {
+          "before": "page-9-spot-12-before.png",
+          "after": "page-9-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 8,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "The people I learn from don’t agree"
+        },
+        {
+          "kind": "removed",
+          "text": "I don’t want to be a review machine"
+        },
+        {
+          "kind": "removed",
+          "text": "So which changes are risky?"
+        },
+        {
+          "kind": "removed",
+          "text": "In my own projects, none of it"
+        },
+        {
+          "kind": "removed",
+          "text": "Sources"
+        },
+        {
+          "kind": "removed",
+          "text": "You ordered tea from a web shop. An AI agent, which writes code after you tell it what you want, has built a page where you can look up your order. Can it go live?"
+        },
+        {
+          "kind": "removed",
+          "text": "Order number"
+        },
+        {
+          "kind": "removed",
+          "text": "Find my order"
+        },
+        {
+          "kind": "removed",
+          "text": "Your order number is filled in already."
+        },
+        {
+          "kind": "removed",
+          "text": "I made up this shop and the people in it. After the last press you see the code that runs here."
+        },
+        {
+          "kind": "removed",
+          "text": "With your own order number the page works. With 1041, the number before yours, you get Noor’s tea, name and address. The code looks up the number and never checks who’s asking. That mistake is so common that it has a name, broken access control, and it’s at the top of OWASP’s list of security risks for web apps[1]."
+        },
+        {
+          "kind": "removed",
+          "text": "That bothers me, because trying it out is how I judge a change, and with your own number all you see is that it works. In my own projects agents write the code, and I don’t read it. In two weeks, about 400 pull requests, which are proposed changes, were merged in my public projects[2]. Some were tiny or automatic, but I still couldn’t have read them all."
+        },
+        {
+          "kind": "removed",
+          "text": "So should I have?"
+        },
+        {
+          "kind": "removed",
+          "text": "Careful readers miss things too"
+        },
+        {
+          "kind": "removed",
+          "text": "On this page, reading would have helped: it’s three lines. But most changes are longer, and even people who are looking for mistakes miss a lot of them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they found. The app had seven that the researchers knew of. Nobody found more than five, the average was 2.33, and about 20% found none at all. Developers with more experience didn’t do measurably better[3]. The app was new to them, so you might do better in your own project."
+        },
+        {
+          "kind": "removed",
+          "text": "Cross-site scripting 1"
+        },
+        {
+          "kind": "removed",
+          "text": "22 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "Cross-site scripting 2"
+        },
+        {
+          "kind": "removed",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "SQL injection 1"
+        },
+        {
+          "kind": "removed",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "Cross-site scripting 3"
+        },
+        {
+          "kind": "removed",
+          "text": "9 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "Cross-site scripting 4"
+        },
+        {
+          "kind": "removed",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "SQL injection 2"
+        },
+        {
+          "kind": "removed",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "Request forgery"
+        },
+        {
+          "kind": "removed",
+          "text": "5 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "Each row is one of the seven holes, and each filled dot is a developer who found it. Cross-site scripting: an attacker’s script runs in a visitor’s browser. SQL injection: an attacker changes a database query. Request forgery: another site sends a request as if the visitor did it[3]."
+        },
+        {
+          "kind": "removed",
+          "text": "And they’d been told to look for security holes. In an ordinary review nobody tells you there’s something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest group, 29%, suggested ways to improve the code. Only 14% pointed out a defect, and 5 of the 570 were about security[4]. That doesn’t say what the reviewers missed, but finding bugs was a small part of what they wrote down."
+        },
+        {
+          "kind": "removed",
+          "text": "The people I learn from don’t agree"
+        },
+        {
+          "kind": "removed",
+          "text": "Robert C. Martin, who wrote the book Clean Code, has stopped: “My current strategy is to not read any of the code written by my agents”[5]. Simon Willison, who has written about coding agents for years, no longer reviews every line either, but he’s uneasy about it: “if I haven’t reviewed the code, is it really responsible for me to use this in production?”[6]."
+        },
+        {
+          "kind": "removed",
+          "text": "Dex Horthy builds tools for coding agents, and his own team stopped reading in July 2025. When something broke that the agent couldn’t fix, they had to search through code they hadn’t read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code, although he still hands small fixes straight to an agent[7]."
+        },
+        {
+          "kind": "removed",
+          "text": "I don’t want to be a review machine"
+        },
+        {
+          "kind": "removed",
+          "text": "I do care about the code. If you let it slide, every next change gets harder, for you and for your agents. Kent Beck said it more than twenty years ago: “Invest in the design of the system every day”[8]. But I don’t believe you get there by reading every line. There’s too much of it, and I don’t look forward to a day of checking what a machine wrote. Sometimes the person who sends it to you hasn’t read it either, and then you’re the one who has to work out what it does."
+        },
+        {
+          "kind": "removed",
+          "text": "So I split it up. Automatic checks look at the code: lint rules that refuse bad patterns, tests, and a limit on how big a change can be. What I look at is what the change does. In Dutch we have a word for making something easy to take in, voorkauwen, which means chewing it for someone first. That’s what I want from an agent: show me what your change does, so I don’t have to dig it out of the code."
+        },
+        {
+          "kind": "removed",
+          "text": "That’s why I made Doubletake, which films an app before and after a change. The agent writes down what I should be able to do, and a browser does it. If something has to keep working, I can turn it into a test that stays in the project[9]. So I watch it work once, and after that the test checks it."
+        },
+        {
+          "kind": "removed",
+          "text": "But on the order page, that clip would have shown somebody finding their own order, and the test would have checked the same thing again and again. You could add a test that tries to open somebody else’s order, for every page with personal details. That catches this mistake, but not the next kind that nobody has thought of."
+        },
+        {
+          "kind": "removed",
+          "text": "So which changes are risky?"
+        },
+        {
+          "kind": "removed",
+          "text": "You could read only the risky changes and trust the checks for the rest. Then you have to know which ones are risky, and I found three ways to decide that."
+        },
+        {
+          "kind": "removed",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[10], so when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "removed",
+          "text": "A list of places. Her colleague Rachel Laycock wants an experienced person to look at big changes to how the system is put together, changes to who can get at what, and changes that could break a lot at once[11]. You can write such a list down before there’s any code, and a program can check whether a change touches it. The team behind Claude Code at Anthropic does this: a model rates how risky a change is, but the files that set up the automatic checks always need a person, whatever the rating[12]."
+        },
+        {
+          "kind": "removed",
+          "text": "A risk score. Meta lets a model estimate how risky a change is. If the score is low, and the fixed rules and an AI reviewer have no objections either, the change can go in without a person. More than 331,000 changes went in through that system, and they had to be undone about a third as often as other changes[13]. But they were picked because they looked safe, so that doesn’t prove the system reviews better than a person."
+        },
+        {
+          "kind": "removed",
+          "text": "The questions only work if I realise that an order page shows people’s addresses, and don’t see it as a small page about tea. The list is safer, but only if I’d put personal details on it beforehand. And I don’t know what a score would have made of this page."
+        },
+        {
+          "kind": "removed",
+          "text": "In my own projects, none of it"
+        },
+        {
+          "kind": "removed",
+          "text": "I don’t read any of the code there. I put the work into the checks around the code, and into the way an agent shows me proof. For me that’s enough, because I don’t have any customers."
+        },
+        {
+          "kind": "removed",
+          "text": "If I did have customers, I wouldn’t stop reading yet. Then I’d have to know which changes are the risky ones, and I don’t have a good answer to that. How do you decide which code you read?"
+        },
+        {
+          "kind": "added",
+          "text": "Three developers, three answers"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t want to be a review machine"
+        },
+        {
+          "kind": "added",
+          "text": "So which changes are risky?"
+        },
+        {
+          "kind": "added",
+          "text": "What I do now"
+        },
+        {
+          "kind": "added",
+          "text": "Sources"
+        },
+        {
+          "kind": "added",
+          "text": "You run a web shop that sells tea. You asked an AI agent for a page where customers can look up an order, and it wrote one. You’ve placed an order yourself to try it out. Can the page go live?"
+        },
+        {
+          "kind": "added",
+          "text": "teashop.example/orders/1042"
+        },
+        {
+          "kind": "added",
+          "text": "#1035"
+        },
+        {
+          "kind": "added",
+          "text": "#1036"
+        },
+        {
+          "kind": "added",
+          "text": "#1037"
+        },
+        {
+          "kind": "added",
+          "text": "#1038"
+        },
+        {
+          "kind": "added",
+          "text": "#1039"
+        },
+        {
+          "kind": "added",
+          "text": "#1040"
+        },
+        {
+          "kind": "added",
+          "text": "#1041"
+        },
+        {
+          "kind": "added",
+          "text": "#1042"
+        },
+        {
+          "kind": "added",
+          "text": "Your order is #1042. Open it."
+        },
+        {
+          "kind": "added",
+          "text": "Read the code first"
+        },
+        {
+          "kind": "added",
+          "text": "Put it live"
+        },
+        {
+          "kind": "added",
+          "text": "I made up this shop and the people in it. The code behind the button is the code that runs."
+        },
+        {
+          "kind": "added",
+          "text": "With your own number the page works. With the number before it, you get somebody else’s name and address, and the same goes for every other parcel. The code finds the order and never checks who’s asking. That’s a form of broken access control, and it’s number one on OWASP’s list of security risks for web apps[1]."
+        },
+        {
+          "kind": "added",
+          "text": "That bothers me. I judge a change by trying it out. I’d have tried my own number, and everything would have looked fine. In my own projects agents write the code, and I don’t read it. In two weeks, about 400 pull requests were merged in my public projects, small automatic ones included[2]. I couldn’t have read them all."
+        },
+        {
+          "kind": "added",
+          "text": "I get away with that because I don’t have any customers. But what if I did?"
+        },
+        {
+          "kind": "added",
+          "text": "Careful readers miss things too"
+        },
+        {
+          "kind": "added",
+          "text": "On the order page you had a good chance of spotting the missing check by reading, because the code is one short function. Most changes are longer, and people miss things even when they’re looking for them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they could find. There were seven. Six of the developers found none of them, and nobody found more than five[3]."
+        },
+        {
+          "kind": "added",
+          "text": "6"
+        },
+        {
+          "kind": "added",
+          "text": "0"
+        },
+        {
+          "kind": "added",
+          "text": "5"
+        },
+        {
+          "kind": "added",
+          "text": "1"
+        },
+        {
+          "kind": "added",
+          "text": "4"
+        },
+        {
+          "kind": "added",
+          "text": "2"
+        },
+        {
+          "kind": "added",
+          "text": "5"
+        },
+        {
+          "kind": "added",
+          "text": "3"
+        },
+        {
+          "kind": "added",
+          "text": "8"
+        },
+        {
+          "kind": "added",
+          "text": "4"
+        },
+        {
+          "kind": "added",
+          "text": "2"
+        },
+        {
+          "kind": "added",
+          "text": "5"
+        },
+        {
+          "kind": "added",
+          "text": "6"
+        },
+        {
+          "kind": "added",
+          "text": "7"
+        },
+        {
+          "kind": "added",
+          "text": "Nobody found"
+        },
+        {
+          "kind": "added",
+          "text": "six or seven"
+        },
+        {
+          "kind": "added",
+          "text": "security holes found, out of 7"
+        },
+        {
+          "kind": "added",
+          "text": "The 30 developers, by how many of the seven holes they found[3]."
+        },
+        {
+          "kind": "added",
+          "text": "More experience made no measurable difference in this small group. The developers had never seen the app before, so in your own project you might do better[3]. But they’d also been told to look for security holes, and in an everyday review nobody asks you to."
+        },
+        {
+          "kind": "added",
+          "text": "Most comments in an everyday review aren’t about mistakes. Another study from 2013 sorted 570 of them at Microsoft, and only 14% pointed out a defect[4]. The study doesn’t say how many mistakes the reviewers missed."
+        },
+        {
+          "kind": "added",
+          "text": "29%"
+        },
+        {
+          "kind": "added",
+          "text": "ways to improve the code"
+        },
+        {
+          "kind": "added",
+          "text": "14%"
+        },
+        {
+          "kind": "added",
+          "text": "a defect, 5 of them about security"
+        },
+        {
+          "kind": "added",
+          "text": "57%"
+        },
+        {
+          "kind": "added",
+          "text": "everything else, such as questions"
+        },
+        {
+          "kind": "added",
+          "text": "Each dot is one of the 570 comments. The five red ones are about security[4]."
+        },
+        {
+          "kind": "added",
+          "text": "Three developers, three answers"
+        },
+        {
+          "kind": "added",
+          "text": "Robert C. Martin, who wrote the book Clean Code, has stopped: “My current strategy is to not read any of the code written by my agents”[5]. Simon Willison, who writes about coding agents, doesn’t review every line any more either, but he’s uneasy about it: “if I haven’t reviewed the code, is it really responsible for me to use this in production?”[6]."
+        },
+        {
+          "kind": "added",
+          "text": "Dex Horthy builds tools for coding agents, and his team stopped reading their code in July 2025. When something broke that the agent couldn’t fix, they had to search through code they hadn’t read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code[7]."
+        },
+        {
+          "kind": "added",
+          "text": "I don’t want to be a review machine"
+        },
+        {
+          "kind": "added",
+          "text": "I do care about the code. If you let it get messy, each change gets harder than the last, for you and for your agents. Kent Beck said it more than twenty years ago: “Invest in the design of the system every day”[8]. I agree, but I don’t believe you get there by reading every line. There’s too much of it, and sometimes the person who sends it to you hasn’t read it either. Then you’re the first person to work out what it does."
+        },
+        {
+          "kind": "added",
+          "text": "So I split the work in two. Machines check the code: lint rules that refuse patterns I don’t want, tests, a limit on how big a change can be, and a second AI that reviews the code. I check what the change does. The agent has to show me that, so I don’t have to dig it out of the code. In Dutch we call that voorkauwen: chewing somebody’s food for them."
+        },
+        {
+          "kind": "added",
+          "text": "That’s why I made Doubletake, a tool that films an app before and after a change. For the order page, the agent would write down two steps: look up order 1042, and see your tea. A browser follows those steps in the old and the new version, and I watch both clips next to each other. With a new page like this one, the old clip only shows an error. I can also keep the steps as a test, so the page keeps working after the next change[9]."
+        },
+        {
+          "kind": "added",
+          "text": "And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else’s order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the lookup rules it out. Neither helps with the next kind, which nobody has thought of yet."
+        },
+        {
+          "kind": "added",
+          "text": "So which changes are risky?"
+        },
+        {
+          "kind": "added",
+          "text": "With customers, you could read only the risky changes and leave the rest to the checks. Then you have to know which ones are risky, and I found three ways to decide that."
+        },
+        {
+          "kind": "added",
+          "text": "Ask three questions. How likely is a mistake, how bad would it be, and how likely are you to notice it? Birgitta Böckeler of Thoughtworks asks these, and she still cares about the code “especially in cases with high impact and low detectability”[10]. The order page is one of those cases: it leaks people’s addresses, and everything looks fine to you."
+        },
+        {
+          "kind": "added",
+          "text": "Keep a list of places. Her colleague Rachel Laycock wants an experienced person to look at big changes to the architecture, changes to who has access to what, and changes that could break a lot at once[11]. You can write such a list before there’s any code. If the places are files or folders, a program can check whether a change touches them. Whether a change could break a lot at once is harder to check."
+        },
+        {
+          "kind": "added",
+          "text": "Laycock would want somebody to read the order page, because it decides who gets to see an order. But a program that looks for permission code won’t flag it. The page has no permission code, and that’s exactly what’s wrong with it. You can tell the program which data is personal, though, and have it flag every change that shows an address. So the list has to name the data you want to protect, and not only the code that protects it."
+        },
+        {
+          "kind": "added",
+          "text": "A person reads every change that touches:"
+        },
+        {
+          "kind": "added",
+          "text": "Architecture"
+        },
+        {
+          "kind": "added",
+          "text": "Login and permission code"
+        },
+        {
+          "kind": "added",
+          "text": "Code that a lot depends on"
+        },
+        {
+          "kind": "added",
+          "text": "Personal details on a page"
+        },
+        {
+          "kind": "added",
+          "text": "The order page went in unread, and it shows everybody’s address."
+        },
+        {
+          "kind": "added",
+          "text": "Read by a person"
+        },
+        {
+          "kind": "added",
+          "text": "Only checked by machines"
+        },
+        {
+          "kind": "added",
+          "text": "Bigger photos of the tea"
+        },
+        {
+          "kind": "added",
+          "text": "Split the shop into two services"
+        },
+        {
+          "kind": "added",
+          "text": "A page to look up your order"
+        },
+        {
+          "kind": "added",
+          "text": "Let the staff log in"
+        },
+        {
+          "kind": "added",
+          "text": "Fix a typo in the footer"
+        },
+        {
+          "kind": "added",
+          "text": "Swap the payment library"
+        },
+        {
+          "kind": "added",
+          "text": "Six made-up changes to the tea shop. The first three places come from Laycock’s list, and I added the fourth."
+        },
+        {
+          "kind": "added",
+          "text": "Let a model score it. At Meta, a model estimates how risky a change is. A change with a low score can go in without a person, if the fixed rules and an AI reviewer have no objections either. Those changes had to be undone about a third as often as other changes[12]. That sounds better than it is: only changes that looked safe went in, so you’d expect fewer of them to go wrong."
+        },
+        {
+          "kind": "added",
+          "text": "You can combine the last two. The team behind Claude Code at Anthropic lets a model rate each change, but the files that set up the automatic checks always need a person, whatever the rating[13]."
+        },
+        {
+          "kind": "added",
+          "text": "What I do now"
+        },
+        {
+          "kind": "added",
+          "text": "In my own projects I put the work into the checks around the code, and into the way an agent shows me what it did. Without customers, that’s enough for me."
+        },
+        {
+          "kind": "added",
+          "text": "With customers, I wouldn’t stop reading yet. I’d first have to know which changes are the risky ones, and the order page shows how easily I’d get that wrong. How do you decide which code you read?"
+        },
+        {
+          "kind": "added",
+          "text": "Questions, or something I got wrong? Tell me on LinkedIn."
+        },
+        {
+          "kind": "added",
+          "text": "Read another one"
+        },
+        {
+          "kind": "added",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "added",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        },
+        {
+          "kind": "added",
+          "text": "Rust didn’t make it faster by itself"
+        },
+        {
+          "kind": "added",
+          "text": "An AI agent ported Olaf, a program that recognises music, from C to Rust, and it was no faster. What came after that made it faster than C, and let it pick one tune out of 12 hours of music."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The search gave 403 on the evening of 23 December. It counts every merged pull request, including small automatic ones."
+        },
+        {
+          "kind": "added",
+          "text": "The search found 403 pull requests on the evening of 23 December. It counts every merged pull request, including small automatic ones."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "One small PHP app and 30 developers hired online. The dots in the figure are the percentages in Table 1, turned back into people."
+        },
+        {
+          "kind": "added",
+          "text": "One small PHP app and 30 developers hired online. The number of developers in each column is read off the bars in the paper’s Figure 1. They add up to 30 people and an average of 2.33, as in the text."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Addy Osmani, Morgan Westlee Lunt and Qing Wang (Anthropic), How the Claude Code team does code review. 15 October 2026."
+        },
+        {
+          "kind": "removed",
+          "text": "Anthropic describes its own process, and it sells a code review product."
+        },
+        {
+          "kind": "removed",
+          "text": "13"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "13"
+        },
+        {
+          "kind": "added",
+          "text": "Addy Osmani, Morgan Westlee Lunt and Qing Wang (Anthropic), How the Claude Code team does code review. 15 October 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Anthropic describes its own process, and it sells a code review product."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-9-before.png",
+      "after": "page-9-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-10-spot-1-before.png",
+          "after": "page-10-spot-1-after.png"
+        },
+        {
+          "before": "page-10-spot-2-before.png",
+          "after": "page-10-spot-2-after.png"
+        },
+        {
+          "before": "page-10-spot-3-before.png",
+          "after": "page-10-spot-3-after.png"
+        },
+        {
+          "before": "page-10-spot-4-before.png",
+          "after": "page-10-spot-4-after.png"
+        },
+        {
+          "before": "page-10-spot-5-before.png",
+          "after": "page-10-spot-5-after.png"
+        },
+        {
+          "before": "page-10-spot-6-before.png",
+          "after": "page-10-spot-6-after.png"
+        },
+        {
+          "before": "page-10-spot-7-before.png",
+          "after": "page-10-spot-7-after.png"
+        },
+        {
+          "before": "page-10-spot-8-before.png",
+          "after": "page-10-spot-8-after.png"
+        },
+        {
+          "before": "page-10-spot-9-before.png",
+          "after": "page-10-spot-9-after.png"
+        },
+        {
+          "before": "page-10-spot-10-before.png",
+          "after": "page-10-spot-10-after.png"
+        },
+        {
+          "before": "page-10-spot-11-before.png",
+          "after": "page-10-spot-11-after.png"
+        },
+        {
+          "before": "page-10-spot-12-before.png",
+          "after": "page-10-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 10,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "You ordered tea from a web shop. An AI agent, which writes code after you tell it what you want, has built a page where you can look up your order. Can it go live?"
+        },
+        {
+          "kind": "removed",
+          "text": "Order number"
+        },
+        {
+          "kind": "removed",
+          "text": "Find my order"
+        },
+        {
+          "kind": "removed",
+          "text": "Your order number is filled in already."
+        },
+        {
+          "kind": "removed",
+          "text": "I made up this shop and the people in it. After the last press you see the code that runs here."
+        },
+        {
+          "kind": "removed",
+          "text": "With your own order number the page works. With 1041, the number before yours, you get Noor’s tea, name and address. The code looks up the number and never checks who’s asking. That mistake is so common that it has a name, broken access control, and it’s at the top of OWASP’s list of security risks for web apps[1]."
+        },
+        {
+          "kind": "removed",
+          "text": "That bothers me, because trying it out is how I judge a change, and with your own number all you see is that it works. In my own projects agents write the code, and I don’t read it. In two weeks, about 400 pull requests, which are proposed changes, were merged in my public projects[2]. Some were tiny or automatic, but I still couldn’t have read them all."
+        },
+        {
+          "kind": "removed",
+          "text": "So should I have?"
+        },
+        {
+          "kind": "added",
+          "text": "You run a web shop that sells tea. You asked an AI agent for a page where customers can look up an order, and it wrote one. You’ve placed an order yourself to try it out. Can the page go live?"
+        },
+        {
+          "kind": "added",
+          "text": "teashop.example/orders/1042"
+        },
+        {
+          "kind": "added",
+          "text": "#1035"
+        },
+        {
+          "kind": "added",
+          "text": "#1036"
+        },
+        {
+          "kind": "added",
+          "text": "#1037"
+        },
+        {
+          "kind": "added",
+          "text": "#1038"
+        },
+        {
+          "kind": "added",
+          "text": "#1039"
+        },
+        {
+          "kind": "added",
+          "text": "#1040"
+        },
+        {
+          "kind": "added",
+          "text": "#1041"
+        },
+        {
+          "kind": "added",
+          "text": "#1042"
+        },
+        {
+          "kind": "added",
+          "text": "Your order is #1042. Open it."
+        },
+        {
+          "kind": "added",
+          "text": "Read the code first"
+        },
+        {
+          "kind": "added",
+          "text": "Put it live"
+        },
+        {
+          "kind": "added",
+          "text": "I made up this shop and the people in it. The code behind the button is the code that runs."
+        },
+        {
+          "kind": "added",
+          "text": "With your own number the page works. With the number before it, you get somebody else’s name and address, and the same goes for every other parcel. The code finds the order and never checks who’s asking. That’s a form of broken access control, and it’s number one on OWASP’s list of security risks for web apps[1]."
+        },
+        {
+          "kind": "added",
+          "text": "That bothers me. I judge a change by trying it out. I’d have tried my own number, and everything would have looked fine. In my own projects agents write the code, and I don’t read it. In two weeks, about 400 pull requests were merged in my public projects, small automatic ones included[2]. I couldn’t have read them all."
+        },
+        {
+          "kind": "added",
+          "text": "I get away with that because I don’t have any customers. But what if I did?"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "On this page, reading would have helped: it’s three lines. But most changes are longer, and even people who are looking for mistakes miss a lot of them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they found. The app had seven that the researchers knew of. Nobody found more than five, the average was 2.33, and about 20% found none at all. Developers with more experience didn’t do measurably better[3]. The app was new to them, so you might do better in your own project."
+        },
+        {
+          "kind": "removed",
+          "text": "Cross-site scripting 1"
+        },
+        {
+          "kind": "removed",
+          "text": "22 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "Cross-site scripting 2"
+        },
+        {
+          "kind": "removed",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "SQL injection 1"
+        },
+        {
+          "kind": "removed",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "Cross-site scripting 3"
+        },
+        {
+          "kind": "removed",
+          "text": "9 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "Cross-site scripting 4"
+        },
+        {
+          "kind": "removed",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "SQL injection 2"
+        },
+        {
+          "kind": "removed",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "Request forgery"
+        },
+        {
+          "kind": "removed",
+          "text": "5 of 30"
+        },
+        {
+          "kind": "removed",
+          "text": "Each row is one of the seven holes, and each filled dot is a developer who found it. Cross-site scripting: an attacker’s script runs in a visitor’s browser. SQL injection: an attacker changes a database query. Request forgery: another site sends a request as if the visitor did it[3]."
+        },
+        {
+          "kind": "removed",
+          "text": "And they’d been told to look for security holes. In an ordinary review nobody tells you there’s something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest group, 29%, suggested ways to improve the code. Only 14% pointed out a defect, and 5 of the 570 were about security[4]. That doesn’t say what the reviewers missed, but finding bugs was a small part of what they wrote down."
+        },
+        {
+          "kind": "removed",
+          "text": "The people I learn from don’t agree"
+        },
+        {
+          "kind": "removed",
+          "text": "Robert C. Martin, who wrote the book Clean Code, has stopped: “My current strategy is to not read any of the code written by my agents”[5]. Simon Willison, who has written about coding agents for years, no longer reviews every line either, but he’s uneasy about it: “if I haven’t reviewed the code, is it really responsible for me to use this in production?”[6]."
+        },
+        {
+          "kind": "removed",
+          "text": "Dex Horthy builds tools for coding agents, and his own team stopped reading in July 2025. When something broke that the agent couldn’t fix, they had to search through code they hadn’t read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code, although he still hands small fixes straight to an agent[7]."
+        },
+        {
+          "kind": "added",
+          "text": "On the order page you had a good chance of spotting the missing check by reading, because the code is one short function. Most changes are longer, and people miss things even when they’re looking for them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they could find. There were seven. Six of the developers found none of them, and nobody found more than five[3]."
+        },
+        {
+          "kind": "added",
+          "text": "6"
+        },
+        {
+          "kind": "added",
+          "text": "0"
+        },
+        {
+          "kind": "added",
+          "text": "5"
+        },
+        {
+          "kind": "added",
+          "text": "1"
+        },
+        {
+          "kind": "added",
+          "text": "4"
+        },
+        {
+          "kind": "added",
+          "text": "2"
+        },
+        {
+          "kind": "added",
+          "text": "5"
+        },
+        {
+          "kind": "added",
+          "text": "3"
+        },
+        {
+          "kind": "added",
+          "text": "8"
+        },
+        {
+          "kind": "added",
+          "text": "4"
+        },
+        {
+          "kind": "added",
+          "text": "2"
+        },
+        {
+          "kind": "added",
+          "text": "5"
+        },
+        {
+          "kind": "added",
+          "text": "6"
+        },
+        {
+          "kind": "added",
+          "text": "7"
+        },
+        {
+          "kind": "added",
+          "text": "Nobody found"
+        },
+        {
+          "kind": "added",
+          "text": "six or seven"
+        },
+        {
+          "kind": "added",
+          "text": "security holes found, out of 7"
+        },
+        {
+          "kind": "added",
+          "text": "The 30 developers, by how many of the seven holes they found[3]."
+        },
+        {
+          "kind": "added",
+          "text": "More experience made no measurable difference in this small group. The developers had never seen the app before, so in your own project you might do better[3]. But they’d also been told to look for security holes, and in an everyday review nobody asks you to."
+        },
+        {
+          "kind": "added",
+          "text": "Most comments in an everyday review aren’t about mistakes. Another study from 2013 sorted 570 of them at Microsoft, and only 14% pointed out a defect[4]. The study doesn’t say how many mistakes the reviewers missed."
+        },
+        {
+          "kind": "added",
+          "text": "29%"
+        },
+        {
+          "kind": "added",
+          "text": "ways to improve the code"
+        },
+        {
+          "kind": "added",
+          "text": "14%"
+        },
+        {
+          "kind": "added",
+          "text": "a defect, 5 of them about security"
+        },
+        {
+          "kind": "added",
+          "text": "57%"
+        },
+        {
+          "kind": "added",
+          "text": "everything else, such as questions"
+        },
+        {
+          "kind": "added",
+          "text": "Each dot is one of the 570 comments. The five red ones are about security[4]."
+        },
+        {
+          "kind": "added",
+          "text": "Three developers, three answers"
+        },
+        {
+          "kind": "added",
+          "text": "Robert C. Martin, who wrote the book Clean Code, has stopped: “My current strategy is to not read any of the code written by my agents”[5]. Simon Willison, who writes about coding agents, doesn’t review every line any more either, but he’s uneasy about it: “if I haven’t reviewed the code, is it really responsible for me to use this in production?”[6]."
+        },
+        {
+          "kind": "added",
+          "text": "Dex Horthy builds tools for coding agents, and his team stopped reading their code in July 2025. When something broke that the agent couldn’t fix, they had to search through code they hadn’t read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code[7]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "I do care about the code. If you let it slide, every next change gets harder, for you and for your agents. Kent Beck said it more than twenty years ago: “Invest in the design of the system every day”[8]. But I don’t believe you get there by reading every line. There’s too much of it, and I don’t look forward to a day of checking what a machine wrote. Sometimes the person who sends it to you hasn’t read it either, and then you’re the one who has to work out what it does."
+        },
+        {
+          "kind": "removed",
+          "text": "So I split it up. Automatic checks look at the code: lint rules that refuse bad patterns, tests, and a limit on how big a change can be. What I look at is what the change does. In Dutch we have a word for making something easy to take in, voorkauwen, which means chewing it for someone first. That’s what I want from an agent: show me what your change does, so I don’t have to dig it out of the code."
+        },
+        {
+          "kind": "removed",
+          "text": "That’s why I made Doubletake, which films an app before and after a change. The agent writes down what I should be able to do, and a browser does it. If something has to keep working, I can turn it into a test that stays in the project[9]. So I watch it work once, and after that the test checks it."
+        },
+        {
+          "kind": "removed",
+          "text": "But on the order page, that clip would have shown somebody finding their own order, and the test would have checked the same thing again and again. You could add a test that tries to open somebody else’s order, for every page with personal details. That catches this mistake, but not the next kind that nobody has thought of."
+        },
+        {
+          "kind": "added",
+          "text": "I do care about the code. If you let it get messy, each change gets harder than the last, for you and for your agents. Kent Beck said it more than twenty years ago: “Invest in the design of the system every day”[8]. I agree, but I don’t believe you get there by reading every line. There’s too much of it, and sometimes the person who sends it to you hasn’t read it either. Then you’re the first person to work out what it does."
+        },
+        {
+          "kind": "added",
+          "text": "So I split the work in two. Machines check the code: lint rules that refuse patterns I don’t want, tests, a limit on how big a change can be, and a second AI that reviews the code. I check what the change does. The agent has to show me that, so I don’t have to dig it out of the code. In Dutch we call that voorkauwen: chewing somebody’s food for them."
+        },
+        {
+          "kind": "added",
+          "text": "That’s why I made Doubletake, a tool that films an app before and after a change. For the order page, the agent would write down two steps: look up order 1042, and see your tea. A browser follows those steps in the old and the new version, and I watch both clips next to each other. With a new page like this one, the old clip only shows an error. I can also keep the steps as a test, so the page keeps working after the next change[9]."
+        },
+        {
+          "kind": "added",
+          "text": "And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else’s order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the lookup rules it out. Neither helps with the next kind, which nobody has thought of yet."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "You could read only the risky changes and trust the checks for the rest. Then you have to know which ones are risky, and I found three ways to decide that."
+        },
+        {
+          "kind": "removed",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[10], so when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "removed",
+          "text": "A list of places. Her colleague Rachel Laycock wants an experienced person to look at big changes to how the system is put together, changes to who can get at what, and changes that could break a lot at once[11]. You can write such a list down before there’s any code, and a program can check whether a change touches it. The team behind Claude Code at Anthropic does this: a model rates how risky a change is, but the files that set up the automatic checks always need a person, whatever the rating[12]."
+        },
+        {
+          "kind": "removed",
+          "text": "A risk score. Meta lets a model estimate how risky a change is. If the score is low, and the fixed rules and an AI reviewer have no objections either, the change can go in without a person. More than 331,000 changes went in through that system, and they had to be undone about a third as often as other changes[13]. But they were picked because they looked safe, so that doesn’t prove the system reviews better than a person."
+        },
+        {
+          "kind": "removed",
+          "text": "The questions only work if I realise that an order page shows people’s addresses, and don’t see it as a small page about tea. The list is safer, but only if I’d put personal details on it beforehand. And I don’t know what a score would have made of this page."
+        },
+        {
+          "kind": "removed",
+          "text": "In my own projects, none of it"
+        },
+        {
+          "kind": "removed",
+          "text": "I don’t read any of the code there. I put the work into the checks around the code, and into the way an agent shows me proof. For me that’s enough, because I don’t have any customers."
+        },
+        {
+          "kind": "removed",
+          "text": "If I did have customers, I wouldn’t stop reading yet. Then I’d have to know which changes are the risky ones, and I don’t have a good answer to that. How do you decide which code you read?"
+        },
+        {
+          "kind": "added",
+          "text": "With customers, you could read only the risky changes and leave the rest to the checks. Then you have to know which ones are risky, and I found three ways to decide that."
+        },
+        {
+          "kind": "added",
+          "text": "Ask three questions. How likely is a mistake, how bad would it be, and how likely are you to notice it? Birgitta Böckeler of Thoughtworks asks these, and she still cares about the code “especially in cases with high impact and low detectability”[10]. The order page is one of those cases: it leaks people’s addresses, and everything looks fine to you."
+        },
+        {
+          "kind": "added",
+          "text": "Keep a list of places. Her colleague Rachel Laycock wants an experienced person to look at big changes to the architecture, changes to who has access to what, and changes that could break a lot at once[11]. You can write such a list before there’s any code. If the places are files or folders, a program can check whether a change touches them. Whether a change could break a lot at once is harder to check."
+        },
+        {
+          "kind": "added",
+          "text": "Laycock would want somebody to read the order page, because it decides who gets to see an order. But a program that looks for permission code won’t flag it. The page has no permission code, and that’s exactly what’s wrong with it. You can tell the program which data is personal, though, and have it flag every change that shows an address. So the list has to name the data you want to protect, and not only the code that protects it."
+        },
+        {
+          "kind": "added",
+          "text": "A person reads every change that touches:"
+        },
+        {
+          "kind": "added",
+          "text": "Architecture"
+        },
+        {
+          "kind": "added",
+          "text": "Login and permission code"
+        },
+        {
+          "kind": "added",
+          "text": "Code that a lot depends on"
+        },
+        {
+          "kind": "added",
+          "text": "Personal details on a page"
+        },
+        {
+          "kind": "added",
+          "text": "The order page went in unread, and it shows everybody’s address."
+        },
+        {
+          "kind": "added",
+          "text": "Read by a person"
+        },
+        {
+          "kind": "added",
+          "text": "Only checked by machines"
+        },
+        {
+          "kind": "added",
+          "text": "Bigger photos of the tea"
+        },
+        {
+          "kind": "added",
+          "text": "Split the shop into two services"
+        },
+        {
+          "kind": "added",
+          "text": "A page to look up your order"
+        },
+        {
+          "kind": "added",
+          "text": "Let the staff log in"
+        },
+        {
+          "kind": "added",
+          "text": "Fix a typo in the footer"
+        },
+        {
+          "kind": "added",
+          "text": "Swap the payment library"
+        },
+        {
+          "kind": "added",
+          "text": "Six made-up changes to the tea shop. The first three places come from Laycock’s list, and I added the fourth."
+        },
+        {
+          "kind": "added",
+          "text": "Let a model score it. At Meta, a model estimates how risky a change is. A change with a low score can go in without a person, if the fixed rules and an AI reviewer have no objections either. Those changes had to be undone about a third as often as other changes[12]. That sounds better than it is: only changes that looked safe went in, so you’d expect fewer of them to go wrong."
+        },
+        {
+          "kind": "added",
+          "text": "You can combine the last two. The team behind Claude Code at Anthropic lets a model rate each change, but the files that set up the automatic checks always need a person, whatever the rating[13]."
+        },
+        {
+          "kind": "added",
+          "text": "What I do now"
+        },
+        {
+          "kind": "added",
+          "text": "In my own projects I put the work into the checks around the code, and into the way an agent shows me what it did. Without customers, that’s enough for me."
+        },
+        {
+          "kind": "added",
+          "text": "With customers, I wouldn’t stop reading yet. I’d first have to know which changes are the risky ones, and the order page shows how easily I’d get that wrong. How do you decide which code you read?"
+        },
+        {
+          "kind": "added",
+          "text": "Questions, or something I got wrong? Tell me on LinkedIn."
+        },
+        {
+          "kind": "added",
+          "text": "Read another one"
+        },
+        {
+          "kind": "added",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "added",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        },
+        {
+          "kind": "added",
+          "text": "Rust didn’t make it faster by itself"
+        },
+        {
+          "kind": "added",
+          "text": "An AI agent ported Olaf, a program that recognises music, from C to Rust, and it was no faster. What came after that made it faster than C, and let it pick one tune out of 12 hours of music."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The search gave 403 on the evening of 23 December. It counts every merged pull request, including small automatic ones."
+        },
+        {
+          "kind": "added",
+          "text": "The search found 403 pull requests on the evening of 23 December. It counts every merged pull request, including small automatic ones."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "One small PHP app and 30 developers hired online. The dots in the figure are the percentages in Table 1, turned back into people."
+        },
+        {
+          "kind": "added",
+          "text": "One small PHP app and 30 developers hired online. The number of developers in each column is read off the bars in the paper’s Figure 1. They add up to 30 people and an average of 2.33, as in the text."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Addy Osmani, Morgan Westlee Lunt and Qing Wang (Anthropic), How the Claude Code team does code review. 15 October 2026."
+        },
+        {
+          "kind": "removed",
+          "text": "Anthropic describes its own process, and it sells a code review product."
+        },
+        {
+          "kind": "removed",
+          "text": "13"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "13"
+        },
+        {
+          "kind": "added",
+          "text": "Addy Osmani, Morgan Westlee Lunt and Qing Wang (Anthropic), How the Claude Code team does code review. 15 October 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Anthropic describes its own process, and it sells a code review product."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-10-before.png",
+      "after": "page-10-after.png"
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/series/agentic/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/series/agentic/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
