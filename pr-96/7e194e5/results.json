@@ -1,0 +1,809 @@
+{
+  "version": 3,
+  "sha": "7e194e5a9ee227c640a768ce0b9e059f277f139a",
+  "baseSha": "0a5b7a837817bad0d8f1953a1a1612c20c9360b0",
+  "preview": "https://pr-96.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The section on review has its new heading",
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"Careful readers miss things too\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Expected to see \"Careful readers miss things too\", but it isn't on the page."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        },
+        {
+          "before": "page-1-spot-5-before.png",
+          "after": "page-1-spot-5-after.png"
+        },
+        {
+          "before": "page-1-spot-6-before.png",
+          "after": "page-1-spot-6-after.png"
+        },
+        {
+          "before": "page-1-spot-7-before.png",
+          "after": "page-1-spot-7-after.png"
+        },
+        {
+          "before": "page-1-spot-8-before.png",
+          "after": "page-1-spot-8-after.png"
+        },
+        {
+          "before": "page-1-spot-9-before.png",
+          "after": "page-1-spot-9-after.png"
+        },
+        {
+          "before": "page-1-spot-10-before.png",
+          "after": "page-1-spot-10-after.png"
+        },
+        {
+          "before": "page-1-spot-11-before.png",
+          "after": "page-1-spot-11-after.png"
+        },
+        {
+          "before": "page-1-spot-12-before.png",
+          "after": "page-1-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 6,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "14 sources"
+        },
+        {
+          "kind": "removed",
+          "text": "Reading isn’t a guarantee either"
+        },
+        {
+          "kind": "added",
+          "text": "13 sources"
+        },
+        {
+          "kind": "added",
+          "text": "Careful readers miss things too"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Reading isn’t a guarantee either"
+        },
+        {
+          "kind": "added",
+          "text": "Careful readers miss things too"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Pieter Vandenheede, whose LinkedIn post got me thinking about this, says that “a human read it” was “never the guarantee we now make it out to be”[5]."
+        },
+        {
+          "kind": "removed",
+          "text": "The people I learn from don’t agree"
+        },
+        {
+          "kind": "removed",
+          "text": "Robert C. Martin, who wrote the book Clean Code, has stopped: “My current strategy is to not read any of the code written by my agents”[6]. Simon Willison, who has written about coding agents for years, no longer reviews every line either, but he’s uneasy about it: “if I haven’t reviewed the code, is it really responsible for me to use this in production?”[7]."
+        },
+        {
+          "kind": "removed",
+          "text": "Dex Horthy builds tools for coding agents, and his own team stopped reading in July 2025. When something broke that the agent couldn’t fix, they had to search through code they hadn’t read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code, although he still hands small fixes straight to an agent[8]."
+        },
+        {
+          "kind": "removed",
+          "text": "I don’t want to be a review machine"
+        },
+        {
+          "kind": "removed",
+          "text": "I do care about the code. If you let it slide, every next change gets harder, for you and for your agents. Kent Beck said it more than twenty years ago: “Invest in the design of the system every day”[9]. But I don’t believe you get there by reading every line. There’s too much of it, and I don’t look forward to a day of checking what a machine wrote. Sometimes the person who sends it to you hasn’t read it either, and then you’re the one who has to work out what it does."
+        },
+        {
+          "kind": "added",
+          "text": "The people I learn from don’t agree"
+        },
+        {
+          "kind": "added",
+          "text": "Robert C. Martin, who wrote the book Clean Code, has stopped: “My current strategy is to not read any of the code written by my agents”[5]. Simon Willison, who has written about coding agents for years, no longer reviews every line either, but he’s uneasy about it: “if I haven’t reviewed the code, is it really responsible for me to use this in production?”[6]."
+        },
+        {
+          "kind": "added",
+          "text": "Dex Horthy builds tools for coding agents, and his own team stopped reading in July 2025. When something broke that the agent couldn’t fix, they had to search through code they hadn’t read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code, although he still hands small fixes straight to an agent[7]."
+        },
+        {
+          "kind": "added",
+          "text": "I don’t want to be a review machine"
+        },
+        {
+          "kind": "added",
+          "text": "I do care about the code. If you let it slide, every next change gets harder, for you and for your agents. Kent Beck said it more than twenty years ago: “Invest in the design of the system every day”[8]. But I don’t believe you get there by reading every line. There’s too much of it, and I don’t look forward to a day of checking what a machine wrote. Sometimes the person who sends it to you hasn’t read it either, and then you’re the one who has to work out what it does."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "That’s why I made Doubletake, which films an app before and after a change. The agent writes down what I should be able to do, and a browser does it. If something has to keep working, I can turn it into a test that stays in the project[10]. So I watch it work once, and after that the test checks it."
+        },
+        {
+          "kind": "added",
+          "text": "That’s why I made Doubletake, which films an app before and after a change. The agent writes down what I should be able to do, and a browser does it. If something has to keep working, I can turn it into a test that stays in the project[9]. So I watch it work once, and after that the test checks it."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[11], so when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "removed",
+          "text": "A list of places. Her colleague Rachel Laycock wants an experienced person to look at big changes to how the system is put together, changes to who can get at what, and changes that could break a lot at once[12]. You can write such a list down before there’s any code, and a program can check whether a change touches it. The team behind Claude Code at Anthropic does this: a model rates how risky a change is, but the files that set up the automatic checks always need a person, whatever the rating[13]."
+        },
+        {
+          "kind": "removed",
+          "text": "A risk score. Meta lets a model estimate how risky a change is. If the score is low, and the fixed rules and an AI reviewer have no objections either, the change can go in without a person. More than 331,000 changes went in through that system, and they had to be undone about a third as often as other changes[14]. But they were picked because they looked safe, so that doesn’t prove the system reviews better than a person."
+        },
+        {
+          "kind": "added",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[10], so when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "added",
+          "text": "A list of places. Her colleague Rachel Laycock wants an experienced person to look at big changes to how the system is put together, changes to who can get at what, and changes that could break a lot at once[11]. You can write such a list down before there’s any code, and a program can check whether a change touches it. The team behind Claude Code at Anthropic does this: a model rates how risky a change is, but the files that set up the automatic checks always need a person, whatever the rating[12]."
+        },
+        {
+          "kind": "added",
+          "text": "A risk score. Meta lets a model estimate how risky a change is. If the score is low, and the fixed rules and an AI reviewer have no objections either, the change can go in without a person. More than 331,000 changes went in through that system, and they had to be undone about a third as often as other changes[13]. But they were picked because they looked safe, so that doesn’t prove the system reviews better than a person."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Pieter Vandenheede, Post on LinkedIn about reviewing code written with AI. LinkedIn, 22 December 2026."
+        },
+        {
+          "kind": "removed",
+          "text": "6"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "7"
+        },
+        {
+          "kind": "added",
+          "text": "6"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "8"
+        },
+        {
+          "kind": "added",
+          "text": "7"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "9"
+        },
+        {
+          "kind": "added",
+          "text": "8"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "10"
+        },
+        {
+          "kind": "added",
+          "text": "9"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "11"
+        },
+        {
+          "kind": "added",
+          "text": "10"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "12"
+        },
+        {
+          "kind": "added",
+          "text": "11"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "13"
+        },
+        {
+          "kind": "added",
+          "text": "12"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "14"
+        },
+        {
+          "kind": "added",
+          "text": "13"
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        },
+        {
+          "before": "page-2-spot-7-before.png",
+          "after": "page-2-spot-7-after.png"
+        },
+        {
+          "before": "page-2-spot-8-before.png",
+          "after": "page-2-spot-8-after.png"
+        },
+        {
+          "before": "page-2-spot-9-before.png",
+          "after": "page-2-spot-9-after.png"
+        },
+        {
+          "before": "page-2-spot-10-before.png",
+          "after": "page-2-spot-10-after.png"
+        },
+        {
+          "before": "page-2-spot-11-before.png",
+          "after": "page-2-spot-11-after.png"
+        },
+        {
+          "before": "page-2-spot-12-before.png",
+          "after": "page-2-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 12,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "14 sources"
+        },
+        {
+          "kind": "added",
+          "text": "13 sources"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Reading isn’t a guarantee either"
+        },
+        {
+          "kind": "added",
+          "text": "Careful readers miss things too"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Pieter Vandenheede, whose LinkedIn post got me thinking about this, says that “a human read it” was “never the guarantee we now make it out to be”[5]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Robert C. Martin, who wrote the book Clean Code, has stopped: “My current strategy is to not read any of the code written by my agents”[6]. Simon Willison, who has written about coding agents for years, no longer reviews every line either, but he’s uneasy about it: “if I haven’t reviewed the code, is it really responsible for me to use this in production?”[7]."
+        },
+        {
+          "kind": "removed",
+          "text": "Dex Horthy builds tools for coding agents, and his own team stopped reading in July 2025. When something broke that the agent couldn’t fix, they had to search through code they hadn’t read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code, although he still hands small fixes straight to an agent[8]."
+        },
+        {
+          "kind": "added",
+          "text": "Robert C. Martin, who wrote the book Clean Code, has stopped: “My current strategy is to not read any of the code written by my agents”[5]. Simon Willison, who has written about coding agents for years, no longer reviews every line either, but he’s uneasy about it: “if I haven’t reviewed the code, is it really responsible for me to use this in production?”[6]."
+        },
+        {
+          "kind": "added",
+          "text": "Dex Horthy builds tools for coding agents, and his own team stopped reading in July 2025. When something broke that the agent couldn’t fix, they had to search through code they hadn’t read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code, although he still hands small fixes straight to an agent[7]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "I do care about the code. If you let it slide, every next change gets harder, for you and for your agents. Kent Beck said it more than twenty years ago: “Invest in the design of the system every day”[9]. But I don’t believe you get there by reading every line. There’s too much of it, and I don’t look forward to a day of checking what a machine wrote. Sometimes the person who sends it to you hasn’t read it either, and then you’re the one who has to work out what it does."
+        },
+        {
+          "kind": "added",
+          "text": "I do care about the code. If you let it slide, every next change gets harder, for you and for your agents. Kent Beck said it more than twenty years ago: “Invest in the design of the system every day”[8]. But I don’t believe you get there by reading every line. There’s too much of it, and I don’t look forward to a day of checking what a machine wrote. Sometimes the person who sends it to you hasn’t read it either, and then you’re the one who has to work out what it does."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "That’s why I made Doubletake, which films an app before and after a change. The agent writes down what I should be able to do, and a browser does it. If something has to keep working, I can turn it into a test that stays in the project[10]. So I watch it work once, and after that the test checks it."
+        },
+        {
+          "kind": "added",
+          "text": "That’s why I made Doubletake, which films an app before and after a change. The agent writes down what I should be able to do, and a browser does it. If something has to keep working, I can turn it into a test that stays in the project[9]. So I watch it work once, and after that the test checks it."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[11], so when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "removed",
+          "text": "A list of places. Her colleague Rachel Laycock wants an experienced person to look at big changes to how the system is put together, changes to who can get at what, and changes that could break a lot at once[12]. You can write such a list down before there’s any code, and a program can check whether a change touches it. The team behind Claude Code at Anthropic does this: a model rates how risky a change is, but the files that set up the automatic checks always need a person, whatever the rating[13]."
+        },
+        {
+          "kind": "removed",
+          "text": "A risk score. Meta lets a model estimate how risky a change is. If the score is low, and the fixed rules and an AI reviewer have no objections either, the change can go in without a person. More than 331,000 changes went in through that system, and they had to be undone about a third as often as other changes[14]. But they were picked because they looked safe, so that doesn’t prove the system reviews better than a person."
+        },
+        {
+          "kind": "added",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[10], so when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "added",
+          "text": "A list of places. Her colleague Rachel Laycock wants an experienced person to look at big changes to how the system is put together, changes to who can get at what, and changes that could break a lot at once[11]. You can write such a list down before there’s any code, and a program can check whether a change touches it. The team behind Claude Code at Anthropic does this: a model rates how risky a change is, but the files that set up the automatic checks always need a person, whatever the rating[12]."
+        },
+        {
+          "kind": "added",
+          "text": "A risk score. Meta lets a model estimate how risky a change is. If the score is low, and the fixed rules and an AI reviewer have no objections either, the change can go in without a person. More than 331,000 changes went in through that system, and they had to be undone about a third as often as other changes[13]. But they were picked because they looked safe, so that doesn’t prove the system reviews better than a person."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Pieter Vandenheede, Post on LinkedIn about reviewing code written with AI. LinkedIn, 22 December 2026."
+        },
+        {
+          "kind": "removed",
+          "text": "6"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "7"
+        },
+        {
+          "kind": "added",
+          "text": "6"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "8"
+        },
+        {
+          "kind": "added",
+          "text": "7"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "9"
+        },
+        {
+          "kind": "added",
+          "text": "8"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "10"
+        },
+        {
+          "kind": "added",
+          "text": "9"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "11"
+        },
+        {
+          "kind": "added",
+          "text": "10"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "12"
+        },
+        {
+          "kind": "added",
+          "text": "11"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "13"
+        },
+        {
+          "kind": "added",
+          "text": "12"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "14"
+        },
+        {
+          "kind": "added",
+          "text": "13"
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png"
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "dark": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
