@@ -17,7 +17,7 @@ import MarkdownIt from 'markdown-it'
 import { CITE, THEME, VIS, checkAll, parseVis, root, type Post, type SiteConfig } from './posts.ts'
 import { buildArticleVis } from './article-build.ts'
 import { rewriteDeckIndex } from './deck-page.ts'
-import { attr, cite, esc, lastChange, postDates, postLinks, readingRow, sourcesSection } from './sources-list.ts'
+import { attr, cite, esc, longDate, postLinks, readingRow, sourcesSection } from './sources-list.ts'
 import { DECK_INPUTS, publicSlides } from './deck-public.ts'
 import { afterPost, homeParts, postRow } from './home.ts'
 import { readingContent } from './reading.ts'
@@ -168,7 +168,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
     head,
     image: shareImage(post),
     content: `${post.draft ? '<p class="draft">Draft: not published yet.</p>\n' : ''}<section class="intro-panel">
-<p class="meta">${postDates(post)}${post.series ? ` · <a href="/series/${post.series}/">${esc(config.series[post.series].title)}</a>` : ''}</p>
+<p class="meta"><time datetime="${post.date}">${longDate(post.date)}</time>${post.series ? ` · <a href="/series/${post.series}/">${esc(config.series[post.series].title)}</a>` : ''}</p>
 <h1>${esc(post.title)}</h1>
 <p class="lead">${esc(post.summary)}</p>
 ${postLinks(post, order.length, aiBadge(post.ai))}
@@ -270,8 +270,8 @@ ${posts.filter((p) => p.series === k).map(postRow).join('\n')}
 }
 
 function feed() {
-  const updated = posts.map(lastChange).toSorted().at(-1) ?? new Date().toISOString().slice(0, 10)
-  const entries = posts.map((p) => `<entry><title>${esc(p.title)}</title><link href="${config.domain}/posts/${p.slug}/"/><id>${config.domain}/posts/${p.slug}/</id><updated>${lastChange(p)}T00:00:00Z</updated><summary>${esc(p.summary)}</summary></entry>`)
+  const updated = posts[0]?.date ?? new Date().toISOString().slice(0, 10)
+  const entries = posts.map((p) => `<entry><title>${esc(p.title)}</title><link href="${config.domain}/posts/${p.slug}/"/><id>${config.domain}/posts/${p.slug}/</id><updated>${p.date}T00:00:00Z</updated><summary>${esc(p.summary)}</summary></entry>`)
   writeFileSync(join(out, 'feed.xml'), `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><title>${esc(config.title)}</title><link href="${config.domain}/"/><link rel="self" href="${config.domain}/feed.xml"/><id>${config.domain}/</id><updated>${updated}T00:00:00Z</updated><author><name>${esc(config.author)}</name></author>
 ${entries.join('\n')}
