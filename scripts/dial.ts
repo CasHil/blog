@@ -1,4 +1,4 @@
-// Stryker disable all
+// Stryker disable all: tested in a browser, https://github.com/CasHil/blog/blob/main/lint/figure-check.ts
 ;(() => {
   const fig = document.currentScript?.previousElementSibling
   if (!(fig instanceof HTMLElement)) return
