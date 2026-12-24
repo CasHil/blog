@@ -7,7 +7,7 @@ ai: W
 figure: order
 draft: false
 tags: [review, risk, security]
-read: "d5db4aa6e6"
+read: "67f7133e05"
 ---
 
 You run a web shop that sells tea. You asked an AI agent for a page where customers can look up an order, and it wrote one. You've placed an order yourself to try it out. Can the page go live?
@@ -55,7 +55,7 @@ So I split the work in two. Machines check the code: lint rules that refuse patt
 That's why I made [Doubletake](/posts/doubletake/), a tool that films an app before and after a change. For the order page, the agent would write down two steps: look up order 1042, and see your tea. A browser follows those steps in the old and the new version, and I watch both clips next to each other. With a new page like this one, the old clip only shows an error. I can also keep the steps as a test, so the page keeps working after the next change [@doubletake-keep].
 
 <!-- own -->
-And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else's order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the lookup rules it out. Neither helps with the next kind, which nobody has thought of yet.
+And I would have missed the mistake. The clip shows a customer finding their own tea, and the test passes every time. The AI reviewer does read the code, so it could catch this one, but it can miss things too. You could add a test that tries to open somebody else's order, or only ever look up an order together with the customer it belongs to. The test finds this mistake, and the lookup rules it out. Neither helps with the next mistake, the one nobody has thought of yet.
 
 ## So which changes are risky?
 
@@ -66,7 +66,7 @@ With customers, you could read only the risky changes and leave the rest to the 
 **Keep a list of places.** Her colleague Rachel Laycock wants an experienced person to look at big changes to the architecture, changes to who has access to what, and changes that could break a lot at once [@laycock]. You can write such a list before there's any code. If the places are files or folders, a program can check whether a change touches them. Whether a change could break a lot at once is harder to check.
 
 <!-- own -->
-Laycock would want somebody to read the order page, because it decides who gets to see an order. But a program that looks for permission code won't flag it. The page has no permission code, and that's exactly what's wrong with it. You can tell the program which data is personal, though, and have it flag every change that shows an address. So the list has to name the data you want to protect, and not only the code that protects it.
+Laycock would want somebody to read the order page, because it should decide who gets to see an order. But a program that looks for permission code won't flag it. The page has no permission code, and that's exactly what's wrong with it. You can tell the program which data is personal, though, and have it flag every change that shows an address. So the list has to name the data you want to protect, and not only the code that protects it.
 
 ::: vis RiskList 0
 caption: Six made-up changes to the tea shop. The first three places come from Laycock's list, and I added the fourth.
@@ -82,4 +82,4 @@ You can combine the last two. The team behind Claude Code at Anthropic lets a mo
 In my own projects I put the work into the checks around the code, and into the way an agent shows me what it did. Without customers, that's enough for me.
 
 <!-- own -->
-With customers, I wouldn't stop reading yet. I'd first have to know which changes are the risky ones, and the order page shows how easily I'd get that wrong. How do you decide which code you read?
+With customers, it wouldn't be. I'd start with that list of places, and read every change that touches the data I can't afford to leak. The order page shows how easily I'd miss a risky change. How do you decide which code you read?
