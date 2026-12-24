@@ -7,7 +7,7 @@ ai: W
 figure: order
 draft: false
 tags: [review, risk, security]
-read: "539ec3c98d"
+read: "5cfcecae87"
 ---
 
 You ordered tea from a web shop. An AI agent, which writes code after you tell it what you want, has built a page where you can look up your order. Can it go live?
@@ -23,7 +23,7 @@ That bothers me, because trying it out is how I judge a change, and with your ow
 
 So should I have?
 
-## Reading isn't a guarantee either
+## Careful readers miss things too
 
 On this page, reading would have helped: it's three lines. But most changes are longer, and even people who are looking for mistakes miss a lot of them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they found. The app had seven that the researchers knew of. Nobody found more than five, the average was 2.33, and about 20% found none at all. Developers with more experience didn't do measurably better [@edmundson]. The app was new to them, so you might do better in your own project.
 
@@ -32,8 +32,6 @@ caption: Each row is one of the seven holes, and each filled dot is a developer 
 :::
 
 And they'd been told to look for security holes. In an ordinary review nobody tells you there's something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest group, 29%, suggested ways to improve the code. Only 14% pointed out a defect, and 5 of the 570 were about security [@bacchelli-bird]. That doesn't say what the reviewers missed, but finding bugs was a small part of what they wrote down.
-
-Pieter Vandenheede, whose LinkedIn post got me thinking about this, says that "a human read it" was "never the guarantee we now make it out to be" [@vandenheede].
 
 ## The people I learn from don't agree
 
