@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DRAFT_TAG, LATEST, MAZE, ORDERS, PAY, RACE, homeFigures, homeParts, ideaRow, mazeRoute, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
+import { DRAFT_TAG, MAZE, ORDERS, PAY, RACE, homeFigures, homeParts, ideaRow, mazeRoute, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -106,24 +106,23 @@ const cells = (texts: string[]) => texts.map((text, i) => `<span style="--i:${i}
 
 test('the order page figure is finished without JavaScript: one ID lower is somebody else', () => {
   const fig = homeFigures.order(post(7))
-  assert.ok(fig.startsWith('<figure class="order-fig" data-at="1" style="--at:1" aria-label="An order page that shows any order you ask for">\n<div class="order-page" aria-atomic="true">\n<div class="order-id">\n'))
+  assert.ok(fig.startsWith('<figure class="order-fig" data-at="1" style="--at:1" aria-label="An order page that shows any order you ask for">\n<div class="order-pull"><svg viewBox="0 0 24 24" aria-hidden="true">'))
+  assert.ok(fig.includes('</svg><p><b>Add an order page</b><span>By an agent. Nobody read the code.</span></p></div>\n<div class="order-page" aria-atomic="true">\n<div class="order-id">\n'))
   assert.ok(fig.includes(`<p><span>Order ID</span> <b role="img" aria-label="1041">#104<span class="roll wheel">${cells(['2', '1', '0'])}</span></b></p>`))
   assert.match(fig, /role="group" aria-label="Change the order ID"><button type="button" data-step="-1" aria-label="One ID higher"><svg .*<button type="button" data-step="1" aria-label="One ID lower"><svg /)
   assert.deepEqual(ORDERS, [
     { id: '1042', Tea: 'Sencha, 100 g', Name: 'You', Address: 'Your own address' },
-    { id: '1041', Tea: 'Earl Grey, 100 g', Name: 'Noor', Address: '12 Canal Street, Utrecht' },
-    { id: '1040', Tea: 'Assam, 250 g', Name: 'Tom', Address: '3 Mill Lane, Leiden' },
+    { id: '1041', Tea: 'Earl Grey, 100 g', Name: 'Noor', Address: 'Lindekade 12, 3508 KB Utrecht' },
+    { id: '1040', Tea: 'Assam, 250 g', Name: 'Tom', Address: 'Molenpad 3, 2302 BC Leiden' },
   ])
   for (const label of ['Tea', 'Name', 'Address'] as const) assert.ok(fig.includes(`<p class="order-line"><span>${label}</span> <b><span class="roll">${cells(ORDERS.map((o) => o[label]))}</span></b></p>`))
   assert.match(fig, /--i:0" aria-hidden="true"><svg [^/]*\/><path d="M7 [^/]*\/><\/svg>It works<\/span><span style="--i:1" aria-hidden="false"><svg [^/]*\/><path d="M8 [^/]*\/><\/svg>That’s somebody else’s order<\/span><span style="--i:2" aria-hidden="true"><svg .*<\/svg>That’s somebody else’s order</)
   assert.doesNotMatch(fig, />undefined<|figcaption|<HTMLElement>|: string/)
 })
 
-test('the home page has the latest post in the band, the next two below it, and leaves the rest as older', () => {
-  assert.equal(LATEST, 3)
+test('the home page has the latest post in the band, and every other one below it with its figure', () => {
   const posts = [1, 2, 3, 4, 5].map((n) => post(n))
-  const { older, band, featured } = homeParts(posts, config)
-  assert.deepEqual(older.map((p) => p.slug), ['p4', 'p5'])
+  const { band, featured } = homeParts(posts, config)
   assert.equal(band, `<section class="hero" aria-labelledby="hero-title">
 <div class="hero-text">
 <h1 id="hero-title">Hook &amp; more</h1>
@@ -133,13 +132,12 @@ ${ideaRow(posts[0], true)}
 </section>`)
   assert.equal(featured, `<section class="latest" aria-labelledby="more">
 <h2 id="more">More posts</h2>
-${posts.slice(1, 3).map((p) => ideaRow(p)).join('\n')}
+${posts.slice(1).map((p) => ideaRow(p)).join('\n')}
 </section>`)
 })
 
 test('one post: it is in the band and nothing follows', () => {
-  const { older, band, featured } = homeParts([post(1)], config)
-  assert.deepEqual(older, [])
+  const { band, featured } = homeParts([post(1)], config)
   assert.ok(band.includes(ideaRow(post(1), true)))
   assert.equal(featured, '')
 })

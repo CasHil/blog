@@ -214,13 +214,12 @@ ${Object.keys(aiLevels).map((k) => `<li id="${k}">${aiSvg(k)}<div><p class="name
 // ---------- home, reading list, feed ----------
 
 function home() {
-  const { older, featured, band } = homeParts(posts, config)
+  const { featured, band } = homeParts(posts, config)
   write('/', page({
     title: config.title,
     description: 'Posts by Casper Hildebrand about building software with AI agents.',
     band,
     content: `${featured}
-${older.length ? `<section class="block">\n<h2>Earlier posts</h2>\n<ul class="list">\n${older.map(postRow).join('\n')}\n</ul>\n</section>` : ''}
 ${seriesKeys().length > 1 ? `<section class="block">\n<h2>Series</h2>\n<ul class="list">\n${seriesKeys().map(seriesRow).join('\n')}\n</ul>\n</section>` : ''}
 <section class="block">
 <h2>From my reading list</h2>

@@ -1,13 +1,7 @@
-// The home page: the hook and the latest post in the indigo band, then the two before it on the
-// cream page, each with its key idea. Kept out of site.ts so the tests can call it (site.ts builds the whole site
-// when imported).
 import { browserScript } from './browser-script.ts'
 import { YOURS, findOrder } from '../posts/which-code-to-read/components/orders.ts'
 import type { Post, SiteConfig } from './posts.ts'
 import { esc, longDate } from './sources-list.ts'
-
-// How many posts the home page shows with their key idea. Older ones go in a plain list.
-export const LATEST = 3
 
 // The race in the Olaf post's figure: milliseconds to index 12 minutes of audio, C next to Rust, from
 // olaf-rs's benchmarks. The figure shows them relative to C, so its lane is the same in every step.
@@ -86,6 +80,7 @@ const orderLine = (label: 'Tea' | 'Name' | 'Address') => `<p class="order-line">
 const icon = (path: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`
 const badge = (path: string) => icon(`<circle cx="12" cy="12" r="12"/><path d="${path}"/>`)
 const orderResult = (_: unknown, i: number) => (i === 0 ? `${badge('M7 12.5l3.5 3.5 6.5-7.5')}It works` : `${badge('M8 8l8 8M16 8l-8 8')}That’s somebody else’s order`)
+const agent = icon('<rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4M9 13v2M15 13v2M1.5 13v3M22.5 13v3"/>')
 const turnButton = (label: string, step: number, path: string) => `<button type="button" data-step="${step}" aria-label="${label}">${icon(`<path d="${path}"/>`)}</button>`
 
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
@@ -121,6 +116,7 @@ ${PAY.map(payRow).join('\n')}
 </figure>
 <script>${browserScript('versions.ts')}</script>`,
   order: () => `<figure class="order-fig" data-at="${SHOWN}" style="--at:${SHOWN}" aria-label="An order page that shows any order you ask for">
+<div class="order-pull">${agent}<p><b>Add an order page</b><span>By an agent. Nobody read the code.</span></p></div>
 <div class="order-page" aria-atomic="true">
 <div class="order-id">
 <p><span>Order ID</span> <b role="img" aria-label="${ORDERS[SHOWN].id}">#${ORDERS[0].id.slice(0, -1)}${roll(ORDERS.map((o) => o.id.slice(-1)), 'roll wheel')}</b></p>
@@ -159,12 +155,9 @@ export function ideaRow(p: Listed, newest = false) {
 ${fig}</article>`
 }
 
-// The band with the newest post, and the posts after it. `older` is what's left for the "Earlier
-// posts" list.
 export function homeParts(posts: Listed[], config: Pick<SiteConfig, 'hero'>) {
-  const [newest, ...more] = posts.slice(0, LATEST)
+  const [newest, ...more] = posts
   return {
-    older: posts.slice(LATEST),
     band: `<section class="hero" aria-labelledby="hero-title">
 <div class="hero-text">
 <h1 id="hero-title">${esc(config.hero.title)}</h1>
