@@ -6,7 +6,7 @@ series: agentic
 ai: W
 figure: pay
 tags: [review, proof, testing, doubletake]
-read: "c5286e33a1"
+read: "8e3019dca3"
 ---
 
 Here's a small tea shop. See if you can buy the tea.
