@@ -106,7 +106,7 @@ A chip like that gives you two budgets. The index has to fit in storage, and the
 
 I haven't run this on a real board yet: a normal computer ran the chip's version and measured what it would need.
 
-"The same bytes" was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others with noise, speech or the sound of a small speaker in a room added to them. How many of those Olaf gets right is its [recall](#term-recall). Then there are 192 clips of music it doesn't have, and naming one of those is a [false positive](#term-false-positive) [@olaf-rs-embedded]. You need those too, or a program that always guesses comes out on top.
+"The same bytes" was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others with noise, speech or the sound of a small speaker in a room added to them. How many of those Olaf gets right is its [recall](#term-recall). Then there are 192 clips of music it doesn't have, and naming one of those is a [false positive](#term-false-positive) [@olaf-rs-embedded]. You need those too, or a program can guess whenever it isn't sure and lose nothing by it.
 
 And then it kept adding music.
 
@@ -149,7 +149,7 @@ caption: With the new settings, recall stays at 92% up to 12 hours of music, in 
 Claude Code wrote all of the Rust. My part was deciding what had to stay true and what counted as better, and that works for any program you want to make faster or smaller.
 
 1. **The check comes first.** For the port, that was a recording of the original. For a web API it could be a set of real requests with their responses. For the chip it didn't exist yet, so that was the first job.
-2. **One number is never enough.** An agent works towards the number you give it. If that's only recall, the best program is one that always guesses, so I'd put false positives next to it.
+2. **One number is never enough.** An agent works towards the number you give it. If that's only recall, a wrong guess costs nothing, so I'd put false positives next to it.
 3. **A change may lose if it makes room for a bigger win.** If every step has to be better than the last one, you never find out what the space was good for.
 4. **Some test data stays apart.** In a later experiment, a new way to choose fingerprints gained 3 points on the clips it was tuned on, and lost 2 on the set that was kept apart [@olaf-rs-experiments]. Without that second set it would have looked like a win.
 

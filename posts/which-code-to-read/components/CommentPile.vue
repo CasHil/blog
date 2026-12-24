@@ -4,7 +4,7 @@ import { useClickTimeline } from '../visuals'
 
 const GROUPS = [
   { id: 'better', size: 165, label: '29%', what: 'ways to improve the code' },
-  { id: 'defect', size: 78, label: '14%', what: 'a defect, 5 of them about security' },
+  { id: 'defect', size: 78, label: '14%', what: 'a defect, 5 comments about security' },
   { id: 'rest', size: 327, label: '57%', what: 'everything else, such as questions' },
 ]
 const SECURITY = 5

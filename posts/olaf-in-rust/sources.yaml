@@ -137,7 +137,7 @@ olaf-rs-embedded:
   url: https://github.com/CasHil/olaf-rs/blob/c581710a2f2c5bf996bafb3027e16593cfa2aaab/rust/bench/embedded/README.md
   published: 2026-12-20
   accessed: 2026-12-21
-  note: My own repo. Measured on the desktop build of the ESP32 code path with simulated audio, not yet run on a real board.
+  note: My own repo. Measured on the desktop build of the ESP32 code path with simulated audio, not yet run on a real board. The library starts from 12 real recordings, and faster, slower and backwards copies of them fill it up to 12 hours.
 
 olaf-rs-experiments:
   author: Casper Hildebrand
