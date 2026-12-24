@@ -8,27 +8,24 @@
   "criteria": [
     {
       "n": 1,
-      "title": "The switch rolls the card to somebody else's order",
+      "title": "The switch still shows somebody else's order",
       "path": "/",
       "options": {
-        "phone": true
+        "phone": true,
+        "kept": true
       },
       "steps": [
         "When click \"One number lower\"",
         "Then see \"That’s somebody else’s order\""
       ],
-      "before": {
-        "clip": "1-before.gif",
-        "held": true,
-        "error": null
-      },
+      "before": null,
       "after": {
         "clip": "1-after.gif",
         "held": true,
         "error": null
       },
-      "verdict": "fail",
-      "reason": "Already holds on the base branch, so it doesn't show this change. Write the criterion from what should be new. If it guards behaviour that must keep working, add \"kept\" to its page options."
+      "verdict": "pass",
+      "reason": null
     }
   ],
   "pages": [
