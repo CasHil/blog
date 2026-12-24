@@ -79,12 +79,14 @@ const payRow = (p: typeof PAY[number]) => `<p class="pay-row"><span>${p.who}</sp
 const own = findOrder(YOURS)
 const other = findOrder(YOURS - 1)
 export const ORDER = [
-  { label: 'Order number', own: String(own?.number), other: String(other?.number) },
   { label: 'Tea', own: own?.tea, other: other?.tea },
   { label: 'Name', own: own?.name, other: other?.name },
   { label: 'Address', own: own?.address, other: other?.address },
 ]
-const orderLine = (o: typeof ORDER[number]) => `<p class="order-line"><span>${o.label}</span><b data-own="${o.own}" data-other="${o.other}">${o.other}</b></p>`
+const roll = (mine = '', theirs = '') => `<span class="roll"><span data-of="own">${mine}</span><span data-of="other">${theirs}</span></span>`
+const orderLine = (o: typeof ORDER[number]) => `<p class="order-line"><span>${o.label}</span><b>${roll(o.own, o.other)}</b></p>`
+const badge = (path: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="${path}"/></svg>`
+const orderNumber = roll(...[YOURS, YOURS - 1].map((n) => String(n % 10)))
 
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
 // posts.ts). Each returns the figure and the script that draws it.
@@ -121,9 +123,10 @@ ${PAY.map(payRow).join('\n')}
   order: (p) => `<figure class="order-fig" data-shown="other" aria-labelledby="order-cap-${p.slug}">
 <div class="fig-modes" role="group" aria-label="Which order you look up"><button type="button" data-mode="own" aria-pressed="false">Your order</button><button type="button" data-mode="other" aria-pressed="true">One number lower</button></div>
 <div class="order-page">
+<p class="order-line order-number"><span>Order number</span><b>${Math.floor(YOURS / 10)}${orderNumber}</b></p>
 ${ORDER.map(orderLine).join('\n')}
+<p class="order-result">${roll(`${badge('M7 12.5l3.5 3.5 6.5-7.5')}It works`, `${badge('M8 8l8 8M16 8l-8 8')}That’s somebody else’s order`)}</p>
 </div>
-<p class="order-result"><b data-own="✓ It works" data-other="✕ That’s somebody else’s order">✕ That’s somebody else’s order</b></p>
 <figcaption id="order-cap-${p.slug}">If you only try your own order, you never see the mistake.</figcaption>
 </figure>
 <script>${browserScript('versions.ts')}</script>`,
