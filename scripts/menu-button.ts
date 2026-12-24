@@ -26,12 +26,17 @@
     page?.setAttribute('aria-current', 'page')
   }
   for (const link of names) link.addEventListener('click', (e) => {
-    if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) mark(link)
+    if (isOpen() && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) mark(link)
   })
   header.addEventListener('focusout', (e) => {
     const next = (e as FocusEvent).relatedTarget
     if (next instanceof Node && !header.contains(next)) set(false)
   })
+  const slideOnlyInView = (e: PageSwapEvent | PageRevealEvent) => {
+    if (header.getBoundingClientRect().bottom <= 0) e.viewTransition?.skipTransition()
+  }
+  addEventListener('pageswap', slideOnlyInView)
+  addEventListener('pagereveal', slideOnlyInView)
   addEventListener('pageshow', () => {
     set(false)
     mark(here)
