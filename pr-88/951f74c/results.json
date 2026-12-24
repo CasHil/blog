@@ -1,0 +1,1478 @@
+{
+  "version": 3,
+  "sha": "951f74c23fe5e60f84d4dcffc856e51d7993ac31",
+  "baseSha": "f766c3eab1637341714dff9061b3b7fc75c019c4",
+  "preview": "https://pr-88.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The order page also shows somebody else's order",
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"Find my order\"",
+        "And click \"Approve\"",
+        "And click \"Try 1041\"",
+        "Then see \"That isn’t your order.\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Nothing on the page says \"Find my order\"."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "The home page shows the same mistake",
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"One number lower\"",
+        "Then see \"That’s somebody else’s order\""
+      ],
+      "before": {
+        "clip": "2-before.gif",
+        "held": false,
+        "error": "Nothing on the page says \"One number lower\"."
+      },
+      "after": {
+        "clip": "2-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Latest post, 23 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Latest post, 24 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        },
+        {
+          "kind": "added",
+          "text": "Read the post"
+        },
+        {
+          "kind": "added",
+          "text": "Your order"
+        },
+        {
+          "kind": "added",
+          "text": "One number lower"
+        },
+        {
+          "kind": "added",
+          "text": "Order number"
+        },
+        {
+          "kind": "added",
+          "text": "1041"
+        },
+        {
+          "kind": "added",
+          "text": "Tea"
+        },
+        {
+          "kind": "added",
+          "text": "Earl Grey, 100 g"
+        },
+        {
+          "kind": "added",
+          "text": "Name"
+        },
+        {
+          "kind": "added",
+          "text": "Noor"
+        },
+        {
+          "kind": "added",
+          "text": "Address"
+        },
+        {
+          "kind": "added",
+          "text": "12 Canal Street, Utrecht"
+        },
+        {
+          "kind": "added",
+          "text": "✕ That’s somebody else’s order"
+        },
+        {
+          "kind": "added",
+          "text": "If you only try your own order, you never see the mistake."
+        },
+        {
+          "kind": "added",
+          "text": "More posts"
+        },
+        {
+          "kind": "added",
+          "text": "23 December 2026"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "More posts"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "17 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Earlier posts"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Read the post"
+        },
+        {
+          "kind": "removed",
+          "text": "You review every PR"
+        },
+        {
+          "kind": "removed",
+          "text": "Checks go first"
+        },
+        {
+          "kind": "removed",
+          "text": "3 merged"
+        },
+        {
+          "kind": "removed",
+          "text": "1 sent back"
+        },
+        {
+          "kind": "removed",
+          "text": "1 bugs in main"
+        },
+        {
+          "kind": "removed",
+          "text": "AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?"
+        },
+        {
+          "kind": "added",
+          "text": "17 December 2026"
+        }
+      ],
+      "path": "/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        },
+        {
+          "before": "page-2-spot-7-before.png",
+          "after": "page-2-spot-7-after.png"
+        },
+        {
+          "before": "page-2-spot-8-before.png",
+          "after": "page-2-spot-8-after.png"
+        },
+        {
+          "before": "page-2-spot-9-before.png",
+          "after": "page-2-spot-9-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Latest post, 23 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Latest post, 24 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        },
+        {
+          "kind": "added",
+          "text": "Read the post"
+        },
+        {
+          "kind": "added",
+          "text": "Your order"
+        },
+        {
+          "kind": "added",
+          "text": "One number lower"
+        },
+        {
+          "kind": "added",
+          "text": "Order number"
+        },
+        {
+          "kind": "added",
+          "text": "1041"
+        },
+        {
+          "kind": "added",
+          "text": "Tea"
+        },
+        {
+          "kind": "added",
+          "text": "Earl Grey, 100 g"
+        },
+        {
+          "kind": "added",
+          "text": "Name"
+        },
+        {
+          "kind": "added",
+          "text": "Noor"
+        },
+        {
+          "kind": "added",
+          "text": "Address"
+        },
+        {
+          "kind": "added",
+          "text": "12 Canal Street, Utrecht"
+        },
+        {
+          "kind": "added",
+          "text": "✕ That’s somebody else’s order"
+        },
+        {
+          "kind": "added",
+          "text": "If you only try your own order, you never see the mistake."
+        },
+        {
+          "kind": "added",
+          "text": "More posts"
+        },
+        {
+          "kind": "added",
+          "text": "23 December 2026"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "More posts"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "17 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Earlier posts"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Read the post"
+        },
+        {
+          "kind": "removed",
+          "text": "You review every PR"
+        },
+        {
+          "kind": "removed",
+          "text": "Checks go first"
+        },
+        {
+          "kind": "removed",
+          "text": "3 merged"
+        },
+        {
+          "kind": "removed",
+          "text": "1 sent back"
+        },
+        {
+          "kind": "removed",
+          "text": "1 bugs in main"
+        },
+        {
+          "kind": "removed",
+          "text": "AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?"
+        },
+        {
+          "kind": "added",
+          "text": "17 December 2026"
+        }
+      ],
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-3-spot-1-before.png",
+          "after": "page-3-spot-1-after.png"
+        },
+        {
+          "before": "page-3-spot-2-before.png",
+          "after": "page-3-spot-2-after.png"
+        },
+        {
+          "before": "page-3-spot-3-before.png",
+          "after": "page-3-spot-3-after.png"
+        },
+        {
+          "before": "page-3-spot-4-before.png",
+          "after": "page-3-spot-4-after.png"
+        },
+        {
+          "before": "page-3-spot-5-before.png",
+          "after": "page-3-spot-5-after.png"
+        },
+        {
+          "before": "page-3-spot-6-before.png",
+          "after": "page-3-spot-6-after.png"
+        },
+        {
+          "before": "page-3-spot-7-before.png",
+          "after": "page-3-spot-7-after.png"
+        },
+        {
+          "before": "page-3-spot-8-before.png",
+          "after": "page-3-spot-8-after.png"
+        },
+        {
+          "before": "page-3-spot-9-before.png",
+          "after": "page-3-spot-9-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "This page doesn’t exist"
+        },
+        {
+          "kind": "removed",
+          "text": "The link may be old, or the address may have a typo."
+        },
+        {
+          "kind": "removed",
+          "text": "Go to the posts"
+        },
+        {
+          "kind": "added",
+          "text": "24 December 2026 · Agentic engineering"
+        },
+        {
+          "kind": "added",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        },
+        {
+          "kind": "added",
+          "text": "AI collaboration"
+        },
+        {
+          "kind": "added",
+          "text": "14 sources"
+        },
+        {
+          "kind": "added",
+          "text": "Reading isn’t a guarantee either"
+        },
+        {
+          "kind": "added",
+          "text": "The people I learn from don’t agree"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t want to be a review machine"
+        },
+        {
+          "kind": "added",
+          "text": "So which changes are risky?"
+        },
+        {
+          "kind": "added",
+          "text": "In my own projects, none of it"
+        },
+        {
+          "kind": "added",
+          "text": "Sources"
+        },
+        {
+          "kind": "added",
+          "text": "You ordered tea from a web shop. An AI agent, which writes code after you tell it what you want, has built a page where you can look up your order. Can it go live?"
+        },
+        {
+          "kind": "added",
+          "text": "Order number"
+        },
+        {
+          "kind": "added",
+          "text": "Find my order"
+        },
+        {
+          "kind": "added",
+          "text": "Your order number is filled in already."
+        },
+        {
+          "kind": "added",
+          "text": "I made up this shop and the people in it. After the last press you see the code that runs here."
+        },
+        {
+          "kind": "added",
+          "text": "With your own order number the page works. With 1041, the number before yours, you get Noor’s tea, name and address. The code looks up the number and never checks who’s asking. That mistake is so common that it has a name, broken access control, and it’s at the top of OWASP’s list of security risks for web apps[1]."
+        },
+        {
+          "kind": "added",
+          "text": "That bothers me, because trying it out is how I judge a change, and with your own number all you see is that it works. In my own projects agents write the code, and I don’t read it. In two weeks, about 400 pull requests, which are proposed changes, were merged in my public projects[2]. Some were tiny or automatic, but I still couldn’t have read them all."
+        },
+        {
+          "kind": "added",
+          "text": "So should I have?"
+        },
+        {
+          "kind": "added",
+          "text": "Reading isn’t a guarantee either"
+        },
+        {
+          "kind": "added",
+          "text": "On this page, reading would have helped: it’s three lines. But most changes are longer, and even people who are looking for mistakes miss a lot of them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they found. The app had seven that the researchers knew of. Nobody found more than five, the average was 2.33, and about 20% found none at all. Developers with more experience didn’t do measurably better[3]. The app was new to them, so you might do better in your own project."
+        },
+        {
+          "kind": "added",
+          "text": "Cross-site scripting 1"
+        },
+        {
+          "kind": "added",
+          "text": "22 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "Cross-site scripting 2"
+        },
+        {
+          "kind": "added",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "SQL injection 1"
+        },
+        {
+          "kind": "added",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "Cross-site scripting 3"
+        },
+        {
+          "kind": "added",
+          "text": "9 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "Cross-site scripting 4"
+        },
+        {
+          "kind": "added",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "SQL injection 2"
+        },
+        {
+          "kind": "added",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "Request forgery"
+        },
+        {
+          "kind": "added",
+          "text": "5 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "Each row is one of the seven holes, and each filled dot is a developer who found it. Cross-site scripting: an attacker’s script runs in a visitor’s browser. SQL injection: an attacker changes a database query. Request forgery: another site sends a request as if the visitor did it[3]."
+        },
+        {
+          "kind": "added",
+          "text": "And they’d been told to look for security holes. In an ordinary review nobody tells you there’s something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest group, 29%, suggested ways to improve the code. Only 14% pointed out a defect, and 5 of the 570 were about security[4]. That doesn’t say what the reviewers missed, but finding bugs was a small part of what they wrote down."
+        },
+        {
+          "kind": "added",
+          "text": "Pieter Vandenheede, whose LinkedIn post got me thinking about this, says that “a human read it” was “never the guarantee we now make it out to be”[5]."
+        },
+        {
+          "kind": "added",
+          "text": "The people I learn from don’t agree"
+        },
+        {
+          "kind": "added",
+          "text": "Robert C. Martin, who wrote the book Clean Code, has stopped: “My current strategy is to not read any of the code written by my agents”[6]. Simon Willison, who has written about coding agents for years, no longer reviews every line either, but he’s uneasy about it: “if I haven’t reviewed the code, is it really responsible for me to use this in production?”[7]."
+        },
+        {
+          "kind": "added",
+          "text": "Dex Horthy builds tools for coding agents, and his own team stopped reading in July 2025. When something broke that the agent couldn’t fix, they had to search through code they hadn’t read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code, although he still hands small fixes straight to an agent[8]."
+        },
+        {
+          "kind": "added",
+          "text": "I don’t want to be a review machine"
+        },
+        {
+          "kind": "added",
+          "text": "I do care about the code. If you let it slide, every next change gets harder, for you and for your agents. Kent Beck said it more than twenty years ago: “Invest in the design of the system every day”[9]. But I don’t believe you get there by reading every line. There’s too much of it, and I don’t look forward to a day of checking what a machine wrote. Sometimes the person who sends it to you hasn’t read it either, and then you’re the one who has to work out what it does."
+        },
+        {
+          "kind": "added",
+          "text": "So I split it up. Automatic checks look at the code: lint rules that refuse bad patterns, tests, and a limit on how big a change can be. What I look at is what the change does. In Dutch we have a word for making something easy to take in, voorkauwen, which means chewing it for someone first. That’s what I want from an agent: show me what your change does, so I don’t have to dig it out of the code."
+        },
+        {
+          "kind": "added",
+          "text": "That’s why I made Doubletake, which films an app before and after a change. The agent writes down what I should be able to do, and a browser does it. If something has to keep working, I can turn it into a test that stays in the project[10]. So I watch it work once, and after that the test checks it."
+        },
+        {
+          "kind": "added",
+          "text": "But on the order page, that clip would have shown somebody finding their own order, and the test would have checked the same thing again and again. You could add a test that tries to open somebody else’s order, for every page with personal details. That catches this mistake, but not the next kind that nobody has thought of."
+        },
+        {
+          "kind": "added",
+          "text": "So which changes are risky?"
+        },
+        {
+          "kind": "added",
+          "text": "You could read only the risky changes and trust the checks for the rest. Then you have to know which ones are risky, and I found three ways to decide that."
+        },
+        {
+          "kind": "added",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[11], so when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "added",
+          "text": "A list of places. Her colleague Rachel Laycock wants an experienced person to look at big changes to how the system is put together, changes to who can get at what, and changes that could break a lot at once[12]. You can write such a list down before there’s any code, and a program can check whether a change touches it. The team behind Claude Code at Anthropic does this: a model rates how risky a change is, but the files that set up the automatic checks always need a person, whatever the rating[13]."
+        },
+        {
+          "kind": "added",
+          "text": "A risk score. Meta lets a model estimate how risky a change is. If the score is low, and the fixed rules and an AI reviewer have no objections either, the change can go in without a person. More than 331,000 changes went in through that system, and they had to be undone about a third as often as other changes[14]. But they were picked because they looked safe, so that doesn’t prove the system reviews better than a person."
+        },
+        {
+          "kind": "added",
+          "text": "The questions only work if I realise that an order page shows people’s addresses, and don’t see it as a small page about tea. The list is safer, but only if I’d put personal details on it beforehand. And I don’t know what a score would have made of this page."
+        },
+        {
+          "kind": "added",
+          "text": "In my own projects, none of it"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any of the code there. I put the work into the checks around the code, and into the way an agent shows me proof. For me that’s enough, because I don’t have any customers."
+        },
+        {
+          "kind": "added",
+          "text": "If I did have customers, I wouldn’t stop reading yet. Then I’d have to know which changes are the risky ones, and I don’t have a good answer to that. How do you decide which code you read?"
+        },
+        {
+          "kind": "added",
+          "text": "Sources"
+        },
+        {
+          "kind": "added",
+          "text": "1"
+        },
+        {
+          "kind": "added",
+          "text": "OWASP, OWASP Top 10: Broken Access Control. 2025."
+        },
+        {
+          "kind": "added",
+          "text": "2"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, Pull requests merged in my public repositories, 10 to 23 December 2026. 23 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "The search gave 403 on the evening of 23 December. It counts every merged pull request, including small automatic ones."
+        },
+        {
+          "kind": "added",
+          "text": "3"
+        },
+        {
+          "kind": "added",
+          "text": "Anne Edmundson et al., An Empirical Study on the Effectiveness of Security Code Review. 2013."
+        },
+        {
+          "kind": "added",
+          "text": "One small PHP app and 30 developers hired online. The dots in the figure are the percentages in Table 1, turned back into people."
+        },
+        {
+          "kind": "added",
+          "text": "4"
+        },
+        {
+          "kind": "added",
+          "text": "Alberto Bacchelli and Christian Bird, Expectations, Outcomes, and Challenges of Modern Code Review. 2013."
+        },
+        {
+          "kind": "added",
+          "text": "The comments come from 200 review threads at Microsoft."
+        },
+        {
+          "kind": "added",
+          "text": "5"
+        },
+        {
+          "kind": "added",
+          "text": "Pieter Vandenheede, Post on LinkedIn about reviewing code written with AI. LinkedIn, 22 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "6"
+        },
+        {
+          "kind": "added",
+          "text": "Robert C. Martin, Post on X about not reading his agents’ code. 23 July 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Quoted via Tig Kindel, No-Look Coding and the Five Stages of Grief."
+        },
+        {
+          "kind": "added",
+          "text": "7"
+        },
+        {
+          "kind": "added",
+          "text": "Simon Willison, Vibe coding and agentic engineering are getting closer than I’d like. 6 May 2026."
+        },
+        {
+          "kind": "added",
+          "text": "8"
+        },
+        {
+          "kind": "added",
+          "text": "Dex Horthy, Why Software Factories Fail, or: harness engineering is not enough. 2026."
+        },
+        {
+          "kind": "added",
+          "text": "9"
+        },
+        {
+          "kind": "added",
+          "text": "Kent Beck, Message to a mailing list about his book Extreme Programming Explained. 26 January 2005."
+        },
+        {
+          "kind": "added",
+          "text": "Quoted in full by Roy Osherove. The date is that of his post."
+        },
+        {
+          "kind": "added",
+          "text": "10"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, Doubletake 0.2.0: keep a criterion as a test. 23 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "11"
+        },
+        {
+          "kind": "added",
+          "text": "Birgitta Böckeler, I still care about the code. 9 July 2025."
+        },
+        {
+          "kind": "added",
+          "text": "12"
+        },
+        {
+          "kind": "added",
+          "text": "Rachel Laycock, Maybe We Shouldn’t Be Reviewing All This Code. 2 September 2026."
+        },
+        {
+          "kind": "added",
+          "text": "13"
+        },
+        {
+          "kind": "added",
+          "text": "Addy Osmani, Morgan Westlee Lunt and Qing Wang (Anthropic), How the Claude Code team does code review. 15 October 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Anthropic describes its own process, and it sells a code review product."
+        },
+        {
+          "kind": "added",
+          "text": "14"
+        },
+        {
+          "kind": "added",
+          "text": "Chris Adams et al. (Meta), Automating Low-Risk Code Review at Meta: RADAR, Risk Calibration, and Review Efficiency. 28 May 2026."
+        },
+        {
+          "kind": "added",
+          "text": "A preprint, not peer reviewed. The authors say that the two groups of changes were not picked at random."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-3-before.png",
+      "after": "page-3-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-4-spot-1-before.png",
+          "after": "page-4-spot-1-after.png"
+        },
+        {
+          "before": "page-4-spot-2-before.png",
+          "after": "page-4-spot-2-after.png"
+        },
+        {
+          "before": "page-4-spot-3-before.png",
+          "after": "page-4-spot-3-after.png"
+        },
+        {
+          "before": "page-4-spot-4-before.png",
+          "after": "page-4-spot-4-after.png"
+        },
+        {
+          "before": "page-4-spot-5-before.png",
+          "after": "page-4-spot-5-after.png"
+        },
+        {
+          "before": "page-4-spot-6-before.png",
+          "after": "page-4-spot-6-after.png"
+        },
+        {
+          "before": "page-4-spot-7-before.png",
+          "after": "page-4-spot-7-after.png"
+        },
+        {
+          "before": "page-4-spot-8-before.png",
+          "after": "page-4-spot-8-after.png"
+        },
+        {
+          "before": "page-4-spot-9-before.png",
+          "after": "page-4-spot-9-after.png"
+        },
+        {
+          "before": "page-4-spot-10-before.png",
+          "after": "page-4-spot-10-after.png"
+        },
+        {
+          "before": "page-4-spot-11-before.png",
+          "after": "page-4-spot-11-after.png"
+        },
+        {
+          "before": "page-4-spot-12-before.png",
+          "after": "page-4-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 1,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "This page doesn’t exist"
+        },
+        {
+          "kind": "removed",
+          "text": "The link may be old, or the address may have a typo."
+        },
+        {
+          "kind": "removed",
+          "text": "Go to the posts"
+        },
+        {
+          "kind": "added",
+          "text": "24 December 2026 · Agentic engineering"
+        },
+        {
+          "kind": "added",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        },
+        {
+          "kind": "added",
+          "text": "AI collaboration"
+        },
+        {
+          "kind": "added",
+          "text": "14 sources"
+        },
+        {
+          "kind": "added",
+          "text": "You ordered tea from a web shop. An AI agent, which writes code after you tell it what you want, has built a page where you can look up your order. Can it go live?"
+        },
+        {
+          "kind": "added",
+          "text": "Order number"
+        },
+        {
+          "kind": "added",
+          "text": "Find my order"
+        },
+        {
+          "kind": "added",
+          "text": "Your order number is filled in already."
+        },
+        {
+          "kind": "added",
+          "text": "I made up this shop and the people in it. After the last press you see the code that runs here."
+        },
+        {
+          "kind": "added",
+          "text": "With your own order number the page works. With 1041, the number before yours, you get Noor’s tea, name and address. The code looks up the number and never checks who’s asking. That mistake is so common that it has a name, broken access control, and it’s at the top of OWASP’s list of security risks for web apps[1]."
+        },
+        {
+          "kind": "added",
+          "text": "That bothers me, because trying it out is how I judge a change, and with your own number all you see is that it works. In my own projects agents write the code, and I don’t read it. In two weeks, about 400 pull requests, which are proposed changes, were merged in my public projects[2]. Some were tiny or automatic, but I still couldn’t have read them all."
+        },
+        {
+          "kind": "added",
+          "text": "So should I have?"
+        },
+        {
+          "kind": "added",
+          "text": "Reading isn’t a guarantee either"
+        },
+        {
+          "kind": "added",
+          "text": "On this page, reading would have helped: it’s three lines. But most changes are longer, and even people who are looking for mistakes miss a lot of them. In 2013, researchers at Berkeley hired 30 developers online to go through a small web app line by line and report every security hole they found. The app had seven that the researchers knew of. Nobody found more than five, the average was 2.33, and about 20% found none at all. Developers with more experience didn’t do measurably better[3]. The app was new to them, so you might do better in your own project."
+        },
+        {
+          "kind": "added",
+          "text": "Cross-site scripting 1"
+        },
+        {
+          "kind": "added",
+          "text": "22 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "Cross-site scripting 2"
+        },
+        {
+          "kind": "added",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "SQL injection 1"
+        },
+        {
+          "kind": "added",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "Cross-site scripting 3"
+        },
+        {
+          "kind": "added",
+          "text": "9 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "Cross-site scripting 4"
+        },
+        {
+          "kind": "added",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "SQL injection 2"
+        },
+        {
+          "kind": "added",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "Request forgery"
+        },
+        {
+          "kind": "added",
+          "text": "5 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "Each row is one of the seven holes, and each filled dot is a developer who found it. Cross-site scripting: an attacker’s script runs in a visitor’s browser. SQL injection: an attacker changes a database query. Request forgery: another site sends a request as if the visitor did it[3]."
+        },
+        {
+          "kind": "added",
+          "text": "And they’d been told to look for security holes. In an ordinary review nobody tells you there’s something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest group, 29%, suggested ways to improve the code. Only 14% pointed out a defect, and 5 of the 570 were about security[4]. That doesn’t say what the reviewers missed, but finding bugs was a small part of what they wrote down."
+        },
+        {
+          "kind": "added",
+          "text": "Pieter Vandenheede, whose LinkedIn post got me thinking about this, says that “a human read it” was “never the guarantee we now make it out to be”[5]."
+        },
+        {
+          "kind": "added",
+          "text": "The people I learn from don’t agree"
+        },
+        {
+          "kind": "added",
+          "text": "Robert C. Martin, who wrote the book Clean Code, has stopped: “My current strategy is to not read any of the code written by my agents”[6]. Simon Willison, who has written about coding agents for years, no longer reviews every line either, but he’s uneasy about it: “if I haven’t reviewed the code, is it really responsible for me to use this in production?”[7]."
+        },
+        {
+          "kind": "added",
+          "text": "Dex Horthy builds tools for coding agents, and his own team stopped reading in July 2025. When something broke that the agent couldn’t fix, they had to search through code they hadn’t read for months. The third time that happened, they decided to rewrite it from scratch. Now he tells people to read the code, although he still hands small fixes straight to an agent[8]."
+        },
+        {
+          "kind": "added",
+          "text": "I don’t want to be a review machine"
+        },
+        {
+          "kind": "added",
+          "text": "I do care about the code. If you let it slide, every next change gets harder, for you and for your agents. Kent Beck said it more than twenty years ago: “Invest in the design of the system every day”[9]. But I don’t believe you get there by reading every line. There’s too much of it, and I don’t look forward to a day of checking what a machine wrote. Sometimes the person who sends it to you hasn’t read it either, and then you’re the one who has to work out what it does."
+        },
+        {
+          "kind": "added",
+          "text": "So I split it up. Automatic checks look at the code: lint rules that refuse bad patterns, tests, and a limit on how big a change can be. What I look at is what the change does. In Dutch we have a word for making something easy to take in, voorkauwen, which means chewing it for someone first. That’s what I want from an agent: show me what your change does, so I don’t have to dig it out of the code."
+        },
+        {
+          "kind": "added",
+          "text": "That’s why I made Doubletake, which films an app before and after a change. The agent writes down what I should be able to do, and a browser does it. If something has to keep working, I can turn it into a test that stays in the project[10]. So I watch it work once, and after that the test checks it."
+        },
+        {
+          "kind": "added",
+          "text": "But on the order page, that clip would have shown somebody finding their own order, and the test would have checked the same thing again and again. You could add a test that tries to open somebody else’s order, for every page with personal details. That catches this mistake, but not the next kind that nobody has thought of."
+        },
+        {
+          "kind": "added",
+          "text": "So which changes are risky?"
+        },
+        {
+          "kind": "added",
+          "text": "You could read only the risky changes and trust the checks for the rest. Then you have to know which ones are risky, and I found three ways to decide that."
+        },
+        {
+          "kind": "added",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[11], so when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "added",
+          "text": "A list of places. Her colleague Rachel Laycock wants an experienced person to look at big changes to how the system is put together, changes to who can get at what, and changes that could break a lot at once[12]. You can write such a list down before there’s any code, and a program can check whether a change touches it. The team behind Claude Code at Anthropic does this: a model rates how risky a change is, but the files that set up the automatic checks always need a person, whatever the rating[13]."
+        },
+        {
+          "kind": "added",
+          "text": "A risk score. Meta lets a model estimate how risky a change is. If the score is low, and the fixed rules and an AI reviewer have no objections either, the change can go in without a person. More than 331,000 changes went in through that system, and they had to be undone about a third as often as other changes[14]. But they were picked because they looked safe, so that doesn’t prove the system reviews better than a person."
+        },
+        {
+          "kind": "added",
+          "text": "The questions only work if I realise that an order page shows people’s addresses, and don’t see it as a small page about tea. The list is safer, but only if I’d put personal details on it beforehand. And I don’t know what a score would have made of this page."
+        },
+        {
+          "kind": "added",
+          "text": "In my own projects, none of it"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any of the code there. I put the work into the checks around the code, and into the way an agent shows me proof. For me that’s enough, because I don’t have any customers."
+        },
+        {
+          "kind": "added",
+          "text": "If I did have customers, I wouldn’t stop reading yet. Then I’d have to know which changes are the risky ones, and I don’t have a good answer to that. How do you decide which code you read?"
+        },
+        {
+          "kind": "added",
+          "text": "Sources"
+        },
+        {
+          "kind": "added",
+          "text": "1"
+        },
+        {
+          "kind": "added",
+          "text": "OWASP, OWASP Top 10: Broken Access Control. 2025."
+        },
+        {
+          "kind": "added",
+          "text": "2"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, Pull requests merged in my public repositories, 10 to 23 December 2026. 23 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "The search gave 403 on the evening of 23 December. It counts every merged pull request, including small automatic ones."
+        },
+        {
+          "kind": "added",
+          "text": "3"
+        },
+        {
+          "kind": "added",
+          "text": "Anne Edmundson et al., An Empirical Study on the Effectiveness of Security Code Review. 2013."
+        },
+        {
+          "kind": "added",
+          "text": "One small PHP app and 30 developers hired online. The dots in the figure are the percentages in Table 1, turned back into people."
+        },
+        {
+          "kind": "added",
+          "text": "4"
+        },
+        {
+          "kind": "added",
+          "text": "Alberto Bacchelli and Christian Bird, Expectations, Outcomes, and Challenges of Modern Code Review. 2013."
+        },
+        {
+          "kind": "added",
+          "text": "The comments come from 200 review threads at Microsoft."
+        },
+        {
+          "kind": "added",
+          "text": "5"
+        },
+        {
+          "kind": "added",
+          "text": "Pieter Vandenheede, Post on LinkedIn about reviewing code written with AI. LinkedIn, 22 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "6"
+        },
+        {
+          "kind": "added",
+          "text": "Robert C. Martin, Post on X about not reading his agents’ code. 23 July 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Quoted via Tig Kindel, No-Look Coding and the Five Stages of Grief."
+        },
+        {
+          "kind": "added",
+          "text": "7"
+        },
+        {
+          "kind": "added",
+          "text": "Simon Willison, Vibe coding and agentic engineering are getting closer than I’d like. 6 May 2026."
+        },
+        {
+          "kind": "added",
+          "text": "8"
+        },
+        {
+          "kind": "added",
+          "text": "Dex Horthy, Why Software Factories Fail, or: harness engineering is not enough. 2026."
+        },
+        {
+          "kind": "added",
+          "text": "9"
+        },
+        {
+          "kind": "added",
+          "text": "Kent Beck, Message to a mailing list about his book Extreme Programming Explained. 26 January 2005."
+        },
+        {
+          "kind": "added",
+          "text": "Quoted in full by Roy Osherove. The date is that of his post."
+        },
+        {
+          "kind": "added",
+          "text": "10"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, Doubletake 0.2.0: keep a criterion as a test. 23 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "11"
+        },
+        {
+          "kind": "added",
+          "text": "Birgitta Böckeler, I still care about the code. 9 July 2025."
+        },
+        {
+          "kind": "added",
+          "text": "12"
+        },
+        {
+          "kind": "added",
+          "text": "Rachel Laycock, Maybe We Shouldn’t Be Reviewing All This Code. 2 September 2026."
+        },
+        {
+          "kind": "added",
+          "text": "13"
+        },
+        {
+          "kind": "added",
+          "text": "Addy Osmani, Morgan Westlee Lunt and Qing Wang (Anthropic), How the Claude Code team does code review. 15 October 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Anthropic describes its own process, and it sells a code review product."
+        },
+        {
+          "kind": "added",
+          "text": "14"
+        },
+        {
+          "kind": "added",
+          "text": "Chris Adams et al. (Meta), Automating Low-Risk Code Review at Meta: RADAR, Risk Calibration, and Review Efficiency. 28 May 2026."
+        },
+        {
+          "kind": "added",
+          "text": "A preprint, not peer reviewed. The authors say that the two groups of changes were not picked at random."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-4-before.png",
+      "after": "page-4-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-5-spot-1-before.png",
+          "after": "page-5-spot-1-after.png"
+        },
+        {
+          "before": "page-5-spot-2-before.png",
+          "after": "page-5-spot-2-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        },
+        {
+          "kind": "added",
+          "text": "24 December 2026"
+        }
+      ],
+      "path": "/series/agentic/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-5-before.png",
+      "after": "page-5-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-6-spot-1-before.png",
+          "after": "page-6-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "added",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        },
+        {
+          "kind": "added",
+          "text": "24 December 2026"
+        }
+      ],
+      "path": "/series/agentic/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-6-before.png",
+      "after": "page-6-after.png"
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
