@@ -142,6 +142,7 @@ main { padding-bottom: 48px; }
 .hero .pay-row b { color: #8fdcab; }
 .hero .pay-fig[data-shown="new"] .pay-row:last-of-type b { color: #ff9a8f; }
 .hero .race-track { background: rgb(251 247 236 / 0.2); }
+.hero .maze-fig { --maze-off: #4b4977; --maze-line: rgb(251 247 236 / 0.25); --maze-mark: #1f1d52; }
 .hero .under { color: rgb(251 247 236 / 0.86); }
 /* The merge gate figure, drawn for the cream page. hero.ts reads these colours. Yellow text is
    unreadable on cream, so the labels are indigo and the gate itself stays sunflower. */
@@ -196,6 +197,24 @@ main { padding-bottom: 48px; }
 .race-result.is-in { opacity: 1; }
 .race-result b { color: var(--indigo); }
 .race-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
+/* The friction figure (scripts/maze.ts): asking draws one line from the question to the answer,
+   working it out lights every place on the way. */
+.maze-fig { margin: 0; min-width: 0; }
+.maze-fig svg { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.maze-edge { stroke: var(--maze-line, rgb(31 29 82 / 0.16)); stroke-width: 3; transition: stroke 320ms var(--soft); }
+.maze-edge.is-lit { stroke: var(--indigo); }
+.maze-node { fill: var(--maze-off, #d9d4cd); transition: fill 320ms var(--soft); }
+.maze-node.is-lit { fill: var(--indigo); }
+.maze-fig[data-mode="work"][data-done="true"] .on-route { stroke: var(--sunflower); stroke-width: 7; }
+.maze-goal.is-lit { fill: var(--sunflower); }
+.maze-mark { stroke: var(--maze-mark, #fbf7ec); stroke-width: 3; }
+.maze-tick { stroke: #1f1d52; }
+.maze-short { stroke: var(--indigo); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.maze-fig[data-mode="ask"][data-done="true"] .maze-short { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 500ms var(--soft); }
+.maze-result { min-height: 3em; margin: 12px 0 0; font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--indigo); opacity: 0; transition: opacity 220ms var(--soft); }
+.maze-fig[data-done="true"] .maze-result { opacity: 1; }
+.maze-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .maze-fig * { transition: none !important; } }
 @media (max-width: 639px) {
   .race-track { height: 52px; }
   /* Tight enough that the latest post's button is on a phone's first screen (390x664 in Safari). */

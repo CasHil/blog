@@ -138,12 +138,12 @@ export function readPosts(): Post[] {
         deck: existsSync(join(map, 'slides.md')),
       }
     })
-    .sort((a, b) => b.date.localeCompare(a.date))
+    .toSorted((a, b) => b.date.localeCompare(a.date))
 }
 
 // Figures that show a post's key idea on the home page (`figure:` in the frontmatter). Every
 // published post has one (Casper, 22 December 2026).
-export const HOME_FIGURES = ['gate', 'race', 'pay']
+export const HOME_FIGURES = ['gate', 'race', 'maze', 'pay']
 
 export function readReadingList() {
   const list = (load(readFileSync(join(root, 'reading-list.yaml'), 'utf8')) ?? []) as ReadingItem[]
@@ -206,7 +206,7 @@ export function checkPost(post: Post) {
     const cites = [...text.matchAll(CITE)].flatMap((m) => keysIn(m[1]))
     cites.forEach((k) => used.add(k))
     for (const k of cites) if (!post.sources[k]) errors.push(`${where(b.line)}: unknown source [@${k}]`)
-    if (/^#/.test(text)) continue
+    if (text.startsWith('#')) continue
     if (/^(<!-- own -->\n)?::: vis/.test(text)) {
       const [, name, steps, inner] = [...text.matchAll(VIS)][0] ?? []
       if (!name) { errors.push(`${where(b.line)}: a ::: vis block needs a name and a closing ::: line`); continue }
@@ -219,7 +219,7 @@ export function checkPost(post: Post) {
       } catch { errors.push(`${where(b.line)}: figure ${name}: props is not valid JSON`) }
     }
     for (const speed of mixedSpeeds(text, post.body)) errors.push(`${where(b.line)}: "${speed}": this post gives speeds as time relative to the original (0.64× C's time), so give this one that way too`)
-    if (/^<!-- own -->/.test(text)) continue
+    if (text.startsWith('<!-- own -->')) continue
     const bare = text.replace(CITE, '').replace(/^\s*\d+\.\s/gm, '').replace(/^(::: vis .*|props: .*)$/gm, '')
     for (const w of weakClaims(text.replace(FIGURE_LINES, ''), post.sources)) {
       errors.push(`${where(b.line)}: a number rests only on weak sources (${w.keys.map((k) => `[@${k}]`).join(', ')}): cite the primary source, or cut the number: "…${w.claim.slice(-70)}"`)
@@ -238,7 +238,7 @@ export function checkPost(post: Post) {
     if (!s?.author || !s?.title) errors.push(`${at}: needs author and title`)
     if (!s?.url && !s?.where) errors.push(`${at}: needs url or where`)
     if (!config.categories?.sources?.[s?.category ?? '']) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.sources ?? {}).join(', ')}`)
-    if (s?.url && !/^https:\/\//.test(s.url)) errors.push(`${at}: url must start with https://`)
+    if (s?.url && !String(s.url).startsWith('https://')) errors.push(`${at}: url must start with https://`)
     if (s?.url && !s?.accessed) errors.push(`${at}: needs accessed (the date the claim was checked)`)
     if (s?.weak != null && typeof s.weak !== 'boolean') errors.push(`${at}: weak must be true or false`)
     if (s?.via && !post.sources[s.via]) errors.push(`${at}: via ${s.via} is not a source of this post`)
@@ -253,7 +253,7 @@ export function checkReadingList(list: (ReadingItem | null)[]) {
   list.forEach((r, i) => {
     const at = `reading-list.yaml item ${i + 1}${r?.title ? ` (${r.title})` : ''}`
     for (const k of ['title', 'author', 'url', 'added'] as const) if (!r?.[k]) errors.push(`${at}: needs ${k}`)
-    if (r?.url && !/^https:\/\//.test(r.url)) errors.push(`${at}: url must start with https://`)
+    if (r?.url && !String(r.url).startsWith('https://')) errors.push(`${at}: url must start with https://`)
     if (!config.categories?.reading?.[r?.category ?? '']) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.reading ?? {}).join(', ')}`)
   })
   return errors
