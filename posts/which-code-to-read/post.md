@@ -1,10 +1,11 @@
 ---
 title: Which code do you still need to read?
 summary: I don't read any code in my own projects. I'm still working out when that's a bad idea.
-date: 2026-12-23
+date: 2026-12-24
 series: agentic
 ai: W
-draft: true
+figure: order
+draft: false
 tags: [review, risk, security]
 read: "539ec3c98d"
 ---
