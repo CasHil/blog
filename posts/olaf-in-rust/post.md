@@ -6,7 +6,7 @@ series: agentic
 ai: W
 figure: race
 tags: [rust, porting, benchmarks, olaf]
-read: "4e1db3dee7"
+read: "5277c02ec5"
 ---
 
 There's music in this clip, under noise that's as loud as the music. Do you know the tune?
