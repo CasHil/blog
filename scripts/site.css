@@ -153,6 +153,8 @@ main { padding-bottom: 48px; }
 .hero .gate-counts .bad b { color: #ff9a8f; }
 .hero .pay-row b { color: #8fdcab; }
 .hero .pay-fig[data-shown="new"] .pay-row:last-of-type b { color: #ff9a8f; }
+.hero .order-result b { color: #ff9a8f; }
+.hero .order-fig[data-shown="own"] .order-result b { color: #8fdcab; }
 .hero .race-track { background: rgb(251 247 236 / 0.2); }
 .hero .maze-fig { --maze-off: #4b4977; --maze-line: rgb(251 247 236 / 0.25); --maze-mark: #1f1d52; }
 .hero .under { color: rgb(251 247 236 / 0.86); }
@@ -167,8 +169,6 @@ main { padding-bottom: 48px; }
 .gate-counts b { font: 800 24px/1 var(--display); color: var(--indigo); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .gate-counts .bad b { color: #b8322a; }
 .gate-fig figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
-/* The tea shop figure (scripts/pay.ts): the press lands on the button in the old shop and on the
-   glow in the new one. Every word that changes stays on one line, so nothing moves. */
 .pay-fig { margin: 0; min-width: 0; color: var(--indigo); }
 .pay-fig p { margin: 0; }
 .pay-shop { position: relative; height: 270px; box-sizing: border-box; padding: 18px 20px; overflow: hidden; border: 1px solid var(--rule); border-radius: 18px; background: #fffdf7; color: #1f1d52; font-size: 16px; line-height: 1.4; }
@@ -192,6 +192,29 @@ main { padding-bottom: 48px; }
 @keyframes pay-press { 0% { opacity: 0; transform: scale(2); } 60%, 90% { opacity: 1; transform: none; } }
 @keyframes pay-thanks { 0% { opacity: 0; } }
 @keyframes pay-press-again { 0% { transform: none; } 100% { transform: scale(1.35); } }
+
+.order-fig { margin: 0; min-width: 0; color: var(--indigo); }
+.order-fig p { margin: 0; }
+.order-page { padding: 6px 20px; border: 1px solid var(--rule); border-radius: 18px; background: #fffdf7; color: #1f1d52; overflow: hidden; }
+.order-line { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 58px; border-bottom: 1px solid #e6dec9; font-size: 16px; line-height: 1.3; }
+.order-line:last-child { border-bottom: 0; }
+.order-line b { color: #1f1d52; text-align: right; }
+.order-line:first-child b { padding: 6px 14px; border-radius: 999px; background: var(--sunflower); font: 800 22px/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.order-fig[data-shown="other"] .order-line:nth-child(n + 3) b { color: #b8322a; }
+.order-result { display: flex; align-items: center; min-height: 52px; font-size: 18px; }
+.order-result b { color: #b8322a; }
+.order-fig[data-shown="own"] .order-result b { color: #2a7547; }
+.order-fig figcaption { padding-top: 12px; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .order-fig[data-shown="own"] b { animation: order-own 420ms var(--soft) backwards; }
+  .order-fig[data-shown="other"] b { animation: order-other 420ms var(--soft) backwards; }
+  .order-fig .order-line:nth-child(2) b { animation-delay: 450ms; }
+  .order-fig .order-line:nth-child(3) b { animation-delay: 600ms; }
+  .order-fig .order-line:nth-child(4) b { animation-delay: 750ms; }
+  .order-fig .order-result b { animation-delay: 1150ms; }
+}
+@keyframes order-own { from { opacity: 0; transform: translateY(12px); } }
+@keyframes order-other { from { opacity: 0; transform: translateY(12px); } }
 
 /* The race figure (scripts/race.ts): two recordings' waveforms filling at the speed each program
    indexed them. Indigo is C, sunflower is Rust, as in the post's own figures. On four cores the

@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { Script } from 'node:vm'
 import { browserScript } from '../scripts/browser-script.ts'
 
-const SCRIPTS = ['hero.ts', 'race.ts', 'pay.ts', 'menu-button.ts', 'glossary-card.ts']
+const SCRIPTS = ['hero.ts', 'race.ts', 'versions.ts', 'menu-button.ts', 'glossary-card.ts']
 
 for (const name of SCRIPTS) {
   test(`${name} goes into a page as plain JavaScript that needs no bundler`, () => {
