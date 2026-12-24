@@ -1,0 +1,542 @@
+{
+  "version": 3,
+  "sha": "999b58adb350944e60bb6a5ff5f64ab87c9534c0",
+  "baseSha": "20fcd7e7feba13d8673e9456921238b6b8a9adbe",
+  "preview": "https://pr-102.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The post says how to keep a check as a test",
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"Since version 0.2.0, Doubletake can turn a check into that test for you\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Expected to see \"Since version 0.2.0, Doubletake can turn a check into that test for you\", but it isn't on the page."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "The post shows how to mark a check that already worked",
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"(phone, kept)\""
+      ],
+      "before": {
+        "clip": "2-before.gif",
+        "held": false,
+        "error": "Expected to see \"(phone, kept)\", but it isn't on the page."
+      },
+      "after": {
+        "clip": "2-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        },
+        {
+          "before": "page-1-spot-5-before.png",
+          "after": "page-1-spot-5-after.png"
+        },
+        {
+          "before": "page-1-spot-6-before.png",
+          "after": "page-1-spot-6-after.png"
+        },
+        {
+          "before": "page-1-spot-7-before.png",
+          "after": "page-1-spot-7-after.png"
+        },
+        {
+          "before": "page-1-spot-8-before.png",
+          "after": "page-1-spot-8-after.png"
+        },
+        {
+          "before": "page-1-spot-9-before.png",
+          "after": "page-1-spot-9-after.png"
+        },
+        {
+          "before": "page-1-spot-10-before.png",
+          "after": "page-1-spot-10-after.png"
+        },
+        {
+          "before": "page-1-spot-11-before.png",
+          "after": "page-1-spot-11-after.png"
+        },
+        {
+          "before": "page-1-spot-12-before.png",
+          "after": "page-1-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 4,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "10 sources"
+        },
+        {
+          "kind": "added",
+          "text": "11 sources"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "What I wanted was what a colleague would do. If they sat next to me to show me their work, they’d open the page, click the button and say “look, now it does this”. So now the agent writes down what I should be able to do when it’s done, and a real browser does it and films it:"
+        },
+        {
+          "kind": "added",
+          "text": "What I wanted was what a colleague would do. If they sat next to me to show me their work, they’d open the page, click the button and say “look, now it does this”. So now the agent writes down in the pull request what I should be able to do when it’s done, and a real browser does it and films it:"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The error only says that the click didn’t work within five seconds, not why. But you do see that paying broke, and in which pull request. Paying is the second kind of check: it already worked, so it’s fine that it passes on the old shop. You tell Doubletake so by marking the check as kept, and then only the new version has to pass[8]. I left that mark out here, so you can see both clips."
+        },
+        {
+          "kind": "added",
+          "text": "The error only says that the click didn’t work within five seconds, not why. But you do see that paying broke, and in which pull request. Paying already worked and has to keep working, so it’s fine that this check passes on the old shop. You tell Doubletake so by writing (phone, kept) instead of (phone), and then it only plays the check on the new version[8]. I left out kept here, so you can see both clips."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "To try it on your own web app, you add one GitHub Actions file: the Doubletake guide has it."
+        },
+        {
+          "kind": "removed",
+          "text": "A check belongs to one pull request. Once that’s merged, the check never runs again, so if a change next month breaks the Pay button, it won’t notice. That’s why the few things that would hurt most when they break, like paying, also need a test in a real browser that stays in the project and runs on every pull request. Most other checks, like whether a new sentence is on the page, have done their job once the change is merged."
+        },
+        {
+          "kind": "removed",
+          "text": "Keep your code review too: a clip shows that something worked, not that the code is good. And anyone who can push to your repository can fake a clip, so don’t use it to check people you don’t trust[10]."
+        },
+        {
+          "kind": "added",
+          "text": "To try it on your own web app, you add one GitHub Actions file and fill in the commands that build and start your app: the Doubletake guide has it. You don’t need an agent for this, because you can write the checks yourself too."
+        },
+        {
+          "kind": "added",
+          "text": "A check belongs to one pull request. Once that’s merged, the check never runs again, so if a change next month breaks the Pay button, it won’t notice. That’s why the few things that would hurt most when they break, like paying, also need a test in a real browser that stays in the project and runs on every pull request. Since version 0.2.0, Doubletake can turn a check into that test for you[10]. Most other checks, like whether a new sentence is on the page, have done their job once the change is merged."
+        },
+        {
+          "kind": "added",
+          "text": "Keep your code review too: a clip shows that something worked, not that the code is good. And anyone who can push to your repository can fake a clip, so don’t use it to check people you don’t trust[11]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, Doubletake 0.2.0: keep a criterion as a test. 23 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "11"
+        }
+      ],
+      "path": "/posts/doubletake/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        },
+        {
+          "before": "page-2-spot-7-before.png",
+          "after": "page-2-spot-7-after.png"
+        },
+        {
+          "before": "page-2-spot-8-before.png",
+          "after": "page-2-spot-8-after.png"
+        },
+        {
+          "before": "page-2-spot-9-before.png",
+          "after": "page-2-spot-9-after.png"
+        },
+        {
+          "before": "page-2-spot-10-before.png",
+          "after": "page-2-spot-10-after.png"
+        },
+        {
+          "before": "page-2-spot-11-before.png",
+          "after": "page-2-spot-11-after.png"
+        },
+        {
+          "before": "page-2-spot-12-before.png",
+          "after": "page-2-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 7,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "10 sources"
+        },
+        {
+          "kind": "added",
+          "text": "11 sources"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "What I wanted was what a colleague would do. If they sat next to me to show me their work, they’d open the page, click the button and say “look, now it does this”. So now the agent writes down what I should be able to do when it’s done, and a real browser does it and films it:"
+        },
+        {
+          "kind": "added",
+          "text": "What I wanted was what a colleague would do. If they sat next to me to show me their work, they’d open the page, click the button and say “look, now it does this”. So now the agent writes down in the pull request what I should be able to do when it’s done, and a real browser does it and films it:"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The error only says that the click didn’t work within five seconds, not why. But you do see that paying broke, and in which pull request. Paying is the second kind of check: it already worked, so it’s fine that it passes on the old shop. You tell Doubletake so by marking the check as kept, and then only the new version has to pass[8]. I left that mark out here, so you can see both clips."
+        },
+        {
+          "kind": "added",
+          "text": "The error only says that the click didn’t work within five seconds, not why. But you do see that paying broke, and in which pull request. Paying already worked and has to keep working, so it’s fine that this check passes on the old shop. You tell Doubletake so by writing (phone, kept) instead of (phone), and then it only plays the check on the new version[8]. I left out kept here, so you can see both clips."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "To try it on your own web app, you add one GitHub Actions file: the Doubletake guide has it."
+        },
+        {
+          "kind": "removed",
+          "text": "A check belongs to one pull request. Once that’s merged, the check never runs again, so if a change next month breaks the Pay button, it won’t notice. That’s why the few things that would hurt most when they break, like paying, also need a test in a real browser that stays in the project and runs on every pull request. Most other checks, like whether a new sentence is on the page, have done their job once the change is merged."
+        },
+        {
+          "kind": "removed",
+          "text": "Keep your code review too: a clip shows that something worked, not that the code is good. And anyone who can push to your repository can fake a clip, so don’t use it to check people you don’t trust[10]."
+        },
+        {
+          "kind": "added",
+          "text": "To try it on your own web app, you add one GitHub Actions file and fill in the commands that build and start your app: the Doubletake guide has it. You don’t need an agent for this, because you can write the checks yourself too."
+        },
+        {
+          "kind": "added",
+          "text": "A check belongs to one pull request. Once that’s merged, the check never runs again, so if a change next month breaks the Pay button, it won’t notice. That’s why the few things that would hurt most when they break, like paying, also need a test in a real browser that stays in the project and runs on every pull request. Since version 0.2.0, Doubletake can turn a check into that test for you[10]. Most other checks, like whether a new sentence is on the page, have done their job once the change is merged."
+        },
+        {
+          "kind": "added",
+          "text": "Keep your code review too: a clip shows that something worked, not that the code is good. And anyone who can push to your repository can fake a clip, so don’t use it to check people you don’t trust[11]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, Doubletake 0.2.0: keep a criterion as a test. 23 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "11"
+        }
+      ],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png"
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/which-code-to-read/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/series/agentic/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/series/agentic/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
