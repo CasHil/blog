@@ -153,6 +153,7 @@ main { padding-bottom: 48px; }
 .hero .gate-counts .bad b { color: #ff9a8f; }
 .hero .pay-row b { color: #8fdcab; }
 .hero .pay-fig[data-shown="new"] .pay-row:last-of-type b { color: #ff9a8f; }
+.hero .fig-modes { --key: rgb(251 247 236 / 0.07); --key-on: rgb(251 247 236 / 0.16); --key-edge: rgb(251 247 236 / 0.5); }
 .hero .race-track { background: rgb(251 247 236 / 0.2); }
 .hero .maze-fig { --maze-off: #4b4977; --maze-line: rgb(251 247 236 / 0.25); --maze-mark: #1f1d52; }
 .hero .under { color: rgb(251 247 236 / 0.86); }
@@ -160,16 +161,20 @@ main { padding-bottom: 48px; }
    unreadable on cream, so the labels are indigo and the gate itself stays sunflower. */
 .gate-fig { margin: 0; min-width: 0; --fig-pr: #1f1d52; --fig-pr-text: #fbf7ec; --fig-main: #1f1d52; --fig-gate: #f2b705; --fig-label: #1f1d52; --fig-muted: #5f5d84; --fig-bad: #b8322a; --fig-line: rgb(31 29 82 / 0.2); }
 .gate-fig canvas { display: block; width: 100%; height: 300px; }
-.fig-modes { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 16px; }
-.fig-modes button { position: relative; min-width: 44px; min-height: 48px; padding: 6px 0 12px; border: 0; background: none; color: var(--indigo); opacity: 0.7; font: 800 21px/1.2 var(--display); letter-spacing: -0.015em; text-align: left; cursor: pointer; }
-.fig-modes button::after { content: ''; position: absolute; inset: auto 0 4px; height: 5px; background: var(--sunflower); transform: scaleX(0); transform-origin: left; }
+.fig-modes { --key: #fffdf7; --key-on: #fdf3d3; --key-edge: rgb(31 29 82 / 0.45); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+.fig-modes button { position: relative; overflow: clip; min-height: 54px; padding: 6px 12px 9px; border: 1.5px solid var(--key-edge); border-radius: 12px; background: var(--key); color: var(--indigo); font: 800 18px/1.15 var(--display); letter-spacing: -0.01em; text-wrap: balance; cursor: pointer; }
+.fig-modes button::after { content: ''; position: absolute; inset: auto 0 0; height: 6px; background: var(--sunflower); transform: scaleX(0); transform-origin: left; }
 .fig-modes button:has(~ [aria-pressed="true"])::after, .fig-modes button:first-child::after { transform-origin: right; }
-.fig-modes button:is(:hover, [aria-pressed="true"]) { opacity: 1; }
+.fig-modes button:is(:hover, [aria-pressed="true"]) { border-color: var(--indigo); }
+.fig-modes button[aria-pressed="true"] { background: var(--key-on); }
 .fig-modes button[aria-pressed="true"]::after { transform: none; }
+.fig-modes button:active { transform: scale(0.96); }
 @media (prefers-reduced-motion: no-preference) {
-  .fig-modes button { transition: opacity 300ms var(--soft); }
+  .fig-modes button { transition: transform 160ms var(--blind), background-color 300ms var(--soft), border-color 300ms var(--soft); }
   .fig-modes button::after { transition: transform 420ms var(--blind); }
+  .fig-modes button[aria-pressed="true"] { animation: fig-press 320ms var(--soft); }
 }
+@keyframes fig-press { 35% { transform: scale(0.95); } }
 .gate-counts { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 8px 0 0; font-size: 16px; color: var(--muted); }
 .gate-counts b { font: 800 24px/1 var(--display); color: var(--indigo); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .gate-counts .bad b { color: #b8322a; }
@@ -276,8 +281,8 @@ main { padding-bottom: 48px; }
   .hero .idea .sub { margin-top: 10px; line-height: 1.4; }
   .hero .idea .actions { margin-top: 16px; }
   .gate-fig canvas { height: 240px; }
-  .fig-modes { column-gap: 18px; }
-  .fig-modes button { font-size: clamp(16px, 4.9vw, 21px); }
+  .fig-modes button { padding: 6px 2px 9px; font-size: 16px; }
+  .fig-modes:has(button:nth-child(3)) { grid-auto-columns: auto; gap: 6px; }
 }
 @media (max-width: 639px) { .intro-panel { padding-top: 16px; margin-bottom: 40px; } .intro-panel h1, .hero h1 { font-size: 36px; } }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
