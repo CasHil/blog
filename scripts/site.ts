@@ -105,8 +105,6 @@ md.renderer.rules.link_open = (tokens, i, o, env, self) => {
   return linkOpen(tokens, i, o, env, self)
 }
 md.renderer.rules.html_block = (t, i) => t[i].content.replace(/<!--[\s\S]*?-->\n?/g, '')
-const codeBlock = md.renderer.rules.fence ?? ((t, i, o, e, s) => s.renderToken(t, i, o))
-md.renderer.rules.fence = (...block) => breakAfterCalls(codeBlock(...block))
 // Headings get an id from their text, so the contents can link to them.
 const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 md.renderer.rules.heading_open = (tokens, i, o, env, self) => {
@@ -147,7 +145,7 @@ function postPage(post: Post, vis: Awaited<ReturnType<typeof buildArticleVis>>) 
   const { body, order } = cite(post, figs.body)
   const env: { toc: { id: string, text: string }[] } = { toc: [] }
   const words = terms(post)
-  const html = md.render(body, env)
+  const html = breakAfterCalls(md.render(body, env))
   const toc = env.toc.length > 2 ? `<nav class="toc" aria-label="Contents">
 <ol>
 ${env.toc.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join('\n')}
