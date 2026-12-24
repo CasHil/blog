@@ -13,6 +13,7 @@
   const lanes = [...fig.querySelectorAll<HTMLElement>('.race-lane')]
   const result = fig.querySelector<HTMLElement>('.race-result')
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [rail] = fig.querySelectorAll<HTMLElement>('.race-rail')
   let mode = 0, clock = 0, last = 0, auto = true, visible = false, frame = 0
 
   const total = (lane: HTMLElement) => parseFloat(buttons[mode].dataset[lane.dataset.lane ?? ''] ?? '') * C_RUNS
@@ -34,6 +35,7 @@
     mode = next
     clock = still ? longest() : 0
     buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === mode)))
+    rail.style.setProperty('--run', buttons[mode].style.getPropertyValue('--at'))
     const { cores, times, note } = buttons[mode].dataset
     fig?.setAttribute('data-cores', cores ?? '1')
     if (result) {
@@ -66,4 +68,27 @@
     if (!still) run()
   }, { threshold: 0.4 }).observe(fig)
   start(0)
+})()
+;(() => {
+  const [rail] = document.querySelectorAll<HTMLElement>('.race-rail')
+  const [knob] = document.querySelectorAll<HTMLElement>('.race-knob')
+  if (!rail || !knob) return
+  const stops = [...rail.querySelectorAll<HTMLButtonElement>('[data-mode]')]
+  const along = (e: PointerEvent) => {
+    const { left, width } = rail.getBoundingClientRect()
+    return Math.max(0, Math.min(1, (e.clientX - left) / width))
+  }
+  knob.addEventListener('pointerdown', (e) => {
+    knob.setPointerCapture(e.pointerId)
+    rail.style.setProperty('--drag', String(along(e)))
+  })
+  knob.addEventListener('pointermove', (e) => {
+    if (knob.hasPointerCapture(e.pointerId)) rail.style.setProperty('--drag', String(along(e)))
+  })
+  knob.addEventListener('pointerup', (e) => {
+    rail.style.removeProperty('--drag')
+    const gaps = stops.map((stop) => Math.abs(Number(stop.style.getPropertyValue('--at')) - along(e)))
+    stops[gaps.indexOf(Math.min(...gaps))].click()
+  })
+  knob.addEventListener('pointercancel', () => rail.style.removeProperty('--drag'))
 })()
