@@ -32,27 +32,27 @@
     },
     {
       "n": 2,
-      "title": "Pull the glow off and you can pay",
+      "title": "Pull the glow over the button and you can’t pay",
       "path": "/",
       "options": {
         "phone": true
       },
       "steps": [
-        "When click \"Pull the glow off\"",
-        "Then see \"✓ Paid\""
+        "When click \"Pull the glow back up\"",
+        "Then see \"✕ Nothing happens\""
       ],
       "before": {
         "clip": "2-before.gif",
         "held": false,
-        "error": "Nothing on the page says \"Pull the glow off\"."
+        "error": "Nothing on the page says \"Pull the glow back up\"."
       },
       "after": {
         "clip": "2-after.gif",
-        "held": false,
-        "error": "Nothing on the page says \"Pull the glow off\"."
+        "held": true,
+        "error": null
       },
-      "verdict": "fail",
-      "reason": "Nothing on the page says \"Pull the glow off\"."
+      "verdict": "pass",
+      "reason": null
     },
     {
       "n": 3,
