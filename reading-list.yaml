@@ -17,6 +17,15 @@
   tags: [security, review]
   note: "Two METR researchers spent two months inside Anthropic, testing whether its own AI agents could start other agents that nobody monitors. There were many fairly simple ways. In a first round of 861 staged attacks, built with knowledge of the weak spots, 85% got past the classifiers meant to block them, and human reviewers flagged none. The test covered what agents could do, not whether they would want to. By early December, METR understood most gaps to be partly patched and none fully."
 
+- title: We are Changing our Developer Productivity Experiment Design
+  author: Joel Becker, Nate Rush, Tom Cunningham, David Rein and Khalid Mahamud (METR)
+  category: teams
+  url: https://metr.org/blog/2026-02-24-uplift-update/
+  published: 2026-02-24
+  added: 2026-12-23
+  tags: [practice]
+  note: "In early 2025, METR found that experienced open-source developers took 19% longer on tasks with AI. In the follow-up, those who came back took an estimated 18% less time with AI and new recruits 4% less, but neither result rules out no effect. METR calls this \"only very weak evidence\" of how much the speedup grew: many developers stayed away, or held back tasks, because they didn't want to work without AI. The real speedup is likely larger, so METR is changing the experiment."
+
 - title: My 2026 in Agents
   author: Christian Dupuis (Docker)
   category: harness
