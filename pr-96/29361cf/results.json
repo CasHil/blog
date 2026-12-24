@@ -1,0 +1,1168 @@
+{
+  "version": 3,
+  "sha": "29361cf8954d7ba413d90a5547c18fc339973961",
+  "baseSha": "56e46d0397f7f70462e128165cb1901d2c2b987a",
+  "preview": "https://pr-96.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "Put the order page live and a visitor gets every address",
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"Put it live\"",
+        "Then see \"They changed the number, and got everybody’s address.\""
+      ],
+      "before": {
+        "clip": "1-before.gif",
+        "held": false,
+        "error": "Nothing on the page says \"Put it live\"."
+      },
+      "after": {
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "The home page shows the first post with its figure",
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "When click \"Checks go first\"",
+        "Then see \"sent back\""
+      ],
+      "before": {
+        "clip": "2-before.gif",
+        "held": false,
+        "error": "Nothing on the page says \"Checks go first\"."
+      },
+      "after": {
+        "clip": "2-after.gif",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        },
+        {
+          "before": "page-1-spot-5-before.png",
+          "after": "page-1-spot-5-after.png"
+        },
+        {
+          "before": "page-1-spot-6-before.png",
+          "after": "page-1-spot-6-after.png"
+        },
+        {
+          "before": "page-1-spot-7-before.png",
+          "after": "page-1-spot-7-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "Add an order page"
+        },
+        {
+          "kind": "added",
+          "text": "By an agent. Nobody read the code."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "12 Canal Street, Utrecht"
+        },
+        {
+          "kind": "added",
+          "text": "Lindekade 12, 3508 KB Utrecht"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Earlier posts"
+        },
+        {
+          "kind": "added",
+          "text": "17 December 2026"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "17 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Read the post"
+        },
+        {
+          "kind": "added",
+          "text": "You review every PR"
+        },
+        {
+          "kind": "added",
+          "text": "Checks go first"
+        },
+        {
+          "kind": "added",
+          "text": "3 merged"
+        },
+        {
+          "kind": "added",
+          "text": "1 sent back"
+        },
+        {
+          "kind": "added",
+          "text": "1 bugs in main"
+        },
+        {
+          "kind": "added",
+          "text": "AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?"
+        }
+      ],
+      "path": "/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        },
+        {
+          "before": "page-2-spot-7-before.png",
+          "after": "page-2-spot-7-after.png"
+        },
+        {
+          "before": "page-2-spot-8-before.png",
+          "after": "page-2-spot-8-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "Add an order page"
+        },
+        {
+          "kind": "added",
+          "text": "By an agent. Nobody read the code."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "12 Canal Street, Utrecht"
+        },
+        {
+          "kind": "added",
+          "text": "Lindekade 12, 3508 KB Utrecht"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Earlier posts"
+        },
+        {
+          "kind": "added",
+          "text": "17 December 2026"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "17 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Read the post"
+        },
+        {
+          "kind": "added",
+          "text": "You review every PR"
+        },
+        {
+          "kind": "added",
+          "text": "Checks go first"
+        },
+        {
+          "kind": "added",
+          "text": "3 merged"
+        },
+        {
+          "kind": "added",
+          "text": "1 sent back"
+        },
+        {
+          "kind": "added",
+          "text": "1 bugs in main"
+        },
+        {
+          "kind": "added",
+          "text": "AI agents open pull requests faster than anyone can read them. Let the checks go first and bounce the broken ones, so you only see green pull requests and decide one thing: is this what we want?"
+        }
+      ],
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-3-spot-1-before.png",
+          "after": "page-3-spot-1-after.png"
+        },
+        {
+          "before": "page-3-spot-2-before.png",
+          "after": "page-3-spot-2-after.png"
+        },
+        {
+          "before": "page-3-spot-3-before.png",
+          "after": "page-3-spot-3-after.png"
+        },
+        {
+          "before": "page-3-spot-4-before.png",
+          "after": "page-3-spot-4-after.png"
+        },
+        {
+          "before": "page-3-spot-5-before.png",
+          "after": "page-3-spot-5-after.png"
+        },
+        {
+          "before": "page-3-spot-6-before.png",
+          "after": "page-3-spot-6-after.png"
+        },
+        {
+          "before": "page-3-spot-7-before.png",
+          "after": "page-3-spot-7-after.png"
+        },
+        {
+          "before": "page-3-spot-8-before.png",
+          "after": "page-3-spot-8-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Order number"
+        },
+        {
+          "kind": "removed",
+          "text": "Find my order"
+        },
+        {
+          "kind": "removed",
+          "text": "Your order number is filled in already."
+        },
+        {
+          "kind": "removed",
+          "text": "I made up this shop and the people in it. After the last press you see the code that runs here."
+        },
+        {
+          "kind": "removed",
+          "text": "With your own order number the page works. With 1041, the number before yours, you get Noor’s tea, name and address. The code looks up the number and never checks who’s asking. That mistake is so common that it has a name, broken access control, and it’s at the top of OWASP’s list of security risks for web apps[1]."
+        },
+        {
+          "kind": "added",
+          "text": "teashop.example/orders/1042"
+        },
+        {
+          "kind": "added",
+          "text": "#1035"
+        },
+        {
+          "kind": "added",
+          "text": "#1036"
+        },
+        {
+          "kind": "added",
+          "text": "#1037"
+        },
+        {
+          "kind": "added",
+          "text": "#1038"
+        },
+        {
+          "kind": "added",
+          "text": "#1039"
+        },
+        {
+          "kind": "added",
+          "text": "#1040"
+        },
+        {
+          "kind": "added",
+          "text": "#1041"
+        },
+        {
+          "kind": "added",
+          "text": "#1042"
+        },
+        {
+          "kind": "added",
+          "text": "Your order is #1042. Open it."
+        },
+        {
+          "kind": "added",
+          "text": "Read the code first"
+        },
+        {
+          "kind": "added",
+          "text": "Put it live"
+        },
+        {
+          "kind": "added",
+          "text": "I made up this shop and the people in it. The code you see is the code that runs."
+        },
+        {
+          "kind": "added",
+          "text": "With your own order number the page works. With 1041, the number before yours, you get Noor’s tea, name and address, and so on along the shelf. The code looks up the number and never checks who’s asking. That mistake is so common that it has a name, broken access control, and it’s at the top of OWASP’s list of security risks for web apps[1]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "Developer 1 found 2 of the 7"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "22 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "9 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "22 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "9 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Each row is one of the seven holes, and each filled dot is a developer who found it. Cross-site scripting: an attacker’s script runs in a visitor’s browser. SQL injection: an attacker changes a database query. Request forgery: another site sends a request as if the visitor did it[3]."
+        },
+        {
+          "kind": "removed",
+          "text": "And they’d been told to look for security holes. In an ordinary review nobody tells you there’s something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest group, 29%, suggested ways to improve the code. Only 14% pointed out a defect, and 5 of the 570 were about security[4]. That doesn’t say what the reviewers missed, but finding bugs was a small part of what they wrote down."
+        },
+        {
+          "kind": "added",
+          "text": "Go through all 30"
+        },
+        {
+          "kind": "added",
+          "text": "The totals come from the study. Who found what is my own spread that fits them, because the study doesn’t say. Cross-site scripting: an attacker’s script runs in a visitor’s browser. SQL injection: an attacker changes a database query. Request forgery: another site sends a request as if the visitor did it[3]."
+        },
+        {
+          "kind": "added",
+          "text": "And they’d been told to look for security holes. In an ordinary review nobody tells you there’s something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest category, 29%, suggested ways to improve the code. 14% pointed out a defect, and only 5 of those were about security[4]. That doesn’t say what the reviewers missed, but finding bugs was a small part of what they wrote down."
+        },
+        {
+          "kind": "added",
+          "text": "29%"
+        },
+        {
+          "kind": "added",
+          "text": "ways to improve the code"
+        },
+        {
+          "kind": "added",
+          "text": "14%"
+        },
+        {
+          "kind": "added",
+          "text": "a defect, 5 of them about security"
+        },
+        {
+          "kind": "added",
+          "text": "57%"
+        },
+        {
+          "kind": "added",
+          "text": "everything else, such as questions"
+        },
+        {
+          "kind": "added",
+          "text": "Each dot is one of the 570 comments. The five red ones are the defects about security[4]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[11], so when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "added",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[11]: when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "How it’s put together"
+        },
+        {
+          "kind": "added",
+          "text": "Logins and permissions"
+        },
+        {
+          "kind": "added",
+          "text": "Breaks a lot at once"
+        },
+        {
+          "kind": "added",
+          "text": "Personal details"
+        },
+        {
+          "kind": "added",
+          "text": "The order page went in, and it shows everybody’s address."
+        },
+        {
+          "kind": "added",
+          "text": "You read it"
+        },
+        {
+          "kind": "added",
+          "text": "Goes straight in"
+        },
+        {
+          "kind": "added",
+          "text": "Bigger photos of the tea"
+        },
+        {
+          "kind": "added",
+          "text": "Split the shop into two services"
+        },
+        {
+          "kind": "added",
+          "text": "A page to look up your order"
+        },
+        {
+          "kind": "added",
+          "text": "Let the staff log in"
+        },
+        {
+          "kind": "added",
+          "text": "Fix a typo in the footer"
+        },
+        {
+          "kind": "added",
+          "text": "Swap the payment library"
+        },
+        {
+          "kind": "added",
+          "text": "Six made-up changes to the tea shop, and a list like Laycock’s. The fourth place is mine: switch it on."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The search gave 403 on the evening of 23 December. It counts every merged pull request, including small automatic ones."
+        },
+        {
+          "kind": "added",
+          "text": "The search found 403 pull requests on the evening of 23 December. It counts every merged pull request, including small automatic ones."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-3-before.png",
+      "after": "page-3-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-4-spot-1-before.png",
+          "after": "page-4-spot-1-after.png"
+        },
+        {
+          "before": "page-4-spot-2-before.png",
+          "after": "page-4-spot-2-after.png"
+        },
+        {
+          "before": "page-4-spot-3-before.png",
+          "after": "page-4-spot-3-after.png"
+        },
+        {
+          "before": "page-4-spot-4-before.png",
+          "after": "page-4-spot-4-after.png"
+        },
+        {
+          "before": "page-4-spot-5-before.png",
+          "after": "page-4-spot-5-after.png"
+        },
+        {
+          "before": "page-4-spot-6-before.png",
+          "after": "page-4-spot-6-after.png"
+        },
+        {
+          "before": "page-4-spot-7-before.png",
+          "after": "page-4-spot-7-after.png"
+        },
+        {
+          "before": "page-4-spot-8-before.png",
+          "after": "page-4-spot-8-after.png"
+        },
+        {
+          "before": "page-4-spot-9-before.png",
+          "after": "page-4-spot-9-after.png"
+        },
+        {
+          "before": "page-4-spot-10-before.png",
+          "after": "page-4-spot-10-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Order number"
+        },
+        {
+          "kind": "removed",
+          "text": "Find my order"
+        },
+        {
+          "kind": "removed",
+          "text": "Your order number is filled in already."
+        },
+        {
+          "kind": "removed",
+          "text": "I made up this shop and the people in it. After the last press you see the code that runs here."
+        },
+        {
+          "kind": "removed",
+          "text": "With your own order number the page works. With 1041, the number before yours, you get Noor’s tea, name and address. The code looks up the number and never checks who’s asking. That mistake is so common that it has a name, broken access control, and it’s at the top of OWASP’s list of security risks for web apps[1]."
+        },
+        {
+          "kind": "added",
+          "text": "teashop.example/orders/1042"
+        },
+        {
+          "kind": "added",
+          "text": "#1035"
+        },
+        {
+          "kind": "added",
+          "text": "#1036"
+        },
+        {
+          "kind": "added",
+          "text": "#1037"
+        },
+        {
+          "kind": "added",
+          "text": "#1038"
+        },
+        {
+          "kind": "added",
+          "text": "#1039"
+        },
+        {
+          "kind": "added",
+          "text": "#1040"
+        },
+        {
+          "kind": "added",
+          "text": "#1041"
+        },
+        {
+          "kind": "added",
+          "text": "#1042"
+        },
+        {
+          "kind": "added",
+          "text": "Your order is #1042. Open it."
+        },
+        {
+          "kind": "added",
+          "text": "Read the code first"
+        },
+        {
+          "kind": "added",
+          "text": "Put it live"
+        },
+        {
+          "kind": "added",
+          "text": "I made up this shop and the people in it. The code you see is the code that runs."
+        },
+        {
+          "kind": "added",
+          "text": "With your own order number the page works. With 1041, the number before yours, you get Noor’s tea, name and address, and so on along the shelf. The code looks up the number and never checks who’s asking. That mistake is so common that it has a name, broken access control, and it’s at the top of OWASP’s list of security risks for web apps[1]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "Developer 1 found 2 of the 7"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "22 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "9 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "22 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "11 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "9 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "added",
+          "text": "6 of 30"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Each row is one of the seven holes, and each filled dot is a developer who found it. Cross-site scripting: an attacker’s script runs in a visitor’s browser. SQL injection: an attacker changes a database query. Request forgery: another site sends a request as if the visitor did it[3]."
+        },
+        {
+          "kind": "removed",
+          "text": "And they’d been told to look for security holes. In an ordinary review nobody tells you there’s something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest group, 29%, suggested ways to improve the code. Only 14% pointed out a defect, and 5 of the 570 were about security[4]. That doesn’t say what the reviewers missed, but finding bugs was a small part of what they wrote down."
+        },
+        {
+          "kind": "added",
+          "text": "Go through all 30"
+        },
+        {
+          "kind": "added",
+          "text": "The totals come from the study. Who found what is my own spread that fits them, because the study doesn’t say. Cross-site scripting: an attacker’s script runs in a visitor’s browser. SQL injection: an attacker changes a database query. Request forgery: another site sends a request as if the visitor did it[3]."
+        },
+        {
+          "kind": "added",
+          "text": "And they’d been told to look for security holes. In an ordinary review nobody tells you there’s something to find. Another study from 2013 sorted 570 review comments at Microsoft. The largest category, 29%, suggested ways to improve the code. 14% pointed out a defect, and only 5 of those were about security[4]. That doesn’t say what the reviewers missed, but finding bugs was a small part of what they wrote down."
+        },
+        {
+          "kind": "added",
+          "text": "29%"
+        },
+        {
+          "kind": "added",
+          "text": "ways to improve the code"
+        },
+        {
+          "kind": "added",
+          "text": "14%"
+        },
+        {
+          "kind": "added",
+          "text": "a defect, 5 of them about security"
+        },
+        {
+          "kind": "added",
+          "text": "57%"
+        },
+        {
+          "kind": "added",
+          "text": "everything else, such as questions"
+        },
+        {
+          "kind": "added",
+          "text": "Each dot is one of the 570 comments. The five red ones are the defects about security[4]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[11], so when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "added",
+          "text": "Three questions. Birgitta Böckeler of Thoughtworks looks at how likely it is that something goes wrong, how bad that would be, and how likely she is to notice. She still cares about the code “especially in cases with high impact and low detectability”[11]: when a mistake would hurt and is hard to spot."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "How it’s put together"
+        },
+        {
+          "kind": "added",
+          "text": "Logins and permissions"
+        },
+        {
+          "kind": "added",
+          "text": "Breaks a lot at once"
+        },
+        {
+          "kind": "added",
+          "text": "Personal details"
+        },
+        {
+          "kind": "added",
+          "text": "The order page went in, and it shows everybody’s address."
+        },
+        {
+          "kind": "added",
+          "text": "You read it"
+        },
+        {
+          "kind": "added",
+          "text": "Goes straight in"
+        },
+        {
+          "kind": "added",
+          "text": "Bigger photos of the tea"
+        },
+        {
+          "kind": "added",
+          "text": "Split the shop into two services"
+        },
+        {
+          "kind": "added",
+          "text": "A page to look up your order"
+        },
+        {
+          "kind": "added",
+          "text": "Let the staff log in"
+        },
+        {
+          "kind": "added",
+          "text": "Fix a typo in the footer"
+        },
+        {
+          "kind": "added",
+          "text": "Swap the payment library"
+        },
+        {
+          "kind": "added",
+          "text": "Six made-up changes to the tea shop, and a list like Laycock’s. The fourth place is mine: switch it on."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The search gave 403 on the evening of 23 December. It counts every merged pull request, including small automatic ones."
+        },
+        {
+          "kind": "added",
+          "text": "The search found 403 pull requests on the evening of 23 December. It counts every merged pull request, including small automatic ones."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-4-before.png",
+      "after": "page-4-after.png"
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/series/agentic/",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/series/agentic/",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
