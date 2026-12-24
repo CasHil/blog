@@ -76,15 +76,17 @@ export const PAY = [
 ]
 const payRow = (p: typeof PAY[number]) => `<p class="pay-row"><span>${p.who}</span> <b data-old="${p.old}" data-new="${p.new}">${p.new}</b></p>`
 
-const own = findOrder(YOURS)
-const other = findOrder(YOURS - 1)
-export const ORDER = [
-  { label: 'Order number', own: String(own?.number), other: String(other?.number) },
-  { label: 'Tea', own: own?.tea, other: other?.tea },
-  { label: 'Name', own: own?.name, other: other?.name },
-  { label: 'Address', own: own?.address, other: other?.address },
-]
-const orderLine = (o: typeof ORDER[number]) => `<p class="order-line"><span>${o.label}</span><b data-own="${o.own}" data-other="${o.other}">${o.other}</b></p>`
+export const ORDERS = [YOURS, YOURS - 1, YOURS - 2].map((id) => {
+  const order = findOrder(id)
+  return { id: String(id), Tea: order?.tea ?? '', Name: order?.name ?? '', Address: order?.address ?? '' }
+})
+const SHOWN = 1
+const roll = (texts: string[], kind = 'roll') => `<span class="${kind}">${texts.map((text, i) => `<span style="--i:${i}" aria-hidden="${i !== SHOWN}">${text}</span>`).join('')}</span>`
+const orderLine = (label: 'Tea' | 'Name' | 'Address') => `<p class="order-line"><span>${label}</span> <b>${roll(ORDERS.map((o) => o[label]))}</b></p>`
+const icon = (path: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`
+const badge = (path: string) => icon(`<circle cx="12" cy="12" r="12"/><path d="${path}"/>`)
+const orderResult = (_: unknown, i: number) => (i === 0 ? `${badge('M7 12.5l3.5 3.5 6.5-7.5')}It works` : `${badge('M8 8l8 8M16 8l-8 8')}That’s somebody else’s order`)
+const turnButton = (label: string, step: number, path: string) => `<button type="button" data-step="${step}" aria-label="${label}">${icon(`<path d="${path}"/>`)}</button>`
 
 // A post's key idea, drawn live (`figure:` in its frontmatter, listed in HOME_FIGURES in
 // posts.ts). Each returns the figure and the script that draws it.
@@ -118,15 +120,17 @@ ${PAY.map(payRow).join('\n')}
 <figcaption id="pay-cap-${p.slug}">The new glow lies on top of the button. The test can’t see that, but you notice it at once.</figcaption>
 </figure>
 <script>${browserScript('versions.ts')}</script>`,
-  order: (p) => `<figure class="order-fig" data-shown="other" aria-labelledby="order-cap-${p.slug}">
-<div class="fig-modes" role="group" aria-label="Which order you look up"><button type="button" data-mode="own" aria-pressed="false">Your order</button><button type="button" data-mode="other" aria-pressed="true">One number lower</button></div>
-<div class="order-page">
-${ORDER.map(orderLine).join('\n')}
+  order: () => `<figure class="order-fig" data-at="${SHOWN}" style="--at:${SHOWN}" aria-label="An order page that shows any order you ask for">
+<div class="order-page" aria-atomic="true">
+<div class="order-id">
+<p><span>Order ID</span> <b role="img" aria-label="${ORDERS[SHOWN].id}">#${ORDERS[0].id.slice(0, -1)}${roll(ORDERS.map((o) => o.id.slice(-1)), 'roll wheel')}</b></p>
+<div class="order-turn" role="group" aria-label="Change the order ID">${turnButton('One ID higher', -1, 'M5 15.5l7-7 7 7')}${turnButton('One ID lower', 1, 'M5 8.5l7 7 7-7')}</div>
 </div>
-<p class="order-result"><b data-own="✓ It works" data-other="✕ That’s somebody else’s order">✕ That’s somebody else’s order</b></p>
-<figcaption id="order-cap-${p.slug}">If you only try your own order, you never see the mistake.</figcaption>
+${(['Tea', 'Name', 'Address'] as const).map(orderLine).join('\n')}
+<p class="order-result">${roll(ORDERS.map(orderResult))}</p>
+</div>
 </figure>
-<script>${browserScript('versions.ts')}</script>`,
+<script>${browserScript('dial.ts')}</script>`,
 }
 
 type Listed = Pick<Post, 'slug' | 'title' | 'summary' | 'date' | 'draft' | 'figure'>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DRAFT_TAG, LATEST, MAZE, ORDER, PAY, RACE, homeFigures, homeParts, ideaRow, mazeRoute, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
+import { DRAFT_TAG, LATEST, MAZE, ORDERS, PAY, RACE, homeFigures, homeParts, ideaRow, mazeRoute, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -102,12 +102,21 @@ test('the tea shop figure is finished without JavaScript: the test passed, you c
   assert.doesNotMatch(fig, /<HTMLElement>|: string/)
 })
 
-test('the order page figure is finished without JavaScript: one number lower is somebody else', () => {
+const cells = (texts: string[]) => texts.map((text, i) => `<span style="--i:${i}" aria-hidden="${i !== 1}">${text}</span>`).join('')
+
+test('the order page figure is finished without JavaScript: one ID lower is somebody else', () => {
   const fig = homeFigures.order(post(7))
-  assert.ok(fig.startsWith('<figure class="order-fig" data-shown="other" aria-labelledby="order-cap-p7">\n<div class="fig-modes" role="group" aria-label="Which order you look up"><button type="button" data-mode="own" aria-pressed="false">Your order</button><button type="button" data-mode="other" aria-pressed="true">One number lower</button></div>\n<div class="order-page">\n<p class="order-line"><span>Order number</span><b data-own="1042" data-other="1041">1041</b></p>\n'))
-  assert.deepEqual(ORDER.map((o) => [o.own, o.other]), [['1042', '1041'], ['Sencha, 100 g', 'Earl Grey, 100 g'], ['You', 'Noor'], ['Your own address', '12 Canal Street, Utrecht']])
-  assert.ok(fig.includes('<figcaption id="order-cap-p7">'))
-  assert.doesNotMatch(fig, /undefined|<HTMLElement>|: string/)
+  assert.ok(fig.startsWith('<figure class="order-fig" data-at="1" style="--at:1" aria-label="An order page that shows any order you ask for">\n<div class="order-page" aria-atomic="true">\n<div class="order-id">\n'))
+  assert.ok(fig.includes(`<p><span>Order ID</span> <b role="img" aria-label="1041">#104<span class="roll wheel">${cells(['2', '1', '0'])}</span></b></p>`))
+  assert.match(fig, /role="group" aria-label="Change the order ID"><button type="button" data-step="-1" aria-label="One ID higher"><svg .*<button type="button" data-step="1" aria-label="One ID lower"><svg /)
+  assert.deepEqual(ORDERS, [
+    { id: '1042', Tea: 'Sencha, 100 g', Name: 'You', Address: 'Your own address' },
+    { id: '1041', Tea: 'Earl Grey, 100 g', Name: 'Noor', Address: '12 Canal Street, Utrecht' },
+    { id: '1040', Tea: 'Assam, 250 g', Name: 'Tom', Address: '3 Mill Lane, Leiden' },
+  ])
+  for (const label of ['Tea', 'Name', 'Address'] as const) assert.ok(fig.includes(`<p class="order-line"><span>${label}</span> <b><span class="roll">${cells(ORDERS.map((o) => o[label]))}</span></b></p>`))
+  assert.match(fig, /--i:0" aria-hidden="true"><svg [^/]*\/><path d="M7 [^/]*\/><\/svg>It works<\/span><span style="--i:1" aria-hidden="false"><svg [^/]*\/><path d="M8 [^/]*\/><\/svg>That’s somebody else’s order<\/span><span style="--i:2" aria-hidden="true"><svg .*<\/svg>That’s somebody else’s order</)
+  assert.doesNotMatch(fig, />undefined<|figcaption|<HTMLElement>|: string/)
 })
 
 test('the home page has the latest post in the band, the next two below it, and leaves the rest as older', () => {
