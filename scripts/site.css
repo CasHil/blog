@@ -59,6 +59,9 @@ main { padding-bottom: 48px; }
 .intro-panel .lead { font-size: 20px; line-height: 1.45; max-width: 34em; margin: 16px 0 0; color: var(--body); }
 .intro-panel .meta { margin: 0 0 14px; font-size: 16px; color: var(--muted); }
 .intro-panel .meta a { color: var(--muted); }
+@media (max-width: 479px) {
+  .intro-panel .before-series { display: block; height: 0; overflow: hidden; }
+}
 /* Under a post's title: the AI label, the slides and the sources as one quiet row of links. */
 .post-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 20px 0 0; font-size: 16px; }
 .post-links > a:not(.ai-badge) { font-weight: 600; }
