@@ -21,6 +21,7 @@ import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import { chromium, type Browser, type Page } from 'playwright-core'
 import { listen } from './listen.ts'
+import { shareOf } from './share.ts'
 import { allFigures, type Figure } from './vis-figures.ts'
 import { measure } from './vis-measure.ts'
 
@@ -36,7 +37,8 @@ const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css'
 const FRAME = 1000 / 60
 const SETTLE = 1600
 
-const figures = allFigures(root).filter((f) => existsSync(join(dist, 'posts', f.slug, 'index.html')) && (!only || f.name === only))
+const built = allFigures(root).filter((f) => existsSync(join(dist, 'posts', f.slug, 'index.html')) && (!only || f.name === only))
+const figures = shareOf(built, flag('--part') ?? '1/1')
 if (!figures.length) { console.error(`vis-check: no figures found in ${dist}. Build the site first: pnpm run site --no-decks`); process.exit(2) }
 
 const attr = (v: unknown) => JSON.stringify(v).replaceAll('&', '&amp;').replaceAll('"', '&quot;')
@@ -192,4 +194,4 @@ if (problems.length) {
   console.error(`Figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: give the text room (a wider pill, a shorter label or a .vis-narrow rule), move a bare label off its line, route lines so they never cross, keep the step lines in one place, and show an element only when it has something to show.`)
   process.exit(1)
 }
-console.log(`Figure check: ${figures.length} figures played step by step, no clipped or overlapping text, no moving step lines, no blips.`)
+console.log(`Figure check: ${figures.length} of ${built.length} figures played step by step, no clipped or overlapping text, no moving step lines, no blips.`)

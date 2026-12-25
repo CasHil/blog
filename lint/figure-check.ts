@@ -74,6 +74,28 @@ async function payProblems(page: Page, where: string) {
   return out
 }
 
+async function orderProblems(page: Page, where: string) {
+  const out: string[] = []
+  const fig = page.locator('.order-fig')
+  if (!await fig.count()) return out
+  const turns = [['One ID higher', '1042', 'It works'], ['One ID lower', '1041', 'That’s somebody else’s order'], ['One ID lower', '1040', 'That’s somebody else’s order']]
+  for (const [button, id, result] of turns) {
+    await fig.getByRole('button', { name: button }).click()
+    const seen = await fig.evaluate((el) => {
+      const edge = el.getBoundingClientRect().right + 0.5
+      const shown = [...el.querySelectorAll<HTMLElement>('button, p > span, .roll > [aria-hidden=false]')]
+      return {
+        id: el.querySelector('[role=img]')?.getAttribute('aria-label'),
+        result: el.querySelector('.order-result [aria-hidden=false]')?.textContent,
+        wide: shown.filter((t) => t.getBoundingClientRect().right > edge || t.scrollWidth > t.clientWidth + 1 && getComputedStyle(t).display !== 'inline').map((t) => t.textContent),
+      }
+    })
+    if (seen.id !== id || seen.result !== result) out.push(`${where}, order page: "${button}" shows ${seen.id} "${seen.result}", not ${id} "${result}"`)
+    out.push(...seen.wide.map((text) => `${where}, order page ${id}: "${text}" sticks out`))
+  }
+  return out
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 const problems: string[] = []
 for (const width of [360, 390, 1366]) {
@@ -101,6 +123,7 @@ for (const width of [360, 390, 1366]) {
     problems.push(...mazeProblems(`${width}px, ${await button.textContent()}`, await readMaze(page)))
   }
   problems.push(...await payProblems(page, `${width}px`))
+  problems.push(...await orderProblems(page, `${width}px`))
   await page.close()
 }
 // The latest post is there before any scrolling, on a phone in Safari and on a laptop.
@@ -126,11 +149,18 @@ const shop = moving.locator('.pay-fig')
 if (await shop.getAttribute('data-shown') !== 'old') problems.push('tea shop: it shows the new version before it plays')
 await shop.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
 await moving.waitForSelector('.pay-fig[data-shown=new]', { timeout: 10_000 }).catch(() => problems.push('tea shop: it never showed the new version'))
+await moving.goto(`${origin}/`)
+const orderPage = moving.locator('.order-fig')
+if (await orderPage.count()) {
+  if (await orderPage.getAttribute('data-at') !== '0') problems.push('order page: it shows the other order before it plays')
+  await orderPage.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await moving.waitForSelector('.order-fig[data-at="1"]', { timeout: 10_000 }).catch(() => problems.push('order page: it never turned to the other order'))
+}
 await browser.close()
 server.close()
 
 if (problems.length) {
-  console.error(`Home page figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the merge gate is scripts/hero.ts (layout() places the gates and labels), the race is scripts/race.ts and .race-fig in scripts/site.css, the tea shop is PAY in scripts/home.ts and scripts/pay.ts, the latest post is .hero .idea in scripts/site.css (or shorten the hook in site.json).`)
+  console.error(`Home page figure check failed (${problems.length}):\n${problems.join('\n')}\nFIX: the merge gate is scripts/hero.ts (layout() places the gates and labels), the race is scripts/race.ts and .race-fig in scripts/site.css, the tea shop is PAY in scripts/home.ts and scripts/versions.ts, the order page is ORDERS in scripts/home.ts and scripts/dial.ts, the latest post is .hero .idea in scripts/site.css (or shorten the hook in site.json).`)
   process.exit(1)
 }
 console.log('Home page figures: the race ends on its measured times, the merge gate has the right gates in both modes, no text sticks out or overlaps, at 360, 390 and 1366 px.')
