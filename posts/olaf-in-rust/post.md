@@ -6,7 +6,7 @@ series: agentic
 ai: W
 figure: race
 tags: [rust, porting, benchmarks, olaf]
-read: "5277c02ec5"
+read: "01d05bda9d"
 ---
 
 There's music in this clip, under noise that's as loud as the music. Do you know the tune?
@@ -88,7 +88,7 @@ caption: Every change gets the same two questions: is the output still the same,
 
 The steps that failed show best why you want the checks. Processors have an instruction that multiplies and adds in one go, which sounds like free speed. It rounds the last digit differently, so it was out before anyone had timed it. Another version was faster, but it crashed on older processors. Now the program holds two versions of its busiest loops and picks one when it starts [@olaf-rs-experiments; @olaf-rs-pr25].
 
-The ones that passed added up: 0.56× C's time on one core, and 0.16× on four [@olaf-rs-bench-2].
+Skipping work brought Olaf to 0.56× C's time on one core, and 0.16× on four [@olaf-rs-bench-2]. The two versions of the loops aren't in those numbers: they came later, and take 0.92× the time of the build before them [@olaf-rs-pr25].
 
 ::: vis RatioBars 4
 props: {"max": 1.5, "steps": 4, "groups": [{"rows": [{"label": "C, the original", "value": 1.0, "kind": "orig"}, {"label": "The Rust port", "value": 1.01, "kind": "rust", "at": 1}, {"label": "+ several values at once", "value": 0.72, "kind": "rust", "at": 2}, {"label": "+ skip work", "value": 0.56, "kind": "rust", "at": 3}, {"label": "+ four cores", "value": 0.16, "kind": "rust", "at": 4}]}]}
