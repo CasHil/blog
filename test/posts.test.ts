@@ -178,6 +178,28 @@ test('an empty source entry gets errors, not a crash', () => {
   assert.ok(errors.includes('posts/demo/sources.yaml: paper: needs author and title'))
 })
 
+test('checkPost names every frontmatter field that is missing or wrong', () => {
+  const problems = (change: object) => checkPost({ ...post('Text.\n'), ...change }).map((e) => e.replace('posts/demo/post.md: ', ''))
+  assert.deepEqual(problems({ title: '', summary: '' }), ['frontmatter needs title', 'frontmatter needs summary'])
+  assert.deepEqual(problems({ date: '17-12-2026' }), ['date must be YYYY-MM-DD'])
+  assert.deepEqual(problems({ series: 'nope' }), ['series nope is not in site.json'])
+  assert.match(problems({ ai: 'nope' }).join(), /^frontmatter needs ai, one of /)
+})
+
+test('checkPost names what is wrong with a figure block', () => {
+  assert.deepEqual(checkPost(post('::: vis Ladder\nprops: {}\n')), ['posts/demo/post.md:1: a ::: vis block needs a name and a closing ::: line'])
+  const errors = checkPost(post('::: vis Ladder\nprops: {nope}\ncaption: The ladder\n:::\n'))
+  assert.ok(errors.includes('posts/demo/post.md:1: no components/Ladder.vue'), errors.join('\n'))
+  assert.ok(errors.includes('posts/demo/post.md:1: figure Ladder: props is not valid JSON'), errors.join('\n'))
+})
+
+test('checkPost checks where a source comes from', () => {
+  const errorsFor = (change: object) => checkPost(post('See [@paper].\n', { paper: { ...paper, ...change } }))
+  assert.deepEqual(errorsFor({ via: 'gone' }), ['posts/demo/sources.yaml: paper: via gone is not a source of this post'])
+  assert.deepEqual(errorsFor({ url: undefined }), ['posts/demo/sources.yaml: paper: needs url or where'])
+  assert.match(errorsFor({ category: 'nope' }).join(), /^posts\/demo\/sources\.yaml: paper: category must be one of /)
+})
+
 const item = { title: 'An article', author: 'A. Author', url: 'https://example.org/a', added: '2026-12-21', category: 'code' }
 
 test('checkReadingList accepts a complete item and an empty list', () => {
