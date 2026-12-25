@@ -22,12 +22,12 @@
         "error": "Expected to see \"10 min read\", but it isn't on the page."
       },
       "after": {
-        "clip": null,
-        "held": null,
-        "error": "Couldn't play it: page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot"
+        "clip": "1-after.gif",
+        "held": true,
+        "error": null
       },
-      "verdict": "unchecked",
-      "reason": "Couldn't play it: page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot"
+      "verdict": "pass",
+      "reason": null
     },
     {
       "n": 2,
