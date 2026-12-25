@@ -26,6 +26,14 @@ doubletake:
   published: 2026-12-23
   accessed: 2026-12-23
 
+doubletake-keep:
+  author: Casper Hildebrand
+  title: "Doubletake 0.2.0: keep a criterion as a test"
+  category: docs
+  url: https://github.com/CasHil/doubletake/blob/v0.2.0/docs/pages/keep.md
+  published: 2026-12-23
+  accessed: 2026-12-24
+
 doubletake-security:
   author: Casper Hildebrand
   title: "Doubletake: security and limits"

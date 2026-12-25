@@ -23,6 +23,7 @@ import { afterPost, homeParts, postRow } from './home.ts'
 import { readingContent } from './reading.ts'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, linkPreview, notFound } from './shell.ts'
 import { smartQuotes } from './prose.ts'
+import { breakAfterCalls } from './code-block.ts'
 import { terms } from './glossary.ts'
 import { cardScript, glossaryCards } from './glossary-html.ts'
 import { siteHeader } from './menu.ts'
@@ -144,7 +145,7 @@ function postPage(post: Post, vis: Awaited<ReturnType<typeof buildArticleVis>>) 
   const { body, order } = cite(post, figs.body)
   const env: { toc: { id: string, text: string }[] } = { toc: [] }
   const words = terms(post)
-  const html = md.render(body, env)
+  const html = breakAfterCalls(md.render(body, env))
   const toc = env.toc.length > 2 ? `<nav class="toc" aria-label="Contents">
 <ol>
 ${env.toc.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join('\n')}
