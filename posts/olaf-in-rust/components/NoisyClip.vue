@@ -22,6 +22,7 @@ const time = ref(0)
 const heard = ref(false)
 const shown = ref<'noisy' | 'clean'>('noisy')
 let frame = 0
+let turn = 0
 
 const started = computed(() => heard.value || time.value > 0)
 const found = computed(() => heard.value || time.value >= ANSWER_AT)
@@ -41,6 +42,7 @@ function follow() {
   if (playing.value) frame = requestAnimationFrame(follow)
 }
 function stop() {
+  turn += 1
   cancelAnimationFrame(frame)
   if (playing.value) sounds[playing.value].value?.pause()
   playing.value = null
@@ -55,7 +57,9 @@ async function toggle(which: 'noisy' | 'clean') {
   sound.currentTime = 0
   shown.value = which
   playing.value = which
-  await sound.play().then(follow, stop)
+  const mine = turn
+  const ifStillMine = (next: () => void) => () => { if (turn === mine) next() }
+  await sound.play().then(ifStillMine(follow), ifStillMine(stop))
 }
 function ended() {
   heard.value = true
