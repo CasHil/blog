@@ -8,7 +8,7 @@ date: December 2026
 
 # The brakes were the <Marker>accelerator</Marker>
 
-Why my agents can merge their own pull requests, and the checks that stop the bad ones.
+Why agents can merge their own pull requests in my notes, and the checks that stop the bad ones.
 
 <!--
 STORY. One story any team that reviews agent PRs will recognise: agents write the first draft, and the same three review comments keep coming back. No numbers behind that: ask the room rather than claim it. Three acts (checks, review, CI), ending on the five-second moment: the brakes were the accelerator. Don't give that away here. The title sets up the expectation, speed, that the talk turns around.
@@ -102,10 +102,10 @@ layout: stats
 clicks: 1
 ---
 
-# Research confirms it: PRs take longer to merge
+# In one study, PRs took longer to merge with agents
 
 <div class="stat-pair">
-<Stat :value="56" suffix="%" label="longer from PR to merge at companies using coding agents" count :at="1" />
+<Stat :value="56" suffix="%" label="longer from PR to merge at 655 companies, not yet peer reviewed" count :at="1" />
 <MergeBars />
 </div>
 
@@ -706,7 +706,7 @@ Back to the opening: we went looking for speed and found brakes. A comment we tu
 
 ---
 
-# Words from this post
+# Words from this talk
 
 <ul class="rows wide">
 <li><span>Agent</span> AI that writes and runs code</li>
@@ -721,7 +721,7 @@ Appendix, for questions afterwards. Only words the slides introduced. Full list 
 
 ---
 
-# More words from this post
+# More words from this talk
 
 <ul class="rows wide">
 <li><span>Dark loop</span> Runs with nobody watching</li>
