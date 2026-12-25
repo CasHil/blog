@@ -98,10 +98,10 @@ olaf-rs-bench-2:
   author: Casper Hildebrand
   title: Olaf in Rust against the original, full benchmark after the second round
   category: post
-  url: https://github.com/CasHil/olaf-rs/tree/59408b0cd768e62a974ab36ce9a312d41e0c4b88/rust/bench/results-full/report
+  url: https://github.com/CasHil/olaf-rs/tree/bf7d05c95738bb4b211543b73de8a819084c1063/rust/bench/results-full/report
   published: 2026-12-20
   accessed: 2026-12-20
-  note: My own repo, commit 59408b0. Same method as the first run, on a 4-core Intel Xeon VM.
+  note: My own repo, the report of commit bf7d05c, which measured commit 59408b0. Same method as the first run, on a 4-core Intel Xeon VM.
 
 olaf-rs-tuned:
   author: Casper Hildebrand
@@ -137,7 +137,7 @@ olaf-rs-embedded:
   url: https://github.com/CasHil/olaf-rs/blob/c581710a2f2c5bf996bafb3027e16593cfa2aaab/rust/bench/embedded/README.md
   published: 2026-12-20
   accessed: 2026-12-21
-  note: My own repo. Measured on the desktop build of the ESP32 code path with simulated audio, not yet run on a real board.
+  note: My own repo. Measured on the desktop build of the ESP32 code path with simulated audio, not yet run on a real board. The library starts from 12 real recordings, and faster, slower and backwards copies of them fill it up to 12 hours.
 
 olaf-rs-experiments:
   author: Casper Hildebrand

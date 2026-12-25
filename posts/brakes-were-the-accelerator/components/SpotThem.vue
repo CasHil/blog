@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { useClickTimeline } from '../visuals'
 import PullCard from './PullCard.vue'
 import { pulls, runChecks } from './pulls'
@@ -44,7 +44,7 @@ function stop() {
   clearInterval(clock)
   looking.value = false
 }
-function start() {
+async function start() {
   found.value = []
   shown.value = false
   seconds.value = 0
@@ -53,6 +53,8 @@ function start() {
   looking.value = true
   clearInterval(clock)
   clock = window.setInterval(() => { seconds.value += 1 }, 1000)
+  await nextTick()
+  root.value?.querySelector<HTMLElement>('.pc-line.pick')?.focus()
 }
 function pick(line: Line) {
   if (found.value.includes(line.code)) return
