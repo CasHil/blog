@@ -23,6 +23,8 @@ import { afterPost, homeParts, postRow } from './home.ts'
 import { readingContent } from './reading.ts'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, linkPreview, notFound } from './shell.ts'
 import { smartQuotes } from './prose.ts'
+import { readingMinutes } from './reading-time.ts'
+import { breakAfterCalls } from './code-block.ts'
 import { terms } from './glossary.ts'
 import { cardScript, glossaryCards } from './glossary-html.ts'
 import { siteHeader } from './menu.ts'
@@ -119,16 +121,18 @@ md.core.ruler.push('heading_ids', ({ tokens, env }) => {
 // its citations (cite() turns them into links next); step lines are plain text.
 function visFigures(post: Post, body: string) {
   let count = 0
+  const stepLines: string[] = []
   const drawn = body.replace(VIS, (_, name: string, steps: string | undefined, inner: string) => {
     count += 1
     const v = parseVis(name, steps, inner)
     const labels = v.labels.map((l) => l.replace(CITE, '').trim())
+    stepLines.push(...labels)
     return `<figure class="vis" data-vis="${post.slug}/${v.name}" data-steps="${v.steps}"${v.buttons ? ' data-buttons' : ''} data-props="${attr(v.props)}" data-labels="${attr(['', ...labels])}">
 <div class="vis-mount"><noscript>This figure needs JavaScript.</noscript></div>
 <figcaption>${esc(v.caption)}</figcaption>
 </figure>`
   })
-  return { body: drawn, figures: count }
+  return { body: drawn, figures: count, stepLines }
 }
 
 // The post's picture for link previews, copied next to its page. Empty when it has none.
@@ -145,7 +149,8 @@ function postPage(post: Post, vis: Awaited<ReturnType<typeof buildArticleVis>>) 
   const { body, order } = cite(post, figs.body)
   const env: { toc: { id: string, text: string }[] } = { toc: [] }
   const words = terms(post)
-  const html = md.render(body, env)
+  const html = breakAfterCalls(md.render(body, env))
+  const minutes = readingMinutes(`${html}\n${figs.stepLines.map(esc).join('\n')}`)
   const toc = env.toc.length > 2 ? `<nav class="toc" aria-label="Contents">
 <ol>
 ${env.toc.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join('\n')}
@@ -169,7 +174,7 @@ ${post.deck ? '<li><a href="#slides">The slides</a></li>' : ''}
     head,
     image: shareImage(post),
     content: `${post.draft ? '<p class="draft">Draft: not published yet.</p>\n' : ''}<section class="intro-panel">
-<p class="meta"><time datetime="${post.date}">${longDate(post.date)}</time>${post.series ? ` · <a href="/series/${post.series}/">${esc(config.series[post.series].title)}</a>` : ''}</p>
+<p class="meta"><time datetime="${post.date}">${longDate(post.date)}</time> · <span class="nowrap">${minutes} min read</span>${post.series ? `<span class="before-series"> · </span><a class="nowrap" href="/series/${post.series}/">${esc(config.series[post.series].title)}</a>` : ''}</p>
 <h1>${esc(post.title)}</h1>
 <p class="lead">${esc(post.summary)}</p>
 ${postLinks(post, order.length, aiBadge(post.ai))}

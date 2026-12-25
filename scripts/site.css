@@ -33,7 +33,7 @@ h1 { font-size: 40px; margin: 0; }
 h2 { font-size: 28px; margin: 48px 0 12px; }
 h3 { font-size: 21px; margin: 28px 0 8px; }
 code { font-family: var(--mono); font-size: 0.9em; background: var(--track); padding: 0.08em 0.3em; border-radius: 4px; color: var(--indigo); }
-pre { background: var(--indigo); color: var(--cream); padding: 16px 18px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre { background: var(--indigo); color: var(--cream); padding: 16px 18px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: break-word; }
 pre code { background: none; color: inherit; padding: 0; }
 blockquote { margin: 20px 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--sunflower); color: var(--indigo); }
 
@@ -59,6 +59,9 @@ main { padding-bottom: 48px; }
 .intro-panel .lead { font-size: 20px; line-height: 1.45; max-width: 34em; margin: 16px 0 0; color: var(--body); }
 .intro-panel .meta { margin: 0 0 14px; font-size: 16px; color: var(--muted); }
 .intro-panel .meta a { color: var(--muted); }
+@media (max-width: 479px) {
+  .intro-panel .before-series { display: block; height: 0; overflow: hidden; }
+}
 /* Under a post's title: the AI label, the slides and the sources as one quiet row of links. */
 .post-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 20px 0 0; font-size: 16px; }
 .post-links > a:not(.ai-badge) { font-weight: 600; }

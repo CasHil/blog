@@ -16,6 +16,7 @@ import { extname, join, relative, resolve, sep } from 'node:path'
 import { chromium, type Browser, type Page } from 'playwright-core'
 import { axeProblems, groupByWidth, focusProblems, linkProblems, motionProblems, overflowProblem, ringProblems, skipLinkProblems, targetProblems, textProblems, type Problem } from './a11y-rules.ts'
 import { listen } from './listen.ts'
+import { sideBySide } from './side-by-side.ts'
 
 declare global { interface Window { axe: typeof import('axe-core') } }
 
@@ -160,7 +161,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 if (!existsSync(join(dist, NOT_FOUND))) { console.error(`Accessibility check failed: no ${NOT_FOUND} in ${distArg}. FIX: build one (notFound in scripts/shell.ts), or every unknown address answers with the home page.`); process.exit(1) }
 const pages = [...pagesIn(dist), NOT_FOUND].filter((p) => !only || p === only).sort()
 const problems: Problem[] = []
-for (const path of pages) problems.push(...await checkPage(browser, origin, path))
+for (const found of await sideBySide(pages, (path) => checkPage(browser, origin, path))) problems.push(...found)
 await browser.close()
 server.close()
 

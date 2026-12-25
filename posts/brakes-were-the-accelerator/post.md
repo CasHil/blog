@@ -7,7 +7,7 @@ ai: W
 figure: gate
 draft: false
 tags: [review, ci, loops, decoherence]
-read: "851db820fd"
+read: "2cd0345260"
 ---
 
 An agent made this small change to a web shop, and three things about it aren't right. Can you find them?
@@ -37,7 +37,7 @@ caption: In one study of 655 companies, not yet peer reviewed, pull requests too
 
 And more code has a price. Researchers at Carnegie Mellon followed 806 projects that started using Cursor, a code editor with an agent built in. In the first month the number of commits went up by 55%. Two months later that gain was gone, but the code had become 42% more complex, and it stayed that way [@he-cursor].
 
-So reading faster won't save you, but there is something you can stop doing: writing those same three comments. The first two need a lint rule, a small program that reads the code and complains. The third needs a bit more, but all of it can run in CI, the server that checks every pull request.
+So reading faster won't save you, but there is something you can stop doing: writing those same three comments. The first two need a lint rule, a small program that reads the code and complains. The third usually needs a bit more, but all of it can run in CI, the server that checks every pull request.
 
 <!-- own -->
 ::: vis CommentCards 3
