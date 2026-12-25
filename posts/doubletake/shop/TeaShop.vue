@@ -9,6 +9,7 @@ const bought = ref(false)
 
 <template>
   <div class="shop">
+    <div v-if="glow !== 'none'" class="glow" :class="glow" />
     <div class="basket" :class="{ gone: bought, bare }">
       <p class="title">{{ bare ? '' : 'Your basket' }}</p>
       <p v-for="[tea, price] in teas" :key="tea" class="tea"><span>{{ bare ? '' : tea }}</span><span>{{ bare ? '' : price }}</span></p>
@@ -16,7 +17,6 @@ const bought = ref(false)
       <span v-else class="pay">Pay €17</span>
     </div>
     <p class="thanks" role="status"><slot>{{ bought ? 'Thank you for your order' : '' }}</slot></p>
-    <div v-if="glow !== 'none'" class="glow" :class="glow" />
   </div>
 </template>
 
@@ -32,6 +32,6 @@ const bought = ref(false)
 .pay { position: absolute; inset: auto 28px 30px; box-sizing: border-box; height: 76px; border: 0; border-radius: var(--r-pill); background: var(--c-sunflower); color: inherit; font: 700 23px/76px var(--f-sans); text-align: center; cursor: pointer; }
 span.pay { cursor: default; }
 .thanks { position: absolute; inset: 160px 28px auto; margin: 0; font: 800 30px/1.25 var(--f-display); text-align: center; }
-.glow { position: absolute; inset: auto 0 0; height: 220px; background: linear-gradient(transparent, #f2994a59); }
+.glow { position: absolute; z-index: 1; inset: auto 0 0; height: 220px; background: linear-gradient(transparent, #f2994a59); }
 .lets-through { pointer-events: none; }
 </style>
