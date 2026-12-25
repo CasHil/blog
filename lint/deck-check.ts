@@ -10,10 +10,12 @@
 //   node lint/deck-check.ts <dist-site-dir>
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { availableParallelism } from 'node:os'
 import { extname, join, resolve } from 'node:path'
 import { chromium, type Browser, type BrowserContextOptions, type Frame } from 'playwright-core'
 import { deckProblems, type DeckView, type SlideState } from './deck-rules.ts'
 import { listen } from './listen.ts'
+import { sideBySide } from './side-by-side.ts'
 
 const dist = resolve(process.argv[2] ?? 'dist/site')
 const slidesDir = join(dist, 'slides')
@@ -82,18 +84,21 @@ async function slideCount(target: Frame) {
 }
 
 async function checkView(browser: Browser, slug: string, view: View): Promise<DeckView> {
-  const { tab, target, hosts } = await openDeck(browser, slug, view, false)
-  const total = await slideCount(target)
-  const states: SlideState[] = []
   const every = view.name === 'desktop'
-  for (let n = 1; n <= total; n++) {
-    if (!every && n > 1 && n < total) continue
-    await target.evaluate((h) => { location.hash = h }, `#/${n}?clicks=99`)
-    await tab.waitForTimeout(900)
-    states.push({ n, ...(await target.evaluate(readSlide)) })
-  }
-  await tab.close()
-  return { view: view.name, states, hosts: [...hosts], origin: new URL(origin).host }
+  const tabs = await Promise.all(Array.from({ length: every ? availableParallelism() : 1 }, () => openDeck(browser, slug, view, false)))
+  const total = await slideCount(tabs[0].target)
+  const slides = Array.from({ length: total }, (_, i) => i + 1).filter((n) => every || n === 1 || n === total)
+  const waiting = slides.values()
+  const states: SlideState[] = []
+  await Promise.all(tabs.map(async ({ tab, target }) => {
+    for (const n of waiting) {
+      await target.evaluate((h) => { location.hash = h }, `#/${n}?clicks=99`)
+      await tab.waitForTimeout(900)
+      states.push({ n, ...(await target.evaluate(readSlide)) })
+    }
+    await tab.close()
+  }))
+  return { view: view.name, states: states.sort((a, b) => a.n - b.n), hosts: [...new Set(tabs.flatMap(({ hosts }) => [...hosts]))], origin: new URL(origin).host }
 }
 
 async function checkFrame(browser: Browser, slug: string) {
@@ -106,13 +111,14 @@ async function checkFrame(browser: Browser, slug: string) {
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 const problems: string[] = []
-for (const slug of decks) {
+const checkDeck = async (slug: string) => {
   const post = join(dist, 'posts', slug, 'index.html')
   const title = existsSync(post) ? readFileSync(post, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '').trim() ?? null : null
   const views: DeckView[] = []
   for (const view of VIEWS) views.push(await checkView(browser, slug, view))
-  problems.push(...deckProblems({ slug, title, views, frame: await checkFrame(browser, slug) }))
+  return deckProblems({ slug, title, views, frame: await checkFrame(browser, slug) })
 }
+problems.push(...(await sideBySide(decks, checkDeck)).flat())
 await browser.close()
 server.close()
 

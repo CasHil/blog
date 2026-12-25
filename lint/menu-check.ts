@@ -3,6 +3,7 @@ import { createServer } from 'node:http'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { extname, join, relative, resolve, sep } from 'node:path'
 import { listen } from './listen.ts'
+import { sideBySide } from './side-by-side.ts'
 import { chromium, type Browser, type Page } from 'playwright-core'
 
 const [distArg] = process.argv.slice(2)
@@ -166,7 +167,7 @@ const origin = await listen(server)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 const pages = pagesIn(dist).sort()
 const problems: string[] = []
-for (const path of pages) problems.push(...await checkPage(browser, origin, path))
+for (const found of await sideBySide(pages, (path) => checkPage(browser, origin, path))) problems.push(...found)
 await browser.close()
 server.close()
 
