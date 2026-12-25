@@ -192,76 +192,107 @@ const config: SiteConfig = JSON.parse(readFileSync(join(root, 'site.json'), 'utf
 
 const MOVING_LINK = /^https:\/\/github\.com\/CasHil\/[^/]+\/(blob|tree)\/(main|master)(\/|$)/i
 
+type Rule = [broken: boolean, problem: string]
+const broken = (rules: Rule[]) => rules.filter(([wrong]) => wrong).map(([, problem]) => problem)
+const secure = (url: string | undefined) => !url || String(url).startsWith('https://')
+
+type Block = ReturnType<typeof blocks>[number]
+const postLine = (post: Post, line?: number) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
+const withoutCode = (block: Block) => block.text.replace(/`[^`]*`/g, '')
+const citedIn = (block: Block) => [...withoutCode(block).matchAll(CITE)].flatMap((m) => keysIn(m[1]))
+
+function frontmatterErrors(post: Post) {
+  const levels = Object.keys(config.ai.levels)
+  return broken([
+    [!!post.series && !config.series[post.series], `series ${post.series} is not in site.json`],
+    ...(['title', 'summary', 'date'] as const).map((k): Rule => [!post[k], `frontmatter needs ${k}`]),
+    [!post.figure && !post.draft, 'a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.ts), add it to HOME_FIGURES in scripts/posts.ts and name it here'],
+    [!!post.figure && !HOME_FIGURES.includes(post.figure), 'figure must be a home page figure (HOME_FIGURES in scripts/posts.ts, drawn by scripts/home.ts)'],
+    [!levels.includes(post.ai ?? ''), `frontmatter needs ai, one of ${levels.join(', ')} (see site.json ai.levels)`],
+    [!/^\d{4}-\d{2}-\d{2}$/.test(post.date), 'date must be YYYY-MM-DD'],
+  ]).map((e) => `${postLine(post)}: ${e}`)
+}
+
+function figureProblems(post: Post, text: string) {
+  const [, name, steps, inner] = [...text.matchAll(VIS)][0]
+  const component = join(post.map, 'components', `${name}.vue`)
+  const missing = existsSync(component) ? [] : [`no components/${name}.vue`]
+  try {
+    const vis = parseVis(name, steps, inner)
+    const unseen = underivable(vis, figureValues(vis, component))
+      .map((n) => `figure ${name} says ${n}, which the figure doesn't show: use a value from its props or its component, or list it in a numbers: line`)
+    return [...missing, ...visErrors(vis), ...unseen]
+  } catch { return [...missing, `figure ${name}: props is not valid JSON`] }
+}
+
+function claimProblems(post: Post, text: string, cited: boolean) {
+  if (text.startsWith('<!-- own -->')) return []
+  const bare = text.replace(CITE, '').replace(/^\s*\d+\.\s/gm, '').replace(/^(::: vis .*|props: .*)$/gm, '')
+  const weak = weakClaims(text.replace(FIGURE_LINES, ''), post.sources)
+    .map((w) => `a number rests only on weak sources (${w.keys.map((k) => `[@${k}]`).join(', ')}): cite the primary source, or cut the number: "…${w.claim.slice(-70)}"`)
+  return !cited && NEEDS_SOURCE.test(bare) ? [...weak, `states a number or a quote without a source: "${text.trim().slice(0, 70)}…"`] : weak
+}
+
+function textProblems(post: Post, text: string, cited: boolean) {
+  if (text.startsWith('#')) return []
+  const figure = /^(<!-- own -->\n)?::: vis/.test(text)
+  if (figure && !text.match(VIS)) return ['a ::: vis block needs a name and a closing ::: line']
+  return [
+    ...(figure ? figureProblems(post, text) : []),
+    ...mixedSpeeds(text, post.body).map((speed) => `"${speed}": this post gives speeds as time relative to the original (0.64× C's time), so give this one that way too`),
+    ...claimProblems(post, text, cited),
+  ]
+}
+
+function blockErrors(post: Post, block: Block) {
+  const cites = citedIn(block)
+  return [
+    ...cites.filter((k) => !post.sources[k]).map((k) => `unknown source [@${k}]`),
+    ...textProblems(post, withoutCode(block), cites.length > 0),
+  ].map((p) => `${postLine(post, block.line)}: ${p}`)
+}
+
+function sourceProblems(post: Post, s: Source, cited: boolean) {
+  const categories = config.categories.sources
+  return [
+    ...broken([
+      [!cited, 'never cited'],
+      [!s.author || !s.title, 'needs author and title'],
+      [!s.url && !s.where, 'needs url or where'],
+      [!categories[s.category ?? ''], `category must be one of ${Object.keys(categories).join(', ')}`],
+      [!secure(s.url), 'url must start with https://'],
+      [MOVING_LINK.test(s.url ?? ''), 'url must point at a commit or a tag, not at main: the file can move, and then the source is gone (press y on GitHub for the link)'],
+      [!!s.url && !s.accessed, 'needs accessed (the date the claim was checked)'],
+      [s.weak != null && typeof s.weak !== 'boolean', 'weak must be true or false'],
+      [!!s.via && !post.sources[s.via], `via ${s.via} is not a source of this post`],
+    ]),
+    ...wordProblems(slideText(s.note ?? '')).map((p) => `note: ${p}`),
+  ]
+}
+
 export function checkPost(post: Post) {
-  const errors: string[] = []
-  const where = (line?: number) => `posts/${post.slug}/post.md${line ? `:${line + post.offset}` : ''}`
-  if (post.series && !config.series?.[post.series]) errors.push(`${where()}: series ${post.series} is not in site.json`)
-  for (const k of ['title', 'summary', 'date'] as const) if (!post[k]) errors.push(`${where()}: frontmatter needs ${k}`)
-  if (!post.figure && !post.draft) errors.push(`${where()}: a published post needs figure: an animation of its key idea for the home page. Draw one (scripts/home.ts), add it to HOME_FIGURES in scripts/posts.ts and name it here`)
-  if (post.figure && !HOME_FIGURES.includes(post.figure)) errors.push(`${where()}: figure must be a home page figure (HOME_FIGURES in scripts/posts.ts, drawn by scripts/home.ts)`)
-  const levels = Object.keys(config.ai?.levels ?? {})
-  if (!levels.includes(post.ai ?? '')) errors.push(`${where()}: frontmatter needs ai, one of ${levels.join(', ')} (see site.json ai.levels)`)
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) errors.push(`${where()}: date must be YYYY-MM-DD`)
-
-  const used = new Set<string>()
-  for (const b of blocks(post.body)) {
-    const text = b.text.replace(/`[^`]*`/g, '')
-    const cites = [...text.matchAll(CITE)].flatMap((m) => keysIn(m[1]))
-    cites.forEach((k) => used.add(k))
-    for (const k of cites) if (!post.sources[k]) errors.push(`${where(b.line)}: unknown source [@${k}]`)
-    if (text.startsWith('#')) continue
-    if (/^(<!-- own -->\n)?::: vis/.test(text)) {
-      const [, name, steps, inner] = [...text.matchAll(VIS)][0] ?? []
-      if (!name) { errors.push(`${where(b.line)}: a ::: vis block needs a name and a closing ::: line`); continue }
-      if (!existsSync(join(post.map, 'components', `${name}.vue`))) errors.push(`${where(b.line)}: no components/${name}.vue`)
-      try {
-        const vis = parseVis(name, steps, inner)
-        for (const e of visErrors(vis)) errors.push(`${where(b.line)}: ${e}`)
-        errors.push(...underivable(vis, figureValues(vis, join(post.map, 'components', `${name}.vue`)))
-          .map((n) => `${where(b.line)}: figure ${name} says ${n}, which the figure doesn't show: use a value from its props or its component, or list it in a numbers: line`))
-      } catch { errors.push(`${where(b.line)}: figure ${name}: props is not valid JSON`) }
-    }
-    for (const speed of mixedSpeeds(text, post.body)) errors.push(`${where(b.line)}: "${speed}": this post gives speeds as time relative to the original (0.64× C's time), so give this one that way too`)
-    if (text.startsWith('<!-- own -->')) continue
-    const bare = text.replace(CITE, '').replace(/^\s*\d+\.\s/gm, '').replace(/^(::: vis .*|props: .*)$/gm, '')
-    for (const w of weakClaims(text.replace(FIGURE_LINES, ''), post.sources)) {
-      errors.push(`${where(b.line)}: a number rests only on weak sources (${w.keys.map((k) => `[@${k}]`).join(', ')}): cite the primary source, or cut the number: "…${w.claim.slice(-70)}"`)
-    }
-    if (!cites.length && NEEDS_SOURCE.test(bare)) {
-      errors.push(`${where(b.line)}: states a number or a quote without a source: "${text.trim().slice(0, 70)}…"`)
-    }
-  }
-
-  if (post.deck) errors.push(...checkSlides(post))
-  errors.push(...glossaryErrors(post))
-
-  for (const [k, s] of Object.entries(post.sources)) {
-    const at = `posts/${post.slug}/sources.yaml: ${k}`
-    if (!used.has(k) && !Object.values(post.sources).some((o) => o?.via === k)) errors.push(`${at}: never cited`)
-    if (!s?.author || !s?.title) errors.push(`${at}: needs author and title`)
-    if (!s?.url && !s?.where) errors.push(`${at}: needs url or where`)
-    if (!config.categories?.sources?.[s?.category ?? '']) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.sources ?? {}).join(', ')}`)
-    if (s?.url && !String(s.url).startsWith('https://')) errors.push(`${at}: url must start with https://`)
-    if (MOVING_LINK.test(s?.url ?? '')) errors.push(`${at}: url must point at a commit or a tag, not at main: the file can move, and then the source is gone (press y on GitHub for the link)`)
-    if (s?.url && !s?.accessed) errors.push(`${at}: needs accessed (the date the claim was checked)`)
-    if (s?.weak != null && typeof s.weak !== 'boolean') errors.push(`${at}: weak must be true or false`)
-    if (s?.via && !post.sources[s.via]) errors.push(`${at}: via ${s.via} is not a source of this post`)
-    for (const p of s?.note ? wordProblems(slideText(s.note)) : []) errors.push(`${at}: note: ${p}`)
-  }
-  for (const p of wordProblems(slideText(readIfThere(join(post.map, 'slides.md'))))) errors.push(`posts/${post.slug}/slides.md: ${p}`)
-  return errors
+  const all = blocks(post.body)
+  const used = new Set([...all.flatMap(citedIn), ...Object.values(post.sources).map((s) => s?.via)])
+  return [
+    ...frontmatterErrors(post),
+    ...all.flatMap((block) => blockErrors(post, block)),
+    ...(post.deck ? checkSlides(post) : []),
+    ...glossaryErrors(post),
+    ...Object.entries(post.sources).flatMap(([k, s]) => sourceProblems(post, s ?? {}, used.has(k)).map((p) => `posts/${post.slug}/sources.yaml: ${k}: ${p}`)),
+    ...wordProblems(slideText(readIfThere(join(post.map, 'slides.md')))).map((p) => `posts/${post.slug}/slides.md: ${p}`),
+  ]
 }
 
-export function checkReadingList(list: (ReadingItem | null)[]) {
-  const errors: string[] = []
-  list.forEach((r, i) => {
-    const at = `reading-list.yaml item ${i + 1}${r?.title ? ` (${r.title})` : ''}`
-    for (const k of ['title', 'author', 'url', 'added'] as const) if (!r?.[k]) errors.push(`${at}: needs ${k}`)
-    if (r?.url && !String(r.url).startsWith('https://')) errors.push(`${at}: url must start with https://`)
-    if (!config.categories?.reading?.[r?.category ?? '']) errors.push(`${at}: category must be one of ${Object.keys(config.categories?.reading ?? {}).join(', ')}`)
-  })
-  return errors
+function readingProblems(r: Partial<ReadingItem>) {
+  const categories = config.categories.reading
+  return broken([
+    ...(['title', 'author', 'url', 'added'] as const).map((k): Rule => [!r[k], `needs ${k}`]),
+    [!secure(r.url), 'url must start with https://'],
+    [!categories[r.category ?? ''], `category must be one of ${Object.keys(categories).join(', ')}`],
+  ])
 }
+export const checkReadingList = (list: (ReadingItem | null)[]) => list.flatMap((r, i) =>
+  readingProblems(r ?? {}).map((p) => `reading-list.yaml item ${i + 1}${r?.title ? ` (${r.title})` : ''}: ${p}`))
 
 function bookProblems(b: Partial<Book>) {
   return [

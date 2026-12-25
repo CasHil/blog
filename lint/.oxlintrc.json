@@ -7,6 +7,7 @@
     "suspicious": "error"
   },
   "rules": {
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
     "complexity": ["error", { "max": 10 }],
     "sonarjs/cognitive-complexity": ["error", 10],
     "max-depth": ["error", { "max": 3 }],
