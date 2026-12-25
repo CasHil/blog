@@ -1,0 +1,527 @@
+{
+  "version": 3,
+  "sha": "045afbf930bb16ae7c17b1b712aa6c9bfbfce014",
+  "baseSha": "8a77befaa611709e360348e721c3c2e7e6a256a2",
+  "preview": "https://pr-106.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The footer links to the privacy statement",
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"Privacy\""
+      ],
+      "before": {
+        "clip": "1-before.webp",
+        "held": false,
+        "error": "Expected to see \"Privacy\", but it isn't on the page."
+      },
+      "after": {
+        "clip": "1-after.webp",
+        "held": true,
+        "error": null
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/404",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/404",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-3-spot-1-before.png",
+          "after": "page-3-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/ai/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-3-before.png",
+      "after": "page-3-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-4-spot-1-before.png",
+          "after": "page-4-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-4-before.png",
+      "after": "page-4-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-5-spot-1-before.png",
+          "after": "page-5-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-5-before.png",
+      "after": "page-5-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-6-spot-1-before.png",
+          "after": "page-6-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-6-before.png",
+      "after": "page-6-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-7-spot-1-before.png",
+          "after": "page-7-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-7-before.png",
+      "after": "page-7-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-8-spot-1-before.png",
+          "after": "page-8-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-8-before.png",
+      "after": "page-8-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-9-spot-1-before.png",
+          "after": "page-9-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/posts/doubletake/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-9-before.png",
+      "after": "page-9-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-10-spot-1-before.png",
+          "after": "page-10-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-10-before.png",
+      "after": "page-10-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-11-spot-1-before.png",
+          "after": "page-11-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-11-before.png",
+      "after": "page-11-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-12-spot-1-before.png",
+          "after": "page-12-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-12-before.png",
+      "after": "page-12-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-13-spot-1-before.png",
+          "after": "page-13-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-13-before.png",
+      "after": "page-13-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-14-spot-1-before.png",
+          "after": "page-14-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-14-before.png",
+      "after": "page-14-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-15-spot-1-before.png",
+          "after": "page-15-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/reading/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-15-before.png",
+      "after": "page-15-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-16-spot-1-before.png",
+          "after": "page-16-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-16-before.png",
+      "after": "page-16-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-17-spot-1-before.png",
+          "after": "page-17-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/series/agentic/",
+      "options": {},
+      "look": "different",
+      "reason": null,
+      "before": "page-17-before.png",
+      "after": "page-17-after.png"
+    },
+    {
+      "spots": [
+        {
+          "before": "page-18-spot-1-before.png",
+          "after": "page-18-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed."
+        },
+        {
+          "kind": "added",
+          "text": "Written by Casper Hildebrand. Text and slides are licensed CC BY-NC-SA 4.0, and quotes belong to the people quoted. Feed. Privacy."
+        }
+      ],
+      "path": "/series/agentic/",
+      "options": {
+        "phone": true
+      },
+      "look": "different",
+      "reason": null,
+      "before": "page-18-before.png",
+      "after": "page-18-after.png"
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {},
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      },
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}
