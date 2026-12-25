@@ -100,28 +100,29 @@ function write(sitePath: string, html: string) {
 // ---------- posts ----------
 
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
-const linkOpen = md.renderer.rules.link_open ?? ((t, i, o, e, s) => s.renderToken(t, i, o))
-md.renderer.rules.link_open = (tokens, i, o, env, self) => {
-  if (/^https?:/.test(tokens[i].attrGet('href') ?? '')) tokens[i].attrSet('rel', 'noopener')
-  return linkOpen(tokens, i, o, env, self)
-}
+md.core.ruler.push('outside_links', ({ tokens }) => {
+  for (const token of tokens.flatMap((t) => t.children ?? [])) {
+    if (token.type === 'link_open' && /^https?:/.test(token.attrGet('href') ?? '')) token.attrSet('rel', 'noopener')
+  }
+})
 md.renderer.rules.html_block = (t, i) => t[i].content.replace(/<!--[\s\S]*?-->\n?/g, '')
-// Headings get an id from their text, so the contents can link to them.
 const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-md.renderer.rules.heading_open = (tokens, i, o, env, self) => {
-  const text = (tokens[i + 1].children ?? []).filter((c) => c.type === 'text' || c.type === 'code_inline').map((c) => c.content).join('')
-  const id = slugify(text)
-  tokens[i].attrSet('id', id)
-  if (tokens[i].tag === 'h2') env.toc?.push({ id, text })
-  return self.renderToken(tokens, i, o)
-}
+md.core.ruler.push('heading_ids', ({ tokens, env }) => {
+  for (const [i, token] of tokens.entries()) {
+    if (token.type !== 'heading_open') continue
+    const text = (tokens[i + 1].children ?? []).filter((c) => c.type === 'text' || c.type === 'code_inline').map((c) => c.content).join('')
+    const id = slugify(text)
+    token.attrSet('id', id)
+    if (token.tag === 'h2') env.toc?.push({ id, text })
+  }
+})
 
 // A ::: vis block becomes a figure that scripts/article/main.ts brings to life. The caption keeps
 // its citations (cite() turns them into links next); step lines are plain text.
 function visFigures(post: Post, body: string) {
   let count = 0
   const stepLines: string[] = []
-  const out = body.replace(VIS, (_, name: string, steps: string | undefined, inner: string) => {
+  const drawn = body.replace(VIS, (_, name: string, steps: string | undefined, inner: string) => {
     count += 1
     const v = parseVis(name, steps, inner)
     const labels = v.labels.map((l) => l.replace(CITE, '').trim())
@@ -131,7 +132,7 @@ function visFigures(post: Post, body: string) {
 <figcaption>${esc(v.caption)}</figcaption>
 </figure>`
   })
-  return { body: out, figures: count, stepLines }
+  return { body: drawn, figures: count, stepLines }
 }
 
 // The post's picture for link previews, copied next to its page. Empty when it has none.
@@ -371,22 +372,17 @@ async function decks() {
 
 // ---------- checks ----------
 
+function linkWorks(url: string) {
+  const target = join(out, ...url.split('/').filter(Boolean).map(decodeURI))
+  if (!url.endsWith('/')) return existsSync(target)
+  return existsSync(join(target, 'index.html')) || (noDecks && url.startsWith('/slides/'))
+}
+
 function brokenLinks() {
-  const bad: string[] = []
-  const walk = (dir: string) => {
-    for (const n of readdirSync(dir)) {
-      const p = join(dir, n)
-      if (statSync(p).isDirectory()) { if (dir !== join(out, 'slides')) walk(p) } else if (n.endsWith('.html')) {
-        for (const [, url] of readFileSync(p, 'utf8').matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
-          const target = join(out, ...url.split('/').filter(Boolean).map(decodeURI))
-          const ok = url.endsWith('/') ? existsSync(join(target, 'index.html')) || (noDecks && url.startsWith('/slides/')) : existsSync(target)
-          if (!ok) bad.push(`${posix(relative(out, p))} -> ${url}`)
-        }
-      }
-    }
-  }
-  walk(out)
-  return bad
+  const pages = readdirSync(out, { recursive: true, encoding: 'utf8' }).map(posix).filter((p) => p.endsWith('.html') && !p.startsWith('slides/'))
+  return pages.flatMap((file) => [...readFileSync(join(out, file), 'utf8').matchAll(/(?:href|src)="(\/[^"#?]*)/g)]
+    .filter(([, url]) => !linkWorks(url))
+    .map(([, url]) => `${file} -> ${url}`))
 }
 
 // ---------- main ----------
