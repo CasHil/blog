@@ -15,13 +15,15 @@ useClickTimeline(root, ({ tl, step, q }) => {
 
 <template>
   <div ref="root" class="bars">
-    <div class="row"><div class="bar b0" style="width: 144px" /><span class="lab"><b class="val">1×</b> without agents</span></div>
-    <div class="row"><div class="bar b1" style="width: 225px" /><span class="lab"><b class="val">1.56×</b> with agents</span></div>
+    <p class="what">Time until a pull request is merged</p>
+    <div class="row"><div class="bar b0" style="width: 120px" /><span class="lab"><b class="val">1×</b> without agents</span></div>
+    <div class="row"><div class="bar b1" style="width: 187px" /><span class="lab"><b class="val">1.56×</b> with agents</span></div>
   </div>
 </template>
 
 <style scoped>
 .bars { display: flex; flex-direction: column; gap: 18px; padding-bottom: 30px; }
+.what { margin: 0; font: 700 22px/1.3 var(--f-sans); color: var(--c-indigo); }
 .row { display: flex; align-items: center; gap: 20px; }
 .bar { height: 44px; border-radius: var(--r-pill); transform-origin: left center; }
 .b0 { background: var(--c-indigo); }
