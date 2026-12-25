@@ -52,7 +52,8 @@ test('checkPost needs an https url with an accessed date', () => {
   ])
 })
 
-const errorsFor = (url: string) => checkPost(post('See [@paper].\n', { paper: { ...paper, url } }))
+const sourceErrors = (change: object) => checkPost(post('See [@paper].\n', { paper: { ...paper, ...change } }))
+const errorsFor = (url: string) => sourceErrors({ url })
 
 test('a source in one of my repos points at a commit or a tag, so a renamed file never breaks it', () => {
   const repo = 'https://github.com/CasHil/cashil.dev'
@@ -178,8 +179,9 @@ test('an empty source entry gets errors, not a crash', () => {
   assert.ok(errors.includes('posts/demo/sources.yaml: paper: needs author and title'))
 })
 
+const problems = (change: object) => checkPost({ ...post('Text.\n'), ...change }).map((e) => e.replace('posts/demo/post.md: ', ''))
+
 test('checkPost names every frontmatter field that is missing or wrong', () => {
-  const problems = (change: object) => checkPost({ ...post('Text.\n'), ...change }).map((e) => e.replace('posts/demo/post.md: ', ''))
   assert.deepEqual(problems({ title: '', summary: '' }), ['frontmatter needs title', 'frontmatter needs summary'])
   assert.deepEqual(problems({ date: '17-12-2026' }), ['date must be YYYY-MM-DD'])
   assert.deepEqual(problems({ series: 'nope' }), ['series nope is not in site.json'])
@@ -194,10 +196,9 @@ test('checkPost names what is wrong with a figure block', () => {
 })
 
 test('checkPost checks where a source comes from', () => {
-  const errorsFor = (change: object) => checkPost(post('See [@paper].\n', { paper: { ...paper, ...change } }))
-  assert.deepEqual(errorsFor({ via: 'gone' }), ['posts/demo/sources.yaml: paper: via gone is not a source of this post'])
-  assert.deepEqual(errorsFor({ url: undefined }), ['posts/demo/sources.yaml: paper: needs url or where'])
-  assert.match(errorsFor({ category: 'nope' }).join(), /^posts\/demo\/sources\.yaml: paper: category must be one of /)
+  assert.deepEqual(sourceErrors({ via: 'gone' }), ['posts/demo/sources.yaml: paper: via gone is not a source of this post'])
+  assert.deepEqual(sourceErrors({ url: undefined }), ['posts/demo/sources.yaml: paper: needs url or where'])
+  assert.match(sourceErrors({ category: 'nope' }).join(), /^posts\/demo\/sources\.yaml: paper: category must be one of /)
 })
 
 const item = { title: 'An article', author: 'A. Author', url: 'https://example.org/a', added: '2026-12-21', category: 'code' }
