@@ -97,7 +97,7 @@ test('the series page lists its posts', () => {
   const key = Object.keys(config.series)[0]
   const html = read(`series/${key}/index.html`)
   assert.ok(html.includes(`<title>${config.series[key].title} · ${config.title}</title>`))
-  for (const p of published.filter((p) => p.series === key)) assert.ok(html.includes(`/posts/${p.slug}/`), p.slug)
+  for (const post of published.filter((p) => p.series === key)) assert.ok(html.includes(`/posts/${post.slug}/`), post.slug)
 })
 
 test('a post page has its title, date, summary, contents and numbered sources', () => {
