@@ -96,3 +96,13 @@ test('a quote and a note on one source share the extra line, separated by a spac
   const both = { ...post, sources: { ...sources, both: { author: 'F. Poster', title: 'Third', via: 'book', note: 'Paraphrase.' } } }
   assert.match(sourceItem(both, 'both', 1), /<p class="src-extra">Quoted via B\. Writer, <cite>A book<\/cite>\. Paraphrase\.<\/p>/)
 })
+
+test('a source with both a via and a note separates the two with a space', () => {
+  const p = {
+    sources: {
+      a: { author: 'A', title: 'First', url: 'https://a.org' },
+      b: { author: 'B', title: 'Second', via: 'a', note: 'Not checked.' },
+    },
+  }
+  assert.match(sourceItem(p, 'b', 1), /<p class="src-extra">Quoted via A, <cite><a href="https:\/\/a\.org" rel="noopener">First<\/a><\/cite>\. Not checked\.<\/p>/)
+})
