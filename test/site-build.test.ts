@@ -13,6 +13,11 @@ const read = (path: string) => readFileSync(join(out, path), 'utf8')
 const published = checkAll().posts.filter((p) => !p.draft)
 
 before(() => {
+  const theme = join(root, 'slidev-brand', 'theme')
+  if (!existsSync(join(theme, 'node_modules', 'gsap'))) {
+    const install = spawnSync('pnpm', ['--dir', theme, 'install', '--no-lockfile'], { encoding: 'utf8' })
+    assert.equal(install.status, 0, install.stderr)
+  }
   const build = spawnSync(process.execPath, [join(root, 'scripts', 'site.ts'), '--no-decks'], { cwd: root, encoding: 'utf8' })
   assert.equal(build.status, 0, build.stderr)
 })
