@@ -5,6 +5,8 @@ import { dirname, join } from 'node:path'
 import { before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { checkAll } from '../scripts/posts.ts'
+import { smartQuotes } from '../scripts/prose.ts'
+import { esc } from '../scripts/sources-list.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const out = join(root, 'dist', 'site')
@@ -108,15 +110,18 @@ test('the series page lists its posts', () => {
 test('a post page has its title, date, summary, contents and numbered sources', () => {
   for (const post of published) {
     const html = read(`posts/${post.slug}/index.html`)
-    assert.ok(html.includes(`<title>${post.title.replace(/&/g, '&amp;')} · ${config.title}</title>`) || html.includes(' · ' + config.title + '</title>'), post.slug)
+    assert.ok(html.includes(smartQuotes(`<title>${esc(post.title)} · ${config.title}</title>`)), post.slug)
+    assert.ok(html.includes(smartQuotes(`<p class="lead">${esc(post.summary)}</p>`)), post.slug)
     assert.ok(html.includes(`<time datetime="${post.date}">`), post.slug)
     assert.match(html, /<span class="nowrap">\d+ min read<\/span>/)
     assert.ok(html.includes('<section class="sources" id="sources">'), post.slug)
     assert.ok(!html.includes('Draft: not published yet.'), post.slug)
     assert.match(html, /<a href="#sources">\d+ sources<\/a>/)
     if (post.series) assert.ok(html.includes(`<a class="nowrap" href="/series/${post.series}/">`), post.slug)
-    const links = [...html.matchAll(/<nav class="toc"[\s\S]*?<\/nav>/g)]
-    for (const [toc] of links) assert.ok(toc.includes('<li><a href="#sources">Sources</a></li>'), post.slug)
+    const navs = [...html.matchAll(/<nav class="toc"[\s\S]*?<\/nav>/g)]
+    const headings = (readFileSync(join(root, 'posts', post.slug, 'post.md'), 'utf8').match(/^## /gm) ?? []).length
+    assert.equal(navs.length, headings > 2 ? 1 : 0, post.slug)
+    for (const [toc] of navs) assert.ok(toc.includes('<li><a href="#sources">Sources</a></li>'), post.slug)
   }
 })
 
