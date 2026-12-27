@@ -246,7 +246,7 @@ main { padding-bottom: 48px; }
 .order-id { display: flex; justify-content: space-between; align-items: center; height: 172px; margin: 0 20px; border-bottom: 1px solid #e6dec9; }
 .order-id p { position: relative; }
 .order-id p > span { position: absolute; top: 14px; left: 0; font-size: 16px; line-height: 1.3; color: #5f5d84; }
-.order-id b { display: flex; align-items: center; height: 172px; font: 800 60px/66px var(--display); letter-spacing: -0.02em; }
+.order-id b { display: flex; align-items: center; height: 172px; font: 800 min(60px, 45vw - 71px)/66px var(--display); letter-spacing: -0.02em; }
 .roll { display: inline-grid; overflow: clip; vertical-align: bottom; }
 .roll > * { grid-area: 1 / 1; transform: translateY(calc((var(--i) - var(--at)) * 110%)); }
 .roll:not(.wheel) > [aria-hidden="true"] { visibility: hidden; }
@@ -479,7 +479,7 @@ main { padding-bottom: 48px; }
 .rl-part h2 { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 40px; }
 .rl-part h2 .rl-icon { width: 40px; height: 40px; }
 .books { list-style: none; display: grid; gap: 40px; margin: 28px 0 0; padding: 0; }
-.books li { display: grid; grid-template-columns: auto 1fr; align-content: start; align-items: center; gap: 14px 18px; }
+.books li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: 14px 18px; }
 .books h3 { margin: 0; font-size: 21px; line-height: 1.15; }
 .books h3 a { text-decoration: none; }
 .books h3 a:hover { text-decoration: underline; text-decoration-color: var(--sunflower); }
@@ -506,6 +506,7 @@ main { padding-bottom: 48px; }
   .reading li:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) { .rl-part h2 { font-size: 32px; } .rl-group h3, .books-large h3 { font-size: 23px; } .reading li:first-child .name { font-size: 25px; } }
+@media (max-width: 279px) { .books-large .rl-icon { width: 48px; height: 48px; } .books-large h3 { font-size: 21px; } }
 
 /* AI label (0rwx.com) */
 .ai-badge { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 16px; text-decoration: none; align-self: center; }
