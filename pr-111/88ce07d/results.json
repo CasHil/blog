@@ -4,8 +4,78 @@
   "baseSha": "f269cc3486dbc9041c24572e1fd863ae9c2ba55a",
   "preview": "https://pr-111.blog-3je.pages.dev",
   "problems": [],
-  "none": "at the usual text size nothing looks different, only on a phone with larger text (a page under 290px wide).",
-  "criteria": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The order page on the home page still fits and works",
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"Add an order page\""
+      ],
+      "before": {
+        "clip": "1-before.webp",
+        "held": true,
+        "error": null
+      },
+      "after": {
+        "clip": "1-after.webp",
+        "held": true,
+        "error": null
+      },
+      "verdict": "fail",
+      "reason": "Already holds on the base branch, so it doesn't show this change. Write the criterion from what should be new. If it guards behaviour that must keep working, add \"kept\" to its page options."
+    },
+    {
+      "n": 2,
+      "title": "The reading list still shows its books",
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"The Pragmatic Programmer\""
+      ],
+      "before": {
+        "clip": "2-before.webp",
+        "held": true,
+        "error": null
+      },
+      "after": {
+        "clip": "2-after.webp",
+        "held": true,
+        "error": null
+      },
+      "verdict": "fail",
+      "reason": "Already holds on the base branch, so it doesn't show this change. Write the criterion from what should be new. If it guards behaviour that must keep working, add \"kept\" to its page options."
+    },
+    {
+      "n": 3,
+      "title": "A post's figures still show whole",
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"Your order is #1042\""
+      ],
+      "before": {
+        "clip": "3-before.webp",
+        "held": true,
+        "error": null
+      },
+      "after": {
+        "clip": "3-after.webp",
+        "held": true,
+        "error": null
+      },
+      "verdict": "fail",
+      "reason": "Already holds on the base branch, so it doesn't show this change. Write the criterion from what should be new. If it guards behaviour that must keep working, add \"kept\" to its page options."
+    }
+  ],
   "pages": [
     {
       "spots": [],
