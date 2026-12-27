@@ -1,14 +1,4 @@
 #!/usr/bin/env node
-// Check a built site for accessibility on phones, every page, before it goes live:
-//   node lint/a11y-check.ts <dist-dir> [--only /path/]
-// Each page is opened at 320, 360, 390 px and 1280 px wide and checked with axe-core
-// (WCAG 2.0 to 2.2 A and AA plus best practices: contrast, names, headings in order,
-// landmarks, 24 px targets), then with the rules axe can't see, in a11y-rules.ts: 44 px
-// tap targets for navigation and buttons, 16 px text on phones, no sideways scroll, a focus
-// ring on everything Tab reaches, nothing moving with reduced motion, link text that says
-// where it goes. On phones the header's Menu is then opened and the same rules run again.
-// Slidev decks (pages that load the slidev app) get axe and the overflow
-// check only: a deck scales a 16:9 slide, so its type follows the slide, not the phone.
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -17,6 +7,7 @@ import { chromium, type Browser, type Page } from 'playwright-core'
 import { axeProblems, groupByWidth, focusProblems, linkProblems, motionProblems, overflowProblem, ringProblems, skipLinkProblems, targetProblems, textProblems, type Problem } from './a11y-rules.ts'
 import { listen } from './listen.ts'
 import { sideBySide } from './side-by-side.ts'
+import { SIDEWAYS_WIDTHS, sidewaysProblems } from './sideways.ts'
 
 declare global { interface Window { axe: typeof import('axe-core') } }
 
@@ -148,7 +139,9 @@ async function checkPage(browser: Browser, origin: string, path: string) {
     }
     await tab.close()
   }
-  return problems
+  if (deck) return problems
+  const sideways = await Promise.all(SIDEWAYS_WIDTHS.map(async (width) => (await sidewaysProblems(browser, `${origin}${path}`, width)).map((message) => ({ path, width, message }))))
+  return [...problems, ...sideways.flat()]
 }
 
 const server = createServer((req, res) => {
@@ -170,4 +163,4 @@ if (report.length) {
   console.error(`Accessibility check failed (${report.length}):\n${report.join('\n')}\nFIX: each line names the page, the widths and the element; an axe rule's fix is at https://dequeuniversity.com/rules/axe/4.14/<rule>.`)
   process.exit(1)
 }
-console.log(`Accessibility check: ${pages.length} pages at ${[...PHONES, 1280].join(', ')} px: no axe violation, tap targets, text size, overflow, focus and motion fine.`)
+console.log(`Accessibility check: ${pages.length} pages at ${[...PHONES, 1280].join(', ')} px: no axe violation, tap targets, text size, overflow, focus and motion fine. As a phone of ${SIDEWAYS_WIDTHS.join(', ')} px, no page but the decks slides sideways in three passes over its buttons.`)
