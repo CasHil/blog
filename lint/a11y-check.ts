@@ -17,6 +17,7 @@ import { chromium, type Browser, type Page } from 'playwright-core'
 import { axeProblems, groupByWidth, focusProblems, linkProblems, motionProblems, overflowProblem, ringProblems, skipLinkProblems, targetProblems, textProblems, type Problem } from './a11y-rules.ts'
 import { listen } from './listen.ts'
 import { sideBySide } from './side-by-side.ts'
+import { SIDEWAYS_WIDTHS, sidewaysProblems } from './sideways.ts'
 
 declare global { interface Window { axe: typeof import('axe-core') } }
 
@@ -148,7 +149,9 @@ async function checkPage(browser: Browser, origin: string, path: string) {
     }
     await tab.close()
   }
-  return problems
+  if (deck) return problems
+  const sideways = await Promise.all(SIDEWAYS_WIDTHS.map(async (width) => (await sidewaysProblems(browser, `${origin}${path}`, width)).map((message) => ({ path, width, message }))))
+  return [...problems, ...sideways.flat()]
 }
 
 const server = createServer((req, res) => {
