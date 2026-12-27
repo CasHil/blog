@@ -3,7 +3,8 @@ import type { Browser, Page } from 'playwright-core'
 declare global { interface Window { widestPage: { width: number, after: string, element: string }, lastAction: string } }
 
 const FRACTION_OF_A_PIXEL = 0.5
-const MOST_PRESSES = 150
+const SWEEPS = 3
+const MOST_PRESSES = 400
 const LONGEST_WAIT = 6000
 const SMALL_PHONE = 320
 const LARGE_PHONE = 412
@@ -36,11 +37,12 @@ async function scrollThrough(tab: Page) {
 }
 
 async function pressEverything(tab: Page) {
-  await tab.evaluate(async ({ mostPresses, longestWait }) => {
+  await tab.evaluate(async ({ sweeps, mostPresses, longestWait }) => {
     const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
     const label = (button: HTMLElement) => (button.innerText || button.getAttribute('aria-label') || button.className).trim()
-    const pressed = new Set<string>()
-    const unpressed = () => {
+    const everPressed = new Set<string>()
+    let presses = 0
+    const buttons = () => {
       const seen = new Map<string, number>()
       return [...document.querySelectorAll<HTMLElement>('main button:enabled, .hero button:enabled, a[href^="#term-"], .menu-btn')]
         .filter((button) => button.checkVisibility())
@@ -50,28 +52,37 @@ async function pressEverything(tab: Page) {
           seen.set(name, nth)
           return { button, name, key: `${name} ${nth}` }
         })
-        .find(({ key }) => !pressed.has(key))
     }
-    const pressAll = async () => {
-      for (let next = unpressed(); next; next = unpressed()) {
-        if (pressed.size === mostPresses) throw new Error(`still finding new buttons after ${mostPresses} presses, last "${next.name}"`)
-        pressed.add(next.key)
-        window.lastAction = `pressing "${next.name}"`
-        next.button.scrollIntoView({ block: 'center', behavior: 'instant' })
-        next.button.click()
-        await wait(200)
+    const press = async ({ button, name, key }: ReturnType<typeof buttons>[number]) => {
+      if (presses++ === mostPresses) throw new Error(`still finding buttons to press after ${mostPresses} presses, last "${name}"`)
+      everPressed.add(key)
+      window.lastAction = `pressing "${name}"`
+      button.scrollIntoView({ block: 'center', behavior: 'instant' })
+      button.click()
+      await wait(120)
+      for (let waited = 0; waited < longestWait && document.querySelector('main button:disabled'); waited += 120) await wait(120)
+    }
+    const pressEachOnce = async () => {
+      const elements = new Set<HTMLElement>()
+      const keys = new Set<string>()
+      const next = () => buttons().find(({ button, key }) => !elements.has(button) && !keys.has(key))
+      for (let found = next(); found; found = next()) {
+        elements.add(found.button)
+        keys.add(found.key)
+        await press(found)
       }
     }
-    const disabledButtonsAreBack = async () => {
-      for (let waited = 0; waited < longestWait && document.querySelector('main button:disabled'); waited += 200) await wait(200)
+    const pressWhatNeverWas = async () => {
+      const next = () => buttons().find(({ key }) => !everPressed.has(key))
+      for (let found = next(); found; found = next()) await press(found)
     }
-    await pressAll()
-    for (const audio of document.querySelectorAll('audio')) audio.dispatchEvent(new Event('ended'))
-    await disabledButtonsAreBack()
-    await pressAll()
-    await disabledButtonsAreBack()
-    await pressAll()
-  }, { mostPresses: MOST_PRESSES, longestWait: LONGEST_WAIT })
+    for (let sweep = 0; sweep < sweeps; sweep++) {
+      await pressEachOnce()
+      for (const audio of document.querySelectorAll('audio')) audio.dispatchEvent(new Event('ended'))
+      await wait(120)
+    }
+    await pressWhatNeverWas()
+  }, { sweeps: SWEEPS, mostPresses: MOST_PRESSES, longestWait: LONGEST_WAIT })
 }
 
 export function sidewaysProblem(screenWidth: number, { width, after, element }: { width: number, after: string, element: string }) {

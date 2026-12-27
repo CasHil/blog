@@ -163,4 +163,4 @@ if (report.length) {
   console.error(`Accessibility check failed (${report.length}):\n${report.join('\n')}\nFIX: each line names the page, the widths and the element; an axe rule's fix is at https://dequeuniversity.com/rules/axe/4.14/<rule>.`)
   process.exit(1)
 }
-console.log(`Accessibility check: ${pages.length} pages at ${[...PHONES, 1280].join(', ')} px: no axe violation, tap targets, text size, overflow, focus and motion fine. As a phone of ${SIDEWAYS_WIDTHS.join(', ')} px, no page but the decks slides sideways, whatever is pressed.`)
+console.log(`Accessibility check: ${pages.length} pages at ${[...PHONES, 1280].join(', ')} px: no axe violation, tap targets, text size, overflow, focus and motion fine. As a phone of ${SIDEWAYS_WIDTHS.join(', ')} px, no page but the decks slides sideways in three passes over its buttons.`)
