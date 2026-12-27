@@ -46,8 +46,8 @@ test('splitSlides takes indented lines as frontmatter, and text with a colon or 
 })
 
 test('claimsIn finds percentages, multiples, money, counts with a unit and long quotes', () => {
-  assert.deepEqual(texts('Up 40% and 2.55 %, 25x and 4 ×, $20, € 1,500, 420 lines, 1.25 hours, 3  rows, 12 bytes, 3 data, “we tried not reading the code”'), [
-    '40%', '2.55 %', '25x', '4 ×', '$20', '€ 1,500', '420 lines', '1.25 hours', '3  rows', '12 bytes', '3 data', '“we tried not reading the code”',
+  assert.deepEqual(texts('Up 40% and 2.55 %, 25x and 4 ×, $20, € 1,500, 350 lines, 1.25 hours, 3  rows, 12 bytes, 3 data, “we tried not reading the code”'), [
+    '40%', '2.55 %', '25x', '4 ×', '$20', '€ 1,500', '350 lines', '1.25 hours', '3  rows', '12 bytes', '3 data', '“we tried not reading the code”',
   ])
 })
 
@@ -67,14 +67,14 @@ test('a percentage, money and a count match only the same number in the post', (
   assert.ok(p.test('rose 5.5 %') && !p.test('15.5%') && !p.test('5x5%') && !p.test('1.5.5%'))
   const money = pattern('$1.50')
   assert.ok(money.test('costs $1.50') && !money.test('costs $1x50'))
-  const count = pattern('1,420 lines')
-  assert.ok(count.test('from 1,420 to 111'))
-  for (const no of ['11,420', '1,4200', '1,420%', '1,420×', '1,420 x', '1,420x', '2.1,420', '1x420']) assert.ok(!count.test(no), no)
+  const count = pattern('1,350 lines')
+  assert.ok(count.test('from 1,350 to 900'))
+  for (const no of ['11,350', '1,3500', '1,350%', '1,350×', '1,350 x', '1,350x', '2.1,350', '1x350']) assert.ok(!count.test(no), no)
 })
 
 test('a quote with an ellipsis matches when each part is in the post, whatever its case and closing marks', () => {
-  const [q] = claimsIn('“Code comments are a smell… lint against new comments.”')
-  assert.deepEqual(q.parts, ['code comments are a smell', 'lint against new comments'])
+  const [q] = claimsIn('“Small changes are easy to check… and easy to undo.”')
+  assert.deepEqual(q.parts, ['small changes are easy to check', 'and easy to undo'])
   assert.deepEqual(claimsIn('“It’s  fine, we said:”')[0].parts, ["it's fine, we said"])
   assert.deepEqual(claimsIn('“So close”… “one more prompt please”')[0].parts, ['one more prompt please'])
   assert.deepEqual(claimsIn('“…we stopped reading code”')[0].parts, ['we stopped reading code'])
