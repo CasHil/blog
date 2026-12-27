@@ -46,7 +46,7 @@ demo:
   author: Casper Hildebrand
   title: "The tea shop: both versions, its test and its check"
   category: post
-  url: https://github.com/CasHil/blog/tree/f009503f1d81d10c6e3ada8ff378ebbbfafae36b/posts/doubletake/demo
+  url: https://github.com/CasHil/blog/tree/b00b9c8630e04c11aa51c64eb4617b47f4edf227/posts/doubletake/demo
   published: 2026-12-23
   accessed: 2026-12-23
   note: Made for this post. The test passes on both versions with jsdom 31.3.0. Doubletake 0.1.1 ran the check on both, and on the new one the click timed out after 5,000 ms. The figure shows the text and the clips of that run, and leaves out the line with the two commits.
