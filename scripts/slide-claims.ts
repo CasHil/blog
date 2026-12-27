@@ -5,8 +5,6 @@
 // What a slide shows: its Markdown without speaker notes and code blocks, the `by:` of a quote
 // layout, the text props of the components it uses (a Stat's value and suffix too), and for a
 // component from the post's components/ folder its template text and string literals.
-// A claim is a percentage, a multiple (25x, 25×), an amount of money, a count with a unit
-// (350 lines) or a quote of at least three words.
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
