@@ -274,7 +274,7 @@ Boris Cherny's habit (Pragmatic Engineer, March 2026): every review comment went
 
 Pocock's version: "Never write the same comment twice" (AI Engineer Paris). His /retro skill turns a mechanical mistake into a check, "because a check can fail and a sentence in a standards file can't".
 
-Keep the pre-commit hook under three seconds, so nobody, human or agent, skips it.
+Keep the pre-commit hook fast, so nobody, human or agent, skips it. Pocock's open-source project cookout budgets two seconds for it (AGENTS.md in mattpocock/cookout).
 -->
 
 ---
@@ -389,7 +389,7 @@ illustration: the twelve problems and what each layer catches are made up
 <!--
 The example has twelve problems. Any AI code reviewer fits the middle layer.
 
-Pocock's three review layers: CPU, then tokens, then your brain. Quality goes up at every layer, so a human never reviews code the checks could have rejected.
+Pocock's three review layers, cheapest first (AI Engineer Paris): checks cost computer time, an AI reviewer costs tokens, and a person costs attention. The better the code that reaches the last layer, the less a person has to send back.
 
 Keep the coding standards in the reviewer's file, not the implementer's. Boris Cherny on why a second agent helps: multiple uncorrelated context windows catch what one misses.
 
@@ -473,7 +473,7 @@ The comment: “Do we really need this test?”
 So we break our code on purpose and rerun the tests. A test that never fails is one we don't need. This is called mutation testing.
 
 <!--
-BUT CI is green. Agents add tests generously: one that repeats another, one that asserts a constant (MAX_RETRIES equals 3), one that only checks the mock. They run, they pass, coverage goes up. Whether we need them is a matter of opinion in review, and every one of them costs CI time.
+BUT CI is green. Agents add tests generously: one that repeats another, one that asserts a constant (Pocock's example at AI Engineer Paris: a character limit equals 280), one that only checks the mock. They run, they pass, coverage goes up. Whether we need them is a matter of opinion in review, and every one of them costs CI time.
 
 THEREFORE mutation testing: a tool (Stryker for JS/TS, PIT for Java) flips a condition or removes a line and reruns the tests. A surviving mutant means no test noticed. That turns "do we need this test?" from an opinion into evidence: a test that never kills a mutant the others miss isn't earning its place.
 
@@ -609,10 +609,16 @@ clicks: 3
 
 <FactoryLine />
 
-<!--
-Say: this is not how we work today. We hand over one step at a time, safest first.
+<p class="caption factory-caption">After Matt Pocock’s example tasks, in mattpocock/skills</p>
 
-Five steps to merge. Flip them to dark one at a time, safest first. Approve and merge stay lit: they're our one-way doors, where a wrong answer is expensive. Only auto-merge two-way doors with a small blast radius.
+<!--
+Say: this is not how we work today. We hand over one step at a time.
+
+From the software-factory skill in mattpocock/skills (EXAMPLE-TASKS.md, link in the post's sources). An explore run checks a ticket and leaves its findings on it. A human labels the ticket ready. An implementer run builds it until the checks pass and opens a draft PR. An automated review run reads the diff. Then the PR "waits for human review before a human merges it".
+
+His skill also lets an explore run pass easy tickets straight on to the implementer. Here a person marks every ticket ready.
+
+The same skill says how fast to go: "Add one automated trigger at a time", and "open the throttle as the brakes earn trust".
 -->
 
 ---
@@ -626,7 +632,7 @@ Dex Horthy, who runs an AI agent company, stopped reading the code: “it did no
 <!--
 The live debate. Quinn Slack's team at Amp dropped mandatory code review and optimises for recovery time.
 
-Dex Horthy tried skipping review, and the system was shut down four months later (Pragmatic Engineer, July 2026). One bad change also misleads every later agent that reads the code. That's decoherence again.
+Dex Horthy tried skipping review, and the system was shut down four months later (Pragmatic Engineer, July 2026). Unread mistakes also reach the next agent: code is the environment it works in, and confusing code gives it a worse start (after Pocock, AI Engineer Paris). That's decoherence again.
 
 Osmani's name for the risk: comprehension debt, "the widening gap between how much code exists and how much any human still understands". A dark factory "takes it on as fast as it can, with the tests green the whole way".
 -->

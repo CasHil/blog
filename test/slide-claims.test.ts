@@ -137,8 +137,8 @@ test('checkSlides fails on a claim the post lacks, names the slide, reads compon
 })
 
 test('checkSlides fails a quote when only part of it is in the post', () => {
-  const post = { slug: 'demo', map: '/nowhere', body: 'Code comments are a smell [@a].\n' }
-  assert.equal(checkSlides(post, '---\na: 1\n---\n“Code comments are a smell… ratchet the rest down”\n').length, 1)
+  const post = { slug: 'demo', map: '/nowhere', body: 'Small changes are easy to check [@a].\n' }
+  assert.equal(checkSlides(post, '---\na: 1\n---\n“Small changes are easy to check… and easy to undo”\n').length, 1)
   assert.equal(checkSlides(post, '---\na: 1\n---\nA multi-word   message\n').length, 0)
 })
 

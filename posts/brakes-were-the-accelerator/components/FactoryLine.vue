@@ -2,15 +2,11 @@
 import { ref } from 'vue'
 import { swap, useClickTimeline } from '../visuals'
 
-/**
- * Five steps to merge. Every step starts with a human; each click hands one
- * step to an agent, safest first. Approve and merge stay human here.
- */
 const steps = [
   { name: 'Explore', flip: 1 },
-  { name: 'Approve plan', flip: 0 },
-  { name: 'Implement', flip: 2 },
-  { name: 'First review', flip: 3 },
+  { name: 'Mark ready', flip: 0 },
+  { name: 'Build', flip: 2 },
+  { name: 'AI review', flip: 3 },
   { name: 'Merge', flip: 0 },
 ]
 const root = ref<HTMLElement | null>(null)
