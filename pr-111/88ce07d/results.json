@@ -11,69 +11,60 @@
       "title": "The order page on the home page still fits and works",
       "path": "/",
       "options": {
-        "phone": true
+        "phone": true,
+        "kept": true
       },
       "steps": [
         "Then see \"Add an order page\""
       ],
-      "before": {
-        "clip": "1-before.webp",
-        "held": true,
-        "error": null
-      },
+      "before": null,
       "after": {
         "clip": "1-after.webp",
         "held": true,
         "error": null
       },
-      "verdict": "fail",
-      "reason": "Already holds on the base branch, so it doesn't show this change. Write the criterion from what should be new. If it guards behaviour that must keep working, add \"kept\" to its page options."
+      "verdict": "pass",
+      "reason": null
     },
     {
       "n": 2,
       "title": "The reading list still shows its books",
       "path": "/reading/",
       "options": {
-        "phone": true
+        "phone": true,
+        "kept": true
       },
       "steps": [
         "Then see \"The Pragmatic Programmer\""
       ],
-      "before": {
-        "clip": "2-before.webp",
-        "held": true,
-        "error": null
-      },
+      "before": null,
       "after": {
         "clip": "2-after.webp",
         "held": true,
         "error": null
       },
-      "verdict": "fail",
-      "reason": "Already holds on the base branch, so it doesn't show this change. Write the criterion from what should be new. If it guards behaviour that must keep working, add \"kept\" to its page options."
+      "verdict": "pass",
+      "reason": null
     },
     {
       "n": 3,
       "title": "A post's figures still show whole",
       "path": "/posts/which-code-to-read/",
       "options": {
-        "phone": true
+        "phone": true,
+        "kept": true
       },
       "steps": [
         "Then see \"Your order is #1042\""
       ],
-      "before": {
-        "clip": "3-before.webp",
-        "held": true,
-        "error": null
-      },
+      "before": null,
       "after": {
         "clip": "3-after.webp",
         "held": true,
         "error": null
       },
-      "verdict": "fail",
-      "reason": "Already holds on the base branch, so it doesn't show this change. Write the criterion from what should be new. If it guards behaviour that must keep working, add \"kept\" to its page options."
+      "verdict": "pass",
+      "reason": null
     }
   ],
   "pages": [
