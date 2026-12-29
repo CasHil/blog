@@ -22,7 +22,7 @@ clips:
   author: Casper Hildebrand
   title: "The bill: three clips, what Doubletake said about them, and how to film them again"
   category: post
-  url: https://github.com/CasHil/blog/tree/6b02425e43cf9aa88ed9728979214dc587f6625d/posts/doubletake/proof
+  url: https://github.com/CasHil/blog/tree/bc7ca175a748fc393eb1b16509a601de864a0de0/posts/doubletake/proof
   published: 2026-12-29
   accessed: 2026-12-29
   note: Filmed for this post. Doubletake calls a check a criterion, and the version before the change the base branch.
@@ -31,7 +31,7 @@ trial:
   author: Casper Hildebrand
   title: "24 changes that had to be repaired: method and results"
   category: post
-  url: https://github.com/CasHil/blog/blob/6b02425e43cf9aa88ed9728979214dc587f6625d/posts/doubletake/trial/README.md
+  url: https://github.com/CasHil/blog/blob/bc7ca175a748fc393eb1b16509a601de864a0de0/posts/doubletake/trial/README.md
   published: 2026-12-29
   accessed: 2026-12-29
   note: A small trial, done by AI agents on local copies. The page says how the changes were chosen and what limits the result.

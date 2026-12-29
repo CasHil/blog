@@ -158,7 +158,7 @@ doubletake-trial:
   author: Casper Hildebrand
   title: "24 changes that had to be repaired: method and results"
   category: post
-  url: TRIAL_URL
+  url: https://github.com/CasHil/blog/blob/bc7ca175a748fc393eb1b16509a601de864a0de0/posts/doubletake/trial/README.md
   published: 2026-12-29
   accessed: 2026-12-29
   note: A small trial, done by AI agents on local copies. The page says how the changes were chosen and what limits the result.

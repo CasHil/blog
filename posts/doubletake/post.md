@@ -6,6 +6,7 @@ series: agentic
 ai: W
 figure: pay
 tags: [review, proof, testing, doubletake]
+read: "0543012bc2"
 ---
 
 <!-- own -->
