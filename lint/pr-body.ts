@@ -1,20 +1,4 @@
 #!/usr/bin/env node
-/**
- * One check for every PR description in every repo, run before a description is
- * posted or edited and again in CI on every edit.
- *
- * Standalone (Node 22.18+, no packages), so each repo can carry the same copy.
- *
- *   node pr-body.ts <file|->     check a description; exit 1 with what to fix
- *   node pr-body.ts --event      CI: the description from $GITHUB_EVENT_PATH
- *   node pr-body.ts --hook       Claude Code PreToolUse: blocks (exit 2) a `gh api`
- *                                or `gh pr` command that creates or edits a PR
- *                                with a description that would fail
- *
- * Add --criteria or --no-criteria to force the "## Criteria" rules; without
- * either they apply when the repo's .github/pull_request_template.md has that
- * heading (cashil.dev, blog, informatica: the clips job plays them).
- */
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -288,8 +272,22 @@ export function criteriaProblems(body: string): string[] {
   return [...found, ...criteria.flatMap(({ title, error }, i) => (error === null ? [] : [`Criterion ${i + 1} (${title}): ${error}`]))];
 }
 
+const FRESH_EYES = /^\s*(?:[-*]\s+)?\*\*Fresh eyes:\*\*[ \t]*(.*)$/im;
+const READY = /^ready\b/i;
+const UNFILLED = /<what was looked at/i;
+const FRESH_EYES_WORDS = 6;
+
+export function freshEyesProblems(body: string): string[] {
+  if (parseCriteria(body).criteria.length === 0) return [];
+  const said = FRESH_EYES.exec(section(body, "Evidence") ?? "")?.[1]?.trim() ?? "";
+  if (READY.test(said) && !UNFILLED.test(said) && said.split(/\s+/).filter((word) => /\w/.test(word)).length >= FRESH_EYES_WORDS) return [];
+  return ["Visitors see this change, and nobody who didn't make it has called it ready yet. Let a fresh agent judge it, on a phone and at normal speed " +
+    "(\"Look before I do\" in the home repo's tooling/global-rules/rules.md), fix what it finds until it says ready, then add one line under \"## Evidence\": " +
+    "\"**Fresh eyes:** ready. <what was looked at, what it found, what changed>\"."];
+}
+
 /** Everything that would fail a check, each with what to do; empty when it passes. */
-export function problems(rawBody: string, { criteria = false } = {}): string[] {
+export function problems(rawBody: string, { criteria = false, freshEyes = true } = {}): string[] {
   const body = withoutAdded(rawBody);
   const text = withoutComments(body);
   const found: string[] = [];
@@ -303,7 +301,7 @@ export function problems(rawBody: string, { criteria = false } = {}): string[] {
       "If it still needs more, the PR is too big: split it.");
   }
   if (TOOL_LINES.test(text)) found.push("It names the tool that made it (a \"Generated with\", Co-Authored-By or claude.ai session line). Describe the change only.");
-  if (criteria && /^##\s*Criteria\b/im.test(text)) found.push(...criteriaProblems(body));
+  if (criteria && /^##\s*Criteria\b/im.test(text)) found.push(...criteriaProblems(body), ...(freshEyes ? freshEyesProblems(body) : []));
   return found;
 }
 
@@ -484,12 +482,23 @@ function hook(): number {
   }
   if (!target) return 0;
   const criteria = target.repo ? remoteCriteria(target.repo) : localCriteria(cwd);
-  const found = problems(target.body, { criteria });
+  const found = problems(target.body, { criteria, freshEyes: false });
   if (!found.length) return 0;
   console.error(["This PR description would fail the checks. Fix it, then post it again:", ...found.map((p) => `- ${p}`),
     "Check a draft with: node ~/.agents/bin/pr-body.ts <file>"].join("\n"));
   return 2;
 }
+
+const USAGE = `One check for every PR description, the same copy in every repo. Change it in the home repo first.
+
+  node pr-body.ts <file|->   check a description; exit 1 with what to fix
+  node pr-body.ts --event    CI: the description from $GITHUB_EVENT_PATH
+  node pr-body.ts --hook     Claude Code PreToolUse: blocks (exit 2) a command that posts a description that would fail
+
+  --criteria, --no-criteria  force the "## Criteria" rules; without either they apply when the repo's template has that heading
+  --no-fresh-eyes            with <file|->: don't ask who looked, for a writer who can't open the page (send-back.yml in cashil.dev)
+
+--hook never asks who looked, so a pull request can open before anyone has. --event always asks.`;
 
 function main(args: string[]): number {
   if (args.includes("--hook")) return hook();
@@ -506,10 +515,10 @@ function main(args: string[]): number {
   }
   const file = args.find((a) => !a.startsWith("--"));
   if (!file) {
-    console.error("Usage: node pr-body.ts <file|-> | --event | --hook   [--criteria | --no-criteria]");
+    console.error(USAGE);
     return 2;
   }
-  return report(problems(readFileSync(file === "-" ? 0 : file, "utf8"), { criteria }));
+  return report(problems(readFileSync(file === "-" ? 0 : file, "utf8"), { criteria, freshEyes: !args.includes("--no-fresh-eyes") }));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exit(main(process.argv.slice(2)));
