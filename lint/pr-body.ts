@@ -288,6 +288,18 @@ export function criteriaProblems(body: string): string[] {
   return [...found, ...criteria.flatMap(({ title, error }, i) => (error === null ? [] : [`Criterion ${i + 1} (${title}): ${error}`]))];
 }
 
+const FRESH_EYES = /^\s*(?:[-*]\s+)?\*\*Fresh eyes:\*\*[ \t]*(.*)$/im;
+const FRESH_EYES_WORDS = 5;
+
+export function freshEyesProblems(body: string): string[] {
+  if (parseCriteria(body).criteria.length === 0) return [];
+  const said = FRESH_EYES.exec(section(body, "Evidence") ?? "")?.[1]?.trim() ?? "";
+  if (!PLACEHOLDER.test(said) && said.split(/\s+/).filter((word) => /\w/.test(word)).length >= FRESH_EYES_WORDS) return [];
+  return ["Visitors see this change, and nobody who didn't make it has looked at it yet. Let a fresh agent look, on a phone and at normal speed " +
+    "(the `fresh-eyes` skill, tooling/skills/fresh-eyes in the home repo), fix what it finds, then add one line under \"## Evidence\": " +
+    "\"**Fresh eyes:** <what was looked at, what it found, what changed>\"."];
+}
+
 /** Everything that would fail a check, each with what to do; empty when it passes. */
 export function problems(rawBody: string, { criteria = false } = {}): string[] {
   const body = withoutAdded(rawBody);
@@ -303,7 +315,7 @@ export function problems(rawBody: string, { criteria = false } = {}): string[] {
       "If it still needs more, the PR is too big: split it.");
   }
   if (TOOL_LINES.test(text)) found.push("It names the tool that made it (a \"Generated with\", Co-Authored-By or claude.ai session line). Describe the change only.");
-  if (criteria && /^##\s*Criteria\b/im.test(text)) found.push(...criteriaProblems(body));
+  if (criteria && /^##\s*Criteria\b/im.test(text)) found.push(...criteriaProblems(body), ...freshEyesProblems(body));
   return found;
 }
 
