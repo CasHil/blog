@@ -14,6 +14,8 @@
  * Add --criteria or --no-criteria to force the "## Criteria" rules; without
  * either they apply when the repo's .github/pull_request_template.md has that
  * heading (cashil.dev, blog, informatica: the clips job plays them).
+ * Add --no-fresh-eyes where the writer can't open the page (send-back.yml in
+ * cashil.dev): the PR's own check still asks who looked.
  */
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -301,7 +303,7 @@ export function freshEyesProblems(body: string): string[] {
 }
 
 /** Everything that would fail a check, each with what to do; empty when it passes. */
-export function problems(rawBody: string, { criteria = false } = {}): string[] {
+export function problems(rawBody: string, { criteria = false, freshEyes = true } = {}): string[] {
   const body = withoutAdded(rawBody);
   const text = withoutComments(body);
   const found: string[] = [];
@@ -315,7 +317,7 @@ export function problems(rawBody: string, { criteria = false } = {}): string[] {
       "If it still needs more, the PR is too big: split it.");
   }
   if (TOOL_LINES.test(text)) found.push("It names the tool that made it (a \"Generated with\", Co-Authored-By or claude.ai session line). Describe the change only.");
-  if (criteria && /^##\s*Criteria\b/im.test(text)) found.push(...criteriaProblems(body), ...freshEyesProblems(body));
+  if (criteria && /^##\s*Criteria\b/im.test(text)) found.push(...criteriaProblems(body), ...(freshEyes ? freshEyesProblems(body) : []));
   return found;
 }
 
@@ -518,10 +520,10 @@ function main(args: string[]): number {
   }
   const file = args.find((a) => !a.startsWith("--"));
   if (!file) {
-    console.error("Usage: node pr-body.ts <file|-> | --event | --hook   [--criteria | --no-criteria]");
+    console.error("Usage: node pr-body.ts <file|-> | --event | --hook   [--criteria | --no-criteria] [--no-fresh-eyes]");
     return 2;
   }
-  return report(problems(readFileSync(file === "-" ? 0 : file, "utf8"), { criteria }));
+  return report(problems(readFileSync(file === "-" ? 0 : file, "utf8"), { criteria, freshEyes: !args.includes("--no-fresh-eyes") }));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exit(main(process.argv.slice(2)));
