@@ -1,7 +1,5 @@
 name: PR description
 
-# The description passes the same check agents run before posting one: sections,
-# a Summary of at most 50 words, no tool lines, Criteria the clips job can read.
 # lint/pr-body.ts is a copy of CasHil/home tooling/global-rules/pr-body.ts:
 # change it there, then copy it here.
 # It runs on every push and every edit (no `if`: a skipped run would count as

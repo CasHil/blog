@@ -1,20 +1,4 @@
 #!/usr/bin/env node
-/**
- * One check for every PR description in every repo, run before a description is
- * posted or edited and again in CI on every edit.
- *
- * Standalone (Node 22.18+, no packages), so each repo can carry the same copy.
- *
- *   node pr-body.ts <file|->     check a description; exit 1 with what to fix
- *   node pr-body.ts --event      CI: the description from $GITHUB_EVENT_PATH
- *   node pr-body.ts --hook       Claude Code PreToolUse: blocks (exit 2) a `gh api`
- *                                or `gh pr` command that creates or edits a PR
- *                                with a description that would fail
- *
- * Add --criteria or --no-criteria to force the "## Criteria" rules; without
- * either they apply when the repo's .github/pull_request_template.md has that
- * heading (cashil.dev, blog, informatica: the clips job plays them).
- */
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -505,6 +489,17 @@ function hook(): number {
   return 2;
 }
 
+const USAGE = `One check for every PR description, the same copy in every repo. Change it in the home repo first.
+
+  node pr-body.ts <file|->   check a description; exit 1 with what to fix
+  node pr-body.ts --event    CI: the description from $GITHUB_EVENT_PATH
+  node pr-body.ts --hook     Claude Code PreToolUse: blocks (exit 2) a command that posts a description that would fail
+
+  --criteria, --no-criteria  force the "## Criteria" rules; without either they apply when the repo's template has that heading
+  --no-fresh-eyes            with <file|->: don't ask who looked, for a writer who can't open the page (send-back.yml in cashil.dev)
+
+--hook never asks who looked, so a pull request can open before anyone has. --event always asks.`;
+
 function main(args: string[]): number {
   if (args.includes("--hook")) return hook();
   const forced = args.includes("--criteria") ? true : args.includes("--no-criteria") ? false : null;
@@ -520,8 +515,7 @@ function main(args: string[]): number {
   }
   const file = args.find((a) => !a.startsWith("--"));
   if (!file) {
-    console.error("Usage: node pr-body.ts <file|-> [--no-fresh-eyes] | --event | --hook   [--criteria | --no-criteria]\n" +
-      "--no-fresh-eyes is for a writer who can't open the page (send-back.yml in cashil.dev). --hook never asks who looked, so a pull request can open before anyone has. --event always asks.");
+    console.error(USAGE);
     return 2;
   }
   return report(problems(readFileSync(file === "-" ? 0 : file, "utf8"), { criteria, freshEyes: !args.includes("--no-fresh-eyes") }));
