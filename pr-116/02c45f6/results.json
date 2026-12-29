@@ -1,0 +1,1180 @@
+{
+  "version": 5,
+  "sha": "02c45f6c3d56755db2789cb39fff6a6625085add",
+  "baseSha": "73ce268778e025f4b54d5352900bbdb10811b523",
+  "preview": "https://pr-116.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The post gives the newest time against C",
+      "path": "/posts/olaf-in-rust/",
+      "options": {},
+      "steps": [
+        "Then see \"Olaf now takes 0.45× C’s time on one core\""
+      ],
+      "before": {
+        "clip": null,
+        "held": false,
+        "error": "Expected to see \"Olaf now takes 0.45× C’s time on one core\", but it isn't on the page."
+      },
+      "after": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "both": {
+        "sideBySide": "1-side-by-side.webp",
+        "stacked": "1-stacked.webp"
+      },
+      "end": null,
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png",
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        },
+        {
+          "before": "page-1-spot-5-before.png",
+          "after": "page-1-spot-5-after.png"
+        },
+        {
+          "before": "page-1-spot-6-before.png",
+          "after": "page-1-spot-6-after.png"
+        },
+        {
+          "before": "page-1-spot-7-before.png",
+          "after": "page-1-spot-7-after.png"
+        },
+        {
+          "before": "page-1-spot-8-before.png",
+          "after": "page-1-spot-8-after.png"
+        },
+        {
+          "before": "page-1-spot-9-before.png",
+          "after": "page-1-spot-9-after.png"
+        },
+        {
+          "before": "page-1-spot-10-before.png",
+          "after": "page-1-spot-10-after.png"
+        },
+        {
+          "before": "page-1-spot-11-before.png",
+          "after": "page-1-spot-11-after.png"
+        },
+        {
+          "before": "page-1-spot-12-before.png",
+          "after": "page-1-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 13,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "20 December 2026 · 10 min read · Agentic engineering"
+        },
+        {
+          "kind": "added",
+          "text": "20 December 2026 · 11 min read · Agentic engineering"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "22 sources"
+        },
+        {
+          "kind": "added",
+          "text": "28 sources"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "From here on I compare every time with the original in C, so 0.5× takes half as long. That first port took 1.01× C’s time[8]. And that was against C the way Olaf builds it, with modest compiler settings. Give C the same strong settings as Rust and C is quicker, and the port takes 1.22× its time[9]."
+        },
+        {
+          "kind": "added",
+          "text": "From here on I compare every time with the original in C, so 0.5× takes half as long. That first port took 1.01× C’s time[8]. And that was against C the way Olaf builds it, with modest compiler settings. Give C the same strong settings as Rust and C is quicker, and the port takes 1.14× its time[9]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Skipping work brought Olaf to 0.56× C’s time on one core, and 0.16× on four[18]. The two versions of the loops aren’t in those numbers: they came later, and take 0.92× the time of the build before them[17]."
+        },
+        {
+          "kind": "added",
+          "text": "Skipping work brought Olaf to 0.56× C’s time on one core, and 0.16× on four, where C only uses one[18]. The two versions of the loops aren’t in those numbers: they came later, and take 0.92× the time of the build before them[17]."
+        },
+        {
+          "kind": "added",
+          "text": "Later rounds found more of the same. I had the agent port the core of Olaf to Blood too, a new language that calls itself “stupidly fast”[19]. After tuning, it was faster than the Rust version, partly because its FFT no longer copied numbers back and forth. With the same change in Rust, the two were equally fast[20]. With everything together, Olaf now takes 0.45× C’s time on one core[9]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "+ four cores"
+        },
+        {
+          "kind": "removed",
+          "text": "0.16×"
+        },
+        {
+          "kind": "added",
+          "text": "+ faster loops"
+        },
+        {
+          "kind": "added",
+          "text": "0.45×"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio, with C on one core and built the way Olaf builds it[8, 13, 18]."
+        },
+        {
+          "kind": "removed",
+          "text": "You could make every one of these changes in C too. And against C with the same strong settings, the version we have now takes 0.64× its time, where the port took 1.22×[9]."
+        },
+        {
+          "kind": "removed",
+          "text": "Twelve hours of music on a 4 MB chip"
+        },
+        {
+          "kind": "removed",
+          "text": "Speed was never what made Olaf special, though. Joren Six made it for tiny computers such as the ESP32, a chip with “at least 250 kB memory”[5]. Olaf’s version for that chip knows one recording, of at most 17.5 minutes[19]. I asked the agent whether it could know a whole music collection."
+        },
+        {
+          "kind": "removed",
+          "text": "A chip like that gives you two budgets. The index has to fit in storage, and the cheapest modules have 4 MB. The songs Olaf is still considering while it listens have to fit in memory, and the agent found room for 192 KiB in the firmware[19]."
+        },
+        {
+          "kind": "removed",
+          "text": "I haven’t run this on a real board yet: a normal computer ran the chip’s version and measured what it would need."
+        },
+        {
+          "kind": "removed",
+          "text": "“The same bytes” was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others with noise, speech or the sound of a small speaker in a room added to them. How many of those Olaf gets right is its recall. Then there are 192 clips of music it doesn’t have, and naming one of those is a false positive[19]. You need those too, or a program can guess whenever it isn’t sure and lose nothing by it."
+        },
+        {
+          "kind": "removed",
+          "text": "And then it kept adding music."
+        },
+        {
+          "kind": "removed",
+          "text": "Library"
+        },
+        {
+          "kind": "removed",
+          "text": "Clips recognised"
+        },
+        {
+          "kind": "removed",
+          "text": "Memory"
+        },
+        {
+          "kind": "removed",
+          "text": "10 minutes"
+        },
+        {
+          "kind": "removed",
+          "text": "91.7% 134 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "1 hour"
+        },
+        {
+          "kind": "removed",
+          "text": "90.6% 365 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "4 hours"
+        },
+        {
+          "kind": "removed",
+          "text": "83.3% 452 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "12 hours"
+        },
+        {
+          "kind": "removed",
+          "text": "72.5% 733 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "24 hours"
+        },
+        {
+          "kind": "removed",
+          "text": "57.5% 881 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "Bars show the clips recognised, with the memory it takes next to them. Red doesn’t fit in the 192 KiB there is for it."
+        },
+        {
+          "kind": "removed",
+          "text": "With Olaf’s own settings for the chip, a bigger library means fewer clips recognised, and far more memory than the 192 KiB there is. Recall on 360 ten-second clips[19]."
+        },
+        {
+          "kind": "removed",
+          "text": "With one song, these settings are fine. They make a fingerprint from two peaks, which gives about a million different ones[19]. But 12 hours of music has so many fingerprints that the same one turns up in dozens of places, and Olaf has to remember all of those while it listens. The right song gets buried under songs that only look like it."
+        },
+        {
+          "kind": "added",
+          "text": "The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio on one core, with C built the way Olaf builds it[8, 13, 18, 9]."
+        },
+        {
+          "kind": "added",
+          "text": "You could make every one of these changes in C too. And against C with the same strong settings, the version we have now takes 0.51× its time, where the port took 1.14×[9]."
+        },
+        {
+          "kind": "added",
+          "text": "The last round went to a slower mode of Olaf, which can also recognise music that was sped up or slowed down[21]. With the same settings for both, Rust and C were tied there[22]. Then the agent noticed that it worked out pitches nothing ever read. Leaving those out, with a few smaller changes, brought it to 0.49× C’s time or less, still with the same bytes[23, 9]."
+        },
+        {
+          "kind": "added",
+          "text": "Twelve hours of music on a 4 MB chip"
+        },
+        {
+          "kind": "added",
+          "text": "Speed was never what made Olaf special, though. Joren Six made it for tiny computers such as the ESP32, a chip with “at least 250 kB memory”[5]. Olaf’s version for that chip knows one recording, of at most 17.5 minutes[24]. I asked the agent whether it could know a whole music collection."
+        },
+        {
+          "kind": "added",
+          "text": "A chip like that gives you two budgets. The index has to fit in storage, and the cheapest modules have 4 MB. The songs Olaf is still considering while it listens have to fit in memory, and the agent found room for 192 KiB in the firmware[24]."
+        },
+        {
+          "kind": "added",
+          "text": "I haven’t run this on a real board yet. The numbers below come from a normal computer that ran the chip’s version and measured what it would need. The chip’s own program has only run in an emulator, with an index of 16 recordings, and gave the same answers there[25]."
+        },
+        {
+          "kind": "added",
+          "text": "“The same bytes” was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others with noise, speech or the sound of a small speaker in a room added to them. How many of those Olaf gets right is its recall. Then there are 192 clips of music it doesn’t have, and naming one of those is a false positive[24]. You need those too, or a program can guess whenever it isn’t sure and lose nothing by it."
+        },
+        {
+          "kind": "added",
+          "text": "And then it kept adding music: 12 real recordings first, and after that faster, slower and backwards copies of them, up to 24 hours[24]."
+        },
+        {
+          "kind": "added",
+          "text": "Library"
+        },
+        {
+          "kind": "added",
+          "text": "Clips recognised"
+        },
+        {
+          "kind": "added",
+          "text": "Memory"
+        },
+        {
+          "kind": "added",
+          "text": "10 minutes"
+        },
+        {
+          "kind": "added",
+          "text": "91.7% 134 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "1 hour"
+        },
+        {
+          "kind": "added",
+          "text": "90.6% 365 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "4 hours"
+        },
+        {
+          "kind": "added",
+          "text": "83.3% 452 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "12 hours"
+        },
+        {
+          "kind": "added",
+          "text": "72.5% 733 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "24 hours"
+        },
+        {
+          "kind": "added",
+          "text": "57.5% 881 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "Bars show the clips recognised, with the memory it takes next to them. Red doesn’t fit in the 192 KiB there is for it."
+        },
+        {
+          "kind": "added",
+          "text": "With Olaf’s own settings for the chip, a bigger library means fewer clips recognised, and far more memory than the 192 KiB there is. Recall on 360 ten-second clips[24]."
+        },
+        {
+          "kind": "added",
+          "text": "With one song, these settings are fine. They make a fingerprint from two peaks, which gives about a million different ones[24]. But 12 hours of music has so many fingerprints that the same one turns up in dozens of places, and Olaf has to remember all of those while it listens. The right song gets buried under songs that only look like it."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Clips like the one at the top, with noise as loud as the music, went from 60% to 93%[19]. The agent tried 14 more settings, and none of them helped, so it stopped there[16]."
+        },
+        {
+          "kind": "removed",
+          "text": "If you tune on the same 360 clips for long enough, you get a program that’s good at 360 clips. So the agent kept a second set apart, and chose none of these settings with it. On those clips Olaf’s own settings get 66.4% right, and the new ones 89.7%[19]."
+        },
+        {
+          "kind": "added",
+          "text": "Clips like the one at the top, with noise as loud as the music, went from 60% to 93%[24]. The agent tried 14 more settings, and none of them helped, so it stopped there[16]."
+        },
+        {
+          "kind": "added",
+          "text": "If you tune on the same 360 clips for long enough, you get a program that’s good at 360 clips. So the agent kept a second set apart, and chose none of these settings with it. On those clips Olaf’s own settings get 66.4% right, and the new ones 89.7%[24]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "With the new settings, recall stays at 92% up to 12 hours of music, in memory the chip has. At 24 hours it needs more than the chip can give[19]."
+        },
+        {
+          "kind": "added",
+          "text": "With the new settings, recall stays at 92% up to 12 hours of music, in memory the chip has. At 24 hours it needs more than the chip can give[24]."
+        },
+        {
+          "kind": "added",
+          "text": "After that the chip’s version went through the same rounds as the one for a computer: change something, compare the bytes, count the work. With one recording to look for, a second of sound took the ESP32 11 million instructions, and now it takes 3.2 million for the same answer[25]. How long that takes is something only a real board can tell."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Olaf runs in your browser at olaf.cashil.dev. You can play it a song through your microphone and watch it pick out the peaks[20]."
+        },
+        {
+          "kind": "removed",
+          "text": "The code is on GitHub as olaf-rs, under the same AGPL licence as Olaf. Version 0.2.0 gives the same bytes as the original, and has the settings for a big library as an option[21]. There’s also an experimental version that fits 24 hours of music on the chip, for a few points of recall[22, 16]. The repository calls itself an experiment, because what shows that the port is right is the comparison with the original, and not a review of every line[7]. The algorithms are Joren Six’s work, and any bug in the port is mine."
+        },
+        {
+          "kind": "added",
+          "text": "Olaf runs in your browser at olaf.cashil.dev. You can play it a song through your microphone and watch it pick out the peaks[26]."
+        },
+        {
+          "kind": "added",
+          "text": "The code is on GitHub as olaf-rs, under the same AGPL licence as Olaf. Version 0.2.0 gives the same bytes as the original, and has the settings for a big library as an option[27]. The faster FFT, the work on the slower mode and the lighter version for the chip came after it: they’re in the code, but not in a release yet[9, 25]. There’s also an experimental version that fits 24 hours of music on the chip, for a few points of recall[28, 16]. The repository calls itself an experiment, because what shows that the port is right is the comparison with the original, and not a review of every line[7]. The algorithms are Joren Six’s work, and any bug in the port is mine."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Casper Hildebrand, olaf-rs, the Rust port against C built with stronger flags. 22 December 2026."
+        },
+        {
+          "kind": "removed",
+          "text": "My own repo, commit f60a107. Median of 25 interleaved runs per program on a 4-core Intel Xeon VM, one core each, outputs compared before every timing."
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, olaf-rs, the Rust port against C built with stronger flags. 29 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo, commit 95fd227, which measured commit f9a6a02. Median of 25 interleaved runs per program on a 4-core Intel Xeon VM, one core each, outputs compared before every timing. The first port is timed again in the same run."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "anomalyco (GitHub), Blood, README."
+        },
+        {
+          "kind": "added",
+          "text": "Checked 29 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "20"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, olaf-blood, the core of Olaf in Blood. 25 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo, commit 8cb820d. Only the core is ported, without the index on disk. Median of 20 interleaved rounds on one core, relative to olaf-rs before the FFT change. The Rust version with that change was timed in a separate run, next to the same Rust."
+        },
+        {
+          "kind": "added",
+          "text": "21"
+        },
+        {
+          "kind": "added",
+          "text": "Joren Six, Olaf v4, the robust Gabor preset."
+        },
+        {
+          "kind": "added",
+          "text": "Checked 29 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "22"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, olaf-rs, the same comparison a week earlier. 22 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo, commit f60a107. Same method. The three Gabor presets are at 0.97× to 1.02× there."
+        },
+        {
+          "kind": "added",
+          "text": "23"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, olaf-rs: Gabor presets, same output (the climb of 29 December 2026). 29 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo. Six changes, four kept. The work is counted in instructions, which don’t vary between runs, and half of the recordings were kept apart to check each change."
+        },
+        {
+          "kind": "added",
+          "text": "24"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "20"
+        },
+        {
+          "kind": "added",
+          "text": "25"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, olaf-rs, Olaf on the ESP32. 26 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo. Counted in Espressif’s emulator on 12 seconds of one recording, start-up left out. It’s a count of instructions and not of time, and it matches against one recording. The emulator also checked an index of all 16 test recordings, not the one of 12 hours."
+        },
+        {
+          "kind": "added",
+          "text": "26"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "21"
+        },
+        {
+          "kind": "added",
+          "text": "27"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "22"
+        },
+        {
+          "kind": "added",
+          "text": "28"
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png",
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        },
+        {
+          "before": "page-2-spot-7-before.png",
+          "after": "page-2-spot-7-after.png"
+        },
+        {
+          "before": "page-2-spot-8-before.png",
+          "after": "page-2-spot-8-after.png"
+        },
+        {
+          "before": "page-2-spot-9-before.png",
+          "after": "page-2-spot-9-after.png"
+        },
+        {
+          "before": "page-2-spot-10-before.png",
+          "after": "page-2-spot-10-after.png"
+        },
+        {
+          "before": "page-2-spot-11-before.png",
+          "after": "page-2-spot-11-after.png"
+        },
+        {
+          "before": "page-2-spot-12-before.png",
+          "after": "page-2-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 15,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "20 December 2026 · 10 min read"
+        },
+        {
+          "kind": "added",
+          "text": "20 December 2026 · 11 min read"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "22 sources"
+        },
+        {
+          "kind": "added",
+          "text": "28 sources"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "From here on I compare every time with the original in C, so 0.5× takes half as long. That first port took 1.01× C’s time[8]. And that was against C the way Olaf builds it, with modest compiler settings. Give C the same strong settings as Rust and C is quicker, and the port takes 1.22× its time[9]."
+        },
+        {
+          "kind": "added",
+          "text": "From here on I compare every time with the original in C, so 0.5× takes half as long. That first port took 1.01× C’s time[8]. And that was against C the way Olaf builds it, with modest compiler settings. Give C the same strong settings as Rust and C is quicker, and the port takes 1.14× its time[9]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Skipping work brought Olaf to 0.56× C’s time on one core, and 0.16× on four[18]. The two versions of the loops aren’t in those numbers: they came later, and take 0.92× the time of the build before them[17]."
+        },
+        {
+          "kind": "added",
+          "text": "Skipping work brought Olaf to 0.56× C’s time on one core, and 0.16× on four, where C only uses one[18]. The two versions of the loops aren’t in those numbers: they came later, and take 0.92× the time of the build before them[17]."
+        },
+        {
+          "kind": "added",
+          "text": "Later rounds found more of the same. I had the agent port the core of Olaf to Blood too, a new language that calls itself “stupidly fast”[19]. After tuning, it was faster than the Rust version, partly because its FFT no longer copied numbers back and forth. With the same change in Rust, the two were equally fast[20]. With everything together, Olaf now takes 0.45× C’s time on one core[9]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "+ four cores"
+        },
+        {
+          "kind": "removed",
+          "text": "0.16×"
+        },
+        {
+          "kind": "added",
+          "text": "+ faster loops"
+        },
+        {
+          "kind": "added",
+          "text": "0.45×"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio, with C on one core and built the way Olaf builds it[8, 13, 18]."
+        },
+        {
+          "kind": "removed",
+          "text": "You could make every one of these changes in C too. And against C with the same strong settings, the version we have now takes 0.64× its time, where the port took 1.22×[9]."
+        },
+        {
+          "kind": "added",
+          "text": "The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio on one core, with C built the way Olaf builds it[8, 13, 18, 9]."
+        },
+        {
+          "kind": "added",
+          "text": "You could make every one of these changes in C too. And against C with the same strong settings, the version we have now takes 0.51× its time, where the port took 1.14×[9]."
+        },
+        {
+          "kind": "added",
+          "text": "The last round went to a slower mode of Olaf, which can also recognise music that was sped up or slowed down[21]. With the same settings for both, Rust and C were tied there[22]. Then the agent noticed that it worked out pitches nothing ever read. Leaving those out, with a few smaller changes, brought it to 0.49× C’s time or less, still with the same bytes[23, 9]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Speed was never what made Olaf special, though. Joren Six made it for tiny computers such as the ESP32, a chip with “at least 250 kB memory”[5]. Olaf’s version for that chip knows one recording, of at most 17.5 minutes[19]. I asked the agent whether it could know a whole music collection."
+        },
+        {
+          "kind": "removed",
+          "text": "A chip like that gives you two budgets. The index has to fit in storage, and the cheapest modules have 4 MB. The songs Olaf is still considering while it listens have to fit in memory, and the agent found room for 192 KiB in the firmware[19]."
+        },
+        {
+          "kind": "removed",
+          "text": "I haven’t run this on a real board yet: a normal computer ran the chip’s version and measured what it would need."
+        },
+        {
+          "kind": "removed",
+          "text": "“The same bytes” was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others with noise, speech or the sound of a small speaker in a room added to them. How many of those Olaf gets right is its recall. Then there are 192 clips of music it doesn’t have, and naming one of those is a false positive[19]. You need those too, or a program can guess whenever it isn’t sure and lose nothing by it."
+        },
+        {
+          "kind": "removed",
+          "text": "And then it kept adding music."
+        },
+        {
+          "kind": "added",
+          "text": "Speed was never what made Olaf special, though. Joren Six made it for tiny computers such as the ESP32, a chip with “at least 250 kB memory”[5]. Olaf’s version for that chip knows one recording, of at most 17.5 minutes[24]. I asked the agent whether it could know a whole music collection."
+        },
+        {
+          "kind": "added",
+          "text": "A chip like that gives you two budgets. The index has to fit in storage, and the cheapest modules have 4 MB. The songs Olaf is still considering while it listens have to fit in memory, and the agent found room for 192 KiB in the firmware[24]."
+        },
+        {
+          "kind": "added",
+          "text": "I haven’t run this on a real board yet. The numbers below come from a normal computer that ran the chip’s version and measured what it would need. The chip’s own program has only run in an emulator, with an index of 16 recordings, and gave the same answers there[25]."
+        },
+        {
+          "kind": "added",
+          "text": "“The same bytes” was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others with noise, speech or the sound of a small speaker in a room added to them. How many of those Olaf gets right is its recall. Then there are 192 clips of music it doesn’t have, and naming one of those is a false positive[24]. You need those too, or a program can guess whenever it isn’t sure and lose nothing by it."
+        },
+        {
+          "kind": "added",
+          "text": "And then it kept adding music: 12 real recordings first, and after that faster, slower and backwards copies of them, up to 24 hours[24]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "With Olaf’s own settings for the chip, a bigger library means fewer clips recognised, and far more memory than the 192 KiB there is. Recall on 360 ten-second clips[19]."
+        },
+        {
+          "kind": "removed",
+          "text": "With one song, these settings are fine. They make a fingerprint from two peaks, which gives about a million different ones[19]. But 12 hours of music has so many fingerprints that the same one turns up in dozens of places, and Olaf has to remember all of those while it listens. The right song gets buried under songs that only look like it."
+        },
+        {
+          "kind": "added",
+          "text": "With Olaf’s own settings for the chip, a bigger library means fewer clips recognised, and far more memory than the 192 KiB there is. Recall on 360 ten-second clips[24]."
+        },
+        {
+          "kind": "added",
+          "text": "With one song, these settings are fine. They make a fingerprint from two peaks, which gives about a million different ones[24]. But 12 hours of music has so many fingerprints that the same one turns up in dozens of places, and Olaf has to remember all of those while it listens. The right song gets buried under songs that only look like it."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Clips like the one at the top, with noise as loud as the music, went from 60% to 93%[19]. The agent tried 14 more settings, and none of them helped, so it stopped there[16]."
+        },
+        {
+          "kind": "removed",
+          "text": "If you tune on the same 360 clips for long enough, you get a program that’s good at 360 clips. So the agent kept a second set apart, and chose none of these settings with it. On those clips Olaf’s own settings get 66.4% right, and the new ones 89.7%[19]."
+        },
+        {
+          "kind": "added",
+          "text": "Clips like the one at the top, with noise as loud as the music, went from 60% to 93%[24]. The agent tried 14 more settings, and none of them helped, so it stopped there[16]."
+        },
+        {
+          "kind": "added",
+          "text": "If you tune on the same 360 clips for long enough, you get a program that’s good at 360 clips. So the agent kept a second set apart, and chose none of these settings with it. On those clips Olaf’s own settings get 66.4% right, and the new ones 89.7%[24]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "With the new settings, recall stays at 92% up to 12 hours of music, in memory the chip has. At 24 hours it needs more than the chip can give[19]."
+        },
+        {
+          "kind": "added",
+          "text": "With the new settings, recall stays at 92% up to 12 hours of music, in memory the chip has. At 24 hours it needs more than the chip can give[24]."
+        },
+        {
+          "kind": "added",
+          "text": "After that the chip’s version went through the same rounds as the one for a computer: change something, compare the bytes, count the work. With one recording to look for, a second of sound took the ESP32 11 million instructions, and now it takes 3.2 million for the same answer[25]. How long that takes is something only a real board can tell."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Olaf runs in your browser at olaf.cashil.dev. You can play it a song through your microphone and watch it pick out the peaks[20]."
+        },
+        {
+          "kind": "removed",
+          "text": "The code is on GitHub as olaf-rs, under the same AGPL licence as Olaf. Version 0.2.0 gives the same bytes as the original, and has the settings for a big library as an option[21]. There’s also an experimental version that fits 24 hours of music on the chip, for a few points of recall[22, 16]. The repository calls itself an experiment, because what shows that the port is right is the comparison with the original, and not a review of every line[7]. The algorithms are Joren Six’s work, and any bug in the port is mine."
+        },
+        {
+          "kind": "added",
+          "text": "Olaf runs in your browser at olaf.cashil.dev. You can play it a song through your microphone and watch it pick out the peaks[26]."
+        },
+        {
+          "kind": "added",
+          "text": "The code is on GitHub as olaf-rs, under the same AGPL licence as Olaf. Version 0.2.0 gives the same bytes as the original, and has the settings for a big library as an option[27]. The faster FFT, the work on the slower mode and the lighter version for the chip came after it: they’re in the code, but not in a release yet[9, 25]. There’s also an experimental version that fits 24 hours of music on the chip, for a few points of recall[28, 16]. The repository calls itself an experiment, because what shows that the port is right is the comparison with the original, and not a review of every line[7]. The algorithms are Joren Six’s work, and any bug in the port is mine."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Casper Hildebrand, olaf-rs, the Rust port against C built with stronger flags. 22 December 2026."
+        },
+        {
+          "kind": "removed",
+          "text": "My own repo, commit f60a107. Median of 25 interleaved runs per program on a 4-core Intel Xeon VM, one core each, outputs compared before every timing."
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, olaf-rs, the Rust port against C built with stronger flags. 29 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo, commit 95fd227, which measured commit f9a6a02. Median of 25 interleaved runs per program on a 4-core Intel Xeon VM, one core each, outputs compared before every timing. The first port is timed again in the same run."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "anomalyco (GitHub), Blood, README."
+        },
+        {
+          "kind": "added",
+          "text": "Checked 29 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "20"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, olaf-blood, the core of Olaf in Blood. 25 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo, commit 8cb820d. Only the core is ported, without the index on disk. Median of 20 interleaved rounds on one core, relative to olaf-rs before the FFT change. The Rust version with that change was timed in a separate run, next to the same Rust."
+        },
+        {
+          "kind": "added",
+          "text": "21"
+        },
+        {
+          "kind": "added",
+          "text": "Joren Six, Olaf v4, the robust Gabor preset."
+        },
+        {
+          "kind": "added",
+          "text": "Checked 29 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "22"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, olaf-rs, the same comparison a week earlier. 22 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo, commit f60a107. Same method. The three Gabor presets are at 0.97× to 1.02× there."
+        },
+        {
+          "kind": "added",
+          "text": "23"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, olaf-rs: Gabor presets, same output (the climb of 29 December 2026). 29 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo. Six changes, four kept. The work is counted in instructions, which don’t vary between runs, and half of the recordings were kept apart to check each change."
+        },
+        {
+          "kind": "added",
+          "text": "24"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "20"
+        },
+        {
+          "kind": "added",
+          "text": "25"
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, olaf-rs, Olaf on the ESP32. 26 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo. Counted in Espressif’s emulator on 12 seconds of one recording, start-up left out. It’s a count of instructions and not of time, and it matches against one recording. The emulator also checked an index of all 16 test recordings, not the one of 12 hours."
+        },
+        {
+          "kind": "added",
+          "text": "26"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "21"
+        },
+        {
+          "kind": "added",
+          "text": "27"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "22"
+        },
+        {
+          "kind": "added",
+          "text": "28"
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "dark": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "dark": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "dark": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/which-code-to-read/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {}
+    }
+  ]
+}
