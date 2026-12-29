@@ -519,7 +519,7 @@ function main(args: string[]): number {
   }
   const file = args.find((a) => !a.startsWith("--"));
   if (!file) {
-    console.error("Usage: node pr-body.ts <file|-> | --event | --hook   [--criteria | --no-criteria] [--no-fresh-eyes]");
+    console.error("Usage: node pr-body.ts <file|-> [--no-fresh-eyes] | --event | --hook   [--criteria | --no-criteria]");
     return 2;
   }
   return report(problems(readFileSync(file === "-" ? 0 : file, "utf8"), { criteria, freshEyes: !args.includes("--no-fresh-eyes") }));
