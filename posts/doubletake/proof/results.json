@@ -1,0 +1,48 @@
+{
+  "doubletakeCommit": "6baa4b6ae827a442a3774041e1b1a00e2d32a5cb",
+  "clips": {
+    "tip": {
+      "headline": "❌ 0 of 1 criteria pass, 1 fail",
+      "title": "The bill has a tip of 10%",
+      "steps": [
+        "see \"€8\""
+      ],
+      "kept": false,
+      "verdict": "fail",
+      "reason": "Already holds on the base branch, so it doesn't show this change. Write the criterion from what should be new. If it guards behaviour that must keep working, add \"kept\" to its page options.",
+      "holdsBefore": true,
+      "holdsAfter": true,
+      "lastPictures": "different"
+    },
+    "split": {
+      "headline": "✅ 1 of 1 criteria pass",
+      "title": "Everyone sees what to pay",
+      "steps": [
+        "type \"4\" into \"How many people?\"",
+        "click \"Split the bill\"",
+        "see \"€20 each\""
+      ],
+      "kept": false,
+      "verdict": "pass",
+      "reason": null,
+      "holdsBefore": false,
+      "holdsAfter": true,
+      "lastPictures": null
+    },
+    "dark-letters": {
+      "headline": "👀 1 of 1 criteria pass, but more looks different",
+      "title": "Splitting the bill still works",
+      "steps": [
+        "type \"4\" into \"How many people?\"",
+        "click \"Split the bill\"",
+        "see \"€20 each\""
+      ],
+      "kept": true,
+      "verdict": "pass",
+      "reason": null,
+      "holdsBefore": true,
+      "holdsAfter": true,
+      "lastPictures": "different"
+    }
+  }
+}

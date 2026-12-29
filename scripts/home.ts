@@ -62,13 +62,11 @@ function mazeSvg() {
   return `<svg viewBox="0 -35 480 295" aria-hidden="true">${MAZE.edges.map(line).join('')}<path class="maze-short" pathLength="1" d="M30 113C130 -70 350 -70 450 113"/>${MAZE.nodes.map(dot).join('')}<path class="maze-mark" d="M26 126a5 5 0 1 1 6.5 4.8q-2.5 1-2.5 3.7M30 139v.1"/><path class="maze-mark maze-tick" d="M442.5 130.5l5 5 10-11"/></svg>`
 }
 
-// Who presses Pay in the Doubletake post's figure, and whether it works in the old and the new shop.
-// The post has both versions and the test (posts/doubletake/demo/).
 export const PAY = [
-  { who: 'The test', old: '✓ Passed', new: '✓ Passed' },
-  { who: 'You', old: '✓ Can pay', new: '✕ Can’t pay' },
+  { what: 'The tip', old: '✓ Added', new: '✕ Not there' },
+  { what: 'The check', old: '✓ Passed', new: '✓ Passed' },
 ]
-const payRow = (p: typeof PAY[number]) => `<p class="pay-row"><span>${p.who}</span> <b data-old="${p.old}" data-new="${p.new}">${p.new}</b></p>`
+const payRow = (p: typeof PAY[number]) => `<p class="pay-row"><span>${p.what}</span> <b data-old="${p.old}" data-new="${p.new}">${p.new}</b></p>`
 
 export const ORDERS = [YOURS, YOURS - 1, YOURS - 2].map((id) => {
   const order = findOrder(id)
@@ -112,9 +110,13 @@ ${mazeSvg()}
 </figure>
 <script>${browserScript('maze.ts')}</script>`,
   pay: (p) => `<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-${p.slug}">
-<figcaption id="pay-cap-${p.slug}">Somebody added a glow to the shop. With the glow on, you can’t pay any more, but the test still passes.</figcaption>
-<div class="pay-shop"><div class="pay-page"><p class="pay-title">Your basket</p><p class="pay-tea"><span>Sencha, 100 g</span><span>€9</span></p><p class="pay-tea"><span>Assam, 100 g</span><span>€8</span></p><button type="button" class="pay-button">Pay €17</button><p class="pay-thanks" aria-live="polite"></p></div><div class="pay-glow"><button type="button" data-mode="old">Pull this glow off</button></div><span class="pay-press" aria-hidden="true"></span></div>
-${PAY.map(payRow).join('\n')}
+<figcaption id="pay-cap-${p.slug}">The check looks for “€8”.</figcaption>
+<div class="pay-bill">
+<p class="pay-line"><span>Dinner</span><span>€80</span></p>
+<div class="pay-tip"><span class="pay-own">10% tip</span><button type="button" data-mode="old">Put the tip back</button><span class="pay-own"><mark>€8</mark></span></div>
+<p class="pay-line pay-total"><span>Total</span><span><mark>€8</mark><span class="pay-digit" data-old="8" data-new="0">0</span></span></p>
+<div class="pay-results">${PAY.map(payRow).join('\n')}</div>
+</div>
 </figure>
 <script>${browserScript('versions.ts')}</script>`,
   order: () => `<figure class="order-fig" data-at="${SHOWN}" style="--at:${SHOWN}" aria-label="An order page that shows any order you ask for">

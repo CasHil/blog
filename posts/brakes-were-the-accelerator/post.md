@@ -7,7 +7,7 @@ ai: W
 figure: gate
 draft: false
 tags: [review, ci, loops, decoherence]
-read: "72b5466649"
+read: "88592e7648"
 ---
 
 An agent made this small change to a web shop, and three things about it aren't right. Can you find them?
@@ -82,7 +82,7 @@ I tried it on [my Rust port of Olaf](/posts/olaf-in-rust/), a program that recog
 
 Breaking everything takes a while, so let the tool break only the code that changed [@stryker-incremental]. Slow checks add up once agents run them all day: Anthropic went to 25 times as many CI jobs in six months, and now runs only the tests that a change could break [@anthropic-ci].
 
-No tool can tell you about a test that nobody thought of, though. For another post I made [a tea shop where every test passes and nobody can pay](/posts/doubletake/).
+And a green check only speaks for what it looked at. For another post I took 24 changes that had to be repaired later, and [on 15 of them every check was green](/posts/doubletake/) [@doubletake-trial].
 
 ## What's left for you
 
