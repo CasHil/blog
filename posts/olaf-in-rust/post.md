@@ -6,7 +6,7 @@ series: agentic
 ai: W
 figure: race
 tags: [rust, porting, benchmarks, olaf]
-read: "01d05bda9d"
+read: "1bbb7438ce"
 ---
 
 There's music in this clip, under noise that's as loud as the music. Do you know the tune?
@@ -56,7 +56,7 @@ It caught something straight away. To find the pitches in a sound you need a fas
 
 ## As fast as C is what you get
 
-From here on I compare every time with the original in C, so 0.5× takes half as long. That first port took 1.01× C's time [@olaf-rs-first]. And that was against C the way Olaf builds it, with modest compiler settings. Give C the same strong settings as Rust and C is quicker, and the port takes 1.22× its time [@olaf-rs-tuned].
+From here on I compare every time with the original in C, so 0.5× takes half as long. That first port took 1.01× C's time [@olaf-rs-first]. And that was against C the way Olaf builds it, with modest compiler settings. Give C the same strong settings as Rust and C is quicker, and the port takes 1.14× its time [@olaf-rs-tuned].
 
 <!-- own -->
 So I asked the agent where my big gain was, the one everybody else seemed to get.
@@ -88,14 +88,19 @@ caption: Every change gets the same two questions: is the output still the same,
 
 The steps that failed show best why you want the checks. Processors have an instruction that multiplies and adds in one go, which sounds like free speed. It rounds the last digit differently, so it was out before anyone had timed it. Another version was faster, but it crashed on older processors. Now the program holds two versions of its busiest loops and picks one when it starts [@olaf-rs-experiments; @olaf-rs-pr25].
 
-Skipping work brought Olaf to 0.56× C's time on one core, and 0.16× on four [@olaf-rs-bench-2]. The two versions of the loops aren't in those numbers: they came later, and take 0.92× the time of the build before them [@olaf-rs-pr25].
+Skipping work brought Olaf to 0.56× C's time on one core, and 0.16× on four, where C only uses one [@olaf-rs-bench-2]. The two versions of the loops aren't in those numbers: they came later, and take 0.92× the time of the build before them [@olaf-rs-pr25].
+
+<!-- own -->
+Later rounds found more of the same. I had the agent port the core of Olaf to Blood too, a new language that calls itself "stupidly fast" [@blood]. After tuning, it was faster than the Rust version, partly because its FFT no longer copied numbers back and forth. With the same change in Rust, the two were equally fast [@olaf-blood]. With everything together, Olaf now takes 0.45× C's time on one core [@olaf-rs-tuned].
 
 ::: vis RatioBars 4
-props: {"max": 1.5, "steps": 4, "groups": [{"rows": [{"label": "C, the original", "value": 1.0, "kind": "orig"}, {"label": "The Rust port", "value": 1.01, "kind": "rust", "at": 1}, {"label": "+ several values at once", "value": 0.72, "kind": "rust", "at": 2}, {"label": "+ skip work", "value": 0.56, "kind": "rust", "at": 3}, {"label": "+ four cores", "value": 0.16, "kind": "rust", "at": 4}]}]}
-caption: The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio, with C on one core and built the way Olaf builds it [@olaf-rs-first; @olaf-rs-bench; @olaf-rs-bench-2].
+props: {"max": 1.5, "steps": 4, "groups": [{"rows": [{"label": "C, the original", "value": 1.0, "kind": "orig"}, {"label": "The Rust port", "value": 1.01, "kind": "rust", "at": 1}, {"label": "+ several values at once", "value": 0.72, "kind": "rust", "at": 2}, {"label": "+ skip work", "value": 0.56, "kind": "rust", "at": 3}, {"label": "+ faster loops", "value": 0.45, "kind": "rust", "at": 4}]}]}
+caption: The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio on one core, with C built the way Olaf builds it [@olaf-rs-first; @olaf-rs-bench; @olaf-rs-bench-2; @olaf-rs-tuned].
 :::
 
-You could make every one of these changes in C too. And against C with the same strong settings, the version we have now takes 0.64× its time, where the port took 1.22× [@olaf-rs-tuned].
+You could make every one of these changes in C too. And against C with the same strong settings, the version we have now takes 0.51× its time, where the port took 1.14× [@olaf-rs-tuned].
+
+The last round went to a slower mode of Olaf, which can also recognise music that was sped up or slowed down [@olaf-v4]. With the same settings for both, Rust and C were tied there [@olaf-rs-tuned-before]. Then the agent noticed that it worked out pitches nothing ever read. Leaving those out, with a few smaller changes, brought it to 0.49× C's time or less, still with the same bytes [@olaf-rs-gabor; @olaf-rs-tuned].
 
 ## Twelve hours of music on a 4 MB chip
 
@@ -104,11 +109,11 @@ Speed was never what made Olaf special, though. Joren Six made it for tiny compu
 
 A chip like that gives you two budgets. The index has to fit in storage, and the cheapest modules have 4 MB. The songs Olaf is still considering while it listens have to fit in memory, and the agent found room for 192 KiB in the firmware [@olaf-rs-embedded].
 
-I haven't run this on a real board yet: a normal computer ran the chip's version and measured what it would need.
+I haven't run this on a real board yet. The numbers below come from a normal computer that ran the chip's version and measured what it would need. The chip's own program has only run in an emulator, with an index of 16 recordings, and gave the same answers there [@olaf-rs-esp32].
 
 "The same bytes" was no use any more, because now I wanted a different answer. So before it changed anything, the agent built a new check: 360 clips of ten seconds, some clean, others with noise, speech or the sound of a small speaker in a room added to them. How many of those Olaf gets right is its [recall](#term-recall). Then there are 192 clips of music it doesn't have, and naming one of those is a [false positive](#term-false-positive) [@olaf-rs-embedded]. You need those too, or a program can guess whenever it isn't sure and lose nothing by it.
 
-And then it kept adding music.
+And then it kept adding music: 12 real recordings first, and after that faster, slower and backwards copies of them, up to 24 hours [@olaf-rs-embedded].
 
 ::: vis LibraryGrows 1
 caption: With Olaf's own settings for the chip, a bigger library means fewer clips recognised, and far more memory than the 192 KiB there is. Recall on 360 ten-second clips [@olaf-rs-embedded].
@@ -143,6 +148,8 @@ numbers: 92
 caption: With the new settings, recall stays at 92% up to 12 hours of music, in memory the chip has. At 24 hours it needs more than the chip can give [@olaf-rs-embedded].
 :::
 
+After that the chip's version went through the same rounds as the one for a computer: change something, compare the bytes, count the work. With one recording to look for, a second of sound took the ESP32 11 million instructions, and now it takes 3.2 million for the same answer [@olaf-rs-esp32]. How long that takes is something only a real board can tell.
+
 ## For your own project
 
 <!-- own -->
@@ -160,4 +167,4 @@ A port is the easy case, because the original already has all the answers. For a
 <!-- own -->
 Olaf runs in your browser at [olaf.cashil.dev](https://olaf.cashil.dev). You can play it a song through your microphone and watch it pick out the peaks [@olaf-demo].
 
-The code is on GitHub as [olaf-rs](https://github.com/CasHil/olaf-rs), under the same AGPL licence as Olaf. Version 0.2.0 gives the same bytes as the original, and has the settings for a big library as an option [@olaf-rs-release]. There's also an experimental version that fits 24 hours of music on the chip, for a few points of recall [@olaf-next-release; @olaf-rs-experiments]. The repository calls itself an experiment, because what shows that the port is right is the comparison with the original, and not a review of every line [@olaf-rs]. The algorithms are Joren Six's work, and any bug in the port is mine.
+The code is on GitHub as [olaf-rs](https://github.com/CasHil/olaf-rs), under the same AGPL licence as Olaf. Version 0.2.0 gives the same bytes as the original, and has the settings for a big library as an option [@olaf-rs-release]. The faster FFT, the work on the slower mode and the lighter version for the chip came after it: they're in the code, but not in a release yet [@olaf-rs-tuned; @olaf-rs-esp32]. There's also an experimental version that fits 24 hours of music on the chip, for a few points of recall [@olaf-next-release; @olaf-rs-experiments]. The repository calls itself an experiment, because what shows that the port is right is the comparison with the original, and not a review of every line [@olaf-rs]. The algorithms are Joren Six's work, and any bug in the port is mine.

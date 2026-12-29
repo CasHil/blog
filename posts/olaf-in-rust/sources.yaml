@@ -107,10 +107,60 @@ olaf-rs-tuned:
   author: Casper Hildebrand
   title: olaf-rs, the Rust port against C built with stronger flags
   category: post
+  url: https://github.com/CasHil/olaf-rs/blob/95fd227/rust/bench/results-tuned-c/README.md
+  published: 2026-12-29
+  accessed: 2026-12-29
+  note: My own repo, commit 95fd227, which measured commit f9a6a02. Median of 25 interleaved runs per program on a 4-core Intel Xeon VM, one core each, outputs compared before every timing. The first port is timed again in the same run.
+
+olaf-rs-tuned-before:
+  author: Casper Hildebrand
+  title: olaf-rs, the same comparison a week earlier
+  category: post
   url: https://github.com/CasHil/olaf-rs/blob/f60a1073780ecdb5d916645cbdadc50c761ab81c/rust/bench/results-tuned-c/README.md
   published: 2026-12-22
-  accessed: 2026-12-22
-  note: My own repo, commit f60a107. Median of 25 interleaved runs per program on a 4-core Intel Xeon VM, one core each, outputs compared before every timing.
+  accessed: 2026-12-29
+  note: My own repo, commit f60a107. Same method. The three Gabor presets are at 0.97× to 1.02× there.
+
+olaf-rs-gabor:
+  author: Casper Hildebrand
+  title: "olaf-rs: Gabor presets, same output (the climb of 29 December 2026)"
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/95fd227/rust/EXPERIMENTS.md#gabor-presets-same-output-hill-climb-of-29-december-2026
+  published: 2026-12-29
+  accessed: 2026-12-29
+  note: My own repo. Six changes, four kept. The work is counted in instructions, which don't vary between runs, and half of the recordings were kept apart to check each change.
+
+olaf-v4:
+  author: Joren Six
+  title: Olaf v4, the robust Gabor preset
+  category: docs
+  url: https://github.com/JorenSix/Olaf/blob/master/docs/source/olaf-v4.md
+  accessed: 2026-12-29
+
+olaf-blood:
+  author: Casper Hildebrand
+  title: olaf-blood, the core of Olaf in Blood
+  category: post
+  url: https://github.com/cashil-dev/olaf-blood/tree/8cb820d
+  published: 2026-12-25
+  accessed: 2026-12-29
+  note: My own repo, commit 8cb820d. Only the core is ported, without the index on disk. Median of 20 interleaved rounds on one core, relative to olaf-rs before the FFT change. The Rust version with that change was timed in a separate run, next to the same Rust.
+
+blood:
+  author: anomalyco (GitHub)
+  title: Blood, README
+  category: docs
+  url: https://github.com/anomalyco/blood
+  accessed: 2026-12-29
+
+olaf-rs-esp32:
+  author: Casper Hildebrand
+  title: olaf-rs, Olaf on the ESP32
+  category: post
+  url: https://github.com/CasHil/olaf-rs/blob/95fd227/rust/esp32/README.md
+  published: 2026-12-26
+  accessed: 2026-12-29
+  note: My own repo. Counted in Espressif's emulator on 12 seconds of one recording, start-up left out. It's a count of instructions and not of time, and it matches against one recording. The emulator also checked an index of all 16 test recordings, not the one of 12 hours.
 
 olaf-rs-pr23:
   author: Casper Hildebrand
