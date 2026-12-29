@@ -19,9 +19,9 @@ When nothing a visitor sees or does changes, replace the list with "None: <why>"
 
 The proof comment shows the views that changed, before (main) next to after, and a clip per criterion.
 
-**Fresh eyes:** <what was looked at, what it found, what changed>
+**Fresh eyes:** ready. <what was looked at, what it found, what changed>
 
-<!-- The line above only for a change visitors see: someone who didn't make it looks at it first, on a phone and at normal speed (the `fresh-eyes` skill). With "None:" under Criteria, delete it. -->
+<!-- The line above only for a change visitors see: someone who didn't make it judges it first, on a phone and at normal speed, and calls it ready. With "None:" under Criteria, delete it. -->
 
 ## Merge Danger
 

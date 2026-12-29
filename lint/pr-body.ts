@@ -14,8 +14,6 @@
  * Add --criteria or --no-criteria to force the "## Criteria" rules; without
  * either they apply when the repo's .github/pull_request_template.md has that
  * heading (cashil.dev, blog, informatica: the clips job plays them).
- * Add --no-fresh-eyes where the writer can't open the page (send-back.yml in
- * cashil.dev): the PR's own check still asks who looked.
  */
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -291,15 +289,16 @@ export function criteriaProblems(body: string): string[] {
 }
 
 const FRESH_EYES = /^\s*(?:[-*]\s+)?\*\*Fresh eyes:\*\*[ \t]*(.*)$/im;
-const FRESH_EYES_WORDS = 5;
+const READY = /^ready\b/i;
+const FRESH_EYES_WORDS = 6;
 
 export function freshEyesProblems(body: string): string[] {
   if (parseCriteria(body).criteria.length === 0) return [];
   const said = FRESH_EYES.exec(section(body, "Evidence") ?? "")?.[1]?.trim() ?? "";
-  if (!PLACEHOLDER.test(said) && said.split(/\s+/).filter((word) => /\w/.test(word)).length >= FRESH_EYES_WORDS) return [];
-  return ["Visitors see this change, and nobody who didn't make it has looked at it yet. Let a fresh agent look, on a phone and at normal speed " +
-    "(the `fresh-eyes` skill, tooling/skills/fresh-eyes in the home repo), fix what it finds, then add one line under \"## Evidence\": " +
-    "\"**Fresh eyes:** <what was looked at, what it found, what changed>\"."];
+  if (READY.test(said) && !said.includes("<") && said.split(/\s+/).filter((word) => /\w/.test(word)).length >= FRESH_EYES_WORDS) return [];
+  return ["Visitors see this change, and nobody who didn't make it has called it ready yet. Let a fresh agent judge it, on a phone and at normal speed " +
+    "(\"Look before I do\" in the home repo's tooling/global-rules/rules.md), fix what it finds until it says ready, then add one line under \"## Evidence\": " +
+    "\"**Fresh eyes:** ready. <what was looked at, what it found, what changed>\"."];
 }
 
 /** Everything that would fail a check, each with what to do; empty when it passes. */
