@@ -1,0 +1,1297 @@
+{
+  "version": 5,
+  "sha": "f965876d5e59b95ef6599bcf5ea59657ec0895f8",
+  "baseSha": "73ce268778e025f4b54d5352900bbdb10811b523",
+  "preview": "https://pr-117.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The post opens with a bill to search",
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "see \"Add a 10% tip\"",
+        "click \"Show me\"",
+        "see \"This is where the check found it.\""
+      ],
+      "before": {
+        "clip": null,
+        "held": false,
+        "error": "Expected to see \"Add a 10% tip\", but it isn't on the page."
+      },
+      "after": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "both": {
+        "sideBySide": "1-side-by-side.webp",
+        "stacked": "1-stacked.webp"
+      },
+      "end": null,
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "The post shows what Doubletake says now",
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "see \"but more looks different\""
+      ],
+      "before": {
+        "clip": null,
+        "held": false,
+        "error": "Expected to see \"but more looks different\", but it isn't on the page."
+      },
+      "after": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "both": {
+        "sideBySide": "2-side-by-side.webp",
+        "stacked": "2-stacked.webp"
+      },
+      "end": null,
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 3,
+      "title": "The home page bill loses its tip and the check still passes",
+      "path": "/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "see \"The check looks for “€8”.\"",
+        "see \"Not there\""
+      ],
+      "before": {
+        "clip": null,
+        "held": false,
+        "error": "Expected to see \"The check looks for “€8”.\", but it isn't on the page."
+      },
+      "after": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "both": {
+        "sideBySide": "3-side-by-side.webp",
+        "stacked": "3-stacked.webp"
+      },
+      "end": null,
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png",
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        },
+        {
+          "before": "page-1-spot-5-before.png",
+          "after": "page-1-spot-5-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Latest post, 24 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Latest post, 29 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "The check was already green"
+        },
+        {
+          "kind": "added",
+          "text": "An agent says it added a tip to the bill, and its check agrees. What that check missed, and what 24 real mistakes taught me about green ticks."
+        },
+        {
+          "kind": "added",
+          "text": "Read the post"
+        },
+        {
+          "kind": "added",
+          "text": "The check looks for “€8”."
+        },
+        {
+          "kind": "added",
+          "text": "Dinner"
+        },
+        {
+          "kind": "added",
+          "text": "€80"
+        },
+        {
+          "kind": "added",
+          "text": "Put the tip back"
+        },
+        {
+          "kind": "added",
+          "text": "Total"
+        },
+        {
+          "kind": "added",
+          "text": "€80"
+        },
+        {
+          "kind": "added",
+          "text": "The tip"
+        },
+        {
+          "kind": "added",
+          "text": "✕ Not there"
+        },
+        {
+          "kind": "added",
+          "text": "The check"
+        },
+        {
+          "kind": "added",
+          "text": "✓ Passed"
+        },
+        {
+          "kind": "added",
+          "text": "More posts"
+        },
+        {
+          "kind": "added",
+          "text": "24 December 2026"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "More posts"
+        },
+        {
+          "kind": "removed",
+          "text": "23 December 2026"
+        },
+        {
+          "kind": "removed",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "removed",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        },
+        {
+          "kind": "removed",
+          "text": "Read the post"
+        },
+        {
+          "kind": "removed",
+          "text": "Somebody added a glow to the shop. With the glow on, you can’t pay any more, but the test still passes."
+        },
+        {
+          "kind": "removed",
+          "text": "Your basket"
+        },
+        {
+          "kind": "removed",
+          "text": "Sencha, 100 g"
+        },
+        {
+          "kind": "removed",
+          "text": "€9"
+        },
+        {
+          "kind": "removed",
+          "text": "Assam, 100 g"
+        },
+        {
+          "kind": "removed",
+          "text": "€8"
+        },
+        {
+          "kind": "removed",
+          "text": "Pay €17"
+        },
+        {
+          "kind": "removed",
+          "text": "Pull this glow off"
+        },
+        {
+          "kind": "removed",
+          "text": "The test"
+        },
+        {
+          "kind": "removed",
+          "text": "✓ Passed"
+        },
+        {
+          "kind": "removed",
+          "text": "You"
+        },
+        {
+          "kind": "removed",
+          "text": "✕ Can’t pay"
+        }
+      ],
+      "path": "/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png",
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Latest post, 24 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "Latest post, 29 December 2026"
+        },
+        {
+          "kind": "added",
+          "text": "The check was already green"
+        },
+        {
+          "kind": "added",
+          "text": "An agent says it added a tip to the bill, and its check agrees. What that check missed, and what 24 real mistakes taught me about green ticks."
+        },
+        {
+          "kind": "added",
+          "text": "Read the post"
+        },
+        {
+          "kind": "added",
+          "text": "The check looks for “€8”."
+        },
+        {
+          "kind": "added",
+          "text": "Dinner"
+        },
+        {
+          "kind": "added",
+          "text": "€80"
+        },
+        {
+          "kind": "added",
+          "text": "Put the tip back"
+        },
+        {
+          "kind": "added",
+          "text": "Total"
+        },
+        {
+          "kind": "added",
+          "text": "€80"
+        },
+        {
+          "kind": "added",
+          "text": "The tip"
+        },
+        {
+          "kind": "added",
+          "text": "✕ Not there"
+        },
+        {
+          "kind": "added",
+          "text": "The check"
+        },
+        {
+          "kind": "added",
+          "text": "✓ Passed"
+        },
+        {
+          "kind": "added",
+          "text": "More posts"
+        },
+        {
+          "kind": "added",
+          "text": "24 December 2026"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "More posts"
+        },
+        {
+          "kind": "removed",
+          "text": "23 December 2026"
+        },
+        {
+          "kind": "removed",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "removed",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        },
+        {
+          "kind": "removed",
+          "text": "Read the post"
+        },
+        {
+          "kind": "removed",
+          "text": "Somebody added a glow to the shop. With the glow on, you can’t pay any more, but the test still passes."
+        },
+        {
+          "kind": "removed",
+          "text": "Your basket"
+        },
+        {
+          "kind": "removed",
+          "text": "Sencha, 100 g"
+        },
+        {
+          "kind": "removed",
+          "text": "€9"
+        },
+        {
+          "kind": "removed",
+          "text": "Assam, 100 g"
+        },
+        {
+          "kind": "removed",
+          "text": "€8"
+        },
+        {
+          "kind": "removed",
+          "text": "Pay €17"
+        },
+        {
+          "kind": "removed",
+          "text": "Pull this glow off"
+        },
+        {
+          "kind": "removed",
+          "text": "The test"
+        },
+        {
+          "kind": "removed",
+          "text": "✓ Passed"
+        },
+        {
+          "kind": "removed",
+          "text": "You"
+        },
+        {
+          "kind": "removed",
+          "text": "✕ Can’t pay"
+        }
+      ],
+      "path": "/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-3-before.png",
+      "after": "page-3-after.png",
+      "spots": [
+        {
+          "before": "page-3-spot-1-before.png",
+          "after": "page-3-spot-1-after.png"
+        },
+        {
+          "before": "page-3-spot-2-before.png",
+          "after": "page-3-spot-2-after.png"
+        },
+        {
+          "before": "page-3-spot-3-before.png",
+          "after": "page-3-spot-3-after.png"
+        },
+        {
+          "before": "page-3-spot-4-before.png",
+          "after": "page-3-spot-4-after.png"
+        },
+        {
+          "before": "page-3-spot-5-before.png",
+          "after": "page-3-spot-5-after.png"
+        },
+        {
+          "before": "page-3-spot-6-before.png",
+          "after": "page-3-spot-6-after.png"
+        },
+        {
+          "before": "page-3-spot-7-before.png",
+          "after": "page-3-spot-7-after.png"
+        },
+        {
+          "before": "page-3-spot-8-before.png",
+          "after": "page-3-spot-8-after.png"
+        },
+        {
+          "before": "page-3-spot-9-before.png",
+          "after": "page-3-spot-9-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "18 sources"
+        },
+        {
+          "kind": "added",
+          "text": "19 sources"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "No tool can tell you about a test that nobody thought of, though. For another post I made a tea shop where every test passes and nobody can pay."
+        },
+        {
+          "kind": "added",
+          "text": "And a green check only speaks for what it looked at. For another post I took 24 changes that had to be repaired later, and on 15 of them every check was green[15]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Every check was green, and it still isn’t what you agreed on. What to build is up to you, and the best time to decide is before there’s any code. Matt Pocock lets the agent question him about an idea first, then they write a short plan, and only then does it start building[15]. Saying no to a line in a plan takes you a second. Saying no to a finished pull request means throwing the work away."
+        },
+        {
+          "kind": "added",
+          "text": "Every check was green, and it still isn’t what you agreed on. What to build is up to you, and the best time to decide is before there’s any code. Matt Pocock lets the agent question him about an idea first, then they write a short plan, and only then does it start building[16]. Saying no to a line in a plan takes you a second. Saying no to a finished pull request means throwing the work away."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The cheap layers filter first, so a person only reviews what’s left. After Matt Pocock[16]. The dots are an illustration."
+        },
+        {
+          "kind": "removed",
+          "text": "How much you leave to the agent depends on what a mistake costs[17]. The team behind Amp, a coding agent, has no mandatory code review at all, but their changes are small, go live within minutes, and anyone can roll one back[18]. In my notes a mistake costs little, so the agent may merge. But it can’t change the checks, because the easiest way to pass a check is to switch it off."
+        },
+        {
+          "kind": "added",
+          "text": "The cheap layers filter first, so a person only reviews what’s left. After Matt Pocock[17]. The dots are an illustration."
+        },
+        {
+          "kind": "added",
+          "text": "How much you leave to the agent depends on what a mistake costs[18]. The team behind Amp, a coding agent, has no mandatory code review at all, but their changes are small, go live within minutes, and anyone can roll one back[19]. In my notes a mistake costs little, so the agent may merge. But it can’t change the checks, because the easiest way to pass a check is to switch it off."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "The check was already green"
+        },
+        {
+          "kind": "added",
+          "text": "An agent says it added a tip to the bill, and its check agrees. What that check missed, and what 24 real mistakes taught me about green ticks."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "removed",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Matt Pocock, mattpocock/skills. 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, 24 changes that had to be repaired: method and results. 29 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "A small trial, done by AI agents on local copies. The page says how the changes were chosen and what limits the result."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Matt Pocock, Fixing the PR bottleneck, AI Engineer Paris. 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Matt Pocock, mattpocock/skills. 2026."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Addy Osmani, Software Factories, Light and Dark. 20 July 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Matt Pocock, Fixing the PR bottleneck, AI Engineer Paris. 2026."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "Addy Osmani, Software Factories, Light and Dark. 20 July 2026."
+        },
+        {
+          "kind": "added",
+          "text": "19"
+        }
+      ],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-4-before.png",
+      "after": "page-4-after.png",
+      "spots": [
+        {
+          "before": "page-4-spot-1-before.png",
+          "after": "page-4-spot-1-after.png"
+        },
+        {
+          "before": "page-4-spot-2-before.png",
+          "after": "page-4-spot-2-after.png"
+        },
+        {
+          "before": "page-4-spot-3-before.png",
+          "after": "page-4-spot-3-after.png"
+        },
+        {
+          "before": "page-4-spot-4-before.png",
+          "after": "page-4-spot-4-after.png"
+        },
+        {
+          "before": "page-4-spot-5-before.png",
+          "after": "page-4-spot-5-after.png"
+        },
+        {
+          "before": "page-4-spot-6-before.png",
+          "after": "page-4-spot-6-after.png"
+        },
+        {
+          "before": "page-4-spot-7-before.png",
+          "after": "page-4-spot-7-after.png"
+        },
+        {
+          "before": "page-4-spot-8-before.png",
+          "after": "page-4-spot-8-after.png"
+        },
+        {
+          "before": "page-4-spot-9-before.png",
+          "after": "page-4-spot-9-after.png"
+        },
+        {
+          "before": "page-4-spot-10-before.png",
+          "after": "page-4-spot-10-after.png"
+        },
+        {
+          "before": "page-4-spot-11-before.png",
+          "after": "page-4-spot-11-after.png"
+        },
+        {
+          "before": "page-4-spot-12-before.png",
+          "after": "page-4-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 12,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "18 sources"
+        },
+        {
+          "kind": "added",
+          "text": "19 sources"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "No tool can tell you about a test that nobody thought of, though. For another post I made a tea shop where every test passes and nobody can pay."
+        },
+        {
+          "kind": "added",
+          "text": "And a green check only speaks for what it looked at. For another post I took 24 changes that had to be repaired later, and on 15 of them every check was green[15]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Every check was green, and it still isn’t what you agreed on. What to build is up to you, and the best time to decide is before there’s any code. Matt Pocock lets the agent question him about an idea first, then they write a short plan, and only then does it start building[15]. Saying no to a line in a plan takes you a second. Saying no to a finished pull request means throwing the work away."
+        },
+        {
+          "kind": "added",
+          "text": "Every check was green, and it still isn’t what you agreed on. What to build is up to you, and the best time to decide is before there’s any code. Matt Pocock lets the agent question him about an idea first, then they write a short plan, and only then does it start building[16]. Saying no to a line in a plan takes you a second. Saying no to a finished pull request means throwing the work away."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The cheap layers filter first, so a person only reviews what’s left. After Matt Pocock[16]. The dots are an illustration."
+        },
+        {
+          "kind": "removed",
+          "text": "How much you leave to the agent depends on what a mistake costs[17]. The team behind Amp, a coding agent, has no mandatory code review at all, but their changes are small, go live within minutes, and anyone can roll one back[18]. In my notes a mistake costs little, so the agent may merge. But it can’t change the checks, because the easiest way to pass a check is to switch it off."
+        },
+        {
+          "kind": "added",
+          "text": "The cheap layers filter first, so a person only reviews what’s left. After Matt Pocock[17]. The dots are an illustration."
+        },
+        {
+          "kind": "added",
+          "text": "How much you leave to the agent depends on what a mistake costs[18]. The team behind Amp, a coding agent, has no mandatory code review at all, but their changes are small, go live within minutes, and anyone can roll one back[19]. In my notes a mistake costs little, so the agent may merge. But it can’t change the checks, because the easiest way to pass a check is to switch it off."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "The check was already green"
+        },
+        {
+          "kind": "added",
+          "text": "An agent says it added a tip to the bill, and its check agrees. What that check missed, and what 24 real mistakes taught me about green ticks."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "removed",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Matt Pocock, mattpocock/skills. 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, 24 changes that had to be repaired: method and results. 29 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "A small trial, done by AI agents on local copies. The page says how the changes were chosen and what limits the result."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Matt Pocock, Fixing the PR bottleneck, AI Engineer Paris. 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Matt Pocock, mattpocock/skills. 2026."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Addy Osmani, Software Factories, Light and Dark. 20 July 2026."
+        },
+        {
+          "kind": "added",
+          "text": "Matt Pocock, Fixing the PR bottleneck, AI Engineer Paris. 2026."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "Addy Osmani, Software Factories, Light and Dark. 20 July 2026."
+        },
+        {
+          "kind": "added",
+          "text": "19"
+        }
+      ],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-5-before.png",
+      "after": "page-5-after.png",
+      "spots": [
+        {
+          "before": "page-5-spot-1-before.png",
+          "after": "page-5-spot-1-after.png"
+        },
+        {
+          "before": "page-5-spot-2-before.png",
+          "after": "page-5-spot-2-after.png"
+        },
+        {
+          "before": "page-5-spot-3-before.png",
+          "after": "page-5-spot-3-after.png"
+        },
+        {
+          "before": "page-5-spot-4-before.png",
+          "after": "page-5-spot-4-after.png"
+        },
+        {
+          "before": "page-5-spot-5-before.png",
+          "after": "page-5-spot-5-after.png"
+        },
+        {
+          "before": "page-5-spot-6-before.png",
+          "after": "page-5-spot-6-after.png"
+        },
+        {
+          "before": "page-5-spot-7-before.png",
+          "after": "page-5-spot-7-after.png"
+        },
+        {
+          "before": "page-5-spot-8-before.png",
+          "after": "page-5-spot-8-after.png"
+        },
+        {
+          "before": "page-5-spot-9-before.png",
+          "after": "page-5-spot-9-after.png"
+        },
+        {
+          "before": "page-5-spot-10-before.png",
+          "after": "page-5-spot-10-after.png"
+        },
+        {
+          "before": "page-5-spot-11-before.png",
+          "after": "page-5-spot-11-after.png"
+        },
+        {
+          "before": "page-5-spot-12-before.png",
+          "after": "page-5-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 2,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-6-before.png",
+      "after": "page-6-after.png",
+      "spots": [
+        {
+          "before": "page-6-spot-1-before.png",
+          "after": "page-6-spot-1-after.png"
+        },
+        {
+          "before": "page-6-spot-2-before.png",
+          "after": "page-6-spot-2-after.png"
+        },
+        {
+          "before": "page-6-spot-3-before.png",
+          "after": "page-6-spot-3-after.png"
+        },
+        {
+          "before": "page-6-spot-4-before.png",
+          "after": "page-6-spot-4-after.png"
+        },
+        {
+          "before": "page-6-spot-5-before.png",
+          "after": "page-6-spot-5-after.png"
+        },
+        {
+          "before": "page-6-spot-6-before.png",
+          "after": "page-6-spot-6-after.png"
+        },
+        {
+          "before": "page-6-spot-7-before.png",
+          "after": "page-6-spot-7-after.png"
+        },
+        {
+          "before": "page-6-spot-8-before.png",
+          "after": "page-6-spot-8-after.png"
+        },
+        {
+          "before": "page-6-spot-9-before.png",
+          "after": "page-6-spot-9-after.png"
+        },
+        {
+          "before": "page-6-spot-10-before.png",
+          "after": "page-6-spot-10-after.png"
+        },
+        {
+          "before": "page-6-spot-11-before.png",
+          "after": "page-6-spot-11-after.png"
+        },
+        {
+          "before": "page-6-spot-12-before.png",
+          "after": "page-6-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 18,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-7-before.png",
+      "after": "page-7-after.png",
+      "spots": [
+        {
+          "before": "page-7-spot-1-before.png",
+          "after": "page-7-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "removed",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        },
+        {
+          "kind": "added",
+          "text": "The check was already green"
+        },
+        {
+          "kind": "added",
+          "text": "An agent says it added a tip to the bill, and its check agrees. What that check missed, and what 24 real mistakes taught me about green ticks."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-8-before.png",
+      "after": "page-8-after.png",
+      "spots": [
+        {
+          "before": "page-8-spot-1-before.png",
+          "after": "page-8-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Which code do you still need to read?"
+        },
+        {
+          "kind": "removed",
+          "text": "I don’t read any code in my own projects. I’m still working out when that’s a bad idea."
+        },
+        {
+          "kind": "added",
+          "text": "The check was already green"
+        },
+        {
+          "kind": "added",
+          "text": "An agent says it added a tip to the bill, and its check agrees. What that check missed, and what 24 real mistakes taught me about green ticks."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-9-before.png",
+      "after": "page-9-after.png",
+      "spots": [
+        {
+          "before": "page-9-spot-1-before.png",
+          "after": "page-9-spot-1-after.png"
+        },
+        {
+          "before": "page-9-spot-2-before.png",
+          "after": "page-9-spot-2-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "removed",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "The brakes were the accelerator"
+        },
+        {
+          "kind": "added",
+          "text": "Three mistakes that agents keep making, and the checks that find them before you do."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-10-before.png",
+      "after": "page-10-after.png",
+      "spots": [
+        {
+          "before": "page-10-spot-1-before.png",
+          "after": "page-10-spot-1-after.png"
+        },
+        {
+          "before": "page-10-spot-2-before.png",
+          "after": "page-10-spot-2-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "removed",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "added",
+          "text": "The brakes were the accelerator"
+        },
+        {
+          "kind": "added",
+          "text": "Three mistakes that agents keep making, and the checks that find them before you do."
+        }
+      ],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-11-before.png",
+      "after": "page-11-after.png",
+      "spots": [
+        {
+          "before": "page-11-spot-1-before.png",
+          "after": "page-11-spot-1-after.png"
+        },
+        {
+          "before": "page-11-spot-2-before.png",
+          "after": "page-11-spot-2-after.png"
+        },
+        {
+          "before": "page-11-spot-3-before.png",
+          "after": "page-11-spot-3-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "The check was already green"
+        },
+        {
+          "kind": "added",
+          "text": "An agent says it added a tip to the bill, and its check agrees. What that check missed, and what 24 real mistakes taught me about green ticks."
+        },
+        {
+          "kind": "added",
+          "text": "29 December 2026"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "removed",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        },
+        {
+          "kind": "removed",
+          "text": "23 December 2026"
+        }
+      ],
+      "path": "/series/agentic/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-12-before.png",
+      "after": "page-12-after.png",
+      "spots": [
+        {
+          "before": "page-12-spot-1-before.png",
+          "after": "page-12-spot-1-after.png"
+        },
+        {
+          "before": "page-12-spot-2-before.png",
+          "after": "page-12-spot-2-after.png"
+        },
+        {
+          "before": "page-12-spot-3-before.png",
+          "after": "page-12-spot-3-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [
+        {
+          "kind": "added",
+          "text": "The check was already green"
+        },
+        {
+          "kind": "added",
+          "text": "An agent says it added a tip to the bill, and its check agrees. What that check missed, and what 24 real mistakes taught me about green ticks."
+        },
+        {
+          "kind": "added",
+          "text": "29 December 2026"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The test passed. Nobody could pay."
+        },
+        {
+          "kind": "removed",
+          "text": "A small tea shop, a test that passes, and a bug you’ll find with one click."
+        },
+        {
+          "kind": "removed",
+          "text": "23 December 2026"
+        }
+      ],
+      "path": "/series/agentic/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      }
+    }
+  ]
+}
