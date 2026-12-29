@@ -17,8 +17,10 @@ test('a line that wraps goes on under its own words, after the indent and the li
   assert.deepEqual(hangs('1. Title\n   Given /\n   - type "4"\nplain\n'), [3, 3, 5, 0])
 })
 
-test('the text of the code stays the same, escaped, with its line breaks', () => {
-  const html = codeBlock('a < b\n\n  c\n', 'ts')
-  assert.match(html, /^<pre><code class="language-ts">/)
-  assert.equal(html.replace(/<[^>]+>/g, ''), 'a &lt; b\n\n  c\n\n')
+test('every line keeps its text, escaped, and its line break', () => {
+  assert.equal(codeBlock('a < b\n\n  c\n', 'ts'), [
+    '<pre><code class="language-ts"><span class="code-line" style="--hang: 0ch">a &lt; b\n</span>',
+    '<span class="code-line" style="--hang: 0ch">\n</span>',
+    '<span class="code-line" style="--hang: 2ch">  c\n</span></code></pre>\n',
+  ].join(''))
 })
