@@ -290,12 +290,13 @@ export function criteriaProblems(body: string): string[] {
 
 const FRESH_EYES = /^\s*(?:[-*]\s+)?\*\*Fresh eyes:\*\*[ \t]*(.*)$/im;
 const READY = /^ready\b/i;
+const UNFILLED = /<what was looked at/i;
 const FRESH_EYES_WORDS = 6;
 
 export function freshEyesProblems(body: string): string[] {
   if (parseCriteria(body).criteria.length === 0) return [];
   const said = FRESH_EYES.exec(section(body, "Evidence") ?? "")?.[1]?.trim() ?? "";
-  if (READY.test(said) && !said.includes("<") && said.split(/\s+/).filter((word) => /\w/.test(word)).length >= FRESH_EYES_WORDS) return [];
+  if (READY.test(said) && !UNFILLED.test(said) && said.split(/\s+/).filter((word) => /\w/.test(word)).length >= FRESH_EYES_WORDS) return [];
   return ["Visitors see this change, and nobody who didn't make it has called it ready yet. Let a fresh agent judge it, on a phone and at normal speed " +
     "(\"Look before I do\" in the home repo's tooling/global-rules/rules.md), fix what it finds until it says ready, then add one line under \"## Evidence\": " +
     "\"**Fresh eyes:** ready. <what was looked at, what it found, what changed>\"."];
@@ -519,7 +520,8 @@ function main(args: string[]): number {
   }
   const file = args.find((a) => !a.startsWith("--"));
   if (!file) {
-    console.error("Usage: node pr-body.ts <file|-> [--no-fresh-eyes] | --event | --hook   [--criteria | --no-criteria]");
+    console.error("Usage: node pr-body.ts <file|-> [--no-fresh-eyes] | --event | --hook   [--criteria | --no-criteria]\n" +
+      "--no-fresh-eyes is for a writer who can't open the page (send-back.yml in cashil.dev). --event and --hook always ask who looked.");
     return 2;
   }
   return report(problems(readFileSync(file === "-" ? 0 : file, "utf8"), { criteria, freshEyes: !args.includes("--no-fresh-eyes") }));
