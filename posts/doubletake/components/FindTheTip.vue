@@ -7,7 +7,7 @@ const root = ref<HTMLElement | null>(null)
 useClickTimeline(root, () => {})
 const passes = LINES.some(hasIt)
 const found = ref(false)
-const say = ref('Tap the tip, if you can find it.')
+const say = ref('Click or tap where you see it.')
 
 function look(line: typeof LINES[number]) {
   if (found.value) return
@@ -51,12 +51,12 @@ function showMe() {
 .line b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .line:last-child { margin-top: 10px; padding: 16px 30px 18px; font: 800 42px/1.2 var(--f-display); }
 .line:last-child b { font-weight: inherit; }
-.line mark { position: relative; z-index: 0; background: none; color: inherit; }
-.line mark::before { content: ''; position: absolute; z-index: -1; inset: -3px -5px; border-radius: 8px; background: var(--c-sunflower); transform: scaleX(0); transform-origin: left; }
+.line mark { position: relative; margin-right: 3px; z-index: 0; background: none; color: inherit; }
+.line mark::before { content: ''; position: absolute; z-index: -1; inset: -3px 0 -3px -5px; border-radius: 8px; background: var(--c-sunflower); transform: scaleX(0); transform-origin: left; }
 .line i { font-style: normal; }
 .found .line { cursor: default; }
 .found mark::before { transform: none; }
-.found .line i { opacity: 0.32; }
+.found .line i { opacity: 0.45; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 66px; line-height: 1.35; }
 .show { flex: none; height: 66px; padding: 0 32px; border: 0; border-radius: var(--r-pill); background: var(--c-sunflower); color: inherit; font: 700 23px/1 var(--f-sans); cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
@@ -66,7 +66,7 @@ function showMe() {
 </style>
 
 <style>
-.vis-stage.vis-narrow .find .line { min-height: 66px; padding-inline: 22px; }
+.vis-stage.vis-narrow .find .line { min-height: 76px; padding-inline: 22px; }
 .vis-stage.vis-narrow .find .row { min-height: 76px; gap: 16px; }
 .vis-stage.vis-narrow .find .show { height: 76px; padding: 0 26px; }
 </style>

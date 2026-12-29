@@ -2,9 +2,10 @@
   "doubletakeCommit": "6baa4b6ae827a442a3774041e1b1a00e2d32a5cb",
   "clips": {
     "tip": {
+      "headline": "❌ 0 of 1 criteria pass, 1 fail",
       "title": "The bill has a tip of 10%",
       "steps": [
-        "Then see \"€8\""
+        "see \"€8\""
       ],
       "kept": false,
       "verdict": "fail",
@@ -14,11 +15,12 @@
       "lastPictures": "different"
     },
     "split": {
-      "title": "Splitting the bill shows what each person pays",
+      "headline": "✅ 1 of 1 criteria pass",
+      "title": "Everyone sees what to pay",
       "steps": [
-        "When type \"4\" into \"How many people?\"",
-        "And click \"Split the bill\"",
-        "Then see \"€20 each\""
+        "type \"4\" into \"How many people?\"",
+        "click \"Split the bill\"",
+        "see \"€20 each\""
       ],
       "kept": false,
       "verdict": "pass",
@@ -28,11 +30,12 @@
       "lastPictures": null
     },
     "dark-letters": {
+      "headline": "👀 1 of 1 criteria pass, but more looks different",
       "title": "Splitting the bill still works",
       "steps": [
-        "When type \"4\" into \"How many people?\"",
-        "And click \"Split the bill\"",
-        "Then see \"€20 each\""
+        "type \"4\" into \"How many people?\"",
+        "click \"Split the bill\"",
+        "see \"€20 each\""
       ],
       "kept": true,
       "verdict": "pass",

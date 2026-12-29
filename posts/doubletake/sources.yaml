@@ -22,7 +22,7 @@ clips:
   author: Casper Hildebrand
   title: "The bill: three clips, what Doubletake said about them, and how to film them again"
   category: post
-  url: https://github.com/CasHil/blog/tree/main/posts/doubletake/proof
+  url: https://github.com/CasHil/blog/tree/6b02425e43cf9aa88ed9728979214dc587f6625d/posts/doubletake/proof
   published: 2026-12-29
   accessed: 2026-12-29
   note: Filmed for this post. Doubletake calls a check a criterion, and the version before the change the base branch.
@@ -31,7 +31,7 @@ trial:
   author: Casper Hildebrand
   title: "24 changes that had to be repaired: method and results"
   category: post
-  url: https://github.com/CasHil/blog/blob/main/posts/doubletake/trial/README.md
+  url: https://github.com/CasHil/blog/blob/6b02425e43cf9aa88ed9728979214dc587f6625d/posts/doubletake/trial/README.md
   published: 2026-12-29
   accessed: 2026-12-29
   note: A small trial, done by AI agents on local copies. The page says how the changes were chosen and what limits the result.
@@ -44,15 +44,6 @@ swe-bench:
   published: 2024-08-13
   accessed: 2026-12-29
   note: It calls the two kinds FAIL_TO_PASS and PASS_TO_PASS tests.
-
-dijkstra:
-  author: Edsger W. Dijkstra
-  title: Structured programming (EWD268)
-  category: article
-  url: https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD268.html
-  published: 1969-08
-  accessed: 2026-12-23
-  note: Section 2.1. He goes on to say that a proof of correctness should depend only on the program text.
 
 doubletake:
   author: Casper Hildebrand

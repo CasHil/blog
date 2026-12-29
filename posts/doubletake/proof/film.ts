@@ -7,13 +7,13 @@ import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 
 type Step = 'split' | 'tip' | 'dark-letters'
-type Clip = { name: string; before: Step[]; after: Step[]; criterion: string; height: number }
+type Clip = { name: string; before: Step[]; after: Step[]; criterion: string; height: number; closeUps?: true }
 
-const SPLIT_STEPS = '   - When type "4" into "How many people?"\n   - And click "Split the bill"\n   - Then see "€20 each"'
+const SPLIT_STEPS = '   - type "4" into "How many people?"\n   - click "Split the bill"\n   - see "€20 each"'
 const CLIPS: Clip[] = [
-  { name: 'tip', before: [], after: ['tip'], height: 240, criterion: '1. **The bill has a tip of 10%**\n   Given /\n   - Then see "€8"' },
-  { name: 'split', before: [], after: ['split'], height: 360, criterion: `1. **Splitting the bill shows what each person pays**\n   Given /\n${SPLIT_STEPS}` },
-  { name: 'dark-letters', before: ['split'], after: ['split', 'dark-letters'], height: 360, criterion: `1. **Splitting the bill still works**\n   Given / (kept)\n${SPLIT_STEPS}` },
+  { name: 'tip', before: [], after: ['tip'], height: 240, criterion: '1. The bill has a tip of 10%\n   Given /\n   - see "€8"' },
+  { name: 'split', before: [], after: ['split'], height: 360, criterion: `1. Everyone sees what to pay\n   Given /\n${SPLIT_STEPS}` },
+  { name: 'dark-letters', before: ['split'], after: ['split', 'dark-letters'], height: 360, closeUps: true, criterion: `1. Splitting the bill still works\n   Given / (kept)\n${SPLIT_STEPS}` },
 ]
 const LAYOUTS = [{ name: 'wide', file: '1-side-by-side.webp', width: 1400 }, { name: 'narrow', file: '1-stacked.webp', width: 780 }]
 const FIRST_PORT = 4930
@@ -25,6 +25,7 @@ if (!checkout) throw new Error('usage: node posts/doubletake/proof/film.ts <a ch
 const doubletake = resolve(checkout)
 const load = (file: string) => import(pathToFileURL(join(doubletake, file)).href)
 const { record } = await load('action/record.ts')
+const { commentFor } = await load('action/publish/comment.ts')
 const { appFrom } = await load('action/app/start.ts')
 const { chromium } = createRequire(join(doubletake, 'package.json'))('playwright')
 const work = mkdtempSync(join(tmpdir(), 'bill-'))
@@ -51,6 +52,8 @@ async function framesOf(address: string) {
   return frames
 }
 
+const encode = (input: string[], output: string[]) => promisify(execFile)('ffmpeg', ['-y', '-loglevel', 'error', ...input, ...output])
+
 async function saveVideo(clip: string, target: string, width: number) {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   const page = await browser.newPage()
@@ -68,14 +71,19 @@ async function saveVideo(clip: string, target: string, width: number) {
   const lastFile = `file '${files.at(-1)}'\n`
   writeFileSync(list, files.map((file, i) => `file '${file}'\nduration ${frames[i].seconds}\n`).join('') + lastFile)
   const scale = `scale=${width}:-2:flags=lanczos`
-  const encode = (input: string[], output: string[]) => promisify(execFile)('ffmpeg', ['-y', '-loglevel', 'error', ...input, ...output])
-  const film = ['-f', 'concat', '-safe', '0', '-i', list, '-vf', `${scale},fps=25,format=yuv420p`]
+  const slides = ['-f', 'concat', '-safe', '0', '-i', list, '-vf', `${scale},fps=25,format=yuv420p`]
   await Promise.all([
-    encode(film, ['-c:v', 'libx264', '-preset', 'veryslow', '-crf', '24', '-movflags', '+faststart', `${target}.mp4`]),
-    encode(film, ['-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '34', `${target}.webm`]),
+    encode(slides, ['-c:v', 'libx264', '-preset', 'veryslow', '-crf', '24', '-movflags', '+faststart', `${target}.mp4`]),
+    encode(slides, ['-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '34', `${target}.webm`]),
     encode(['-i', files[0]], ['-vf', scale, '-quality', '88', `${target}-start.webp`]),
     encode(['-i', files.at(-1) ?? ''], ['-vf', scale, '-quality', '88', `${target}-end.webp`]),
   ])
+}
+
+async function saveCloseUps(name: string, out: string, end: { spots: { before: string; after: string }[] } | null) {
+  const [spot] = end?.spots ?? []
+  if (!spot) return
+  await Promise.all((['before', 'after'] as const).map((side) => encode(['-i', join(out, spot[side])], ['-lossless', '1', join(here, `${name}-close-up-${side}.webp`)])))
 }
 
 async function film(clip: Clip, port: number) {
@@ -84,10 +92,12 @@ async function film(clip: Clip, port: number) {
   const out = join(folder, 'out')
   const base = appWith(clip.before, join(folder, 'base'), port)
   const pr = appWith(clip.after, join(folder, 'pr'), port)
-  const { criteria } = await record({ body: `## Criteria\n\n${clip.criterion}`, sha: '3f9c2ab', baseSha: '8d41c07', preview: null, base, pr, setup: null, pages: [], out, desktop: { width: 520, height: clip.height } })
+  const recorded = await record({ body: `## Criteria\n\n${clip.criterion}`, sha: '3f9c2ab', baseSha: '8d41c07', preview: null, base, pr, setup: null, pages: [], out, desktop: { width: 520, height: clip.height } })
   await Promise.all(LAYOUTS.map(({ name, file, width }) => saveVideo(join(out, file), join(here, `${clip.name}-${name}`), width)))
-  const [{ title, steps, options, verdict, reason, before, after, end }] = criteria
-  return [clip.name, { title, steps, kept: options.kept === true, verdict, reason, holdsBefore: before.held, holdsAfter: after.held, lastPictures: end?.look ?? null }]
+  const [{ title, steps, options, verdict, reason, before, after, end }] = recorded.criteria
+  if (clip.closeUps) await saveCloseUps(clip.name, out, end)
+  const headline = /^### (.+)$/m.exec(commentFor(recorded, null))?.[1]
+  return [clip.name, { headline, title, steps, kept: options.kept === true, verdict, reason, holdsBefore: before.held, holdsAfter: after.held, lastPictures: end?.look ?? null }]
 }
 
 const doubletakeCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: doubletake, encoding: 'utf8' }).trim()

@@ -110,14 +110,13 @@ ${mazeSvg()}
 </figure>
 <script>${browserScript('maze.ts')}</script>`,
   pay: (p) => `<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-${p.slug}">
-<figcaption id="pay-cap-${p.slug}">The check looks for “€8”. Take the tip off the bill, and it still finds it.</figcaption>
+<figcaption id="pay-cap-${p.slug}">The check looks for “€8”.</figcaption>
 <div class="pay-bill">
 <p class="pay-line"><span>Dinner</span><span>€80</span></p>
-<p class="pay-line pay-tip"><span>10% tip</span><span><mark>€8</mark></span></p>
+<div class="pay-tip"><span class="pay-own">10% tip</span><button type="button" data-mode="old">Put the tip back</button><span class="pay-own"><mark>€8</mark></span></div>
 <p class="pay-line pay-total"><span>Total</span><span><mark>€8</mark><span class="pay-digit" data-old="8" data-new="0">0</span></span></p>
-<button type="button" data-mode="old">Put the tip back</button>
+<div class="pay-results">${PAY.map(payRow).join('\n')}</div>
 </div>
-${PAY.map(payRow).join('\n')}
 </figure>
 <script>${browserScript('versions.ts')}</script>`,
   order: () => `<figure class="order-fig" data-at="${SHOWN}" style="--at:${SHOWN}" aria-label="An order page that shows any order you ask for">

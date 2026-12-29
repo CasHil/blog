@@ -36,8 +36,8 @@ useClickTimeline(root, ({ tl, step, q }) => {
 </style>
 
 <style>
-.vis-stage.vis-narrow .trial .ending { grid-template-columns: 62px 1fr; gap: 10px 14px; }
-.vis-stage.vis-narrow .trial .count { font-size: 46px; }
+.vis-stage.vis-narrow .trial .ending { grid-template-columns: 62px 1fr; gap: 10px 8px; }
+.vis-stage.vis-narrow .trial .count { font-size: 46px; text-align: left; }
 .vis-stage.vis-narrow .trial .changes { grid-column: 1 / -1; gap: 6px; }
 .vis-stage.vis-narrow .trial .changes i { width: 38px; height: 46px; border-radius: 8px; }
 </style>

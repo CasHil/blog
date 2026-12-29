@@ -99,7 +99,7 @@ test('the bill figure is finished without JavaScript: no tip, and the check pass
   assert.ok(fig.startsWith('<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-p6">\n<figcaption id="pay-cap-p6">The check looks for “€8”.'))
   assert.ok(fig.includes('<button type="button" data-mode="old">Put the tip back</button>'))
   assert.deepEqual(PAY.map((p) => [p.old[0], p.new[0]]), [['✓', '✕'], ['✓', '✓']])
-  assert.ok(fig.includes('<p class="pay-row"><span>The tip</span> <b data-old="✓ Added" data-new="✕ Not there">✕ Not there</b></p>\n<p class="pay-row"><span>The check</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p>\n</figure>'))
+  assert.ok(fig.includes('<p class="pay-row"><span>The tip</span> <b data-old="✓ Added" data-new="✕ Not there">✕ Not there</b></p>\n<p class="pay-row"><span>The check</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p></div>\n</div>\n</figure>'))
   assert.doesNotMatch(fig, /<HTMLElement>|: string/)
 })
 

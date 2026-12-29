@@ -24,7 +24,7 @@ import { readingContent } from './reading.ts'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, linkPreview, notFound } from './shell.ts'
 import { smartQuotes } from './prose.ts'
 import { readingMinutes } from './reading-time.ts'
-import { breakAfterCalls } from './code-block.ts'
+import { breakAfterCalls, codeBlock } from './code-block.ts'
 import { terms } from './glossary.ts'
 import { cardScript, glossaryCards } from './glossary-html.ts'
 import { siteHeader } from './menu.ts'
@@ -100,6 +100,7 @@ function write(sitePath: string, html: string) {
 // ---------- posts ----------
 
 const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
+md.renderer.rules.fence = (tokens, i) => codeBlock(tokens[i].content, tokens[i].info.trim())
 md.core.ruler.push('outside_links', ({ tokens }) => {
   for (const token of tokens.flatMap((t) => t.children ?? [])) {
     if (token.type === 'link_open' && /^https?:/.test(token.attrGet('href') ?? '')) token.attrSet('rel', 'noopener')

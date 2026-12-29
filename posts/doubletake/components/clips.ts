@@ -11,9 +11,19 @@ const SEEN = {
   'dark-letters': 'The browser splits the bill on both versions. Before the change “€20 each” is white on blue. After the change it is dark blue on blue, hard to read. Both end on one green bar: Splitting the bill still works.',
 }
 
+type Box = [left: number, top: number, right: number, bottom: number]
+const MARKS: Partial<Record<ClipName, Record<'wide' | 'narrow', Box[]>>> = {
+  tip: { wide: [[547, 56, 605, 96], [923, 67, 955, 95]], narrow: [[615, 64, 679, 107], [245, 677, 280, 710]] },
+}
+
 export type ClipName = keyof typeof SEEN
+
+const percent = (part: number, whole: number) => `${part / whole * 100}%`
+const placed = ([left, top, right, bottom]: Box, width: number, height: number) => ({ left: percent(left, width), top: percent(top, height), width: percent(right - left, width), height: percent(bottom - top, height) })
 
 export const clipsOf = (name: ClipName) => LAYOUTS.map(({ layout, width }) => {
   const file = (end: string) => files[`../proof/${name}-${layout}${end}`]
-  return { layout, width, height: HEIGHTS[name][layout], alt: SEEN[name], mp4: file('.mp4'), webm: file('.webm'), start: file('-start.webp'), end: file('-end.webp') }
+  const height = HEIGHTS[name][layout]
+  const marks = (MARKS[name]?.[layout] ?? []).map((box) => placed(box, width, height))
+  return { layout, width, height, marks, alt: SEEN[name], mp4: file('.mp4'), webm: file('.webm'), start: file('-start.webp'), end: file('-end.webp') }
 })

@@ -4,7 +4,7 @@
   if (!(fig instanceof HTMLElement)) return
   const HOLD = 2200
   const [button] = fig.querySelectorAll<HTMLButtonElement>('[data-mode]')
-  const NEXT = { old: ['new', 'Take the tip off'], new: ['old', 'Put the tip back'] } as const
+  const NEXT = { old: ['new', 'Take it off'], new: ['old', 'Put the tip back'] } as const
   let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches
 
   function show(mode: 'old' | 'new') {
