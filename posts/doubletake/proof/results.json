@@ -1,0 +1,45 @@
+{
+  "doubletakeCommit": "6baa4b6ae827a442a3774041e1b1a00e2d32a5cb",
+  "clips": {
+    "tip": {
+      "title": "The bill has a tip of 10%",
+      "steps": [
+        "Then see \"€8\""
+      ],
+      "kept": false,
+      "verdict": "fail",
+      "reason": "Already holds on the base branch, so it doesn't show this change. Write the criterion from what should be new. If it guards behaviour that must keep working, add \"kept\" to its page options.",
+      "holdsBefore": true,
+      "holdsAfter": true,
+      "lastPictures": "different"
+    },
+    "split": {
+      "title": "Splitting the bill shows what each person pays",
+      "steps": [
+        "When type \"4\" into \"How many people?\"",
+        "And click \"Split the bill\"",
+        "Then see \"€20 each\""
+      ],
+      "kept": false,
+      "verdict": "pass",
+      "reason": null,
+      "holdsBefore": false,
+      "holdsAfter": true,
+      "lastPictures": null
+    },
+    "dark-letters": {
+      "title": "Splitting the bill still works",
+      "steps": [
+        "When type \"4\" into \"How many people?\"",
+        "And click \"Split the bill\"",
+        "Then see \"€20 each\""
+      ],
+      "kept": true,
+      "verdict": "pass",
+      "reason": null,
+      "holdsBefore": true,
+      "holdsAfter": true,
+      "lastPictures": "different"
+    }
+  }
+}

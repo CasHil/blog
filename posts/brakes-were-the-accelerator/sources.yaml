@@ -153,3 +153,12 @@ cashil-dev-checks:
   published: 2026-12-23
   accessed: 2026-12-23
   note: My own repo, pull requests 1 to 159. I counted the branches where the job with the checks, or the one that limits the size of a pull request, failed at least once. A failure that passed when it ran again isn't counted.
+
+doubletake-trial:
+  author: Casper Hildebrand
+  title: "24 changes that had to be repaired: method and results"
+  category: post
+  url: TRIAL_URL
+  published: 2026-12-29
+  accessed: 2026-12-29
+  note: A small trial, done by AI agents on local copies. The page says how the changes were chosen and what limits the result.

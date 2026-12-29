@@ -94,13 +94,12 @@ test('the race shows the ratios the Olaf post states with their sources', async 
   for (const r of RACE) assert.ok(text.includes(raceRatio(r)), `the post doesn't state ${raceRatio(r)}`)
 })
 
-test('the tea shop figure is finished without JavaScript: the test passed, you could not pay', () => {
+test('the bill figure is finished without JavaScript: no tip, and the check passed', () => {
   const fig = homeFigures.pay(post(6))
-  assert.ok(fig.startsWith('<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-p6">\n<figcaption id="pay-cap-p6">'))
-  assert.ok(fig.includes('<div class="pay-glow"><button type="button" data-mode="old">Pull this glow off</button></div>'))
-  assert.ok(fig.includes('</figcaption>\n<div class="pay-shop"><div class="pay-page">'))
-  assert.deepEqual(PAY.map((p) => [p.old[0], p.new[0]]), [['✓', '✓'], ['✓', '✕']])
-  assert.ok(fig.includes('<p class="pay-row"><span>The test</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p>\n<p class="pay-row"><span>You</span> <b data-old="✓ Can pay" data-new="✕ Can’t pay">✕ Can’t pay</b></p>\n</figure>'))
+  assert.ok(fig.startsWith('<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-p6">\n<figcaption id="pay-cap-p6">The check looks for “€8”.'))
+  assert.ok(fig.includes('<button type="button" data-mode="old">Put the tip back</button>'))
+  assert.deepEqual(PAY.map((p) => [p.old[0], p.new[0]]), [['✓', '✕'], ['✓', '✓']])
+  assert.ok(fig.includes('<p class="pay-row"><span>The tip</span> <b data-old="✓ Added" data-new="✕ Not there">✕ Not there</b></p>\n<p class="pay-row"><span>The check</span> <b data-old="✓ Passed" data-new="✓ Passed">✓ Passed</b></p>\n</figure>'))
   assert.doesNotMatch(fig, /<HTMLElement>|: string/)
 })
 
