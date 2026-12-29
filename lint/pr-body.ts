@@ -498,7 +498,7 @@ function hook(): number {
   }
   if (!target) return 0;
   const criteria = target.repo ? remoteCriteria(target.repo) : localCriteria(cwd);
-  const found = problems(target.body, { criteria });
+  const found = problems(target.body, { criteria, freshEyes: false });
   if (!found.length) return 0;
   console.error(["This PR description would fail the checks. Fix it, then post it again:", ...found.map((p) => `- ${p}`),
     "Check a draft with: node ~/.agents/bin/pr-body.ts <file>"].join("\n"));
@@ -521,7 +521,7 @@ function main(args: string[]): number {
   const file = args.find((a) => !a.startsWith("--"));
   if (!file) {
     console.error("Usage: node pr-body.ts <file|-> [--no-fresh-eyes] | --event | --hook   [--criteria | --no-criteria]\n" +
-      "--no-fresh-eyes is for a writer who can't open the page (send-back.yml in cashil.dev). --event and --hook always ask who looked.");
+      "--no-fresh-eyes is for a writer who can't open the page (send-back.yml in cashil.dev). --hook never asks who looked, so a pull request can open before anyone has. --event always asks.");
     return 2;
   }
   return report(problems(readFileSync(file === "-" ? 0 : file, "utf8"), { criteria, freshEyes: !args.includes("--no-fresh-eyes") }));
