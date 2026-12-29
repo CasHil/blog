@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
+import { madeWith } from './made-with.ts'
 
 type Step = 'split' | 'tip' | 'dark-letters'
 type Clip = { name: string; before: Step[]; after: Step[]; criterion: string; height: number; closeUps?: true }
@@ -102,5 +103,5 @@ async function film(clip: Clip, port: number) {
 
 const doubletakeCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: doubletake, encoding: 'utf8' }).trim()
 const clips = Object.fromEntries(await Promise.all(CLIPS.map((clip, i) => film(clip, FIRST_PORT + i))))
-writeFileSync(join(here, 'results.json'), `${JSON.stringify({ doubletakeCommit, clips }, null, 2)}\n`)
+writeFileSync(join(here, 'results.json'), `${JSON.stringify({ doubletakeCommit, madeWith: await madeWith(doubletake), clips }, null, 2)}\n`)
 console.log(readFileSync(join(here, 'results.json'), 'utf8'))
