@@ -6,6 +6,7 @@
   "scripts": {
     "ratchet": "node ratchet.ts",
     "types": "tsc -p ..",
+    "test": "node --test \"test/**/*.test.ts\"",
     "mutate": "node mutate.ts",
     "check:figures": "node vis-check.ts ../dist/site",
     "check:deck": "node deck-check.ts ../dist/site"

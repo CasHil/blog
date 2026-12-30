@@ -17,7 +17,7 @@ My public blog at blog.cashil.dev (live since 17 December 2026). Most posts are 
 | `site.json` | Title, domain, author, the home page hook (`hero`: the headline and the line under it), licence (CC BY-NC-SA 4.0, as on informatica), the series (`agentic`: Agentic engineering), the source and reading-list categories, Cloudflare project `blog` |
 | `tsconfig.json` | The type check of every script, check and test: `pnpm --dir lint run types` (in CI). Node runs the `.ts` files as they are, so there is no build step |
 | `scripts/posts.ts` | Reads posts, sources and the reading list, and holds the source rules |
-| `scripts/check.ts` | `pnpm run check`: the source rules, and a fresh read of every post (`scripts/fresh-read.ts`) |
+| `scripts/check.ts` | `pnpm run sources`, the first part of `pnpm run check`: the source rules, and a fresh read of every post (`scripts/fresh-read.ts`) |
 | `scripts/site.ts`, `site-deck.ts`, `site.css` | `pnpm run site`: the site in `dist/site/` |
 | `scripts/article-build.ts`, `scripts/article/` | The interactive figures in posts: a deck component on a 980px stage scaled to the column, played by itself, with a line per step to tap where that helps (`@slidev/client` is swapped for `article/slidev-client.ts`). Under 600px the stage is 440px with the class `vis-narrow`, and each figure needs its own phone layout (an unscoped `<style>` with `.vis-stage.vis-narrow` rules), or its text shrinks to unreadable |
 | `scripts/home.ts`, `scripts/hero.ts`, `scripts/race.ts`, `scripts/versions.ts`, `scripts/dial.ts` | The home page: the hook and the latest post in the indigo band, then every other post on the cream page, each with its key idea (its `figure:`: `hero.ts` draws the merge gate, `race.ts` the race between C and Rust, `versions.ts` the bill whose check still passes once the tip is off, `dial.ts` the order page whose ID you turn), tested in `test/`; the drawn figures are checked in Chromium by `lint/figure-check.ts` |
@@ -111,7 +111,7 @@ No code comments: change the code until it's clear without one. One may stay if 
 git clone --recurse-submodules https://github.com/CasHil/blog && cd blog
 pnpm install                                           # once
 pnpm --dir slidev-brand/theme install --no-lockfile # once, for gsap
-pnpm run check
+pnpm run check               # before every push: sources, types, lint and tests, as in CI. Only CI checks the built site
 pnpm run site --drafts       # preview build with drafts; --no-decks for a quick look
 pnpm dlx serve dist/site     # or any static server
 pnpm run deploy --preview    # deploy a preview (needs pnpm exec wrangler login once)
