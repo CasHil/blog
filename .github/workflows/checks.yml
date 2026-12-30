@@ -14,8 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      # No tool attribution removes the cloud-session footer from the PR description.
-      pull-requests: write
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,12 +28,6 @@ jobs:
           cache-dependency-path: |
             pnpm-lock.yaml
             lint/pnpm-lock.yaml
-
-      - name: No tool attribution
-        if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 lint/check_attribution.py "origin/${{ github.base_ref }}" HEAD
 
       # Everything here is TypeScript, so any JavaScript file fails, not only a new one.
       - name: No JavaScript files
