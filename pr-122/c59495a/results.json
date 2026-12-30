@@ -1,0 +1,1097 @@
+{
+  "version": 5,
+  "sha": "c59495adfa9345a97ef734a56d288a4af330e03d",
+  "baseSha": "2573ae317c8cb57727ee26e1a4af19cef628a04e",
+  "preview": "https://pr-122.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "You see where the clip fits in the song",
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"The clip with noise, 10 seconds\"",
+        "When click \"Three peaks close together\"",
+        "And wait 2s",
+        "And click \"The yellow peaks all fit\"",
+        "Then see \"14 seconds in\""
+      ],
+      "before": {
+        "clip": null,
+        "held": false,
+        "error": "Expected to see \"The clip with noise, 10 seconds\", but it isn't on the page."
+      },
+      "after": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "both": {
+        "sideBySide": "1-side-by-side.webp",
+        "stacked": "1-stacked.webp"
+      },
+      "end": null,
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "You see which change made it worse and what it was good for",
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"worse, but half the size\""
+      ],
+      "before": {
+        "clip": null,
+        "held": false,
+        "error": "Expected to see \"worse, but half the size\", but it isn't on the page."
+      },
+      "after": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "both": {
+        "sideBySide": "2-side-by-side.webp",
+        "stacked": "2-stacked.webp"
+      },
+      "end": null,
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png",
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        },
+        {
+          "before": "page-1-spot-5-before.png",
+          "after": "page-1-spot-5-after.png"
+        },
+        {
+          "before": "page-1-spot-6-before.png",
+          "after": "page-1-spot-6-after.png"
+        },
+        {
+          "before": "page-1-spot-7-before.png",
+          "after": "page-1-spot-7-after.png"
+        },
+        {
+          "before": "page-1-spot-8-before.png",
+          "after": "page-1-spot-8-after.png"
+        },
+        {
+          "before": "page-1-spot-9-before.png",
+          "after": "page-1-spot-9-after.png"
+        },
+        {
+          "before": "page-1-spot-10-before.png",
+          "after": "page-1-spot-10-after.png"
+        },
+        {
+          "before": "page-1-spot-11-before.png",
+          "after": "page-1-spot-11-after.png"
+        },
+        {
+          "before": "page-1-spot-12-before.png",
+          "after": "page-1-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 16,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "A 30-second song in the index"
+        },
+        {
+          "kind": "removed",
+          "text": "10 seconds from a microphone, with noise · 3 fingerprints agree: 12 s into the song"
+        },
+        {
+          "kind": "removed",
+          "text": "Across: time. Up: pitch. Each dot is a peak, each triangle one fingerprint."
+        },
+        {
+          "kind": "added",
+          "text": "The song in the index, its first 30 seconds"
+        },
+        {
+          "kind": "added",
+          "text": "The clip with noise, 10 seconds"
+        },
+        {
+          "kind": "added",
+          "text": "14 seconds in"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Keep only the loudest points: peaks in time and pitch."
+        },
+        {
+          "kind": "added",
+          "text": "Keep only the loudest points of the clip. Many of them are noise."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Three nearby peaks make one fingerprint, stored with the song and the time."
+        },
+        {
+          "kind": "added",
+          "text": "Three peaks close together make one fingerprint, like the big white one. The song has the same one."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The clip’s fingerprints agree on one offset, so the clip is that song, 12 seconds in."
+        },
+        {
+          "kind": "removed",
+          "text": "How Olaf names a clip: peaks, then fingerprints, then one moment in the song that many fingerprints agree on. Olaf normally uses three peaks for a fingerprint, and its version for a chip uses two. An illustration with made-up peaks[5]."
+        },
+        {
+          "kind": "added",
+          "text": "The yellow peaks all fit at one place in the song: 14 seconds in."
+        },
+        {
+          "kind": "added",
+          "text": "The clip you played, and the first 30 seconds of the piece. Of the clip’s 341 peaks, 124 are at the same place in the song, and those are yellow[1]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two[5]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Rust with Olaf's FFT"
+        },
+        {
+          "kind": "added",
+          "text": "Rust with Olaf’s FFT"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Core 1: recording 1"
+        },
+        {
+          "kind": "removed",
+          "text": "done 3rd"
+        },
+        {
+          "kind": "removed",
+          "text": "Core 2: recording 2"
+        },
+        {
+          "kind": "removed",
+          "text": "done 1st"
+        },
+        {
+          "kind": "removed",
+          "text": "Core 3: recording 3"
+        },
+        {
+          "kind": "removed",
+          "text": "done 4th"
+        },
+        {
+          "kind": "removed",
+          "text": "Core 4: recording 4"
+        },
+        {
+          "kind": "removed",
+          "text": "done 2nd"
+        },
+        {
+          "kind": "removed",
+          "text": "One writer, one index"
+        },
+        {
+          "kind": "removed",
+          "text": "1"
+        },
+        {
+          "kind": "removed",
+          "text": "2"
+        },
+        {
+          "kind": "removed",
+          "text": "3"
+        },
+        {
+          "kind": "removed",
+          "text": "4"
+        },
+        {
+          "kind": "removed",
+          "text": "The cores finish in any order, and one writer puts the recordings back in the original one. That’s why four cores give the same index as one. An illustration."
+        },
+        {
+          "kind": "added",
+          "text": "Core 1, recording 1"
+        },
+        {
+          "kind": "added",
+          "text": "Core 2, recording 2"
+        },
+        {
+          "kind": "added",
+          "text": "waits for 1"
+        },
+        {
+          "kind": "added",
+          "text": "Core 3, recording 3"
+        },
+        {
+          "kind": "added",
+          "text": "Core 4, recording 4"
+        },
+        {
+          "kind": "added",
+          "text": "waits for 3"
+        },
+        {
+          "kind": "added",
+          "text": "The index"
+        },
+        {
+          "kind": "added",
+          "text": "1"
+        },
+        {
+          "kind": "added",
+          "text": "2"
+        },
+        {
+          "kind": "added",
+          "text": "3"
+        },
+        {
+          "kind": "added",
+          "text": "4"
+        },
+        {
+          "kind": "added",
+          "text": "The cores finish in any order, but a recording waits until the ones before it are written down. That’s why four cores give the same index as one. An illustration."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "dropped: fails on older ones"
+        },
+        {
+          "kind": "added",
+          "text": "dropped: fails on old"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "+ faster loops"
+        },
+        {
+          "kind": "added",
+          "text": "+ faster loops and FFT"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Library"
+        },
+        {
+          "kind": "removed",
+          "text": "Clips recognised"
+        },
+        {
+          "kind": "removed",
+          "text": "Memory"
+        },
+        {
+          "kind": "removed",
+          "text": "10 minutes"
+        },
+        {
+          "kind": "removed",
+          "text": "91.7% 134 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "1 hour"
+        },
+        {
+          "kind": "removed",
+          "text": "90.6% 365 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "4 hours"
+        },
+        {
+          "kind": "removed",
+          "text": "83.3% 452 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "12 hours"
+        },
+        {
+          "kind": "removed",
+          "text": "72.5% 733 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "24 hours"
+        },
+        {
+          "kind": "removed",
+          "text": "57.5% 881 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "Bars show the clips recognised, with the memory it takes next to them. Red doesn’t fit in the 192 KiB there is for it."
+        },
+        {
+          "kind": "added",
+          "text": "Clips recognised"
+        },
+        {
+          "kind": "added",
+          "text": "91.7%"
+        },
+        {
+          "kind": "added",
+          "text": "72.5%"
+        },
+        {
+          "kind": "added",
+          "text": "57.5%"
+        },
+        {
+          "kind": "added",
+          "text": "10 min"
+        },
+        {
+          "kind": "added",
+          "text": "1 h"
+        },
+        {
+          "kind": "added",
+          "text": "4 h"
+        },
+        {
+          "kind": "added",
+          "text": "12 h"
+        },
+        {
+          "kind": "added",
+          "text": "24 h"
+        },
+        {
+          "kind": "added",
+          "text": "Memory"
+        },
+        {
+          "kind": "added",
+          "text": "fits: 192 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "134 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "733 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "881 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "10 min"
+        },
+        {
+          "kind": "added",
+          "text": "1 h"
+        },
+        {
+          "kind": "added",
+          "text": "4 h"
+        },
+        {
+          "kind": "added",
+          "text": "12 h"
+        },
+        {
+          "kind": "added",
+          "text": "24 h"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "In the rounds for speed, that would have been the end of it. But the index was only half as big now. The agent filled the space with twice as many fingerprints from the lower pitches, the ones that do make it through a small speaker, and recall went to 90% in less storage than before[3]. Strict hillclimbing would have thrown that first step away."
+        },
+        {
+          "kind": "added",
+          "text": "In the rounds for speed, that would have been the end of it. But the index was only half as big now. The agent filled the space with twice as many fingerprints from the lower pitches, the ones that do make it through a small speaker, and recall went to 90% in less storage than before[3]. Strict hillclimbing would have thrown out the change that made room for it."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "chip: 4 MB"
+        },
+        {
+          "kind": "removed",
+          "text": "Memory"
+        },
+        {
+          "kind": "removed",
+          "text": "chip: 192 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "False positives"
+        },
+        {
+          "kind": "removed",
+          "text": "Olaf's own settings"
+        },
+        {
+          "kind": "added",
+          "text": "Memory"
+        },
+        {
+          "kind": "added",
+          "text": "Olaf’s own settings"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "0"
+        },
+        {
+          "kind": "removed",
+          "text": "1. More fingerprints"
+        },
+        {
+          "kind": "added",
+          "text": "More fingerprints"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "1"
+        },
+        {
+          "kind": "removed",
+          "text": "2. Make it fit"
+        },
+        {
+          "kind": "added",
+          "text": "Make it fit"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "0"
+        },
+        {
+          "kind": "removed",
+          "text": "3. Lower pitches only"
+        },
+        {
+          "kind": "added",
+          "text": "Two small changes"
+        },
+        {
+          "kind": "added",
+          "text": "86.7%"
+        },
+        {
+          "kind": "added",
+          "text": "3.1 MB"
+        },
+        {
+          "kind": "added",
+          "text": "131 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "Drop the high pitches"
+        },
+        {
+          "kind": "added",
+          "text": "worse, but half the size"
+        },
+        {
+          "kind": "added",
+          "text": "79.4%"
+        },
+        {
+          "kind": "added",
+          "text": "1.5 MB"
+        },
+        {
+          "kind": "added",
+          "text": "97 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "Fill the space with low ones"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "0"
+        },
+        {
+          "kind": "removed",
+          "text": "4. More from the clip"
+        },
+        {
+          "kind": "added",
+          "text": "More from the clip"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "0"
+        },
+        {
+          "kind": "removed",
+          "text": "Move 1 recognises far more clips but doesn’t fit the chip. Move 2 gives up recall to fit, and moves 3 and 4 win it back without going over. Move 3 dipped to 79% on its way to 90%. 12 hours of music, dashed lines are the chip’s limits, false positives out of 192 clips[3]."
+        },
+        {
+          "kind": "added",
+          "text": "fits the chip: 4 MB of storage and 192 KiB of memory doesn’t fit"
+        },
+        {
+          "kind": "added",
+          "text": "Every change to the chip’s version, from top to bottom. Dropping the high pitches made it worse, but it made room for the next change. With 12 hours of music, and at most 1 false positive in 192 clips[3]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Olaf's own settings"
+        },
+        {
+          "kind": "added",
+          "text": "Clips recognised"
+        },
+        {
+          "kind": "added",
+          "text": "90.0%"
+        },
+        {
+          "kind": "added",
+          "text": "57.5%"
+        },
+        {
+          "kind": "added",
+          "text": "10 min"
+        },
+        {
+          "kind": "added",
+          "text": "1 h"
+        },
+        {
+          "kind": "added",
+          "text": "4 h"
+        },
+        {
+          "kind": "added",
+          "text": "12 h"
+        },
+        {
+          "kind": "added",
+          "text": "24 h"
+        },
+        {
+          "kind": "added",
+          "text": "Memory"
+        },
+        {
+          "kind": "added",
+          "text": "fits: 192 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "237 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "881 KiB"
+        },
+        {
+          "kind": "added",
+          "text": "10 min"
+        },
+        {
+          "kind": "added",
+          "text": "1 h"
+        },
+        {
+          "kind": "added",
+          "text": "4 h"
+        },
+        {
+          "kind": "added",
+          "text": "12 h"
+        },
+        {
+          "kind": "added",
+          "text": "24 h"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Library"
+        },
+        {
+          "kind": "removed",
+          "text": "Clips recognised"
+        },
+        {
+          "kind": "removed",
+          "text": "Memory"
+        },
+        {
+          "kind": "removed",
+          "text": "10 minutes"
+        },
+        {
+          "kind": "removed",
+          "text": "91.7% 134 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "92.2% 59 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "1 hour"
+        },
+        {
+          "kind": "removed",
+          "text": "90.6% 365 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "92.2% 65 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "4 hours"
+        },
+        {
+          "kind": "removed",
+          "text": "83.3% 452 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "92.2% 87 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "12 hours"
+        },
+        {
+          "kind": "removed",
+          "text": "72.5% 733 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "92.2% 152 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "24 hours"
+        },
+        {
+          "kind": "removed",
+          "text": "57.5% 881 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "90.0% 237 KiB"
+        },
+        {
+          "kind": "removed",
+          "text": "Bars show the clips recognised, with the memory it takes next to them. Red doesn’t fit in the 192 KiB there is for it."
+        },
+        {
+          "kind": "added",
+          "text": "Olaf’s own settings"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "My own repo. The table there was filled in along the way, while the benchmark and the matcher still changed. For this post I ran every step again on 23 December 2026 with one version, commit c581710, so a few numbers differ from that table. The settings after “olaf-embedded-bench corpus/raw 12”: move 1 is eps=3 max_fps=60 max_dt=33 min_count=5, move 2 adds keep=4 range=3 store_fps=20, move 3 adds merge=1 filter_t=10 store:filter_t=12 max_bin=224 and sets store_fps=40, and move 4 is library. Checked 23 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "My own repo. The table there was filled in along the way, while the benchmark and the matcher still changed. For this post I ran every step again on 23 December 2026 with one version, commit c581710, so a few numbers differ from that table. The settings after “olaf-embedded-bench corpus/raw 12”: move 1 is eps=3 max_fps=60 max_dt=33 min_count=5, move 2 adds keep=4 range=3 store_fps=20, the two small changes add merge=1 filter_t=10 store:filter_t=12, move 3 adds max_bin=224 and then sets store_fps=40 to fill the space, and move 4 is library. Checked 23 December 2026."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png",
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        },
+        {
+          "before": "page-2-spot-7-before.png",
+          "after": "page-2-spot-7-after.png"
+        },
+        {
+          "before": "page-2-spot-8-before.png",
+          "after": "page-2-spot-8-after.png"
+        },
+        {
+          "before": "page-2-spot-9-before.png",
+          "after": "page-2-spot-9-after.png"
+        },
+        {
+          "before": "page-2-spot-10-before.png",
+          "after": "page-2-spot-10-after.png"
+        },
+        {
+          "before": "page-2-spot-11-before.png",
+          "after": "page-2-spot-11-after.png"
+        },
+        {
+          "before": "page-2-spot-12-before.png",
+          "after": "page-2-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 28,
+      "words": [],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/which-code-to-read/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "dark": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "dark": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "dark": true
+      }
+    }
+  ]
+}
