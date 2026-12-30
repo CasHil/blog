@@ -6,7 +6,7 @@ series: agentic
 ai: W
 figure: race
 tags: [rust, porting, benchmarks, olaf]
-read: "1bbb7438ce"
+read: "a5aacc482e"
 ---
 
 There's music in this clip, under noise that's as loud as the music. Do you know the tune?
@@ -35,10 +35,10 @@ A song gives thousands of those numbers, and Olaf keeps them all in an [index](#
 
 ::: vis Fingerprint 3
 buttons: each stage builds on the one before
-step: Keep only the loudest points: peaks in time and pitch.
-step: Three nearby peaks make one fingerprint, stored with the song and the time.
-step: The clip's fingerprints agree on one offset, so the clip is that song, 12 seconds in.
-caption: How Olaf names a clip: peaks, then fingerprints, then one moment in the song that many fingerprints agree on. Olaf normally uses three peaks for a fingerprint, and its version for a chip uses two. An illustration with made-up peaks [@olaf-joss].
+step: Keep only the loudest points of the clip. Many of them are noise.
+step: Three peaks close together make one fingerprint, like the big white one. The song has the same one.
+step: The yellow peaks all fit at one place in the song: 14 seconds in.
+caption: The clip you played, and the first 30 seconds of the piece. Of the clip's 341 peaks, 124 are at the same place in the song, and those are yellow [@olaf-clip]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two [@olaf-joss].
 :::
 
 ## The same bytes, or it doesn't count
@@ -48,7 +48,7 @@ For the port I used Claude Code, Anthropic's coding agent, together with Rust An
 
 It's a strict rule, but it's easy to be fast if your answer may be a little bit different. So the agent first recorded what the C program does in 63 cases, from ordinary commands to missing and empty files, and every version in Rust had to replay all of them. The benchmark doesn't time anything until both programs agree on all of the test audio [@olaf-rs].
 
-::: vis SameBytes 3
+::: vis SameBytes 0
 caption: The original is the answer key. A Rust version that prints a single different byte is rejected before anyone looks at its speed. An illustration with made-up bytes.
 :::
 
@@ -69,8 +69,8 @@ But the rule was still there, and it works for more than a port. If a change alt
 
 The first idea was to use every core of the processor. In C that's risky, because two threads can write to the same memory at the same time: a [data race](#term-data-race), a mistake that can stay hidden for a long time. Rust's compiler refuses ordinary code that does it, so here the language did help: I could let the agent try. Four cores now make fingerprints while one thread writes them down in the original order. It was merged eight minutes after the port, at 0.30× C's time, and the index was still the same to the last byte [@olaf-rs-parallel; @olaf-rs-day].
 
-::: vis OrderedWriter 2
-caption: The cores finish in any order, and one writer puts the recordings back in the original one. That's why four cores give the same index as one. An illustration.
+::: vis OrderedWriter 1
+caption: The cores finish in any order, but a recording waits until the ones before it are written down. That's why four cores give the same index as one. An illustration.
 :::
 
 After that came a few changes that let one core handle several numbers in one instruction, like adding up four sums at once instead of one after the other [@olaf-rs-bench].
@@ -82,7 +82,7 @@ Two days later I asked: "How can we make this faster while still being byte-iden
 
 This is [agent hillclimbing](#term-hillclimbing): take a step, keep it if you're higher than before, and go again.
 
-::: vis Experiments 5
+::: vis Experiments 0
 caption: Every change gets the same two questions: is the output still the same, and is it worth keeping? Here the time is relative to the build before the change, and not to C [@olaf-rs-experiments; @olaf-rs-pr25].
 :::
 
@@ -93,8 +93,8 @@ Skipping work brought Olaf to 0.56× C's time on one core, and 0.16× on four, w
 <!-- own -->
 Later rounds found more of the same. I had the agent port the core of Olaf to Blood too, a new language that calls itself "stupidly fast" [@blood]. After tuning, it was faster than the Rust version, partly because its FFT no longer copied numbers back and forth. With the same change in Rust, the two were equally fast [@olaf-blood]. With everything together, Olaf now takes 0.45× C's time on one core [@olaf-rs-tuned].
 
-::: vis RatioBars 4
-props: {"max": 1.5, "steps": 4, "groups": [{"rows": [{"label": "C, the original", "value": 1.0, "kind": "orig"}, {"label": "The Rust port", "value": 1.01, "kind": "rust", "at": 1}, {"label": "+ several values at once", "value": 0.72, "kind": "rust", "at": 2}, {"label": "+ skip work", "value": 0.56, "kind": "rust", "at": 3}, {"label": "+ faster loops", "value": 0.45, "kind": "rust", "at": 4}]}]}
+::: vis RatioBars 0
+props: {"max": 1.1, "groups": [{"rows": [{"label": "C, the original", "value": 1.0, "kind": "original"}, {"label": "The Rust port", "value": 1.01, "kind": "step"}, {"label": "+ several values at once", "value": 0.72, "kind": "step"}, {"label": "+ skip work", "value": 0.56, "kind": "step"}, {"label": "+ faster loops and FFT", "value": 0.45, "kind": "now"}]}]}
 caption: The port itself only matched C. Every gain came from a change made after it, with the same bytes out each time. Time to index 12 minutes of audio on one core, with C built the way Olaf builds it [@olaf-rs-first; @olaf-rs-bench; @olaf-rs-bench-2; @olaf-rs-tuned].
 :::
 
@@ -115,7 +115,7 @@ I haven't run this on a real board yet. The numbers below come from a normal com
 
 And then it kept adding music: 12 real recordings first, and after that faster, slower and backwards copies of them, up to 24 hours [@olaf-rs-embedded].
 
-::: vis LibraryGrows 1
+::: vis LibraryGrows 0
 caption: With Olaf's own settings for the chip, a bigger library means fewer clips recognised, and far more memory than the 192 KiB there is. Recall on 360 ten-second clips [@olaf-rs-embedded].
 :::
 
@@ -129,20 +129,19 @@ So the next step was to give some of that back. Olaf now forgets a song after 4 
 
 Two small changes later it was at 87%, and the agent tried something odd. A small speaker loses most of the high pitches anyway, so it threw away every peak above 3.5 kHz. That cost 8 points: Olaf now got only 79% of the clips right [@olaf-rs-climb].
 
-In the rounds for speed, that would have been the end of it. But the index was only half as big now. The agent filled the space with twice as many fingerprints from the lower pitches, the ones that do make it through a small speaker, and recall went to 90% in less storage than before [@olaf-rs-climb]. Strict hillclimbing would have thrown that first step away.
+In the rounds for speed, that would have been the end of it. But the index was only half as big now. The agent filled the space with twice as many fingerprints from the lower pitches, the ones that do make it through a small speaker, and recall went to 90% in less storage than before [@olaf-rs-climb]. Strict hillclimbing would have thrown out the change that made room for it.
 
 The last step was free, at least in storage. Only the music in the index has to be stored, and the clip you're listening to doesn't. So Olaf can take many more fingerprints from the clip, and some of the right ones that the noise had pushed off the list are back on it. That took recall to 92%, and after some packing the memory still fitted, with 152 KiB [@olaf-rs-climb].
 
-::: vis Moves 4
-numbers: 79 90
-caption: Move 1 recognises far more clips but doesn't fit the chip. Move 2 gives up recall to fit, and moves 3 and 4 win it back without going over. Move 3 dipped to 79% on its way to 90%. 12 hours of music, dashed lines are the chip's limits, false positives out of 192 clips [@olaf-rs-climb].
+::: vis Climb 0
+caption: Every change to the chip's version, from top to bottom. Dropping the high pitches made it worse, but it made room for the next change. With 12 hours of music, and at most 1 false positive in 192 clips [@olaf-rs-climb].
 :::
 
 Clips like the one at the top, with noise as loud as the music, went from 60% to 93% [@olaf-rs-embedded]. The agent tried 14 more settings, and none of them helped, so it stopped there [@olaf-rs-experiments].
 
 If you tune on the same 360 clips for long enough, you get a program that's good at 360 clips. So the agent kept a second set apart, and chose none of these settings with it. On those clips Olaf's own settings get 66.4% right, and the new ones 89.7% [@olaf-rs-embedded].
 
-::: vis LibraryGrows 2
+::: vis LibraryGrows 0
 props: {"after": true}
 numbers: 92
 caption: With the new settings, recall stays at 92% up to 12 hours of music, in memory the chip has. At 24 hours it needs more than the chip can give [@olaf-rs-embedded].

@@ -1,57 +1,56 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { enter, useClickTimeline } from '../visuals'
+import { useClickTimeline } from '../visuals'
 
-/**
- * Parallel indexing, an illustration: four cores each fingerprint a recording and finish in any
- * order (step 1), then one writer adds them to the index in the original order (step 2).
- */
-const cores = [
-  { time: 0.8, place: 'done 3rd' },
-  { time: 0.35, place: 'done 1st' },
-  { time: 1, place: 'done 4th' },
-  { time: 0.55, place: 'done 2nd' },
-]
+const SECONDS = 2.6
+const work = [0.7, 0.3, 1, 0.5]
+const written = work.map((_, i) => Math.max(...work.slice(0, i + 1)))
 const root = ref<HTMLElement | null>(null)
 useClickTimeline(root, ({ tl, step, q }) => {
-  step((t) => cores.forEach((c, i) => {
-    tl.fromTo(q(`.c${i} .bar`), { scaleX: 0 }, { scaleX: 1, duration: c.time, ease: 'none' }, t)
-    enter(tl, q(`.c${i} .place`), t + c.time, { y: 0, x: -6, duration: 0.15 })
-  }))
-  step((t) => enter(tl, q('.slot b'), t, { y: -14, duration: 0.25, stagger: 0.25 }))
-})
+  step((t) => {
+    work.forEach((done, i) => {
+      tl.fromTo(q(`.core${i} .bar`), { scaleX: 0 }, { scaleX: 1, duration: done * SECONDS, ease: 'none' }, t)
+      tl.fromTo(q(`.core${i} .wait`), { scaleX: 0 }, { scaleX: 1, duration: Math.max(0.01, (written[i] - done) * SECONDS), ease: 'none' }, t + done * SECONDS)
+      if (written[i] > done) tl.fromTo(q(`.core${i} .why`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, t + done * SECONDS)
+      tl.fromTo(q(`.slot${i} b`), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, t + written[i] * SECONDS)
+    })
+  })
+}, { maxTravel: 3 })
 </script>
 
 <template>
-  <div ref="root" class="ow">
-    <div v-for="(c, i) in cores" :key="i" class="core" :class="`c${i}`">
-      <span class="name">Core {{ i + 1 }}: recording {{ i + 1 }}</span>
-      <span class="track"><span class="bar" :style="{ width: `${c.time * 100}%` }" /></span>
-      <span class="place">{{ c.place }}</span>
+  <div ref="root" class="writer">
+    <div v-for="(done, i) in work" :key="i" class="core" :class="`core${i}`">
+      <span class="name">Core {{ i + 1 }}, recording {{ i + 1 }}</span>
+      <span class="track">
+        <span class="bar" :style="{ width: `${done * 100}%` }" />
+        <span class="wait" :style="{ left: `${done * 100}%`, width: `${(written[i] - done) * 100}%` }" />
+        <span v-if="written[i] > done" class="why" :style="{ left: `${done * 100}%` }">waits for {{ i }}</span>
+      </span>
     </div>
-    <div class="writer">
-      <span class="name">One writer, one index</span>
-      <span class="slots"><span v-for="n in 4" :key="n" class="slot"><b>{{ n }}</b></span></span>
+    <div class="core index">
+      <span class="name">The index</span>
+      <span class="slots"><span v-for="(_, i) in work" :key="i" class="slot" :class="`slot${i}`"><b>{{ i + 1 }}</b></span></span>
     </div>
   </div>
 </template>
 
 <style scoped>
-.ow { display: flex; flex-direction: column; gap: 14px; padding: 6px 0 10px; font-size: 19px; color: var(--c-indigo); }
-.core { display: grid; grid-template-columns: 250px 1fr 110px; align-items: center; gap: 20px; }
-.track { height: 26px; border-radius: var(--r-pill); background: var(--c-track); }
-.bar { display: block; height: 100%; border-radius: var(--r-pill); background: var(--c-sunflower); transform-origin: left center; }
-.place { color: var(--c-slate); }
-.writer { display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 20px; margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--c-border); }
-.writer .name { font-weight: 700; }
+.writer { display: flex; flex-direction: column; gap: 14px; padding: 6px 0 10px; font-size: 19px; color: var(--c-indigo); }
+.core { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 20px; }
+.track { position: relative; height: 34px; }
+.bar, .wait { position: absolute; left: 0; top: 0; bottom: 0; transform-origin: left center; }
+.bar { background: var(--c-indigo); }
+.wait { border-bottom: 2px dashed var(--c-slate); bottom: 16px; }
+.why { position: absolute; top: 0; padding: 0 10px; margin-left: 12px; background: var(--c-canvas); font-size: 18px; line-height: 34px; color: var(--c-slate); }
+.index { margin-top: 10px; }
+.index .name { font-weight: 700; }
 .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.slot { height: 46px; border-radius: var(--r-sm); background: var(--c-track); overflow: hidden; }
+.slot { height: 46px; background: var(--c-track); }
 .slot b { display: grid; place-items: center; height: 100%; background: var(--c-sunflower); font: 700 22px/1 var(--f-display); }
 </style>
 
 <style>
-.vis-stage.vis-narrow .ow { font-size: 18px; }
-.vis-stage.vis-narrow .ow .core { grid-template-columns: 1fr 90px; gap: 4px 12px; }
-.vis-stage.vis-narrow .ow .name { grid-column: 1 / -1; }
-.vis-stage.vis-narrow .ow .writer { grid-template-columns: 1fr; gap: 8px; }
+.vis-stage.vis-narrow .writer { font-size: 18px; }
+.vis-stage.vis-narrow .writer .core { grid-template-columns: 1fr; gap: 4px; }
 </style>

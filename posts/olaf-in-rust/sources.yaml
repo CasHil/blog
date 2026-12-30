@@ -45,9 +45,9 @@ olaf-clip:
   author: Casper Hildebrand
   title: The clip that opens this post, and how to play it to both versions
   category: post
-  url: https://github.com/CasHil/blog/tree/f1fccdee218b1c8113aa278ebd65aae01959e6d9/posts/olaf-in-rust/clip
+  url: https://github.com/CasHil/blog/tree/05b236dbad19c9ebb324699c69aef33b06dfa305/posts/olaf-in-rust/clip
   published: 2026-12-23
-  accessed: 2026-12-23
+  accessed: 2026-12-30
   note: 'The music is "P. I. Tchaikovsky: Dance of the Sugar Plum Fairy" by Kevin MacLeod, from the Free Music Archive, licensed under CC BY 3.0 (creativecommons.org/licenses/by/3.0). I cut out ten seconds, made it mono and added the noise.'
 
 olaf-rs-first:
@@ -205,7 +205,7 @@ olaf-rs-climb:
   url: https://github.com/CasHil/olaf-rs/blob/c581710a2f2c5bf996bafb3027e16593cfa2aaab/rust/bench/embedded/README.md#how-the-settings-were-chosen
   accessed: 2026-12-23
   note: >-
-    My own repo. The table there was filled in along the way, while the benchmark and the matcher still changed. For this post I ran every step again on 23 December 2026 with one version, commit c581710, so a few numbers differ from that table. The settings after "olaf-embedded-bench corpus/raw 12": move 1 is eps=3 max_fps=60 max_dt=33 min_count=5, move 2 adds keep=4 range=3 store_fps=20, move 3 adds merge=1 filter_t=10 store:filter_t=12 max_bin=224 and sets store_fps=40, and move 4 is library.
+    My own repo. The table there was filled in along the way, while the benchmark and the matcher still changed. For this post I ran every step again on 23 December 2026 with one version, commit c581710, so a few numbers differ from that table. The settings after "olaf-embedded-bench corpus/raw 12": move 1 is eps=3 max_fps=60 max_dt=33 min_count=5, move 2 adds keep=4 range=3 store_fps=20, the two small changes add merge=1 filter_t=10 store:filter_t=12, move 3 adds max_bin=224 and then sets store_fps=40 to fill the space, and move 4 is library.
 
 wang-shazam:
   author: Avery Wang

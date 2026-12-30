@@ -1,86 +1,85 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { enter, useClickTimeline } from '../visuals'
+import { computed, ref } from 'vue'
+import { useClickTimeline } from '../visuals'
+import noise from '../clip/noisy.webp?url'
+import found from '../clip/found.json'
 
-/**
- * An illustration of how Olaf recognises a clip, with made-up peaks: a 30-second song in the
- * index and a 10-second clip from 12 s in. Step 1: the loudest points (peaks). Step 2: three
- * peaks make one fingerprint. Step 3: the clip slides to the one offset where its fingerprints
- * line up with the song's. No sunflower: that colour means the Rust port in this post.
- */
-const SONG = 30, CLIP = 10, AT = 12, H = 70
-type P = { t: number; f: number }
-const T = (...ps: [number, number][]) => ps.map(([t, f]) => ({ t, f }))
-// Hand-placed so each fingerprint reads as a triangle. Hits are in the clip's window.
-const hits = [T([13, 20], [14.2, 48], [15.6, 30]), T([16.4, 55], [17.6, 36], [18.9, 58]), T([19.6, 16], [20.6, 42], [21.5, 26])]
-const others = [T([2, 15], [3.2, 45], [4.6, 28]), T([7, 52], [8.3, 22], [9.6, 40]), T([24, 30], [25.4, 58], [26.8, 16]), T([27.6, 44], [28.8, 24], [29.4, 55])]
-const loose = T([0.8, 35], [5.6, 58], [6.2, 10], [10.8, 30], [11.4, 56], [15.2, 9], [22.8, 48], [23.2, 10])
-const peaks = [...hits.flat(), ...others.flat(), ...loose]
-const tri = (ps: P[]) => ps.map(p => `${p.t * 10},${H - p.f}`).join(' ')
-const clipTris = hits
-const otherTris = others
-const noise = T([13.8, 62], [18.2, 8])
-const clipPeaks = [...hits.flat(), ...T([15.2, 9]), ...noise]
-const local = (p: P) => ({ x: (p.t - AT) * 10, y: H - p.f })
+const SONG = 30, CLIP = 10, TOP_HZ = 3500
+type Spot = number[]
+const dots = (spots: Spot[], seconds: number) => spots.map(([t, hz]) => `M${(t / seconds * 100).toFixed(2)} ${(100 - hz / TOP_HZ * 100).toFixed(1)}h0`).join('')
+const lines = (prints: Spot[][], seconds: number) => prints.map((print) => `M${print.map(([t, hz]) => `${(t / seconds * 100).toFixed(2)} ${(100 - hz / TOP_HZ * 100).toFixed(1)}`).join('L')}`).join('')
+const matched = { clip: found.twins.map(([i]) => found.clip[i]), song: found.twins.map(([, i]) => found.song[i]) }
+const prints = { clip: found.prints.map((print) => print.map((i) => found.clip[i])), song: found.prints.map((print) => found.twins.filter(([clip]) => print.includes(clip)).map(([, song]) => found.song[song])) }
+const EXAMPLE = 7
+const place = computed(() => `${found.at / SONG * 100}%`)
 
 const root = ref<HTMLElement | null>(null)
 useClickTimeline(root, ({ tl, step, q }) => {
-  step(t => enter(tl, q('.peak'), t, { y: 0, scale: 0.2, duration: 0.25, stagger: 0.01 }))
-  step(t => {
-    enter(tl, q('.tri.other'), t, { y: 0, duration: 0.3 })
-    enter(tl, q('.tri.hit'), t + 0.1, { y: 0, duration: 0.3, stagger: 0.08 })
+  const show = (selector: string, t: number, duration = 0.5) => tl.fromTo(q(selector), { autoAlpha: 0 }, { autoAlpha: 1, duration }, t)
+  step((t) => {
+    show('.clip .all', t)
+    tl.fromTo(q('.noise'), { opacity: 1 }, { opacity: 0, duration: 0.8 }, t + 0.4)
   })
-  step(t => {
-    tl.fromTo(q('.clipbox'), { left: '0%' }, { left: `${(AT / SONG) * 100}%`, duration: 0.8, ease: 'power2.inOut' }, t)
-    enter(tl, q('.band, .found'), t + 0.7, { y: 0, duration: 0.3 })
+  step((t) => {
+    show('.example', t)
+    show('.print', t + 0.8)
   })
-})
+  step((t) => {
+    show('.where', t + 1, 0.3)
+    tl.fromTo(q('.clip'), { left: '0%' }, { left: place.value, duration: 1, ease: 'power2.inOut' }, t)
+    show('.match', t + 1, 0.3)
+  })
+}, { maxTravel: 1.4 })
 </script>
 
 <template>
-  <div ref="root" class="fp">
-    <p class="lab">A 30-second song in the index</p>
-    <svg class="song" :viewBox="`0 0 ${SONG * 10} ${H}`">
-      <rect class="frame" x="0" y="0" :width="SONG * 10" :height="H" />
-      <rect class="band" :x="AT * 10" y="0" :width="CLIP * 10" :height="H" />
-      <polygon v-for="(g, i) in otherTris" :key="`o${i}`" class="tri other" :points="tri(g)" />
-      <polygon v-for="(g, i) in clipTris" :key="`h${i}`" class="tri hit" :points="tri(g)" />
-      <circle v-for="(p, i) in peaks" :key="i" class="peak" :cx="p.t * 10" :cy="H - p.f" r="2.6" />
+  <div ref="root" class="fingerprint">
+    <p class="name">The song in the index, its first 30 seconds</p>
+    <svg class="strip" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="The song as dots: time across, pitch up. The dots that are also in the clip lie together, 14 seconds in.">
+      <path class="dot all" :d="dots(found.song, SONG)" />
+      <path class="print" :d="lines(prints.song, SONG)" />
+      <path class="dot match" :d="dots(matched.song, SONG)" />
+      <path class="example" :d="lines([prints.song[EXAMPLE]], SONG)" />
+      <path class="example corner" :d="dots(prints.song[EXAMPLE], SONG)" />
     </svg>
-    <div class="cliprow">
-      <div class="clipbox">
-        <svg class="clip" :viewBox="`0 0 ${CLIP * 10} ${H}`">
-          <rect class="frame" x="0" y="0" :width="CLIP * 10" :height="H" />
-          <polygon v-for="(g, i) in clipTris" :key="i" class="tri hit"
-            :points="g.map(p => `${local(p).x},${local(p).y}`).join(' ')" />
-          <circle v-for="(p, i) in clipPeaks" :key="i" class="peak" :cx="local(p).x" :cy="local(p).y" r="2.6" />
+    <p class="name">The clip with noise, 10 seconds</p>
+    <div class="lane">
+      <p class="where" :style="{ width: place }">14 seconds in</p>
+      <div class="clip strip">
+        <img class="noise" :src="noise" width="1248" height="450" alt="">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="The clip as dots. About a third of them are in the song at the same place.">
+          <path class="dot all" :d="dots(found.clip, CLIP)" />
+          <path class="print" :d="lines(prints.clip, CLIP)" />
+          <path class="dot match" :d="dots(matched.clip, CLIP)" />
+          <path class="example" :d="lines([prints.clip[EXAMPLE]], CLIP)" />
+          <path class="example corner" :d="dots(prints.clip[EXAMPLE], CLIP)" />
         </svg>
       </div>
     </div>
-    <p class="lab">10 seconds from a microphone, with noise <span class="found">· 3 fingerprints agree: 12 s into the song</span></p>
-    <p class="axis">Across: time. Up: pitch. Each dot is a peak, each triangle one fingerprint.</p>
   </div>
 </template>
 
 <style scoped>
-.fp { display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px; }
-.lab { margin: 0; font-size: 19px; color: var(--c-indigo); }
-.found { font-weight: 700; }
-.axis { margin: 4px 0 0; font-size: 17px; color: var(--c-slate); }
-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.cliprow { position: relative; height: 0; padding-bottom: calc(100% * 70 / 300); }
-.clipbox { position: absolute; top: 0; width: calc(100% / 3); left: 40%; }
-.frame { fill: var(--c-track); }
-.band { fill: color-mix(in srgb, var(--c-indigo) 12%, transparent); }
-.peak { fill: var(--c-slate); }
-.tri { stroke-width: 1.4; stroke-linejoin: round; }
-.tri.other { fill: none; stroke: var(--c-haze); }
-.tri.hit { fill: color-mix(in srgb, var(--c-indigo) 18%, transparent); stroke: var(--c-indigo); }
+.fingerprint { display: grid; gap: 12px; color: var(--c-indigo); }
+.name { margin: 0; font-size: 19px; font-weight: 600; }
+.strip { display: block; width: 100%; height: 190px; background: var(--c-indigo); }
+.lane { position: relative; height: 190px; }
+.clip { position: absolute; top: 0; left: 48.07%; width: 33.333%; overflow: hidden; }
+.where { position: absolute; left: 0; bottom: 0; box-sizing: border-box; margin: 0; padding-right: 14px; text-align: right; font-size: 19px; font-weight: 700; }
+.noise { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.clip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.dot { stroke: #8b89bb; stroke-width: 5px; }
+.match { stroke: var(--c-sunflower); stroke-width: 6.5px; }
+.print { stroke: #cfcde6; stroke-width: 1.5px; }
+.example { stroke: var(--c-canvas); stroke-width: 2.5px; }
+.corner { stroke-width: 10px; }
 </style>
 
 <style>
-.vis-stage.vis-narrow .fp .lab { font-size: 18px; }
-.vis-stage.vis-narrow .fp .found { display: block; }
-.vis-stage.vis-narrow .fp .axis { font-size: 16px; }
-.vis-stage.vis-narrow .fp .peak { r: 3.6px; }
+.vis-stage.vis-narrow .fingerprint .strip, .vis-stage.vis-narrow .fingerprint .lane { height: 170px; }
+.vis-stage.vis-narrow .fingerprint .dot { stroke-width: 3.4px; }
+.vis-stage.vis-narrow .fingerprint .match { stroke-width: 4.6px; }
+.vis-stage.vis-narrow .fingerprint .print { stroke-width: 1.2px; }
+.vis-stage.vis-narrow .fingerprint .corner { stroke-width: 7px; }
 </style>

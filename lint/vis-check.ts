@@ -110,7 +110,7 @@ async function checkFigure(browser: Browser, f: Figure, i: number, width: number
   await tab.clock.install()
   await tab.goto(`${origin}/__vis/${i}/`, { waitUntil: 'load' })
   await tab.clock.runFor(1000)
-  await tab.waitForSelector('.vis-stage [data-motion]', { timeout: 10000 })
+  await tab.waitForSelector(f.steps ? '.vis-stage [data-motion]' : '.vis-stage > *', { timeout: 10000 })
   await tab.evaluate(() => document.fonts.ready)
   // Scrolled into view it still is at step 0: the fake clock holds it there until a click.
   await scrollTo(tab)

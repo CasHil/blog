@@ -77,7 +77,7 @@ onBeforeUnmount(stop)
     </div>
     <div class="buttons">
       <button type="button" class="play" @click="toggle('noisy')">{{ playing === 'noisy' ? 'Stop' : heard ? 'Play it again' : 'Play the clip' }}</button>
-      <button v-if="heard" type="button" class="play quiet" @click="toggle('clean')">{{ playing === 'clean' ? 'Stop' : 'Without the noise' }}</button>
+      <button v-if="heard" type="button" class="play quiet" @click="toggle('clean')">{{ playing === 'clean' ? 'Stop' : 'No noise' }}</button>
     </div>
     <dl class="answers" aria-live="polite">
       <div><dt>Olaf’s chip version, before</dt><dd>{{ before }}</dd></div>

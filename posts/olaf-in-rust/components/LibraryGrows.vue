@@ -1,72 +1,71 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { enter, useClickTimeline } from '../visuals'
-
-/**
- * Clips recognised, and the memory it takes, as the library on the chip grows (rust/bench/embedded
- * in olaf-rs). Olaf's own ESP32 settings in indigo on step 1. With `after`, the settings the climb
- * ended on follow in sunflower (the post's one accent: the Rust port) on step 2. Bars from zero.
- */
 const props = withDefaults(defineProps<{ after?: boolean }>(), { after: false })
-const LIMIT = 192
-const rows = [
-  { size: '10 minutes', own: [91.7, 134], climbed: [92.2, 59] },
-  { size: '1 hour', own: [90.6, 365], climbed: [92.2, 65] },
-  { size: '4 hours', own: [83.3, 452], climbed: [92.2, 87] },
-  { size: '12 hours', own: [72.5, 733], climbed: [92.2, 152] },
-  { size: '24 hours', own: [57.5, 881], climbed: [90.0, 237] },
+const sizes = ['10 min', '1 h', '4 h', '12 h', '24 h']
+const measures = [
+  { name: 'Clips recognised', unit: '%', digits: 1, low: 45, high: 100, limit: 0, own: [91.7, 90.6, 83.3, 72.5, 57.5], climbed: [92.2, 92.2, 92.2, 92.2, 90.0], ownBelow: true },
+  { name: 'Memory', unit: ' KiB', digits: 0, low: 0, high: 1000, limit: 192, own: [134, 365, 452, 733, 881], climbed: [59, 65, 87, 152, 237], ownBelow: false },
 ]
-const kinds = props.after ? ['own', 'climbed'] as const : ['own'] as const
-const root = ref<HTMLElement | null>(null)
-useClickTimeline(root, ({ tl, step, q }) => {
-  for (const k of kinds) {
-    step(t => {
-      tl.fromTo(q(`.bar.${k}`), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'power2.out', stagger: 0.12 }, t)
-      enter(tl, q(`.val.${k}`), t + 0.3, { y: 0, x: -8, stagger: 0.12 })
-    })
-  }
-})
+type Measure = typeof measures[number]
+const LEFT = 30, STEP = 92, TOP = 40, TALL = 180, FLOOR = TOP + TALL
+const x = (i: number) => LEFT + i * STEP
+const y = (m: Measure, value: number) => FLOOR - (value - m.low) / (m.high - m.low) * TALL
+const path = (m: Measure, values: number[]) => values.map((v, i) => `${x(i)},${y(m, v)}`).join(' ')
+const LABELLED = [0, 3, 4]
+const spot = (m: Measure, i: number) => {
+  if (m.ownBelow) return i === 4 ? { dx: 0, dy: 26 } : { dx: i ? 24 : 6, dy: -14 }
+  return i ? { dx: i === 4 ? 0 : -24, dy: -14 } : { dx: 46, dy: 9 }
+}
 </script>
 
 <template>
-  <div ref="root" class="grows">
-    <p v-if="after" class="key"><span class="k"><span class="sw own" />Olaf's own settings</span><span class="k"><span class="sw climbed" />The new settings</span></p>
-    <div class="row head"><span>Library</span><div class="tracks"><div class="track">Clips recognised<span class="val">Memory</span></div></div></div>
-    <div v-for="r in rows" :key="r.size" class="row">
-      <span class="size">{{ r.size }}</span>
-      <div class="tracks">
-        <div v-for="k in kinds" :key="k" class="track">
-          <div class="bar" :class="k" :style="{ width: `${r[k][0]}%` }" />
-          <span class="val" :class="k"><b>{{ r[k][0].toFixed(1) }}%</b> <span :class="{ over: r[k][1] > LIMIT }">{{ r[k][1] }} KiB</span></span>
-        </div>
-      </div>
-    </div>
-    <p class="axis">Bars show the clips recognised, with the memory it takes next to them. <span class="over">Red</span> doesn’t fit in the 192 KiB there is for it.</p>
+  <div class="grows">
+    <svg v-for="m in measures" :key="m.name" viewBox="0 0 440 262" role="img" :aria-label="`${m.name}, for a library of ${sizes.join(', ')}: ${m.own.join(', ')}${m.unit} with Olaf’s own settings${props.after ? `, ${m.climbed.join(', ')}${m.unit} with the new settings` : ''}`">
+      <text class="title" x="0" y="17">{{ m.name }}</text>
+      <template v-if="m.limit">
+        <rect class="fits" :x="LEFT - 14" :y="y(m, m.limit)" :width="4 * STEP + 28" :height="FLOOR - y(m, m.limit)" />
+        <text class="limit" :x="x(4) + 14" :y="FLOOR - 7">fits: {{ m.limit }} KiB</text>
+      </template>
+      <polyline class="line own" :class="{ past: props.after }" :points="path(m, m.own)" />
+      <circle v-for="(v, i) in m.own" :key="i" class="own" :class="{ past: props.after }" :cx="x(i)" :cy="y(m, v)" r="5" />
+      <template v-if="!props.after">
+        <text v-for="i in LABELLED" :key="i" class="value" :x="x(i) + spot(m, i).dx" :y="y(m, m.own[i]) + spot(m, i).dy">{{ m.own[i].toFixed(m.digits) }}{{ m.unit }}</text>
+      </template>
+      <template v-else>
+        <polyline class="line climbed" :points="path(m, m.climbed)" />
+        <circle v-for="(v, i) in m.climbed" :key="i" class="climbed" :cx="x(i)" :cy="y(m, v)" r="6" />
+        <text class="value" :x="x(4)" :y="y(m, m.climbed[4]) - 14">{{ m.climbed[4].toFixed(m.digits) }}{{ m.unit }}</text>
+        <text class="value old" :x="x(4)" :y="y(m, m.own[4]) + (m.ownBelow ? 26 : -14)">{{ m.own[4].toFixed(m.digits) }}{{ m.unit }}</text>
+      </template>
+      <line class="axis" :x1="LEFT - 14" :x2="x(4) + 14" :y1="FLOOR" :y2="FLOOR" />
+      <text v-for="(size, i) in sizes" :key="size" class="size" :x="x(i)" :y="FLOOR + 24">{{ size }}</text>
+    </svg>
+    <p v-if="props.after" class="key"><span class="now">The new settings</span><span class="was">Olaf’s own settings</span></p>
   </div>
 </template>
 
 <style scoped>
-.grows { display: flex; flex-direction: column; gap: 14px; padding-bottom: 6px; }
-.key { margin: 0 0 4px; font-size: 18px; color: var(--c-slate); display: flex; flex-wrap: wrap; gap: 6px 28px; }
-.k { display: inline-flex; align-items: center; gap: 8px; }
-.sw { display: inline-block; width: 18px; height: 18px; border-radius: 4px; }
-.sw.own, .bar.own { background: var(--c-indigo); }
-.sw.climbed, .bar.climbed { background: var(--c-sunflower); }
-.row { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 16px; }
-.head { font-size: 17px; color: var(--c-slate); }
-.head .val { padding-left: 69px; font-size: 17px; }
-.size { font-size: 19px; color: var(--c-indigo); font-weight: 600; }
-.tracks { display: flex; flex-direction: column; gap: 5px; margin-right: 190px; }
-.track { position: relative; height: 24px; }
-.bar { position: absolute; left: 0; top: 0; height: 24px; border-radius: var(--r-pill); transform-origin: left center; }
-.val { position: absolute; left: calc(100% + 12px); line-height: 24px; top: 0; white-space: nowrap; font-size: 18px; color: var(--c-slate); }
-.val b { display: inline-block; min-width: 64px; font-family: var(--f-display); font-weight: 700; font-size: 19px; color: var(--c-indigo); }
-.over { color: #b3261e; font-weight: 600; }
-.axis { margin: 0; font-size: 17px; color: var(--c-slate); }
+.grows { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 60px; padding-bottom: 6px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+text { fill: var(--c-indigo); font: 400 16px var(--f-sans); }
+.title { font-weight: 700; font-size: 19px; }
+.value { font-weight: 700; text-anchor: middle; font-size: 17px; }
+.value.old, .size, .limit { fill: var(--c-slate); }
+.size { text-anchor: middle; }
+.limit { text-anchor: end; }
+.fits { fill: #e4e2dd; }
+.line { fill: none; stroke-width: 3.5; stroke-linejoin: round; }
+.line.own { stroke: var(--c-indigo); }
+.line.past { stroke: #a9a7c4; }
+.line.climbed { stroke: var(--c-sunflower); stroke-width: 5; }
+circle.own { fill: var(--c-indigo); }
+circle.past { fill: #a9a7c4; }
+circle.climbed { fill: var(--c-sunflower); }
+.axis { stroke: var(--c-border); stroke-width: 1.5; }
+.key { grid-column: 1 / -1; display: flex; gap: 32px; margin: 0; font-size: 18px; color: var(--c-indigo); }
+.key span::before { content: ''; display: inline-block; width: 26px; height: 5px; margin-right: 10px; vertical-align: middle; background: var(--c-sunflower); }
+.key .was::before { background: #a9a7c4; }
 </style>
 
 <style>
-.vis-stage.vis-narrow .grows .row { grid-template-columns: 1fr; gap: 4px; }
-.vis-stage.vis-narrow .grows .head { display: none; }
-.vis-stage.vis-narrow .grows .tracks { margin-right: 165px; }
+.vis-stage.vis-narrow .grows { grid-template-columns: 1fr; }
 </style>
