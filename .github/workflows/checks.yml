@@ -56,7 +56,7 @@ jobs:
       - name: Sources, labels and figures
         run: |
           pnpm install --frozen-lockfile
-          pnpm run check
+          pnpm run sources
 
       # The scripts, checks and tests, type-checked with tsconfig.json.
       - name: Types
@@ -75,8 +75,8 @@ jobs:
 
       - name: Tests
         run: |
-          node --test "test/**/*.test.ts"
-          (cd lint && node --test "test/**/*.test.ts")
+          pnpm test
+          pnpm --dir lint test
 
       - name: Scan for secrets
         env:

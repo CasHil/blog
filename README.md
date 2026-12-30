@@ -16,7 +16,7 @@ pnpm run site --drafts --no-decks   # build the site in dist/site, without the s
 pnpm dlx serve dist/site            # and open it
 ```
 
-`pnpm run check` checks the sources, and `pnpm test` runs the tests. Leave out `--no-decks` to build the slides too.
+`pnpm run check` checks the sources, types and lint, and runs the tests. Leave out `--no-decks` to build the slides too.
 
 ## How a post is made
 
