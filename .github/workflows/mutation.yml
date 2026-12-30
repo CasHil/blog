@@ -31,7 +31,7 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm --dir lint install --frozen-lockfile
       - id: since
-        uses: CasHil/cashil.dev/.github/actions/mutation-since@main
+        uses: CasHil/cashil.dev/.github/actions/mutation-since@28feac490c5331c2e521f26a7e8de11d97e97f08 # main
       - name: Mutate the lines changed since then
         id: mutate
         working-directory: lint
@@ -40,7 +40,7 @@ jobs:
           BASE: ${{ steps.since.outputs.base }}
         run: pnpm run mutate -- --base "$BASE" 2>&1 | tee "$RUNNER_TEMP/mutation.txt"
       - if: always()
-        uses: CasHil/cashil.dev/.github/actions/mutation-issue@main
+        uses: CasHil/cashil.dev/.github/actions/mutation-issue@28feac490c5331c2e521f26a7e8de11d97e97f08 # main
         with:
           outcome: ${{ steps.mutate.outcome }}
           report: ${{ runner.temp }}/mutation.txt
