@@ -27,7 +27,7 @@ for (const a of matched) {
   if (a.hop < free) continue
   const near = matched.filter((b) => b.hop > a.hop + 3 && b.hop <= a.hop + LINKED_HOPS)
   const far = (p: Peak, q: Peak) => Math.abs(p.bin - q.bin) >= MIN_BINS && Math.abs(p.bin - q.bin) <= MAX_BINS
-  const b = near.find((p) => far(p, a)), c = b && near.find((p) => p.hop > b.hop + 3 && far(p, b) && far(p, a))
+  const b = near.find((p) => far(p, a)), c = b && near.findLast((p) => p.hop > b.hop + 3 && far(p, b) && far(p, a))
   if (!b || !c) continue
   prints.push([a, b, c])
   free = c.hop + LINKED_HOPS

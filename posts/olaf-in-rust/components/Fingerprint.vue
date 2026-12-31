@@ -10,7 +10,7 @@ const dots = (spots: Spot[], seconds: number) => spots.map(([t, hz]) => `M${(t /
 const lines = (prints: Spot[][], seconds: number) => prints.map((print) => `M${print.map(([t, hz]) => `${(t / seconds * 100).toFixed(2)} ${(100 - hz / TOP_HZ * 100).toFixed(1)}`).join('L')}`).join('')
 const matched = { clip: found.twins.map(([i]) => found.clip[i]), song: found.twins.map(([, i]) => found.song[i]) }
 const prints = { clip: found.prints.map((print) => print.map((i) => found.clip[i])), song: found.prints.map((print) => found.twins.filter(([clip]) => print.includes(clip)).map(([, song]) => found.song[song])) }
-const EXAMPLE = 7
+const EXAMPLE = 3
 const place = computed(() => `${found.at / SONG * 100}%`)
 
 const root = ref<HTMLElement | null>(null)
@@ -34,7 +34,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 
 <template>
   <div ref="root" class="fingerprint">
-    <p class="name">The song in the index, its first 30 seconds</p>
+    <p class="name">The finale in the index, its first 30 seconds</p>
     <svg class="strip" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="The song as dots: time across, pitch up. The dots that are also in the clip lie together, 14 seconds in.">
       <path class="dot all" :d="dots(found.song, SONG)" />
       <path class="print" :d="lines(prints.song, SONG)" />
@@ -47,7 +47,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
       <p class="where" :style="{ width: place }">14 seconds in</p>
       <div class="clip strip">
         <img class="noise" :src="noise" width="1248" height="450" alt="">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="The clip as dots. About a third of them are in the song at the same place.">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="The clip as dots. Almost half of them are in the song at the same place.">
           <path class="dot all" :d="dots(found.clip, CLIP)" />
           <path class="print" :d="lines(prints.clip, CLIP)" />
           <path class="dot match" :d="dots(matched.clip, CLIP)" />

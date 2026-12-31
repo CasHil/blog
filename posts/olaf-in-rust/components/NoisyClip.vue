@@ -11,7 +11,7 @@ import peaks from '../clip/peaks.json'
  * A real clip from the benchmark for the reader to play: the picture of its sound, and what both
  * versions of Olaf make of it while it plays. The name of the piece waits until the clip is over.
  */
-const SECONDS = 10, ANSWER_AT = 3.55, TOP_HZ = 3500
+const SECONDS = 10, ANSWER_AT = 3.17, TOP_HZ = 3500
 const root = ref<HTMLElement | null>(null)
 useClickTimeline(root, () => {})
 
@@ -32,8 +32,8 @@ const before = computed(() => {
   return started.value ? 'Listening…' : ''
 })
 const after = computed(() => {
-  if (heard.value) return 'Dance of the Sugar Plum Fairy'
-  if (found.value) return 'Got it, after 3.6 seconds'
+  if (heard.value) return 'William Tell, the finale'
+  if (found.value) return 'Got it, after 3.2 seconds'
   return started.value ? 'Listening…' : ''
 })
 
@@ -100,7 +100,7 @@ onBeforeUnmount(stop)
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 0; }
 .answers div { min-height: 78px; padding-top: 12px; border-top: 2px solid var(--c-border); }
 .answers dt { font-size: 20px; color: var(--c-slate); }
-.answers dd { margin: 4px 0 0; font: 700 25px/1.25 var(--f-sans); }
+.answers dd { min-height: 1.25em; margin: 4px 0 0; font: 700 25px/1.25 var(--f-sans); }
 </style>
 
 <style>
