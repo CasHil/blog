@@ -1,6 +1,3 @@
-// The drawings on the reading list: one per book, showing its key idea, and one per topic.
-// Black lines with one blue part, the part the idea is about. They sit next to the words
-// that say the same thing, so a screen reader skips them.
 const svg = (size: number, body: string) => `<svg class="rl-icon" viewBox="0 0 ${size} ${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${size === 64 ? 2.5 : 2}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`
 const ACCENT = 'fill="#2446f0"'
 

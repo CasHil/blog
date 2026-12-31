@@ -2,10 +2,6 @@
 import { ref } from 'vue'
 import { enter, useClickTimeline } from '../visuals'
 
-/**
- * Lauren Tan's ladder, strongest layer on top. A correction (the blue dot) starts as
- * something a human has to remember and climbs one layer per click.
- */
 const props = withDefaults(defineProps<{ label?: string; stuck?: string; stop?: number }>(), { label: 'a review comment', stop: 0 })
 const layers = ['Architecture, types: build fails', 'Lint rules and tests: CI refuses it', 'AGENTS.md: notes for the agent', 'A human has to remember it']
 const ROW = 66
