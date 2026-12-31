@@ -45,10 +45,10 @@ olaf-clip:
   author: Casper Hildebrand
   title: The clip that opens this post, and how to play it to both versions
   category: post
-  url: https://github.com/CasHil/blog/tree/05b236dbad19c9ebb324699c69aef33b06dfa305/posts/olaf-in-rust/clip
-  published: 2026-12-23
-  accessed: 2026-12-30
-  note: 'The music is "P. I. Tchaikovsky: Dance of the Sugar Plum Fairy" by Kevin MacLeod, from the Free Music Archive, licensed under CC BY 3.0 (creativecommons.org/licenses/by/3.0). I cut out ten seconds, made it mono and added the noise.'
+  url: https://github.com/CasHil/blog/tree/af5b26ff0717a45853f477468bdb8726a048e95e/posts/olaf-in-rust/clip
+  published: 2026-12-31
+  accessed: 2026-12-31
+  note: 'The music is the finale of Rossini''s William Tell Overture (1829), played by the United States Marine Band in June 2000 and in the public domain (commons.wikimedia.org/wiki/File:Gioachino_Rossini,_William_Tell_Overture_(military_band_version,_2000).ogg). I cut out ten seconds, made it mono and added the noise. With 50 different noises over the same ten seconds, the old settings found it 38 times and the new ones every time. This clip is one of the 12 they missed.'
 
 olaf-rs-first:
   author: Casper Hildebrand

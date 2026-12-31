@@ -6,7 +6,7 @@ series: agentic
 ai: W
 figure: race
 tags: [rust, porting, benchmarks, olaf]
-read: "a5aacc482e"
+read: "34c0325b48"
 ---
 
 There's music in this clip, under noise that's as loud as the music. Do you know the tune?
@@ -15,9 +15,9 @@ There's music in this clip, under noise that's as loud as the music. Do you know
 caption: Ten seconds of music with noise added, played to Olaf's version for a small chip, before and after this project. Both times it had 12 hours of music to search [@olaf-clip].
 :::
 
-It's the Dance of the Sugar Plum Fairy, from Tchaikovsky's ballet The Nutcracker [@olaf-clip]. If you got it, you did better than a program called Olaf did before this project. It listened to all ten seconds and had no answer [@olaf-clip].
+It's the finale of the overture to William Tell, Rossini's opera [@olaf-clip]. If you got it, you did better than a program called Olaf did before this project. It listened to all ten seconds and had no answer [@olaf-clip].
 
-Now it does, after 3.6 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here, still on a normal computer, it picks the right one out of 12 hours of music [@olaf-clip]. I wasn't even trying to do that at first. I wanted to see what Rust would do.
+Now it names the tune after 3.2 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here, still on a normal computer, it picks the right one out of 12 hours of music [@olaf-clip]. I wasn't even trying to do that at first. I wanted to see what Rust would do.
 
 <!-- own -->
 I kept reading about people who had an AI agent port their code to Rust and got something much faster. So I tried it on a program I knew: Joren Six wrote Olaf in C [@olaf], and I wrote my bachelor's thesis on it. In every case we recorded, the agent's port gave the same answer as the original, down to the last byte. It also took the same time.
@@ -31,14 +31,14 @@ Look at the picture of the clip again. Time runs from left to right, pitch goes 
 
 Olaf uses that, with the trick that Shazam made famous [@wang-shazam]. It ignores the haze and keeps only the loudest points, the [peaks](#term-peak). A quiet detail drowns in noise, but a peak mostly survives. Then it takes a few peaks that are close together and packs their pitches, and the time between them, into one number: a [fingerprint](#term-fingerprint) [@olaf-joss]. The yellow circles in the clip are peaks from fingerprints that matched the recording.
 
-A song gives thousands of those numbers, and Olaf keeps them all in an [index](#term-index), each with its song and the moment it came from. When you play it a clip, it looks up every fingerprint in there. Most of them turn up somewhere by chance, all over the place. But if the song is in there, a lot of them agree: this is the Sugar Plum Fairy, and you're 14 seconds in [@olaf-joss; @olaf-clip].
+A song gives thousands of those numbers, and Olaf keeps them all in an [index](#term-index), each with its song and the moment it came from. When you play it a clip, it looks up every fingerprint in there. Most of them turn up somewhere by chance, all over the place. But if the song is in there, a lot of them agree: this is the finale of William Tell, and you're 14 seconds in [@olaf-joss; @olaf-clip].
 
 ::: vis Fingerprint 3
 buttons: each stage builds on the one before
 step: Keep only the loudest points of the clip. Many of them are noise.
 step: Three peaks close together make one fingerprint, like the big white one. The song has the same one.
 step: The yellow peaks all fit at one place in the song: 14 seconds in.
-caption: The clip you played, and the first 30 seconds of the piece. Of the clip's 341 peaks, 124 are at the same place in the song, and those are yellow [@olaf-clip]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two [@olaf-joss].
+caption: The clip you played, and the first 30 seconds of the finale. Of the clip's 340 peaks, 157 are at the same place in the song, and those are yellow [@olaf-clip]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two [@olaf-joss].
 :::
 
 ## The same bytes, or it doesn't count
@@ -127,7 +127,7 @@ So the agent started with better fingerprints. With three peaks instead of two t
 
 So the next step was to give some of that back. Olaf now forgets a song after 4 seconds without a match instead of 9, and stores only half of the fingerprints. It fitted with room to spare, but recall was down to 85% [@olaf-rs-climb].
 
-Two small changes later it was at 87%, and the agent tried something odd. A small speaker loses most of the high pitches anyway, so it threw away every peak above 3.5 kHz. That cost 8 points: Olaf now got only 79% of the clips right [@olaf-rs-climb].
+Two small changes later it was at 87%, and the agent tried something odd. A small speaker loses most of the high pitches anyway, so it threw away every peak above 3.5 kHz. That cost more than 7 points: Olaf now got only 79% of the clips right [@olaf-rs-climb].
 
 In the rounds for speed, that would have been the end of it. But the index was only half as big now. The agent filled the space with twice as many fingerprints from the lower pitches, the ones that do make it through a small speaker, and recall went to 90% in less storage than before [@olaf-rs-climb]. Strict hillclimbing would have thrown out the change that made room for it.
 
