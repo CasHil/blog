@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { NOT_FOUND, SKIP_LINK, fontPreloads, notFound, linkPreview } from '../scripts/shell.ts'
 
-const heading = '<link rel="preload" href="/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>'
+const heading = '<link rel="preload" href="/fonts/gabarito-400-900.woff2" as="font" type="font/woff2" crossorigin>'
 const serif = '<link rel="preload" href="/fonts/source-serif-4-400.woff2" as="font" type="font/woff2" crossorigin>'
 
 test('every page preloads the heading face, a post also its serif', () => {

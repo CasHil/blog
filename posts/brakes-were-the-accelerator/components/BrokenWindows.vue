@@ -30,7 +30,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
     const cracks = els.flatMap(e => [...e.querySelectorAll('.crack')])
     const glass = els.flatMap(e => [...e.querySelectorAll('.glass')])
     tl.fromTo(cracks, { autoAlpha: 0, scale: 0.4, transformOrigin: '55% 42%' }, { autoAlpha: 1, scale: 1, duration: 0.25, stagger, ease: 'back.out(2)' }, t)
-    tl.fromTo(glass, { fill: '#F7D77A' }, { fill: '#F3EDDD', duration: 0.25, stagger }, t)
+    tl.fromTo(glass, { fill: '#a9d8f5' }, { fill: '#eaf5fc', duration: 0.25, stagger }, t)
   }
   step(t => { breakIt([panes[first]], t); enter(tl, q('.l1'), t + 0.2, { y: 0, x: -10 }) })
   step(t => { breakIt(rest, t, 0.06); enter(tl, q('.l2'), t + 0.5, { y: 0, x: -10 }) })
@@ -60,7 +60,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 svg { height: 290px; width: auto; }
 .roof { fill: var(--c-indigo); }
 .wall { fill: var(--c-canvas); stroke: var(--c-indigo); stroke-width: 6; }
-.glass { fill: #F7D77A; stroke: var(--c-indigo); stroke-width: 4; }
+.glass { fill: #a9d8f5; stroke: var(--c-indigo); stroke-width: 4; }
 .crack { fill: var(--c-indigo); stroke: var(--c-indigo); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .door { fill: var(--c-slate); }
 .labels p { font-family: var(--f-display); font-weight: 700; font-size: 26px; margin: 0 0 28px; }

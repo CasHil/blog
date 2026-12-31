@@ -8,7 +8,7 @@ const preload = (name: string) => `<link rel="preload" href="/fonts/${name}.woff
 // The heading face on every page, and on a post the serif of its text too: without it the column
 // reflowed when the serif arrived (layout shift 0.053 at 390px on a slow connection, 0.000 with
 // it, December 2026). Other pages have no serif, so they don't load it.
-export const fontPreloads = (path: string) => [preload('bricolage-grotesque-800'), ...(path.startsWith('/posts/') ? [preload('source-serif-4-400')] : [])].join('\n')
+export const fontPreloads = (path: string) => [preload('gabarito-400-900'), ...(path.startsWith('/posts/') ? [preload('source-serif-4-400')] : [])].join('\n')
 
 // The first stop for Tab: past the header, straight to the page's own text (WCAG 2.4.1).
 export const SKIP_LINK = '<a class="skip" href="#main">Skip to the text</a>'

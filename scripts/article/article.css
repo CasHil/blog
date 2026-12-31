@@ -7,6 +7,6 @@
 .vis-steps { list-style: none; margin: 12px 0 0; padding: 0; }
 .vis-steps > li { margin: 0; padding: 0; }
 .vis-btn { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 44px; padding: 8px; border: 0; border-radius: 12px; background: transparent; color: var(--c-indigo); font: 400 16px/1.5 var(--f-sans); text-align: left; cursor: pointer; transition: background-color 150ms; }
-.vis-btn:hover { background: #f3eddd; }
-.vis-num { flex: none; box-sizing: border-box; width: 28px; height: 28px; margin-top: -2px; border: 1.5px solid var(--c-border, #e6dec9); border-radius: 50%; font-weight: 700; line-height: 25px; text-align: center; font-variant-numeric: tabular-nums; transition: background-color 200ms, border-color 200ms; }
-.vis-btn[aria-current] .vis-num { background: var(--c-sunflower); border-color: var(--c-sunflower); }
+.vis-btn:hover { background: var(--c-track); }
+.vis-num { flex: none; box-sizing: border-box; width: 28px; height: 28px; margin-top: -2px; border: 1.5px solid var(--c-border); border-radius: 50%; font-weight: 700; line-height: 25px; text-align: center; font-variant-numeric: tabular-nums; transition: background-color 200ms, border-color 200ms; }
+.vis-btn[aria-current] .vis-num { background: var(--c-sunflower); color: var(--c-on-accent); border-color: var(--c-sunflower); }

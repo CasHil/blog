@@ -1,0 +1,16 @@
+:root {
+  --c-indigo: #0a1d47;
+  --c-indigo-deep: #0a1d47;
+  --c-slate: #3a4a6d;
+  --c-haze: #b6c0d4;
+  --c-canvas: #ffffff;
+  --c-track: #eaf5fc;
+  --c-border: #ced2da;
+  --c-sunflower: #a9d8f5;
+  --c-highlight: #cfe9fa;
+  --f-display: 'Gabarito', 'Gabarito Variable', system-ui, sans-serif;
+  --f-sans: 'Gabarito', 'Gabarito Variable', system-ui, sans-serif;
+  --c-on-accent: #0a1d47;
+  --c-accent-on-ink: #a9d8f5;
+}
+.slidev-layout.is-dark { --c-sunflower: var(--c-accent-on-ink); --c-on-accent: var(--c-indigo); }

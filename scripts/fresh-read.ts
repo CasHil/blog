@@ -12,7 +12,7 @@ type Words = Pick<Post, 'title' | 'summary' | 'body'>
 
 // The post and the words in its figures. How a figure looks isn't part of it.
 export function fingerprint(post: Words, figures: string[]) {
-  const words = [post.title, post.summary, post.body, ...figures.map((f) => f.replace(/<style[\s\S]*?<\/style>/g, ''))]
+  const words = [post.title, post.summary, post.body, ...figures.map((f) => f.replace(/<style[\s\S]*?<\/style>|#[0-9a-f]{6}\b/gi, ''))]
   return createHash('sha256').update(words.map((w) => w.trim()).join('\n')).digest('hex').slice(0, 10)
 }
 

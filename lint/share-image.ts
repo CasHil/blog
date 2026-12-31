@@ -18,7 +18,7 @@ await page.goto('http://blog.test/')
 await page.addStyleTag({ content: `
   html { scrollbar-gutter: auto; }
   body { display: grid; grid-template-columns: 500px 1fr; gap: 56px; align-items: center; height: 630px; padding: 0 60px; overflow: hidden; }
-  .share-title { font: 800 60px/1.06 var(--display); color: var(--indigo); margin: 0; }
+  .share-title { font: 800 60px/1.06 var(--display); color: var(--ink); margin: 0; }
   .share-by { margin: 28px 0 0; font: 600 24px/1.3 var(--sans); color: var(--muted); }
   .fig-modes { display: none; }
   figure { zoom: 1.25; }` })

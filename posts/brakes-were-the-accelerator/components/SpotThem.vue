@@ -103,8 +103,8 @@ onBeforeUnmount(stop)
 .spot-score dd { margin: 2px 0 0; font: 700 24px/1.25 var(--f-sans); }
 .spot-row { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; min-height: 68px; }
 .spot-row p { margin: 0; line-height: 1.35; }
-.spot-row button { flex: none; height: 68px; padding: 0 30px; border: 0; border-radius: var(--r-pill); background: var(--c-sunflower); color: var(--c-indigo); font: 700 23px/1 var(--f-sans); cursor: pointer; }
-.spot-row .spot-quiet { border: 2.5px solid var(--c-indigo); background: transparent; }
+.spot-row button { flex: none; height: 68px; padding: 0 30px; border: 0; border-radius: var(--r-pill); background: var(--c-indigo); color: var(--c-canvas); font: 700 23px/1 var(--f-sans); cursor: pointer; }
+.spot-row .spot-quiet { border: 2.5px solid var(--c-indigo); background: transparent; color: var(--c-indigo); }
 </style>
 
 <style>

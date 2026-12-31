@@ -44,12 +44,12 @@ test('_headers makes fonts and deck assets immutable and every page nosniff', ()
 
 test('site.css declares every font face and the files exist', () => {
   const css = read('site.css')
-  const faces = [...css.matchAll(/@font-face\{font-family:"([^"]+)";font-weight:(\d+);font-style:(\w+);font-display:swap;src:url\(\/fonts\/([^)]+)\) format\("woff2"\)\}/g)]
-  assert.equal(faces.length, 7)
+  const faces = [...css.matchAll(/@font-face\{font-family:"([^"]+)";font-weight:([\d ]+);font-style:(\w+);font-display:swap;src:url\(\/fonts\/([^)]+)\) format\("woff2"\)\}/g)]
+  assert.equal(faces.length, 4)
   assert.ok(faces.some(([, family, weight, style]) => family === 'Source Serif 4' && weight === '400' && style === 'italic'))
-  assert.ok(faces.some(([, family, weight, style]) => family === 'Figtree' && weight === '600' && style === 'normal'))
+  assert.ok(faces.some(([, family, weight, style]) => family === 'Gabarito' && weight === '400 900' && style === 'normal'))
   for (const [, , , , file] of faces) assert.ok(existsSync(join(out, 'fonts', file)), file)
-  assert.ok(readdirSync(join(out, 'fonts')).includes('bricolage-grotesque-800.woff2'))
+  assert.ok(readdirSync(join(out, 'fonts')).includes('gabarito-400-900.woff2'))
   assert.ok(css.includes(readFileSync(join(root, 'scripts', 'site.css'), 'utf8')))
 })
 

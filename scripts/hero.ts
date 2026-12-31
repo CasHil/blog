@@ -18,7 +18,7 @@
     kind: 'ok' | 'bug' | 'off', state: 'go' | 'check' | 'pass' | 'back' | 'out'
     cleared: GateId[], gate?: GateId, by?: GateId
   }
-  const BOLD = '700 12px Figtree, system-ui, sans-serif', PLAIN = '500 12px Figtree, system-ui, sans-serif'
+  const BOLD = '700 12px Gabarito, system-ui, sans-serif', PLAIN = '500 12px Gabarito, system-ui, sans-serif'
 
   const GATES: Record<Mode, Gate[]> = {
     hand: [{ id: 'human', title: 'you', sub: 'reading every line', wait: 1300, pause: 200 }],
@@ -69,7 +69,7 @@
     colours() {
       const css = getComputedStyle(this.fig)
       const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
-      return { pr: v('--fig-pr', '#1f1d52'), prText: v('--fig-pr-text', '#fbf7ec'), main: v('--fig-main', '#1f1d52'), sun: v('--fig-gate', '#f2b705'), label: v('--fig-label', '#1f1d52'), muted: v('--fig-muted', '#5f5d84'), bad: v('--fig-bad', '#c0392b'), line: v('--fig-line', 'rgba(31,29,82,0.18)') }
+      return { pr: v('--fig-pr', '#0a1d47'), prText: v('--fig-pr-text', '#ffffff'), main: v('--fig-main', '#0a1d47'), sun: v('--fig-gate', '#a9d8f5'), label: v('--fig-label', '#0a1d47'), muted: v('--fig-muted', '#3a4a6d'), bad: v('--fig-bad', '#b8322a'), line: v('--fig-line', 'rgba(10,29,71,0.18)') }
     }
 
     start() {
@@ -246,7 +246,7 @@
       this.ctx.fillStyle = fill
       this.ctx.beginPath(); this.ctx.roundRect(x, y, PW, PH, PH / 2); this.ctx.fill()
       this.ctx.fillStyle = this.C.prText
-      this.ctx.font = '700 11px Figtree, system-ui, sans-serif'
+      this.ctx.font = '700 11px Gabarito, system-ui, sans-serif'
       this.ctx.textAlign = 'center'; this.ctx.textBaseline = 'middle'
       this.ctx.fillText(text, t.x, t.y + 0.5)
       this.ctx.globalAlpha = 1

@@ -49,7 +49,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 rect { fill: var(--c-indigo); }
 rect.sun { fill: var(--c-sunflower); }
 text { font-family: var(--f-display); font-weight: 700; font-size: 22px; fill: var(--c-canvas); text-anchor: middle; }
-.n-check text { fill: var(--c-indigo); }
+.n-check text { fill: var(--c-on-accent); }
 .n-done text { text-anchor: start; fill: var(--c-indigo); }
 .n-done .big { font-size: 30px; font-weight: 800; }
 .n-done .small { font-family: var(--f-sans); font-weight: 400; font-size: 20px; fill: var(--c-slate); }

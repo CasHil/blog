@@ -13,7 +13,7 @@ const root = ref<HTMLElement | null>(null)
 useClickTimeline(root, ({ tl, step, q }) => {
   for (const n of [1, 2, 3]) {
     step(t => {
-      tl.fromTo(q(`.s-${n} .dot`), { backgroundColor: '#FBF7EC', borderColor: '#1F1D52' }, { backgroundColor: '#F2B705', borderColor: '#F2B705', duration: 0.35 }, t)
+      tl.fromTo(q(`.s-${n} .dot`), { backgroundColor: '#ffffff', borderColor: '#0a1d47' }, { backgroundColor: '#a9d8f5', borderColor: '#a9d8f5', duration: 0.35 }, t)
       swap(tl, q(`.s-${n} .who-you`), q(`.s-${n} .who-agent`), t)
     })
   }

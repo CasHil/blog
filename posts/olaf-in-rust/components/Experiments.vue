@@ -30,7 +30,7 @@ const rows = [
 .time { font-variant-numeric: tabular-nums; }
 .unit { display: none; }
 .why { justify-self: start; color: var(--c-slate); }
-.why.kept { padding: 6px 18px; border-radius: var(--r-pill); background: var(--c-sunflower); color: var(--c-indigo); font-weight: 700; }
+.why.kept { padding: 6px 18px; border-radius: var(--r-pill); background: var(--c-sunflower); color: var(--c-on-accent); font-weight: 700; }
 </style>
 
 <style>

@@ -42,7 +42,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 .panel.you { background: var(--c-indigo); color: var(--c-canvas); }
 .dots { display: grid; grid-template-columns: repeat(4, 26px); gap: 12px; margin-bottom: 22px; }
 .d { width: 26px; height: 26px; border-radius: 50%; background: var(--c-indigo); }
-.you .d { background: var(--c-sunflower); }
+.you .d { background: var(--c-accent-on-ink); }
 .d.gone { background: transparent; border: 3px solid var(--c-border); }
 .you .d.gone { background: transparent; border-color: rgba(255, 255, 255, 0.22); }
 .count { font-size: 20px; margin-bottom: 6px; }

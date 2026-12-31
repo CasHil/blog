@@ -3,6 +3,7 @@
 // (scripts/site.ts writes them from the ::: vis blocks in post.md).
 import { createApp, h } from 'vue'
 import '../../slidev-brand/theme/styles/tokens.css'
+import '../deck/styles/colours.css'
 import './article.css'
 import VisFigure from './VisFigure.vue'
 import register from 'virtual:vis-register'

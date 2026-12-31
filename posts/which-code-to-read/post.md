@@ -7,7 +7,7 @@ ai: W
 figure: order
 draft: false
 tags: [review, risk, security]
-read: "891c41c998"
+read: "6cff5ba288"
 ---
 
 You run a web shop that sells tea. You asked an AI agent for a page where customers can look up an order, and it wrote one. You've placed an order yourself to try it out. Can the page go live?

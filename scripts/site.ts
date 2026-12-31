@@ -289,10 +289,7 @@ ${entries.join('\n')}
 // ---------- fonts, CSS and headers ----------
 
 const FONTS: [family: string, weight: string, file: string][] = [
-  ['Bricolage Grotesque', '800', '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2'],
-  ['Figtree', '400', '@fontsource/figtree/files/figtree-latin-400-normal.woff2'],
-  ['Figtree', '600', '@fontsource/figtree/files/figtree-latin-600-normal.woff2'],
-  ['Figtree', '700', '@fontsource/figtree/files/figtree-latin-700-normal.woff2'],
+  ['Gabarito', '400 900', '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2'],
   ['Source Serif 4', '400', '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2'],
   ['Source Serif 4', '600', '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2'],
   ['Source Serif 4', '400-italic', '@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2'],
@@ -300,7 +297,7 @@ const FONTS: [family: string, weight: string, file: string][] = [
 function assets() {
   mkdirSync(join(out, 'fonts'), { recursive: true })
   const faces = FONTS.map(([family, w, mod]) => {
-    const name = `${family.toLowerCase().replace(/\s+/g, '-')}-${w}.woff2`
+    const name = `${family} ${w}`.toLowerCase().replace(/\s+/g, '-') + '.woff2'
     copyFileSync(require.resolve(mod), join(out, 'fonts', name))
     const [weight, style = 'normal'] = String(w).split('-')
     return `@font-face{font-family:"${family}";font-weight:${weight};font-style:${style};font-display:swap;src:url(/fonts/${name}) format("woff2")}`
