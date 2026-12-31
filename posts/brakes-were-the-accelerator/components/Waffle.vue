@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { enter, useClickTimeline } from '../visuals'
 
-/** A grid of cells, `filled` of them in sunflower. Fills on click `at`, row by row. */
+/** A grid of cells, `filled` of them in the accent colour. Fills on click `at`, row by row. */
 const props = withDefaults(defineProps<{ total?: number; filled: number; cols?: number; at?: number; cell?: number }>(),
   { total: 100, cols: 10, at: 1, cell: 22 })
 

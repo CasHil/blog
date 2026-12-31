@@ -1,0 +1,14 @@
+:root {
+  --c-indigo: #141517;
+  --c-indigo-deep: #141517;
+  --c-slate: #66696f;
+  --c-haze: #c9cace;
+  --c-canvas: #ffffff;
+  --c-track: #f1f1f2;
+  --c-border: #dcdddf;
+  --c-sunflower: #2446f0;
+  --c-highlight: #c9d2fd;
+  --c-on-accent: #ffffff;
+  --c-accent-on-ink: #7f95ff;
+}
+.slidev-layout.is-dark { --c-sunflower: var(--c-accent-on-ink); --c-on-accent: var(--c-indigo); }

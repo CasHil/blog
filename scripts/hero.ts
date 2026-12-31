@@ -69,7 +69,7 @@
     colours() {
       const css = getComputedStyle(this.fig)
       const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
-      return { pr: v('--fig-pr', '#1f1d52'), prText: v('--fig-pr-text', '#fbf7ec'), main: v('--fig-main', '#1f1d52'), sun: v('--fig-gate', '#f2b705'), label: v('--fig-label', '#1f1d52'), muted: v('--fig-muted', '#5f5d84'), bad: v('--fig-bad', '#c0392b'), line: v('--fig-line', 'rgba(31,29,82,0.18)') }
+      return { pr: v('--fig-pr', '#141517'), prText: v('--fig-pr-text', '#ffffff'), main: v('--fig-main', '#141517'), sun: v('--fig-gate', '#2446f0'), label: v('--fig-label', '#141517'), muted: v('--fig-muted', '#66696f'), bad: v('--fig-bad', '#b8322a'), line: v('--fig-line', 'rgba(20,21,23,0.18)') }
     }
 
     start() {

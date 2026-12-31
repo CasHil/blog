@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { enter, useClickTimeline } from '../visuals'
 
 /**
- * Lauren Tan's ladder, strongest layer on top. A correction (the sunflower dot) starts as
+ * Lauren Tan's ladder, strongest layer on top. A correction (the blue dot) starts as
  * something a human has to remember and climbs one layer per click.
  */
 const props = withDefaults(defineProps<{ label?: string; stuck?: string; stop?: number }>(), { label: 'a review comment', stop: 0 })

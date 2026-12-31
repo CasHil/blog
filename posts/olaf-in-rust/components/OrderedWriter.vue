@@ -47,7 +47,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 .index .name { font-weight: 700; }
 .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .slot { height: 46px; background: var(--c-track); }
-.slot b { display: grid; place-items: center; height: 100%; background: var(--c-sunflower); font: 700 22px/1 var(--f-display); }
+.slot b { display: grid; place-items: center; height: 100%; background: var(--c-sunflower); color: var(--c-on-accent); font: 700 22px/1 var(--f-display); }
 </style>
 
 <style>

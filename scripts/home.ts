@@ -112,9 +112,9 @@ ${mazeSvg()}
   pay: (p) => `<figure class="pay-fig" data-shown="new" aria-labelledby="pay-cap-${p.slug}">
 <figcaption id="pay-cap-${p.slug}">The check looks for “€8”.</figcaption>
 <div class="pay-bill">
+<p class="pay-total"><span>Total</span><span><mark>€8</mark><span class="pay-digit" data-old="8" data-new="0">0</span></span></p>
 <p class="pay-line"><span>Dinner</span><span>€80</span></p>
 <div class="pay-tip"><span class="pay-own">10% tip</span><button type="button" data-mode="old">Put the tip back</button><span class="pay-own"><mark>€8</mark></span></div>
-<p class="pay-line pay-total"><span>Total</span><span><mark>€8</mark><span class="pay-digit" data-old="8" data-new="0">0</span></span></p>
 <div class="pay-results">${PAY.map(payRow).join('\n')}</div>
 </div>
 </figure>

@@ -46,7 +46,7 @@ function showMe() {
 .ask-title { font: 800 34px/1.2 var(--f-display); }
 .check { display: flex; align-items: center; gap: 10px; color: #2a7547; font-weight: 700; }
 .check svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-.bill { padding: 12px 0; border-radius: 22px; background: #fffdf7; box-shadow: 0 1px 0 var(--c-border), 0 14px 40px -18px rgb(31 29 82 / 0.28); }
+.bill { padding: 12px 0; border-radius: 22px; background: #ffffff; box-shadow: 0 1px 0 var(--c-border), 0 14px 40px -18px rgb(20 21 23 / 0.28); }
 .line { display: flex; justify-content: space-between; align-items: baseline; box-sizing: border-box; width: 100%; min-height: 62px; padding: 14px 30px; border: 0; background: none; color: inherit; font: 500 24px/1.4 var(--f-sans); text-align: left; cursor: pointer; }
 .line b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .line:last-child { margin-top: 10px; padding: 16px 30px 18px; font: 800 42px/1.2 var(--f-display); }
@@ -55,13 +55,15 @@ function showMe() {
 .line mark::before { content: ''; position: absolute; z-index: -1; inset: -3px 0 -3px -5px; border-radius: 8px; background: var(--c-sunflower); transform: scaleX(0); transform-origin: left; }
 .line i { font-style: normal; }
 .found .line { cursor: default; }
+.found .line mark { color: var(--c-on-accent); }
 .found mark::before { transform: none; }
 .found .line i { opacity: 0.45; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 66px; line-height: 1.35; }
-.show { flex: none; height: 66px; padding: 0 32px; border: 0; border-radius: var(--r-pill); background: var(--c-sunflower); color: inherit; font: 700 23px/1 var(--f-sans); cursor: pointer; }
+.show { flex: none; height: 66px; padding: 0 32px; border: 0; border-radius: var(--r-pill); background: var(--c-sunflower); color: var(--c-on-accent); font: 700 23px/1 var(--f-sans); cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   .line mark::before { transition: transform 420ms cubic-bezier(0.32, 0.08, 0.24, 1); }
   .line i { transition: opacity 300ms 200ms; }
+  .line mark { transition: color 300ms 200ms; }
 }
 </style>
 

@@ -52,18 +52,18 @@ text { fill: var(--c-indigo); font: 400 16px var(--f-sans); }
 .value.old, .size, .limit { fill: var(--c-slate); }
 .size { text-anchor: middle; }
 .limit { text-anchor: end; }
-.fits { fill: #e4e2dd; }
+.fits { fill: #e2e2e4; }
 .line { fill: none; stroke-width: 3.5; stroke-linejoin: round; }
 .line.own { stroke: var(--c-indigo); }
-.line.past { stroke: #a9a7c4; }
+.line.past { stroke: #a9abb0; }
 .line.climbed { stroke: var(--c-sunflower); stroke-width: 5; }
 circle.own { fill: var(--c-indigo); }
-circle.past { fill: #a9a7c4; }
+circle.past { fill: #a9abb0; }
 circle.climbed { fill: var(--c-sunflower); }
 .axis { stroke: var(--c-border); stroke-width: 1.5; }
 .key { grid-column: 1 / -1; display: flex; gap: 32px; margin: 0; font-size: 18px; color: var(--c-indigo); }
 .key span::before { content: ''; display: inline-block; width: 26px; height: 5px; margin-right: 10px; vertical-align: middle; background: var(--c-sunflower); }
-.key .was::before { background: #a9a7c4; }
+.key .was::before { background: #a9abb0; }
 </style>
 
 <style>

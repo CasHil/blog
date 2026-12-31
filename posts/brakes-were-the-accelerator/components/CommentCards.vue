@@ -60,8 +60,8 @@ useClickTimeline(root, ({ tl, step, q }) => {
 .text { margin: 0; text-wrap: balance; font-size: 24px; line-height: 1.25; color: var(--c-indigo); font-weight: 600; }
 .single .text { font-size: 28px; }
 .slot { flex: 1; display: flex; background: var(--c-track); }
-.act { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 10px 20px 12px; background: var(--c-sunflower); color: var(--c-indigo); font-size: 18px; line-height: 1.3; text-wrap: balance; }
-.act strong { font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1.2; }
+.act { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 10px 20px 12px; background: var(--c-sunflower); color: var(--c-on-accent); font-size: 18px; line-height: 1.3; text-wrap: balance; }
+.act strong { color: inherit; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1.2; }
 </style>
 
 <!-- The phone layout: VisFigure puts .vis-narrow on a 440px stage, where the brake sits under the

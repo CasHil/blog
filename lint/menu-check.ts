@@ -92,8 +92,8 @@ async function phoneOpen(tab: Page, width: number, expected: string[], problems:
     if (l.box.height < MIN_ROW - 0.5) problems.push(`@${width}px: row "${l.text}" is ${Math.round(l.box.height)}px tall, under ${MIN_ROW}px`)
     if (l.size < MIN_TEXT - 0.05) problems.push(`@${width}px: row "${l.text}" text is ${l.size}px, under ${MIN_TEXT}px`)
   }
-  for (const l of m.links.filter((x) => x.tab && Boolean(x.current) !== x.tab.out)) problems.push(`@${width}px: "${l.text}" ${l.current ? 'is the current page without its sunflower tab' : 'has the tab of the current page'}`)
-  for (const l of m.links.filter((x) => x.tab?.out && (x.tab.colour !== 'rgb(242, 183, 5)' || Math.abs(x.tab.left) > 0.5))) problems.push(`@${width}px: the tab behind "${l.text}" isn't sunflower from the edge of the screen (${l.tab?.colour}, ${l.tab?.left}px)`)
+  for (const l of m.links.filter((x) => x.tab && Boolean(x.current) !== x.tab.out)) problems.push(`@${width}px: "${l.text}" ${l.current ? 'is the current page without its blue tab' : 'has the tab of the current page'}`)
+  for (const l of m.links.filter((x) => x.tab?.out && (x.tab.colour !== 'rgb(36, 70, 240)' || Math.abs(x.tab.left) > 0.5))) problems.push(`@${width}px: the tab behind "${l.text}" isn't blue from the edge of the screen (${l.tab?.colour}, ${l.tab?.left}px)`)
   if (!m.nav || m.nav.top < m.brand.bottom - 0.5 || Math.abs(m.nav.bottom - m.screen) > 1) problems.push(`@${width}px: open menu doesn't fill the screen under the header`)
   if (m.sideways) problems.push(`@${width}px: open, the page scrolls sideways: ${m.sideways}`)
   await tab.keyboard.press('Tab')

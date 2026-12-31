@@ -35,7 +35,7 @@ For a while after an upload, Cloudflare serves a mix of old and new files. On 22
 
 ## Phone menu
 
-`menu-check.ts <dist-dir>` opens every page with the site header at 320, 360 and 390 px as a phone and at 1280 px. On a phone the links must be folded behind a Menu button of at least 48 x 48 px beside the name. Open, the menu fills the screen under the header with rows of at least 48 px and 18 px text, and the current page has a sunflower tab from the edge of the screen. Tab goes to the first link, Escape closes the menu and focuses the button, a tap on a page moves the tab there, and coming back to the page closes the menu. Nothing scrolls sideways, the icon takes at most 400 ms and doesn't move with reduced motion. Without JavaScript the links show and the button doesn't. In CI.
+`menu-check.ts <dist-dir>` opens every page with the site header at 320, 360 and 390 px as a phone and at 1280 px. On a phone the links must be folded behind a Menu button of at least 48 x 48 px beside the name. Open, the menu fills the screen under the header with rows of at least 48 px and 18 px text, and the current page has a blue tab from the edge of the screen. Tab goes to the first link, Escape closes the menu and focuses the button, a tap on a page moves the tab there, and coming back to the page closes the menu. Nothing scrolls sideways, the icon takes at most 400 ms and doesn't move with reduced motion. Without JavaScript the links show and the button doesn't. In CI.
 
 ## Typography and voice
 

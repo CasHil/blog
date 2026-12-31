@@ -45,7 +45,7 @@ watch(() => $clicks.value, async (step) => {
 .when { padding-bottom: 12px; font: 800 26px/1.2 var(--f-display); text-align: center; }
 .screen { position: relative; grid-column: 1 / -1; }
 video { display: block; width: 100%; height: auto; border-radius: 14px; }
-.mark { position: absolute; border-radius: 6px; background: var(--c-sunflower); mix-blend-mode: multiply; transform: scaleX(0); transform-origin: left; }
+.mark { position: absolute; border-radius: 6px; background: var(--c-highlight); mix-blend-mode: multiply; transform: scaleX(0); transform-origin: left; }
 .mark.on { transform: none; }
 @media (prefers-reduced-motion: no-preference) {
   .mark.on { transition: transform 420ms cubic-bezier(0.32, 0.08, 0.24, 1); }
