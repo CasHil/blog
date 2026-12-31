@@ -1,0 +1,574 @@
+{
+  "version": 5,
+  "sha": "4020e75540b2e4563e7066f82dd5aaf2d15a826d",
+  "baseSha": "86b280a9a434b74c565dcb2ac5cfa6501f1701d8",
+  "preview": "https://pr-123.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The clip is William Tell",
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"finale of the overture to William Tell\""
+      ],
+      "before": {
+        "clip": null,
+        "held": false,
+        "error": "Expected to see \"finale of the overture to William Tell\", but it isn't on the page."
+      },
+      "after": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "both": {
+        "sideBySide": "1-side-by-side.webp",
+        "stacked": "1-stacked.webp"
+      },
+      "end": null,
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "You see where it fits in the finale",
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"The finale in the index, its first 30 seconds\"",
+        "When click \"Three peaks close together\"",
+        "And wait 2s",
+        "And click \"The yellow peaks all fit\"",
+        "Then see \"14 seconds in\""
+      ],
+      "before": {
+        "clip": null,
+        "held": false,
+        "error": "Expected to see \"The finale in the index, its first 30 seconds\", but it isn't on the page."
+      },
+      "after": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "both": {
+        "sideBySide": "2-side-by-side.webp",
+        "stacked": "2-stacked.webp"
+      },
+      "end": null,
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png",
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        },
+        {
+          "before": "page-1-spot-5-before.png",
+          "after": "page-1-spot-5-after.png"
+        },
+        {
+          "before": "page-1-spot-6-before.png",
+          "after": "page-1-spot-6-after.png"
+        },
+        {
+          "before": "page-1-spot-7-before.png",
+          "after": "page-1-spot-7-after.png"
+        },
+        {
+          "before": "page-1-spot-8-before.png",
+          "after": "page-1-spot-8-after.png"
+        },
+        {
+          "before": "page-1-spot-9-before.png",
+          "after": "page-1-spot-9-after.png"
+        },
+        {
+          "before": "page-1-spot-10-before.png",
+          "after": "page-1-spot-10-after.png"
+        },
+        {
+          "before": "page-1-spot-11-before.png",
+          "after": "page-1-spot-11-after.png"
+        },
+        {
+          "before": "page-1-spot-12-before.png",
+          "after": "page-1-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 12,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "It’s the Dance of the Sugar Plum Fairy, from Tchaikovsky’s ballet The Nutcracker[1]. If you got it, you did better than a program called Olaf did before this project. It listened to all ten seconds and had no answer[1]."
+        },
+        {
+          "kind": "removed",
+          "text": "Now it does, after 3.6 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here, still on a normal computer, it picks the right one out of 12 hours of music[1]. I wasn’t even trying to do that at first. I wanted to see what Rust would do."
+        },
+        {
+          "kind": "added",
+          "text": "It’s the finale of the overture to William Tell, Rossini’s opera[1]. If you got it, you did better than a program called Olaf did before this project. It listened to all ten seconds and had no answer[1]."
+        },
+        {
+          "kind": "added",
+          "text": "Now it names the tune after 3.2 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here, still on a normal computer, it picks the right one out of 12 hours of music[1]. I wasn’t even trying to do that at first. I wanted to see what Rust would do."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "A song gives thousands of those numbers, and Olaf keeps them all in an index, each with its song and the moment it came from. When you play it a clip, it looks up every fingerprint in there. Most of them turn up somewhere by chance, all over the place. But if the song is in there, a lot of them agree: this is the Sugar Plum Fairy, and you’re 14 seconds in[5, 1]."
+        },
+        {
+          "kind": "removed",
+          "text": "The song in the index, its first 30 seconds"
+        },
+        {
+          "kind": "added",
+          "text": "A song gives thousands of those numbers, and Olaf keeps them all in an index, each with its song and the moment it came from. When you play it a clip, it looks up every fingerprint in there. Most of them turn up somewhere by chance, all over the place. But if the song is in there, a lot of them agree: this is the finale of William Tell, and you’re 14 seconds in[5, 1]."
+        },
+        {
+          "kind": "added",
+          "text": "The finale in the index, its first 30 seconds"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The clip you played, and the first 30 seconds of the piece. Of the clip’s 341 peaks, 124 are at the same place in the song, and those are yellow[1]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two[5]."
+        },
+        {
+          "kind": "added",
+          "text": "The clip you played, and the first 30 seconds of the finale. Of the clip’s 340 peaks, 157 are at the same place in the song, and those are yellow[1]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two[5]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Two small changes later it was at 87%, and the agent tried something odd. A small speaker loses most of the high pitches anyway, so it threw away every peak above 3.5 kHz. That cost 8 points: Olaf now got only 79% of the clips right[3]."
+        },
+        {
+          "kind": "added",
+          "text": "Two small changes later it was at 87%, and the agent tried something odd. A small speaker loses most of the high pitches anyway, so it threw away every peak above 3.5 kHz. That cost more than 7 points: Olaf now got only 79% of the clips right[3]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Casper Hildebrand, The clip that opens this post, and how to play it to both versions. 23 December 2026."
+        },
+        {
+          "kind": "removed",
+          "text": "The music is “P. I. Tchaikovsky: Dance of the Sugar Plum Fairy” by Kevin MacLeod, from the Free Music Archive, licensed under CC BY 3.0 (creativecommons.org/licenses/by/3.0). I cut out ten seconds, made it mono and added the noise."
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, The clip that opens this post, and how to play it to both versions. 31 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "The music is the finale of Rossini’s William Tell Overture (1829), played by the United States Marine Band in June 2000 and in the public domain (commons.wikimedia.org/wiki/File:Gioachino_Rossini,_William_Tell_Overture_(military_band_version,_2000).ogg). I cut out ten seconds, made it mono and added the noise. With 50 different noises over the same ten seconds, the old settings found it 38 times and the new ones every time. This clip is one of the 12 they missed."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png",
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        },
+        {
+          "before": "page-2-spot-7-before.png",
+          "after": "page-2-spot-7-after.png"
+        },
+        {
+          "before": "page-2-spot-8-before.png",
+          "after": "page-2-spot-8-after.png"
+        },
+        {
+          "before": "page-2-spot-9-before.png",
+          "after": "page-2-spot-9-after.png"
+        },
+        {
+          "before": "page-2-spot-10-before.png",
+          "after": "page-2-spot-10-after.png"
+        },
+        {
+          "before": "page-2-spot-11-before.png",
+          "after": "page-2-spot-11-after.png"
+        },
+        {
+          "before": "page-2-spot-12-before.png",
+          "after": "page-2-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 16,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "It’s the Dance of the Sugar Plum Fairy, from Tchaikovsky’s ballet The Nutcracker[1]. If you got it, you did better than a program called Olaf did before this project. It listened to all ten seconds and had no answer[1]."
+        },
+        {
+          "kind": "removed",
+          "text": "Now it does, after 3.6 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here, still on a normal computer, it picks the right one out of 12 hours of music[1]. I wasn’t even trying to do that at first. I wanted to see what Rust would do."
+        },
+        {
+          "kind": "added",
+          "text": "It’s the finale of the overture to William Tell, Rossini’s opera[1]. If you got it, you did better than a program called Olaf did before this project. It listened to all ten seconds and had no answer[1]."
+        },
+        {
+          "kind": "added",
+          "text": "Now it names the tune after 3.2 seconds, and all it has to go on is a list of numbers small enough for a chip with 4 MB of storage. That chip version was made to know one recording, and here, still on a normal computer, it picks the right one out of 12 hours of music[1]. I wasn’t even trying to do that at first. I wanted to see what Rust would do."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "A song gives thousands of those numbers, and Olaf keeps them all in an index, each with its song and the moment it came from. When you play it a clip, it looks up every fingerprint in there. Most of them turn up somewhere by chance, all over the place. But if the song is in there, a lot of them agree: this is the Sugar Plum Fairy, and you’re 14 seconds in[5, 1]."
+        },
+        {
+          "kind": "removed",
+          "text": "The song in the index, its first 30 seconds"
+        },
+        {
+          "kind": "added",
+          "text": "A song gives thousands of those numbers, and Olaf keeps them all in an index, each with its song and the moment it came from. When you play it a clip, it looks up every fingerprint in there. Most of them turn up somewhere by chance, all over the place. But if the song is in there, a lot of them agree: this is the finale of William Tell, and you’re 14 seconds in[5, 1]."
+        },
+        {
+          "kind": "added",
+          "text": "The finale in the index, its first 30 seconds"
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The clip you played, and the first 30 seconds of the piece. Of the clip’s 341 peaks, 124 are at the same place in the song, and those are yellow[1]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two[5]."
+        },
+        {
+          "kind": "added",
+          "text": "The clip you played, and the first 30 seconds of the finale. Of the clip’s 340 peaks, 157 are at the same place in the song, and those are yellow[1]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two[5]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Two small changes later it was at 87%, and the agent tried something odd. A small speaker loses most of the high pitches anyway, so it threw away every peak above 3.5 kHz. That cost 8 points: Olaf now got only 79% of the clips right[3]."
+        },
+        {
+          "kind": "added",
+          "text": "Two small changes later it was at 87%, and the agent tried something odd. A small speaker loses most of the high pitches anyway, so it threw away every peak above 3.5 kHz. That cost more than 7 points: Olaf now got only 79% of the clips right[3]."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "Casper Hildebrand, The clip that opens this post, and how to play it to both versions. 23 December 2026."
+        },
+        {
+          "kind": "removed",
+          "text": "The music is “P. I. Tchaikovsky: Dance of the Sugar Plum Fairy” by Kevin MacLeod, from the Free Music Archive, licensed under CC BY 3.0 (creativecommons.org/licenses/by/3.0). I cut out ten seconds, made it mono and added the noise."
+        },
+        {
+          "kind": "added",
+          "text": "Casper Hildebrand, The clip that opens this post, and how to play it to both versions. 31 December 2026."
+        },
+        {
+          "kind": "added",
+          "text": "The music is the finale of Rossini’s William Tell Overture (1829), played by the United States Marine Band in June 2000 and in the public domain (commons.wikimedia.org/wiki/File:Gioachino_Rossini,_William_Tell_Overture_(military_band_version,_2000).ogg). I cut out ten seconds, made it mono and added the noise. With 50 different noises over the same ten seconds, the old settings found it 38 times and the new ones every time. This clip is one of the 12 they missed."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/which-code-to-read/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "dark": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "dark": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {}
+    },
+    {
+      "look": "same",
+      "reason": null,
+      "before": null,
+      "after": null,
+      "spots": [],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "dark": true
+      }
+    }
+  ]
+}
