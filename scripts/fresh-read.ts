@@ -8,11 +8,15 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Post } from './posts.ts'
 
+const STYLE_END = '</style>'
+const withoutStyles = (figure: string) => figure.split('<style').map((part, i) => (i ? part.slice(part.indexOf(STYLE_END) + STYLE_END.length) : part)).join('')
+const wordsOf = (figure: string) => withoutStyles(figure).replace(/#[0-9a-f]{6}\b/gi, '')
+
 type Words = Pick<Post, 'title' | 'summary' | 'body'>
 
 // The post and the words in its figures. How a figure looks isn't part of it.
 export function fingerprint(post: Words, figures: string[]) {
-  const words = [post.title, post.summary, post.body, ...figures.map((f) => f.replace(/<style[\s\S]*?<\/style>|#[0-9a-f]{6}\b/gi, ''))]
+  const words = [post.title, post.summary, post.body, ...figures.map(wordsOf)]
   return createHash('sha256').update(words.map((w) => w.trim()).join('\n')).digest('hex').slice(0, 10)
 }
 
