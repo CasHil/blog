@@ -1,0 +1,956 @@
+{
+  "version": 5,
+  "sha": "62612e4822a95d73eca30e68a53d1d4708e1d6c7",
+  "baseSha": "d8a3a585e1ea4dabd4e96d001216604d97c28b95",
+  "preview": "https://pr-126.blog-3je.pages.dev",
+  "problems": [],
+  "none": null,
+  "criteria": [
+    {
+      "n": 1,
+      "title": "The figure in the Olaf post names the colour it shows",
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      },
+      "steps": [
+        "Then see \"The blue peaks all fit at one place in the song\""
+      ],
+      "before": {
+        "clip": null,
+        "held": false,
+        "error": "Expected to see \"The blue peaks all fit at one place in the song\", but it isn't on the page."
+      },
+      "after": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "both": {
+        "sideBySide": "1-side-by-side.webp",
+        "stacked": "1-stacked.webp"
+      },
+      "end": null,
+      "verdict": "pass",
+      "reason": null
+    },
+    {
+      "n": 2,
+      "title": "The latest post still opens from the home page",
+      "path": "/",
+      "options": {
+        "phone": true,
+        "kept": true
+      },
+      "steps": [
+        "When click \"Read the post\"",
+        "Then see \"Can you find the tip?\""
+      ],
+      "before": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "after": {
+        "clip": null,
+        "held": true,
+        "error": null
+      },
+      "both": {
+        "sideBySide": "2-side-by-side.webp",
+        "stacked": "2-stacked.webp"
+      },
+      "end": {
+        "look": "different",
+        "reason": null,
+        "before": "2-end-before.png",
+        "after": "2-end-after.png",
+        "spots": [
+          {
+            "before": "2-end-spot-1-before.png",
+            "after": "2-end-spot-1-after.png"
+          },
+          {
+            "before": "2-end-spot-2-before.png",
+            "after": "2-end-spot-2-after.png"
+          }
+        ],
+        "moreSpots": 0
+      },
+      "verdict": "pass",
+      "reason": null
+    }
+  ],
+  "pages": [
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-1-before.png",
+      "after": "page-1-after.png",
+      "spots": [
+        {
+          "before": "page-1-spot-1-before.png",
+          "after": "page-1-spot-1-after.png"
+        },
+        {
+          "before": "page-1-spot-2-before.png",
+          "after": "page-1-spot-2-after.png"
+        },
+        {
+          "before": "page-1-spot-3-before.png",
+          "after": "page-1-spot-3-after.png"
+        },
+        {
+          "before": "page-1-spot-4-before.png",
+          "after": "page-1-spot-4-after.png"
+        },
+        {
+          "before": "page-1-spot-5-before.png",
+          "after": "page-1-spot-5-after.png"
+        },
+        {
+          "before": "page-1-spot-6-before.png",
+          "after": "page-1-spot-6-after.png"
+        },
+        {
+          "before": "page-1-spot-7-before.png",
+          "after": "page-1-spot-7-after.png"
+        },
+        {
+          "before": "page-1-spot-8-before.png",
+          "after": "page-1-spot-8-after.png"
+        },
+        {
+          "before": "page-1-spot-9-before.png",
+          "after": "page-1-spot-9-after.png"
+        },
+        {
+          "before": "page-1-spot-10-before.png",
+          "after": "page-1-spot-10-after.png"
+        },
+        {
+          "before": "page-1-spot-11-before.png",
+          "after": "page-1-spot-11-after.png"
+        },
+        {
+          "before": "page-1-spot-12-before.png",
+          "after": "page-1-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 10,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Olaf uses that, with the trick that Shazam made famous[4]. It ignores the haze and keeps only the loudest points, the peaks. A quiet detail drowns in noise, but a peak mostly survives. Then it takes a few peaks that are close together and packs their pitches, and the time between them, into one number: a fingerprint[5]. The yellow circles in the clip are peaks from fingerprints that matched the recording."
+        },
+        {
+          "kind": "added",
+          "text": "Olaf uses that, with the trick that Shazam made famous[4]. It ignores the haze and keeps only the loudest points, the peaks. A quiet detail drowns in noise, but a peak mostly survives. Then it takes a few peaks that are close together and packs their pitches, and the time between them, into one number: a fingerprint[5]. The blue circles in the clip are peaks from fingerprints that matched the recording."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The yellow peaks all fit at one place in the song: 14 seconds in."
+        },
+        {
+          "kind": "removed",
+          "text": "The clip you played, and the first 30 seconds of the finale. Of the clip’s 340 peaks, 157 are at the same place in the song, and those are yellow[1]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two[5]."
+        },
+        {
+          "kind": "added",
+          "text": "The blue peaks all fit at one place in the song: 14 seconds in."
+        },
+        {
+          "kind": "added",
+          "text": "The clip you played, and the first 30 seconds of the finale. Of the clip’s 340 peaks, 157 are at the same place in the song, and those are blue[1]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two[5]."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-2-before.png",
+      "after": "page-2-after.png",
+      "spots": [
+        {
+          "before": "page-2-spot-1-before.png",
+          "after": "page-2-spot-1-after.png"
+        },
+        {
+          "before": "page-2-spot-2-before.png",
+          "after": "page-2-spot-2-after.png"
+        },
+        {
+          "before": "page-2-spot-3-before.png",
+          "after": "page-2-spot-3-after.png"
+        },
+        {
+          "before": "page-2-spot-4-before.png",
+          "after": "page-2-spot-4-after.png"
+        },
+        {
+          "before": "page-2-spot-5-before.png",
+          "after": "page-2-spot-5-after.png"
+        },
+        {
+          "before": "page-2-spot-6-before.png",
+          "after": "page-2-spot-6-after.png"
+        },
+        {
+          "before": "page-2-spot-7-before.png",
+          "after": "page-2-spot-7-after.png"
+        },
+        {
+          "before": "page-2-spot-8-before.png",
+          "after": "page-2-spot-8-after.png"
+        },
+        {
+          "before": "page-2-spot-9-before.png",
+          "after": "page-2-spot-9-after.png"
+        },
+        {
+          "before": "page-2-spot-10-before.png",
+          "after": "page-2-spot-10-after.png"
+        },
+        {
+          "before": "page-2-spot-11-before.png",
+          "after": "page-2-spot-11-after.png"
+        },
+        {
+          "before": "page-2-spot-12-before.png",
+          "after": "page-2-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 20,
+      "words": [
+        {
+          "kind": "removed",
+          "text": "Olaf uses that, with the trick that Shazam made famous[4]. It ignores the haze and keeps only the loudest points, the peaks. A quiet detail drowns in noise, but a peak mostly survives. Then it takes a few peaks that are close together and packs their pitches, and the time between them, into one number: a fingerprint[5]. The yellow circles in the clip are peaks from fingerprints that matched the recording."
+        },
+        {
+          "kind": "added",
+          "text": "Olaf uses that, with the trick that Shazam made famous[4]. It ignores the haze and keeps only the loudest points, the peaks. A quiet detail drowns in noise, but a peak mostly survives. Then it takes a few peaks that are close together and packs their pitches, and the time between them, into one number: a fingerprint[5]. The blue circles in the clip are peaks from fingerprints that matched the recording."
+        },
+        {
+          "kind": "gap",
+          "text": ""
+        },
+        {
+          "kind": "removed",
+          "text": "The yellow peaks all fit at one place in the song: 14 seconds in."
+        },
+        {
+          "kind": "removed",
+          "text": "The clip you played, and the first 30 seconds of the finale. Of the clip’s 340 peaks, 157 are at the same place in the song, and those are yellow[1]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two[5]."
+        },
+        {
+          "kind": "added",
+          "text": "The blue peaks all fit at one place in the song: 14 seconds in."
+        },
+        {
+          "kind": "added",
+          "text": "The clip you played, and the first 30 seconds of the finale. Of the clip’s 340 peaks, 157 are at the same place in the song, and those are blue[1]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two[5]."
+        }
+      ],
+      "path": "/posts/olaf-in-rust/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-3-before.png",
+      "after": "page-3-after.png",
+      "spots": [
+        {
+          "before": "page-3-spot-1-before.png",
+          "after": "page-3-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-4-before.png",
+      "after": "page-4-after.png",
+      "spots": [
+        {
+          "before": "page-4-spot-1-before.png",
+          "after": "page-4-spot-1-after.png"
+        },
+        {
+          "before": "page-4-spot-2-before.png",
+          "after": "page-4-spot-2-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/404",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-5-before.png",
+      "after": "page-5-after.png",
+      "spots": [
+        {
+          "before": "page-5-spot-1-before.png",
+          "after": "page-5-spot-1-after.png"
+        },
+        {
+          "before": "page-5-spot-2-before.png",
+          "after": "page-5-spot-2-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-6-before.png",
+      "after": "page-6-after.png",
+      "spots": [
+        {
+          "before": "page-6-spot-1-before.png",
+          "after": "page-6-spot-1-after.png"
+        },
+        {
+          "before": "page-6-spot-2-before.png",
+          "after": "page-6-spot-2-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/ai/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-7-before.png",
+      "after": "page-7-after.png",
+      "spots": [
+        {
+          "before": "page-7-spot-1-before.png",
+          "after": "page-7-spot-1-after.png"
+        },
+        {
+          "before": "page-7-spot-2-before.png",
+          "after": "page-7-spot-2-after.png"
+        },
+        {
+          "before": "page-7-spot-3-before.png",
+          "after": "page-7-spot-3-after.png"
+        },
+        {
+          "before": "page-7-spot-4-before.png",
+          "after": "page-7-spot-4-after.png"
+        },
+        {
+          "before": "page-7-spot-5-before.png",
+          "after": "page-7-spot-5-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-8-before.png",
+      "after": "page-8-after.png",
+      "spots": [
+        {
+          "before": "page-8-spot-1-before.png",
+          "after": "page-8-spot-1-after.png"
+        },
+        {
+          "before": "page-8-spot-2-before.png",
+          "after": "page-8-spot-2-after.png"
+        },
+        {
+          "before": "page-8-spot-3-before.png",
+          "after": "page-8-spot-3-after.png"
+        },
+        {
+          "before": "page-8-spot-4-before.png",
+          "after": "page-8-spot-4-after.png"
+        },
+        {
+          "before": "page-8-spot-5-before.png",
+          "after": "page-8-spot-5-after.png"
+        },
+        {
+          "before": "page-8-spot-6-before.png",
+          "after": "page-8-spot-6-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-9-before.png",
+      "after": "page-9-after.png",
+      "spots": [
+        {
+          "before": "page-9-spot-1-before.png",
+          "after": "page-9-spot-1-after.png"
+        },
+        {
+          "before": "page-9-spot-2-before.png",
+          "after": "page-9-spot-2-after.png"
+        },
+        {
+          "before": "page-9-spot-3-before.png",
+          "after": "page-9-spot-3-after.png"
+        },
+        {
+          "before": "page-9-spot-4-before.png",
+          "after": "page-9-spot-4-after.png"
+        },
+        {
+          "before": "page-9-spot-5-before.png",
+          "after": "page-9-spot-5-after.png"
+        },
+        {
+          "before": "page-9-spot-6-before.png",
+          "after": "page-9-spot-6-after.png"
+        },
+        {
+          "before": "page-9-spot-7-before.png",
+          "after": "page-9-spot-7-after.png"
+        },
+        {
+          "before": "page-9-spot-8-before.png",
+          "after": "page-9-spot-8-after.png"
+        },
+        {
+          "before": "page-9-spot-9-before.png",
+          "after": "page-9-spot-9-after.png"
+        },
+        {
+          "before": "page-9-spot-10-before.png",
+          "after": "page-9-spot-10-after.png"
+        },
+        {
+          "before": "page-9-spot-11-before.png",
+          "after": "page-9-spot-11-after.png"
+        },
+        {
+          "before": "page-9-spot-12-before.png",
+          "after": "page-9-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 3,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-10-before.png",
+      "after": "page-10-after.png",
+      "spots": [
+        {
+          "before": "page-10-spot-1-before.png",
+          "after": "page-10-spot-1-after.png"
+        },
+        {
+          "before": "page-10-spot-2-before.png",
+          "after": "page-10-spot-2-after.png"
+        },
+        {
+          "before": "page-10-spot-3-before.png",
+          "after": "page-10-spot-3-after.png"
+        },
+        {
+          "before": "page-10-spot-4-before.png",
+          "after": "page-10-spot-4-after.png"
+        },
+        {
+          "before": "page-10-spot-5-before.png",
+          "after": "page-10-spot-5-after.png"
+        },
+        {
+          "before": "page-10-spot-6-before.png",
+          "after": "page-10-spot-6-after.png"
+        },
+        {
+          "before": "page-10-spot-7-before.png",
+          "after": "page-10-spot-7-after.png"
+        },
+        {
+          "before": "page-10-spot-8-before.png",
+          "after": "page-10-spot-8-after.png"
+        },
+        {
+          "before": "page-10-spot-9-before.png",
+          "after": "page-10-spot-9-after.png"
+        },
+        {
+          "before": "page-10-spot-10-before.png",
+          "after": "page-10-spot-10-after.png"
+        },
+        {
+          "before": "page-10-spot-11-before.png",
+          "after": "page-10-spot-11-after.png"
+        },
+        {
+          "before": "page-10-spot-12-before.png",
+          "after": "page-10-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 9,
+      "words": [],
+      "path": "/posts/brakes-were-the-accelerator/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-11-before.png",
+      "after": "page-11-after.png",
+      "spots": [
+        {
+          "before": "page-11-spot-1-before.png",
+          "after": "page-11-spot-1-after.png"
+        },
+        {
+          "before": "page-11-spot-2-before.png",
+          "after": "page-11-spot-2-after.png"
+        },
+        {
+          "before": "page-11-spot-3-before.png",
+          "after": "page-11-spot-3-after.png"
+        },
+        {
+          "before": "page-11-spot-4-before.png",
+          "after": "page-11-spot-4-after.png"
+        },
+        {
+          "before": "page-11-spot-5-before.png",
+          "after": "page-11-spot-5-after.png"
+        },
+        {
+          "before": "page-11-spot-6-before.png",
+          "after": "page-11-spot-6-after.png"
+        },
+        {
+          "before": "page-11-spot-7-before.png",
+          "after": "page-11-spot-7-after.png"
+        },
+        {
+          "before": "page-11-spot-8-before.png",
+          "after": "page-11-spot-8-after.png"
+        },
+        {
+          "before": "page-11-spot-9-before.png",
+          "after": "page-11-spot-9-after.png"
+        },
+        {
+          "before": "page-11-spot-10-before.png",
+          "after": "page-11-spot-10-after.png"
+        },
+        {
+          "before": "page-11-spot-11-before.png",
+          "after": "page-11-spot-11-after.png"
+        },
+        {
+          "before": "page-11-spot-12-before.png",
+          "after": "page-11-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 1,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-12-before.png",
+      "after": "page-12-after.png",
+      "spots": [
+        {
+          "before": "page-12-spot-1-before.png",
+          "after": "page-12-spot-1-after.png"
+        },
+        {
+          "before": "page-12-spot-2-before.png",
+          "after": "page-12-spot-2-after.png"
+        },
+        {
+          "before": "page-12-spot-3-before.png",
+          "after": "page-12-spot-3-after.png"
+        },
+        {
+          "before": "page-12-spot-4-before.png",
+          "after": "page-12-spot-4-after.png"
+        },
+        {
+          "before": "page-12-spot-5-before.png",
+          "after": "page-12-spot-5-after.png"
+        },
+        {
+          "before": "page-12-spot-6-before.png",
+          "after": "page-12-spot-6-after.png"
+        },
+        {
+          "before": "page-12-spot-7-before.png",
+          "after": "page-12-spot-7-after.png"
+        },
+        {
+          "before": "page-12-spot-8-before.png",
+          "after": "page-12-spot-8-after.png"
+        },
+        {
+          "before": "page-12-spot-9-before.png",
+          "after": "page-12-spot-9-after.png"
+        },
+        {
+          "before": "page-12-spot-10-before.png",
+          "after": "page-12-spot-10-after.png"
+        },
+        {
+          "before": "page-12-spot-11-before.png",
+          "after": "page-12-spot-11-after.png"
+        },
+        {
+          "before": "page-12-spot-12-before.png",
+          "after": "page-12-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 6,
+      "words": [],
+      "path": "/posts/doubletake/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-13-before.png",
+      "after": "page-13-after.png",
+      "spots": [
+        {
+          "before": "page-13-spot-1-before.png",
+          "after": "page-13-spot-1-after.png"
+        },
+        {
+          "before": "page-13-spot-2-before.png",
+          "after": "page-13-spot-2-after.png"
+        },
+        {
+          "before": "page-13-spot-3-before.png",
+          "after": "page-13-spot-3-after.png"
+        },
+        {
+          "before": "page-13-spot-4-before.png",
+          "after": "page-13-spot-4-after.png"
+        },
+        {
+          "before": "page-13-spot-5-before.png",
+          "after": "page-13-spot-5-after.png"
+        },
+        {
+          "before": "page-13-spot-6-before.png",
+          "after": "page-13-spot-6-after.png"
+        },
+        {
+          "before": "page-13-spot-7-before.png",
+          "after": "page-13-spot-7-after.png"
+        },
+        {
+          "before": "page-13-spot-8-before.png",
+          "after": "page-13-spot-8-after.png"
+        },
+        {
+          "before": "page-13-spot-9-before.png",
+          "after": "page-13-spot-9-after.png"
+        },
+        {
+          "before": "page-13-spot-10-before.png",
+          "after": "page-13-spot-10-after.png"
+        },
+        {
+          "before": "page-13-spot-11-before.png",
+          "after": "page-13-spot-11-after.png"
+        },
+        {
+          "before": "page-13-spot-12-before.png",
+          "after": "page-13-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/posts/which-code-to-read/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-14-before.png",
+      "after": "page-14-after.png",
+      "spots": [
+        {
+          "before": "page-14-spot-1-before.png",
+          "after": "page-14-spot-1-after.png"
+        },
+        {
+          "before": "page-14-spot-2-before.png",
+          "after": "page-14-spot-2-after.png"
+        },
+        {
+          "before": "page-14-spot-3-before.png",
+          "after": "page-14-spot-3-after.png"
+        },
+        {
+          "before": "page-14-spot-4-before.png",
+          "after": "page-14-spot-4-after.png"
+        },
+        {
+          "before": "page-14-spot-5-before.png",
+          "after": "page-14-spot-5-after.png"
+        },
+        {
+          "before": "page-14-spot-6-before.png",
+          "after": "page-14-spot-6-after.png"
+        },
+        {
+          "before": "page-14-spot-7-before.png",
+          "after": "page-14-spot-7-after.png"
+        },
+        {
+          "before": "page-14-spot-8-before.png",
+          "after": "page-14-spot-8-after.png"
+        },
+        {
+          "before": "page-14-spot-9-before.png",
+          "after": "page-14-spot-9-after.png"
+        },
+        {
+          "before": "page-14-spot-10-before.png",
+          "after": "page-14-spot-10-after.png"
+        },
+        {
+          "before": "page-14-spot-11-before.png",
+          "after": "page-14-spot-11-after.png"
+        },
+        {
+          "before": "page-14-spot-12-before.png",
+          "after": "page-14-spot-12-after.png"
+        }
+      ],
+      "moreSpots": 4,
+      "words": [],
+      "path": "/posts/which-code-to-read/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-15-before.png",
+      "after": "page-15-after.png",
+      "spots": [
+        {
+          "before": "page-15-spot-1-before.png",
+          "after": "page-15-spot-1-after.png"
+        },
+        {
+          "before": "page-15-spot-2-before.png",
+          "after": "page-15-spot-2-after.png"
+        },
+        {
+          "before": "page-15-spot-3-before.png",
+          "after": "page-15-spot-3-after.png"
+        },
+        {
+          "before": "page-15-spot-4-before.png",
+          "after": "page-15-spot-4-after.png"
+        },
+        {
+          "before": "page-15-spot-5-before.png",
+          "after": "page-15-spot-5-after.png"
+        },
+        {
+          "before": "page-15-spot-6-before.png",
+          "after": "page-15-spot-6-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-16-before.png",
+      "after": "page-16-after.png",
+      "spots": [
+        {
+          "before": "page-16-spot-1-before.png",
+          "after": "page-16-spot-1-after.png"
+        },
+        {
+          "before": "page-16-spot-2-before.png",
+          "after": "page-16-spot-2-after.png"
+        },
+        {
+          "before": "page-16-spot-3-before.png",
+          "after": "page-16-spot-3-after.png"
+        },
+        {
+          "before": "page-16-spot-4-before.png",
+          "after": "page-16-spot-4-after.png"
+        },
+        {
+          "before": "page-16-spot-5-before.png",
+          "after": "page-16-spot-5-after.png"
+        },
+        {
+          "before": "page-16-spot-6-before.png",
+          "after": "page-16-spot-6-after.png"
+        },
+        {
+          "before": "page-16-spot-7-before.png",
+          "after": "page-16-spot-7-after.png"
+        },
+        {
+          "before": "page-16-spot-8-before.png",
+          "after": "page-16-spot-8-after.png"
+        },
+        {
+          "before": "page-16-spot-9-before.png",
+          "after": "page-16-spot-9-after.png"
+        },
+        {
+          "before": "page-16-spot-10-before.png",
+          "after": "page-16-spot-10-after.png"
+        },
+        {
+          "before": "page-16-spot-11-before.png",
+          "after": "page-16-spot-11-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/reading/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-17-before.png",
+      "after": "page-17-after.png",
+      "spots": [
+        {
+          "before": "page-17-spot-1-before.png",
+          "after": "page-17-spot-1-after.png"
+        },
+        {
+          "before": "page-17-spot-2-before.png",
+          "after": "page-17-spot-2-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/series/agentic/",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-18-before.png",
+      "after": "page-18-after.png",
+      "spots": [
+        {
+          "before": "page-18-spot-1-before.png",
+          "after": "page-18-spot-1-after.png"
+        },
+        {
+          "before": "page-18-spot-2-before.png",
+          "after": "page-18-spot-2-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/series/agentic/",
+      "options": {
+        "phone": true
+      }
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-19-before.png",
+      "after": "page-19-after.png",
+      "spots": [
+        {
+          "before": "page-19-spot-1-before.png",
+          "after": "page-19-spot-1-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {}
+    },
+    {
+      "look": "different",
+      "reason": null,
+      "before": "page-20-before.png",
+      "after": "page-20-after.png",
+      "spots": [
+        {
+          "before": "page-20-spot-1-before.png",
+          "after": "page-20-spot-1-after.png"
+        },
+        {
+          "before": "page-20-spot-2-before.png",
+          "after": "page-20-spot-2-after.png"
+        }
+      ],
+      "moreSpots": 0,
+      "words": [],
+      "path": "/slides/brakes-were-the-accelerator/404",
+      "options": {
+        "phone": true
+      }
+    }
+  ]
+}
