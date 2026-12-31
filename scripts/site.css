@@ -200,12 +200,12 @@ main { padding-bottom: 72px; }
 .pay-tip button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 18px/1 var(--sans); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
 .pay-fig mark { position: relative; z-index: 0; background: none; color: var(--on-accent); }
 .pay-fig mark::before { content: ''; position: absolute; z-index: -1; inset: 0 -6px; border-radius: 7px; background: var(--accent); transform-origin: left; }
-.pay-total mark { display: inline-block; margin: 0 14px 0 3px; }
-.pay-total mark::before { inset: 0 -0.05em 0 -3px; border-radius: 16px; }
+.pay-total mark { display: inline-block; margin-right: 0.05em; padding: 0 0.1em 0 0.05em; }
+.pay-total mark::before { inset: 0; border-radius: 16px; }
 .pay-digit { display: inline-block; }
 .pay-fig[data-shown="new"] .pay-own { position: absolute; visibility: hidden; opacity: 0; }
 .pay-fig[data-shown="new"] .pay-own:last-child { right: 6px; margin: 0; }
-.pay-fig[data-shown="old"] .pay-total mark { margin-right: 0; color: inherit; }
+.pay-fig[data-shown="old"] .pay-total mark { margin: 0 -0.1em 0 -0.05em; color: inherit; }
 .pay-fig[data-shown="old"] .pay-total mark::before { transform: scaleX(0); }
 .pay-fig[data-shown="new"] .pay-digit { color: #8d9096; }
 .pay-row b { color: #2a7547; }
@@ -214,6 +214,7 @@ main { padding-bottom: 72px; }
 @media (prefers-reduced-motion: no-preference) {
   .pay-fig mark { transition: color 300ms 260ms, margin 300ms 260ms; }
   .pay-fig mark::before { transition: transform 420ms 260ms var(--blind); }
+  .pay-fig[data-shown="old"] .pay-total mark { transition-delay: 0ms; transition-duration: 160ms; }
   .pay-digit { transition: color 300ms 260ms; }
   .race-knob { transition: left 420ms var(--blind); }
   .race-rail::after { transition: transform 420ms var(--blind); }
