@@ -30,7 +30,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 .changes { display: flex; flex-wrap: wrap; gap: 8px; }
 .changes i { width: 42px; height: 56px; border-radius: 9px; background: var(--c-indigo); }
 .seen i { background: var(--c-sunflower); }
-.other i { background: var(--c-haze); }
+.other i { box-sizing: border-box; border: 3px solid var(--c-haze); background: none; }
 .missed i { background: #b8322a; }
 .missed .count { color: #b8322a; }
 </style>

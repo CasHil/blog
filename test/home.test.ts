@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DRAFT_TAG, MAZE, ORDERS, PAY, RACE, afterPost, homeFigures, homeParts, ideaRow, mazeRoute, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
+import { DRAFT_TAG, MAZE, ORDERS, PAY, RACE, TAB_KEY, afterPost, homeFigures, homeParts, ideaRow, mazeRoute, postRow, raceRatio, searchSteps } from '../scripts/home.ts'
 
 const config = {
   hero: { title: 'Hook & more', lead: 'The <line>.' },
@@ -140,6 +140,7 @@ test('the home page has the latest post in the band, and every other one below i
 <div class="hero-text">
 <h1 id="hero-title">Hook &amp; more</h1>
 <p class="lead">The &lt;line&gt;.</p>
+${TAB_KEY}
 </div>
 ${ideaRow(posts[0], true)}
 </section>`)
@@ -157,7 +158,7 @@ test('one post: it is in the band and nothing follows', () => {
 
 test('no posts: a line that the first is coming', () => {
   const { band, featured } = homeParts([], config)
-  assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n</div>\n<p class="under">The first post is on its way.</p>\n</section>'))
+  assert.ok(band.includes('<p class="lead">The &lt;line&gt;.</p>\n' + TAB_KEY + '\n</div>\n<p class="under">The first post is on its way.</p>\n</section>'))
   assert.equal(featured, '')
 })
 

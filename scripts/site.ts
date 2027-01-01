@@ -303,6 +303,7 @@ function assets() {
     return `@font-face{font-family:"${family}";font-weight:${weight};font-style:${style};font-display:swap;src:url(/fonts/${name}) format("woff2")}`
   })
   writeFileSync(join(out, 'site.css'), `${faces.join('\n')}\n${readFileSync(join(root, 'scripts', 'site.css'), 'utf8')}`)
+  copyFileSync(join(root, 'scripts', 'tab-key.webp'), join(out, 'tab-key.webp'))
   writeFileSync(join(out, '_headers'), '/slides/*/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
   writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${config.domain}/sitemap.xml\n`)
   const urls = ['/', '/reading/', '/ai/', ...seriesKeys().map((k) => `/series/${k}/`), ...posts.map((p) => `/posts/${p.slug}/`)]

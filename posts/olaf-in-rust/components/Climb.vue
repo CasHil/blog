@@ -44,7 +44,7 @@ const fits = (r: Row) => r.storage <= STORAGE && r.memory <= MEMORY
 small { display: block; font: 400 17px/1.2 var(--f-sans); color: var(--c-slate); }
 .track { position: relative; height: var(--row); margin: 0 76px 0 70px; }
 svg { position: absolute; left: 0; top: 50%; width: 100%; height: var(--row); overflow: visible; }
-line { stroke: #8f9bb5; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+line { stroke: #5a9aa2; stroke-width: 3px; vector-effect: non-scaling-stroke; }
 .track i, .fit i { box-sizing: border-box; width: 18px; height: 18px; border: 4px solid var(--c-indigo); border-radius: 50%; background: var(--c-indigo); }
 .track i { position: absolute; z-index: 1; top: 50%; margin: -9px 0 0 -9px; }
 .over .track i, .fit .hollow { background: var(--c-canvas); }

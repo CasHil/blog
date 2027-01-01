@@ -11,7 +11,7 @@ if (!distArg) { console.error('usage: node menu-check.ts <dist-dir>'); process.e
 const dist = resolve(distArg)
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' }
 const PHONES = [320, 360, 390]
-const SKY = 'rgb(169, 216, 245)', NAVY = 'rgb(10, 29, 71)'
+const TAB = 'rgb(255, 255, 255)'
 const MIN_BUTTON = 48
 const MIN_ROW = 48
 const MIN_NAME = 44
@@ -138,7 +138,7 @@ async function checkPage(browser: Browser, origin: string, path: string) {
     const tab = await browser.newPage({ viewport: { width, height: 760 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' })
     await tab.goto(`${origin}${path}`, { waitUntil: 'load' })
     await tab.evaluate(() => document.fonts.ready)
-    if (await phoneClosed(tab, width, problems)) await phoneOpen(tab, width, expected, path === '/' ? SKY : NAVY, problems)
+    if (await phoneClosed(tab, width, problems)) await phoneOpen(tab, width, expected, TAB, problems)
     if (width === 390 && problems.length === 0) await followMovesTab(tab, problems)
     await tab.close()
   }

@@ -14,5 +14,5 @@ CHROMIUM_PATH=<path to Chromium> node posts/doubletake/proof/film.ts ../doubleta
 
 Before you commit, look at the clips in the post, on a phone and a desktop:
 
-- The light blue markers on the `tip` clip and the heights of the clips are fixed numbers in `components/clips.ts`.
+- The light teal markers on the `tip` clip and the heights of the clips are fixed numbers in `components/clips.ts`.
 - `sources.yaml` links to the clips at a commit: move it to the one with the new clips, and merge with a merge commit.

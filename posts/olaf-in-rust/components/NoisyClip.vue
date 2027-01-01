@@ -92,7 +92,7 @@ onBeforeUnmount(stop)
 .listen { display: grid; gap: 20px; font-size: 22px; color: var(--c-indigo); }
 .sound { position: relative; overflow: hidden; border-radius: 18px; background: var(--c-indigo); }
 .sound img { display: block; width: 100%; height: auto; margin: 0; }
-.peak { position: absolute; box-sizing: border-box; width: 22px; height: 22px; margin: 0 0 -11px -11px; border: 4px solid var(--c-accent-on-ink); border-radius: 50%; }
+.peak { position: absolute; box-sizing: border-box; width: 22px; height: 22px; margin: 0 0 -11px -11px; border: 3px solid var(--c-canvas); border-radius: 50%; }
 .now { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--c-canvas); }
 .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
 .play { min-width: 210px; height: 66px; padding: 0 30px; border: 0; border-radius: var(--r-pill); background: var(--c-indigo); color: var(--c-canvas); font: 700 23px/1 var(--f-sans); cursor: pointer; }
