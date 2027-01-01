@@ -30,7 +30,7 @@ const answer = ref('')
 
 <style scoped>
 .last { display: grid; gap: 20px; max-width: 800px; margin: 0 auto; color: var(--c-indigo); }
-.last-checks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0 26px 18px; list-style: none; font-size: 19px; font-weight: 600; color: var(--c-indigo); }
+.last-checks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0 26px 18px; list-style: none; font-size: 19px; font-weight: 600; color: #2a7547; }
 .last-checks li { margin: 0; padding: 0; }
 .last-checks li::before { content: '✓ '; }
 .last-plan { margin: 0; padding: 14px 26px; border-top: 1.5px solid var(--c-border); font-size: 21px; }

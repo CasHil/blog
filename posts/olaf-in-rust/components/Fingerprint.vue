@@ -69,9 +69,9 @@ useClickTimeline(root, ({ tl, step, q }) => {
 .noise { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
 .clip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.dot { stroke: #789084; stroke-width: 5px; }
+.dot { stroke: #6f8f94; stroke-width: 5px; }
 .match { stroke: var(--c-canvas); stroke-width: 6.5px; }
-.print { stroke: #b4c8bd; stroke-width: 1.5px; }
+.print { stroke: #b3cdd0; stroke-width: 1.5px; }
 .example { stroke: var(--c-canvas); stroke-width: 2.5px; }
 .corner { stroke-width: 10px; }
 </style>

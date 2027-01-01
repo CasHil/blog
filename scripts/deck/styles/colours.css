@@ -1,16 +1,16 @@
 :root {
-  --c-indigo: #12392c;
-  --c-indigo-deep: #12392c;
-  --c-slate: #42584e;
-  --c-haze: #b4c8bd;
+  --c-indigo: #0a5661;
+  --c-indigo-deep: #0a5661;
+  --c-slate: #44646a;
+  --c-haze: #b3cdd0;
   --c-canvas: #ffffff;
-  --c-track: #eef4f0;
-  --c-border: #cdd7d1;
-  --c-sunflower: #a9cdb8;
-  --c-highlight: #d3e6da;
+  --c-track: #edf5f6;
+  --c-border: #cbdadc;
+  --c-sunflower: #a5cfd1;
+  --c-highlight: #cfe6e8;
   --f-display: 'Gabarito', 'Gabarito Variable', system-ui, sans-serif;
   --f-sans: 'Gabarito', 'Gabarito Variable', system-ui, sans-serif;
-  --c-on-accent: #12392c;
-  --c-accent-on-ink: #a9cdb8;
+  --c-on-accent: #0a5661;
+  --c-accent-on-ink: #a5cfd1;
 }
 .slidev-layout.is-dark { --c-sunflower: var(--c-accent-on-ink); --c-on-accent: var(--c-indigo); }

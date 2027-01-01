@@ -171,6 +171,8 @@ ${more.length ? `<h2>Read another one</h2>
 </section>`
 }
 
+export const TAB_KEY = '<img class="hero-key" src="/tab-key.webp" width="710" height="650" alt="A Tab key, the key that accepts what an AI suggests" fetchpriority="high">'
+
 export function homeParts(posts: Listed[], config: Pick<SiteConfig, 'hero'>) {
   const [newest, ...more] = posts
   return {
@@ -178,6 +180,7 @@ export function homeParts(posts: Listed[], config: Pick<SiteConfig, 'hero'>) {
 <div class="hero-text">
 <h1 id="hero-title">${esc(config.hero.title)}</h1>
 <p class="lead">${esc(config.hero.lead)}</p>
+${TAB_KEY}
 </div>
 ${newest ? ideaRow(newest, true) : '<p class="under">The first post is on its way.</p>'}
 </section>`,

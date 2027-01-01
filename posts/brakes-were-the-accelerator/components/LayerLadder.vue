@@ -44,7 +44,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
 .layer { display: flex; align-items: center; padding: 0 22px; margin-bottom: 12px; border-radius: var(--r-md);
   font-family: var(--f-display); font-weight: 700; font-size: 23px; }
 .l0 { background: var(--c-indigo); color: var(--c-canvas); }
-.l1 { background: var(--c-slate); color: var(--c-canvas); }
+.l1 { background: #3b7b84; color: var(--c-canvas); }
 .l2 { background: var(--c-track); }
 .l3 { border: 2px dashed var(--c-border); color: var(--c-slate); }
 .dot { position: absolute; top: 13px; right: -44px; width: 28px; height: 28px; border-radius: 50%; background: var(--c-sunflower); }

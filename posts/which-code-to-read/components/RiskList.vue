@@ -52,7 +52,7 @@ function flip(id: Rule) {
 .tapped .lanes p { transition: transform 620ms cubic-bezier(0.32, 0.72, 0, 1), background-color 400ms, color 400ms; }
 .head { font: 800 26px/40px var(--f-display); }
 .straight { transform: translateX(510px); }
-.change { height: 62px; padding: 0 22px; border-radius: 14px; background: #ffffff; box-shadow: 0 0 0 1.5px var(--c-border), 0 6px 18px rgb(18 57 44 / 0.06); line-height: 62px; white-space: nowrap; transform: translate(510px, calc(54px + var(--slot) * 72px)); }
+.change { height: 62px; padding: 0 22px; border-radius: 14px; background: #ffffff; box-shadow: 0 0 0 1.5px var(--c-border), 0 6px 18px rgb(10 86 97 / 0.06); line-height: 62px; white-space: nowrap; transform: translate(510px, calc(54px + var(--slot) * 72px)); }
 .change.read { background: var(--c-indigo); color: #ffffff; transform: translate(0, calc(54px + var(--slot) * 72px)); }
 .change.leak { background: #fbe3dd; color: #9c271f; font-weight: 700; }
 .outcome { min-height: 68px; margin: 0; font: 800 26px/1.3 var(--f-display); }
