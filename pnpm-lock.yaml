@@ -170,11 +170,8 @@ importers:
         specifier: 53.1.0
         version: 53.1.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.162.0)(@types/markdown-it@14.2.0)(@types/node@26.6.12)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.10))(srvx@1.0.10)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.47)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.10))(esbuild@0.28.2)(lightningcss@1.33.0)(markdown-it@14.3.4)(oxc-parser@0.153.0)(postcss@8.5.35)(rolldown@1.5.0)(srvx@1.0.10)(supports-color@10.2.2)
     devDependencies:
-      '@fontsource/bricolage-grotesque':
-        specifier: ^5.3.1
-        version: 5.3.2
-      '@fontsource/figtree':
-        specifier: ^5.3.1
+      '@fontsource-variable/gabarito':
+        specifier: ^5.2.0
         version: 5.3.1
       '@fontsource/source-serif-4':
         specifier: ^5.3.2
@@ -635,11 +632,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource/bricolage-grotesque@5.3.2':
-    resolution: {integrity: sha512-ia4eZsujU4HLVZ757OHCnggKmPxS2w1HBOqhen3EmSD32nzj7Wowteexg3yH4WJboK2pJhjDq8YXwVma5ao4iQ==}
-
-  '@fontsource/figtree@5.3.1':
-    resolution: {integrity: sha512-gFL+iWf8pq4tHWaeRzPyQlZZF/0hqDOUhkg1y+6pRmVFmOUGn7GqasNFTmlWoiolxzAvEVjUdHD39Qio8zcK8Q==}
+  '@fontsource-variable/gabarito@5.3.1':
+    resolution: {integrity: sha512-jQLTDOGzJ/45XxKIVjtjzznNn9Q2f5X8LAYkFTrjP0jPd9BYL6RAxTkbLUCQ6r5S0z0Ebmvjqw9654qzN96EHQ==}
 
   '@fontsource/source-serif-4@5.3.2':
     resolution: {integrity: sha512-HA1ODuOAOy/gNDqPIqzFA9R6d0zmqtpHVBnhZzDBfvWVodYSy57CD0V5hHdduZ+67YV6w10tZqJ2ngrUAwuWKQ==}
@@ -4149,9 +4143,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource/bricolage-grotesque@5.3.2': {}
-
-  '@fontsource/figtree@5.3.1': {}
+  '@fontsource-variable/gabarito@5.3.1': {}
 
   '@fontsource/source-serif-4@5.3.2': {}
 

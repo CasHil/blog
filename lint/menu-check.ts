@@ -11,6 +11,7 @@ if (!distArg) { console.error('usage: node menu-check.ts <dist-dir>'); process.e
 const dist = resolve(distArg)
 const TYPES: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' }
 const PHONES = [320, 360, 390]
+const SKY = 'rgb(169, 216, 245)', NAVY = 'rgb(10, 29, 71)'
 const MIN_BUTTON = 48
 const MIN_ROW = 48
 const MIN_NAME = 44
@@ -81,7 +82,7 @@ async function phoneClosed(tab: Page, width: number, problems: string[]) {
   return true
 }
 
-async function phoneOpen(tab: Page, width: number, expected: string[], problems: string[]) {
+async function phoneOpen(tab: Page, width: number, expected: string[], tabColour: string, problems: string[]) {
   await tab.click('.menu-btn')
   const m = await tab.evaluate(measure)
   if (m.expanded !== 'true') problems.push(`@${width}px: after a press aria-expanded is ${m.expanded}, not true`)
@@ -92,8 +93,8 @@ async function phoneOpen(tab: Page, width: number, expected: string[], problems:
     if (l.box.height < MIN_ROW - 0.5) problems.push(`@${width}px: row "${l.text}" is ${Math.round(l.box.height)}px tall, under ${MIN_ROW}px`)
     if (l.size < MIN_TEXT - 0.05) problems.push(`@${width}px: row "${l.text}" text is ${l.size}px, under ${MIN_TEXT}px`)
   }
-  for (const l of m.links.filter((x) => x.tab && Boolean(x.current) !== x.tab.out)) problems.push(`@${width}px: "${l.text}" ${l.current ? 'is the current page without its sunflower tab' : 'has the tab of the current page'}`)
-  for (const l of m.links.filter((x) => x.tab?.out && (x.tab.colour !== 'rgb(242, 183, 5)' || Math.abs(x.tab.left) > 0.5))) problems.push(`@${width}px: the tab behind "${l.text}" isn't sunflower from the edge of the screen (${l.tab?.colour}, ${l.tab?.left}px)`)
+  for (const l of m.links.filter((x) => x.tab && Boolean(x.current) !== x.tab.out)) problems.push(`@${width}px: "${l.text}" ${l.current ? 'is the current page without its tab' : 'has the tab of the current page'}`)
+  for (const l of m.links.filter((x) => x.tab?.out && (x.tab.colour !== tabColour || Math.abs(x.tab.left) > 0.5))) problems.push(`@${width}px: the tab behind "${l.text}" isn't ${tabColour} from the edge of the screen (${l.tab?.colour}, ${l.tab?.left}px)`)
   if (!m.nav || m.nav.top < m.brand.bottom - 0.5 || Math.abs(m.nav.bottom - m.screen) > 1) problems.push(`@${width}px: open menu doesn't fill the screen under the header`)
   if (m.sideways) problems.push(`@${width}px: open, the page scrolls sideways: ${m.sideways}`)
   await tab.keyboard.press('Tab')
@@ -137,7 +138,7 @@ async function checkPage(browser: Browser, origin: string, path: string) {
     const tab = await browser.newPage({ viewport: { width, height: 760 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' })
     await tab.goto(`${origin}${path}`, { waitUntil: 'load' })
     await tab.evaluate(() => document.fonts.ready)
-    if (await phoneClosed(tab, width, problems)) await phoneOpen(tab, width, expected, problems)
+    if (await phoneClosed(tab, width, problems)) await phoneOpen(tab, width, expected, path === '/' ? SKY : NAVY, problems)
     if (width === 390 && problems.length === 0) await followMovesTab(tab, problems)
     await tab.close()
   }

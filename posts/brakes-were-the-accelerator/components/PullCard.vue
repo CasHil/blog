@@ -39,7 +39,7 @@ defineEmits<{ pick: [line: Line] }>()
 .pc-line.pick:focus-visible { outline: 3px solid var(--c-indigo); outline-offset: -4px; }
 .pc-line.covered { height: 68px; border-bottom: 1.5px solid #fff; }
 .pc-line.covered code { border-radius: 8px; background: currentcolor; opacity: 0.16; user-select: none; }
-.pc .pc-note { margin: 8px 26px 14px; padding: 10px 18px; border-radius: 14px; background: var(--c-sunflower); font-weight: 600; }
+.pc .pc-note { margin: 8px 26px 14px; padding: 10px 18px; border-radius: 14px; background: var(--c-sunflower); color: var(--c-on-accent); font-weight: 600; }
 </style>
 
 <style>

@@ -6,7 +6,7 @@ series: agentic
 ai: W
 figure: race
 tags: [rust, porting, benchmarks, olaf]
-read: "34c0325b48"
+read: "7edbad7661"
 ---
 
 There's music in this clip, under noise that's as loud as the music. Do you know the tune?
@@ -29,7 +29,7 @@ But to compare those answers, the agent had built a set of checks, so now it cou
 
 Look at the picture of the clip again. Time runs from left to right, pitch goes up, and the brighter a spot, the louder that pitch is at that moment. The noise is a haze over everything, but the notes still poke out of it as bright lines.
 
-Olaf uses that, with the trick that Shazam made famous [@wang-shazam]. It ignores the haze and keeps only the loudest points, the [peaks](#term-peak). A quiet detail drowns in noise, but a peak mostly survives. Then it takes a few peaks that are close together and packs their pitches, and the time between them, into one number: a [fingerprint](#term-fingerprint) [@olaf-joss]. The yellow circles in the clip are peaks from fingerprints that matched the recording.
+Olaf uses that, with the trick that Shazam made famous [@wang-shazam]. It ignores the haze and keeps only the loudest points, the [peaks](#term-peak). A quiet detail drowns in noise, but a peak mostly survives. Then it takes a few peaks that are close together and packs their pitches, and the time between them, into one number: a [fingerprint](#term-fingerprint) [@olaf-joss]. The blue circles in the clip are peaks from fingerprints that matched the recording.
 
 A song gives thousands of those numbers, and Olaf keeps them all in an [index](#term-index), each with its song and the moment it came from. When you play it a clip, it looks up every fingerprint in there. Most of them turn up somewhere by chance, all over the place. But if the song is in there, a lot of them agree: this is the finale of William Tell, and you're 14 seconds in [@olaf-joss; @olaf-clip].
 
@@ -37,8 +37,8 @@ A song gives thousands of those numbers, and Olaf keeps them all in an [index](#
 buttons: each stage builds on the one before
 step: Keep only the loudest points of the clip. Many of them are noise.
 step: Three peaks close together make one fingerprint, like the big white one. The song has the same one.
-step: The yellow peaks all fit at one place in the song: 14 seconds in.
-caption: The clip you played, and the first 30 seconds of the finale. Of the clip's 340 peaks, 157 are at the same place in the song, and those are yellow [@olaf-clip]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two [@olaf-joss].
+step: The blue peaks all fit at one place in the song: 14 seconds in.
+caption: The clip you played, and the first 30 seconds of the finale. Of the clip's 340 peaks, 157 are at the same place in the song, and those are blue [@olaf-clip]. Olaf normally uses three peaks for a fingerprint, as drawn here, and its version for a chip started with two [@olaf-joss].
 :::
 
 ## The same bytes, or it doesn't count

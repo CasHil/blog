@@ -23,7 +23,7 @@ const rows = [
 .bytes { display: flex; gap: 6px; }
 .byte { width: 48px; padding: 8px 0; border-radius: var(--r-sm); background: var(--c-track); text-align: center; font: 600 19px/1.2 var(--f-mono); }
 .original .byte { background: var(--c-indigo); color: var(--c-canvas); }
-.passed .byte { background: var(--c-sunflower); }
+.passed .byte { background: var(--c-sunflower); color: var(--c-on-accent); }
 .byte.off { background: #b8322a; color: var(--c-canvas); }
 .verdict { font-weight: 700; }
 .rejected .verdict { color: #b8322a; }

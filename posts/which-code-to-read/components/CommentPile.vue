@@ -35,7 +35,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
     tl.fromTo(q('.sorted'), { opacity: 0 }, { opacity: 1, duration: 0.4 }, t + 1.1)
   })
   step(t => {
-    tl.fromTo(q('.dot.security'), { backgroundColor: '#f2b705', scale: 1 }, { backgroundColor: '#b8322a', scale: 1.5, duration: 0.5, ease: 'back.out(3)', stagger: 0.12 }, t)
+    tl.fromTo(q('.dot.security'), { backgroundColor: '#0a1d47', scale: 1 }, { backgroundColor: '#b8322a', scale: 1.5, duration: 0.5, ease: 'back.out(3)', stagger: 0.12 }, t)
     tl.fromTo(q('.dot:not(.security)'), { opacity: 1 }, { opacity: 0.55, duration: 0.5 }, t)
   })
 }, { maxTravel: 2 })
@@ -58,9 +58,9 @@ useClickTimeline(root, ({ tl, step, q }) => {
 .comments { display: grid; gap: 18px; font-size: 22px; color: var(--c-indigo); }
 .pile { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 36px; height: 452px; }
 .tower { display: grid; grid-template-columns: repeat(var(--columns), 1fr); gap: 4px; justify-items: center; }
-.dot { width: 14px; height: 14px; border-radius: 50%; background: #b5ab90; }
-.dot.better { background: var(--c-indigo); }
-.dot.defect { background: var(--c-sunflower); }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: #ced2da; }
+.dot.better { background: #8f9bb5; }
+.dot.defect { background: var(--c-indigo); }
 .dot.security { background: #b8322a; }
 .labels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
 .labels p { min-height: 96px; margin: 0; padding-top: 14px; border-top: 2px solid var(--c-border); line-height: 1.3; }

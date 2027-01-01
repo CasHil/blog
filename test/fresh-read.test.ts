@@ -4,11 +4,13 @@ import { fingerprint, readError } from '../scripts/fresh-read.ts'
 
 const post = { title: 'Tea', summary: 'A shop', body: 'Press Pay.' }
 const figure = (label: string, colour = 'red') => `<template><p>${label}</p></template>\n<style>p { color: ${colour}; }</style>`
+const moves = (colour: string) => `<script setup>go('.dot', '${colour}')</script>`
 
 test('new words in the post or a figure need a new read, a new colour does not', () => {
   const read = fingerprint(post, [figure('Pay')])
   assert.match(read, /^[0-9a-f]{10}$/)
   assert.equal(fingerprint(post, [figure('Pay', 'blue')]), read)
+  assert.equal(fingerprint(post, [moves('#F2B705')]), fingerprint(post, [moves('#a9d8f5')]))
   assert.notEqual(fingerprint(post, [figure('Buy')]), read)
   for (const key of ['title', 'summary', 'body']) assert.notEqual(fingerprint({ ...post, [key]: 'other' }, [figure('Pay')]), read)
 })

@@ -54,5 +54,5 @@ useClickTimeline(root, ({ tl, step, q }) => {
 .fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 10px; background: var(--c-indigo); }
 .long .fill { background: var(--c-slate); }
 .tag { white-space: nowrap; font-size: 20px; color: var(--c-slate); }
-.file { justify-self: start; white-space: nowrap; font-family: var(--f-mono); font-size: 18px; padding: 3px 12px; border-radius: var(--r-pill); background: var(--c-sunflower); color: var(--c-indigo); }
+.file { justify-self: start; white-space: nowrap; font-family: var(--f-mono); font-size: 18px; padding: 3px 12px; border-radius: var(--r-pill); background: var(--c-sunflower); color: var(--c-on-accent); }
 </style>

@@ -37,7 +37,7 @@ const pct = (v: number) => `${(v / props.max) * 100}%`
 .bar { position: absolute; left: 0; top: 0; height: 34px; }
 .bar.original { background: var(--c-indigo); }
 .bar.now { background: var(--c-sunflower); }
-.bar.step { background: #a9a7c4; }
+.bar.step { background: #8f9bb5; }
 .val { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 19px; color: var(--c-slate); background: var(--c-canvas); padding: 0 6px; }
 .note { margin-left: 6px; }
 .val b { font-family: var(--f-display); font-weight: 700; color: var(--c-indigo); font-size: 21px; }

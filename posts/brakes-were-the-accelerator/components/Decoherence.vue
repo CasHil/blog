@@ -122,11 +122,11 @@ text { font-family: var(--f-display); font-weight: 700; font-size: 21px; text-an
 .t { font-size: 24px; font-weight: 800; }
 .s { font-family: var(--f-sans); font-weight: 400; font-size: 18px; fill: var(--c-haze); }
 .twice rect { fill: var(--c-sunflower); }
-.twice text { fill: var(--c-indigo); font-weight: 800; font-size: 22px; }
+.twice text { fill: var(--c-on-accent); font-weight: 800; font-size: 22px; }
 .change rect { fill: var(--c-track); stroke: var(--c-slate); stroke-width: 2; }
 .change text { fill: var(--c-indigo); font-size: 18px; }
 .translate rect { fill: var(--c-sunflower); }
-.translate text { fill: var(--c-indigo); font-size: 16px; font-weight: 800; }
+.translate text { fill: var(--c-on-accent); font-size: 16px; font-weight: 800; }
 .stale circle { fill: #C2410C; }
 .stale text { fill: #fff; font-size: 20px; font-weight: 800; }
 .say { position: relative; height: 32px; font-size: 23px; }
