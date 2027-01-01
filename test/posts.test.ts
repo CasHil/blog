@@ -227,3 +227,28 @@ test('checkReadingList survives an empty entry', () => {
   assert.equal(errors.filter((e) => e.startsWith('reading-list.yaml item 1: needs ')).length, 4)
   assert.ok(errors.some((e) => /category must be one of/.test(e)))
 })
+
+test('a numbered list marker is not a number, but a decimal at the start of a line is', () => {
+  assert.deepEqual(checkPost(post('12. Open the page\n')), [])
+  assert.equal(checkPost(post('1.5 times as many\n')).length, 1)
+})
+
+test('a quote is flagged even when a full stop and space follow words before it', () => {
+  assert.equal(checkPost(post('"A quote. More words\n')).length, 1)
+})
+
+test('the error for an unsourced claim quotes the first 70 characters of its trimmed text', () => {
+  const text = `Teams ship 40% faster ${'and faster '.repeat(10)}`
+  const [error] = checkPost(post(`   ${text}\n`))
+  assert.ok(error.endsWith(`"${text.trim().slice(0, 70)}…"`), error)
+})
+
+test('::: vis in the middle of a sentence is not a figure', () => {
+  assert.deepEqual(checkPost(post('Write ::: vis Name to embed one.\n')), [])
+})
+
+test('a source needs an author and a title, each on its own', () => {
+  for (const change of [{ author: undefined }, { title: undefined }]) {
+    assert.ok(sourceErrors(change).includes('posts/demo/sources.yaml: paper: needs author and title'))
+  }
+})
