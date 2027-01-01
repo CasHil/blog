@@ -1,7 +1,7 @@
 :root, .pay-bill, .order-page {
   --page: #ffffff; --field: #0b6b78; --field-rule: rgb(255 255 255 / 0.25); --ink: #0a5661; --body: #1b3a40;
   --muted: #44646a; --rule: #cbdadc; --track: #edf5f6; --bad: #b8322a;
-  --accent: #a5cfd1; --on-accent: #0a5661; --accent-on-ink: #a5cfd1;
+  --accent: #8fcdd2; --on-accent: #0a5661; --accent-on-ink: #8fcdd2;
   --press: #0a5661; --on-press: #ffffff; --underline: rgb(10 86 97 / 0.4);
   --display: "Gabarito", system-ui, sans-serif;
   --sans: "Gabarito", system-ui, sans-serif;
@@ -378,8 +378,8 @@ main { padding-bottom: 72px; }
 
 /* The words a post explains (scripts/glossary-html.ts, glossary-card.ts). A word is marked where the post
    introduces it, and its meaning shows on a card at the word, on a phone at the bottom. */
-.post a[href^="#term-"] { padding: 0 2px; margin: 0 -2px; border-radius: 3px; color: inherit; text-decoration: underline dotted var(--muted) 1px; text-underline-offset: 4px; background: rgb(165 207 209 / 0.45); box-decoration-break: clone; }
-.post a[href^="#term-"]:hover { background: rgb(165 207 209 / 0.8); }
+.post a[href^="#term-"] { padding: 0 2px; margin: 0 -2px; border-radius: 3px; color: inherit; text-decoration: underline dotted var(--muted) 1px; text-underline-offset: 4px; background: rgb(143 205 210 / 0.45); box-decoration-break: clone; }
+.post a[href^="#term-"]:hover { background: rgb(143 205 210 / 0.8); }
 .glossary-card { position: fixed; inset: auto 0 0; width: 100%; max-height: 60vh; margin: 0; padding: 12px 20px 24px; overflow-y: auto; border: 0; border-top: 1px solid var(--rule); background: var(--page); color: var(--body); font-size: 16px; line-height: 1.45; box-shadow: 0 -8px 32px rgb(10 86 97 / 0.16); outline: none; }
 .glossary-card :is(dl, dd) { margin: 0; }
 .glossary-card dt { font-weight: 700; color: var(--ink); }
@@ -430,7 +430,7 @@ main { padding-bottom: 72px; }
 .cite a { text-decoration: none; padding: 0 1px; font-weight: 700; }
 .cite a:hover { text-decoration: underline; }
 :target { scroll-margin-top: 24px; }
-.sources li:target { background: rgb(165 207 209 / 0.45); border-radius: 4px; }
+.sources li:target { background: rgb(143 205 210 / 0.45); border-radius: 4px; }
 
 .after { margin-top: 32px; font-size: 18px; }
 .after h2 { margin: 36px 0 14px; }

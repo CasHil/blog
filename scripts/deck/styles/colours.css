@@ -6,11 +6,11 @@
   --c-canvas: #ffffff;
   --c-track: #edf5f6;
   --c-border: #cbdadc;
-  --c-sunflower: #a5cfd1;
+  --c-sunflower: #8fcdd2;
   --c-highlight: #cfe6e8;
   --f-display: 'Gabarito', 'Gabarito Variable', system-ui, sans-serif;
   --f-sans: 'Gabarito', 'Gabarito Variable', system-ui, sans-serif;
   --c-on-accent: #0a5661;
-  --c-accent-on-ink: #a5cfd1;
+  --c-accent-on-ink: #8fcdd2;
 }
 .slidev-layout.is-dark { --c-sunflower: var(--c-accent-on-ink); --c-on-accent: var(--c-indigo); }

@@ -1,5 +1,5 @@
 const svg = (size: number, body: string) => `<svg class="rl-icon" viewBox="0 0 ${size} ${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${size === 64 ? 2.5 : 2}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`
-const ACCENT = 'fill="#a5cfd1"'
+const ACCENT = 'fill="#8fcdd2"'
 
 export const BOOK_ICONS: Record<string, string> = {
   // One thin slice through every layer.
@@ -23,6 +23,6 @@ export const TOPIC_ICONS: Record<string, string> = {
   books: svg(32, `<rect x="4" y="5" width="6" height="22" rx="1"/><rect x="10" y="9" width="6" height="18" rx="1" ${ACCENT}/><path d="m18.5 8.5 5.3-1.5 5 18.5-5.3 1.5z"/>`),
   // Everything around the model.
   harness: svg(32, `<path d="M10 4H6a2 2 0 0 0-2 2v4M22 4h4a2 2 0 0 1 2 2v4M10 28H6a2 2 0 0 1-2-2v-4M22 28h4a2 2 0 0 0 2-2v-4"/><circle cx="16" cy="16" r="6" ${ACCENT}/>`),
-  code: svg(32, `<path d="m10 9-7 7 7 7M22 9l7 7-7 7"/><path d="m18.5 6-5 20" stroke="#a5cfd1" stroke-width="3.5"/>`),
+  code: svg(32, `<path d="m10 9-7 7 7 7M22 9l7 7-7 7"/><path d="m18.5 6-5 20" stroke="#8fcdd2" stroke-width="3.5"/>`),
   teams: svg(32, `<circle cx="11" cy="10" r="5"/><path d="M2 27v-2a7 7 0 0 1 7-7h4a7 7 0 0 1 4 1.2"/><circle cx="22" cy="14" r="4.5" ${ACCENT}/><path d="M14 28a8 6.5 0 0 1 16 0z" ${ACCENT}/>`),
 }

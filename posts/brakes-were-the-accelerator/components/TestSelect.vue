@@ -15,7 +15,7 @@ useClickTimeline(root, ({ tl, step, q }) => {
   })
   step(t => {
     tl.fromTo(q('.t:not(.pick)'), { backgroundColor: '#0a5661' }, { backgroundColor: '#edf5f6', duration: 0.35 }, t)
-    tl.fromTo(q('.t.pick'), { backgroundColor: '#0a5661' }, { backgroundColor: '#a5cfd1', duration: 0.35 }, t)
+    tl.fromTo(q('.t.pick'), { backgroundColor: '#0a5661' }, { backgroundColor: '#8fcdd2', duration: 0.35 }, t)
     swap(tl, q('.cap-1'), q('.cap-2'), t)
   })
 })
