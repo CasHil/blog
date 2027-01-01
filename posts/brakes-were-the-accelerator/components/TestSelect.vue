@@ -10,12 +10,12 @@ const picked = new Set([3, 4, 12, 20, 21, 29])
 const root = ref<HTMLElement | null>(null)
 useClickTimeline(root, ({ tl, step, q }) => {
   step(t => {
-    tl.fromTo(q('.t'), { backgroundColor: '#eaf5fc' }, { backgroundColor: '#0a1d47', duration: 0.2, stagger: { each: 0.012, from: 'start' } }, t)
+    tl.fromTo(q('.t'), { backgroundColor: '#eef4f0' }, { backgroundColor: '#12392c', duration: 0.2, stagger: { each: 0.012, from: 'start' } }, t)
     swap(tl, q('.cap-0'), q('.cap-1'), t)
   })
   step(t => {
-    tl.fromTo(q('.t:not(.pick)'), { backgroundColor: '#0a1d47' }, { backgroundColor: '#eaf5fc', duration: 0.35 }, t)
-    tl.fromTo(q('.t.pick'), { backgroundColor: '#0a1d47' }, { backgroundColor: '#a9d8f5', duration: 0.35 }, t)
+    tl.fromTo(q('.t:not(.pick)'), { backgroundColor: '#12392c' }, { backgroundColor: '#eef4f0', duration: 0.35 }, t)
+    tl.fromTo(q('.t.pick'), { backgroundColor: '#12392c' }, { backgroundColor: '#a9cdb8', duration: 0.35 }, t)
     swap(tl, q('.cap-1'), q('.cap-2'), t)
   })
 })

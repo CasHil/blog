@@ -91,18 +91,18 @@ onBeforeUnmount(() => clearTimeout(timer))
 
 <style scoped>
 .shop { scroll-margin-top: 16px; display: grid; gap: 20px; font-size: 22px; color: var(--c-indigo); }
-.window { overflow: hidden; border-radius: 24px; background: #ffffff; box-shadow: 0 0 0 1.5px var(--c-border), 0 18px 44px rgb(10 29 71 / 0.1); }
+.window { overflow: hidden; border-radius: 24px; background: #ffffff; box-shadow: 0 0 0 1.5px var(--c-border), 0 18px 44px rgb(18 57 44 / 0.1); }
 .bar { margin: 0; padding: 16px 26px; border-bottom: 1.5px solid var(--c-border); font-size: 22px; line-height: 1.4; }
 .bar span { color: var(--c-slate); }
 .bar b { font: 800 26px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
 .bar .theirs { color: #b8322a; }
 .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 26px; }
-.parcel { position: relative; height: 164px; padding: 0; border: 0; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px #8fb7d2; color: var(--c-indigo); font: 400 20px/1.3 var(--f-sans); text-align: left; cursor: pointer; perspective: 700px; }
+.parcel { position: relative; height: 164px; padding: 0; border: 0; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 2px #94b5a3; color: var(--c-indigo); font: 400 20px/1.3 var(--f-sans); text-align: left; cursor: pointer; perspective: 700px; }
 .slip { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0 16px; }
 .slip b { font: 800 24px/1.25 var(--f-display); color: #b8322a; }
 .slip .tea { color: var(--c-slate); }
 .yours .slip b { color: inherit; }
-.lid { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 10px; background: var(--c-sunflower); transform-origin: top; backface-visibility: hidden; transition: transform 560ms cubic-bezier(0.32, 0.72, 0, 1), visibility 560ms; }
+.lid { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 10px; background: #dbe5df; transform-origin: top; backface-visibility: hidden; transition: transform 560ms cubic-bezier(0.32, 0.72, 0, 1), visibility 560ms; }
 .yours .lid { background: var(--c-indigo); }
 .yours .tape { background: var(--c-sunflower); }
 .tape { position: absolute; inset: 0 auto 0 50%; width: 34px; margin-left: -17px; background: rgb(255 255 255 / 0.7); }

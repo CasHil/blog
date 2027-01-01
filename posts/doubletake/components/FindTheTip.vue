@@ -44,9 +44,9 @@ function showMe() {
 .find p { margin: 0; }
 .ask { display: grid; gap: 6px; }
 .ask-title { font: 800 34px/1.2 var(--f-display); }
-.check { display: flex; align-items: center; gap: 10px; color: #2a7547; font-weight: 700; }
+.check { display: flex; align-items: center; gap: 10px; color: var(--c-indigo); font-weight: 700; }
 .check svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-.bill { padding: 12px 0; border-radius: 22px; background: #ffffff; box-shadow: 0 1px 0 var(--c-border), 0 14px 40px -18px rgb(10 29 71 / 0.28); }
+.bill { padding: 12px 0; border-radius: 22px; background: #ffffff; box-shadow: 0 1px 0 var(--c-border), 0 14px 40px -18px rgb(18 57 44 / 0.28); }
 .line { display: flex; justify-content: space-between; align-items: baseline; box-sizing: border-box; width: 100%; min-height: 62px; padding: 14px 30px; border: 0; background: none; color: inherit; font: 500 24px/1.4 var(--f-sans); text-align: left; cursor: pointer; }
 .line b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .line:last-child { margin-top: 10px; padding: 16px 30px 18px; font: 800 42px/1.2 var(--f-display); }
