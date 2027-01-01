@@ -12,7 +12,7 @@ on:
 jobs:
   proof:
     if: github.event.pull_request.head.repo.full_name == github.repository
-    uses: CasHil/cashil.dev/.github/workflows/proof.yml@28feac490c5331c2e521f26a7e8de11d97e97f08 # main
+    uses: CasHil/cashil.dev/.github/workflows/proof.yml@33bc89049acd1765266f3b6fe6abd84c74a718f6 # main
     with:
       build: pnpm install --frozen-lockfile && (cd slidev-brand/theme && npm ci) && pnpm run site
       dist: dist/site
