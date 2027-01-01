@@ -25,4 +25,4 @@ jobs:
     timeout-minutes: 2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: CasHil/cashil.dev/.github/actions/pr-description@28feac490c5331c2e521f26a7e8de11d97e97f08 # main
+      - uses: CasHil/cashil.dev/.github/actions/pr-description@33bc89049acd1765266f3b6fe6abd84c74a718f6 # main

@@ -72,7 +72,7 @@ jobs:
 
       - name: Where previews go
         id: project
-        uses: CasHil/cashil.dev/.github/actions/preview-project@28f4188e24bdc2638f3780544c30c25edcc73552 # main
+        uses: CasHil/cashil.dev/.github/actions/preview-project@33bc89049acd1765266f3b6fe6abd84c74a718f6 # main
         with:
           token: ${{ secrets.CLOUDFLARE_PREVIEW_TOKEN }}
           project: blog
